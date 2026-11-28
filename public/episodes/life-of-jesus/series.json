@@ -100,6 +100,13 @@
       "title": "The Lord's Prayer and the House on the Rock",
       "description": "Jesus teaches the Lord’s Prayer, reveals how to trust God over worry, shares the golden rule, and illustrates true discipleship with the wise builder—ending with a centurion’s urgent plea for his dying servant.",
       "summary": "Jesus gathers the crowd on the hill and begins, “Our Father in heaven, hallowed be your name. Your kingdom come, your will be done, on earth as it is in heaven. Give us this day our daily bread, and forgive us our debts, as we also have forgiven our debtors. And lead us not into temptation, but deliver us from evil.” He explains that this prayer aligns hearts with God’s purpose and meets daily needs. He continues, “Therefore I tell you, do not be anxious about your life—what you will eat or what you will wear. Look at the birds of the air; they do not sow or reap yet your Father feeds them. Consider the lilies of the field, how they grow without labor, and yet Solomon in all his splendor was not clothed like one of these.” He adds, “Seek first the kingdom of God and his righteousness, and all these things will be given to you.” Then he teaches, “Ask, and it will be given to you; seek, and you will find; knock, and it will be opened,” and concludes with the golden rule, “Do to others what you would have them do to you.” Jesus tells the parable, “Everyone who hears these words of mine and puts them into practice is like a wise man who built his house on the rock; the rain fell, the floods came, but the house did not fall, because it was founded on the rock. But everyone who hears and does not obey is like a foolish man who built his house on sand; when the floods came, it fell with a great crash.” The crowd watches, understanding the need for a firm foundation in obedience. As the teaching ends, a Roman centurion arrives with a messenger, saying, “Lord, my servant is dying; please come and heal him,” setting the stage for the next miracle."
+    },
+    {
+      "season": "1",
+      "episode": "15",
+      "title": "The Centurion's Faith and the Widow's Son",
+      "description": "Jesus heals a Roman officer’s servant, raises a widow’s only son, and answers John the Baptist’s probing question before sharing a meal at Simon the Pharisee’s home.",
+      "summary": "A Roman centurion approaches Jesus, pleading, “Lord, just say the word and my servant will be healed.” Jesus marvels, saying, “Truly I tell you, I have not found anyone in Israel with such great faith,” and then commands, “Go; let it be done for you as you have believed.” The servant is instantly restored, and the crowd is amazed at the centurion’s faith and Jesus’ power. Jesus arrives at the town of Nain and encounters a funeral procession for a widow’s only son. He gently tells the grieving mother, “Do not weep,” and touches the bier. The dead young man sits up and begins to speak, causing great wonder among the onlookers as the widow is restored to joy. While John the Baptist is imprisoned, his disciples go to Jesus and ask, “Are you the one who is to come?” Jesus answers, “Go and tell John what you have seen and heard: the blind receive sight, the lame walk, lepers are cleansed, the deaf hear, the dead are raised, and the good news is proclaimed to the poor.” After this, Jesus is invited to the house of Simon the Pharisee, where he dines with Simon and his guests, concluding the episode."
     }
   ],
   "characters": [
@@ -109,10 +116,20 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Centurion",
-      "nativeName": "Centurio",
-      "role": "Roman centurion",
-      "look": "A Roman officer in bronze armor, wearing a plumed helmet, a red cloak, and a sword at his side"
+      "name": "John the Baptist",
+      "role": "the prophet who prepares the way",
+      "look": "John the Baptist: a lean, intense prophet with long wild dark hair and a beard, a rough camel-hair garment and a leather belt"
+    },
+    {
+      "name": "Herod Antipas",
+      "role": "ruler of Galilee, son of Herod the Great",
+      "look": "Herod Antipas: a middle-aged ruler with a trimmed beard, a gold circlet and luxurious robes"
+    },
+    {
+      "name": "Simon",
+      "nativeName": "Σίμων",
+      "role": "Pharisee who hosts Jesus for a meal",
+      "look": "a middle‑aged Jewish man in a fine tunic and cloak, with a neatly trimmed beard"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
