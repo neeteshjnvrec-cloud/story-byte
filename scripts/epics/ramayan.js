@@ -27,12 +27,14 @@ module.exports = {
   source: 'Valmiki Ramayana and Goswami Tulsidas\'s Ramcharitmanas (where they differ, the version Hindi-speaking ' +
     'families know from the Ramcharitmanas)',
   closing: 'जय श्री राम',
-  schedule: 'हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे',
+  schedule: 'हर बुधवार सुबह 10 बजे',
   playlistTitle: 'रामायण — सम्पूर्ण कथा | Ramayan All Episodes in Hindi',
-  playlistDescription: 'रामायण की सम्पूर्ण कथा, क्रम से — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे नया एपिसोड। StoryByte',
+  playlistDescription: 'रामायण की सम्पूर्ण कथा, क्रम से — हर बुधवार सुबह 10 बजे नया एपिसोड। StoryByte',
   // A StoryByte series: app link and channels in the description, and the
   // episodes in the app and on the website.
   storybyte: true,
+  // Who stands in a beat with nobody named (lib/explainer/plan.js).
+  lead: 'ram',
   words: {
     episode: 'एपिसोड', previous: '⏪ पिछला एपिसोड', next: '⏩ अगला एपिसोड', chapters: '⏱️ अध्याय',
     subscribe: '🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें',

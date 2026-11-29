@@ -46,8 +46,10 @@ function buildMessage(story) {
   }
   lines.push('', `📱 Get the app: ${APP_LINK}`, ...followLines());
   const tag = (story.genre || 'story').replace(/[^a-zA-Z0-9]/g, '');
-  const hashtags = story.hashtags ? [...story.hashtags] : ['#StoryByte', '#AudioStories', `#${tag}`];
-  if (story.occasionHashtag && !hashtags.includes(story.occasionHashtag)) hashtags.push(story.occasionHashtag);
+  const hashtags = story.hashtags
+    ? require('./hashtags').hashtagsFor('facebook', [story.occasionHashtag, ...story.hashtags].filter(Boolean), { searchTags: story.searchTags || [] })
+    : ['#StoryByte', '#AudioStories', `#${tag}`];
+  if (story.occasionHashtag && !hashtags.includes(story.occasionHashtag.toLowerCase()) && !hashtags.includes(story.occasionHashtag)) hashtags.push(story.occasionHashtag);
   lines.push('', hashtags.join(' '));
   return lines.join('\n');
 }

@@ -19,6 +19,12 @@ on:
         description: "Festival-eve run: post tomorrow's festival katha now (does nothing if tomorrow isn't a festival)"
         type: boolean
         default: false
+      short_format:
+        description: 'Short format for this run (blank = alternate: katha one day, ~70s why/fact the next)'
+        required: false
+        default: ''
+        type: choice
+        options: ['', katha, fact]
       test_run:
         description: 'Test run: make a story + Short even if today has one, post and save nothing, download the video from this run'
         type: boolean
@@ -156,6 +162,8 @@ jobs:
           # or pictures (AI scene pictures with camera moves, as before).
           SHORTS_STYLE: ${{ inputs.shorts_style || vars.SHORTS_STYLE }}
           TEST_RUN: ${{ inputs.test_run && '1' || '' }}
+          # katha / fact pins the daily Short's format; blank alternates (scripts/lib/short-style.js).
+          SHORT_FORMAT: ${{ inputs.short_format || vars.SHORT_FORMAT }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}

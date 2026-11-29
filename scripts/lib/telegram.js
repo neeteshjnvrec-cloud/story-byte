@@ -58,7 +58,7 @@ async function postStoryToTelegram(story, { videoPath, coverPath } = {}) {
       story.nextTeaser ? `🔔 ${story.nextTeaser}` : null,
       [story.pageUrl && `▶️ पूरी कथा पढ़ें और सुनें: ${story.pageUrl}`,
         `📱 सभी कथाएँ ऑडियो में, मुफ़्त — StoryByte ऐप: ${appLink('telegram', 'daily_short')}`].filter(Boolean).join('\n'),
-      story.hashtags?.length ? story.hashtags.filter((t) => t !== '#shorts').slice(0, 5).join(' ') : null,
+      story.hashtags?.length ? require('./hashtags').hashtagsFor('telegram', story.hashtags, { searchTags: story.searchTags || [] }).join(' ') : null,
     ], 1);
 
     const form = new FormData();

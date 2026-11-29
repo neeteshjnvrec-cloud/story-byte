@@ -8,11 +8,12 @@
  */
 const { CAST, CAST_KEYS, castIn } = require('./characters');
 const { BG_KEYS } = require('./backgrounds');
+const { PROP_KEYS, propsIn } = require('./props');
 
 const POSES = ['stand', 'talk', 'point', 'namaste', 'bless', 'fallen'];
 // The daily deity (lib/devotional-calendar.js) -> cast key and usual setting.
-const DEITY_CAST = { krishna: 'krishna', shiva: 'shiva', hanuman: 'hanuman', ganesh: 'ganesha', vishnu: 'vishnu', devi: 'durga', shani: 'shani' };
-const DEITY_BG = { krishna: 'river', shiva: 'kailash', hanuman: 'forest', ganesh: 'temple', vishnu: 'ocean', devi: 'temple', shani: 'night' };
+const DEITY_CAST = { ram: 'ram', krishna: 'krishna', shiva: 'shiva', hanuman: 'hanuman', ganesh: 'ganesha', vishnu: 'vishnu', devi: 'durga', shani: 'shani' };
+const DEITY_BG = { ram: 'forest', krishna: 'river', shiva: 'kailash', hanuman: 'forest', ganesh: 'temple', vishnu: 'ocean', devi: 'temple', shani: 'night' };
 const BG_HINTS = {
   night: 'starry night, mystery', dusk: 'dusk mountains with flags, a camp', battlefield: 'battle, war', palace: 'royal court, throne hall',
   glow: 'dark dramatic glow, a question', sunburst: 'divine reveal, blessing, happy ending', lanka: 'golden Lanka city', kailash: 'Mount Kailash, Shiva',
@@ -24,6 +25,14 @@ function sentencesOf(text) {
   return String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[।॥!?]["”’]?)\s+/).filter(Boolean);
 }
 const wordsOf = (s) => String(s).split(/\s+/).filter(Boolean);
+
+// Krishna's childhood leelas show him as Bal Krishna (as lib/iconography.js does for the pictures).
+const CHILDHOOD = /यशोदा|गोकुल|माखन|कान्हा|बाल\s?कृष्ण|लड्डू गोपाल|पूतना|कालिया|गोवर्धन|नंद बाबा|ऊखल|दामोदर|Yashoda|Gokul|Bal Krishna|butter|Putana|Kaliya|Govardhan|Damodar/i;
+function childKrishna(beats, about) {
+  if (!CHILDHOOD.test(about)) return beats;
+  beats.forEach((b) => b.chars.forEach((c) => { if (c.key === 'krishna') c.key = 'balkrishna'; }));
+  return beats;
+}
 
 /** Clean a model plan against the sentences; null when it can't be used. */
 function validate(raw, sentences) {
@@ -46,6 +55,7 @@ function validate(raw, sentences) {
       bg: BG_KEYS.includes(b.bg) ? b.bg : null,
       chars,
       gold: (Array.isArray(b.gold) ? b.gold : []).map((g) => String(g).trim()).filter(Boolean).slice(0, 4),
+      props: (Array.isArray(b.props) ? b.props : []).map((p) => String(p).trim()).filter((p) => PROP_KEYS.includes(p)).slice(0, 2),
     });
   }
   if (next !== sentences.length) return null;
@@ -93,11 +103,12 @@ function fallbackPlan(sentences, { deityKey, title } = {}) {
       bg: last ? 'sunburst' : i === 0 ? 'glow' : setting,
       chars: keys.map((key, j) => ({ key, pose: last ? 'bless' : speaking && j === 0 ? 'talk' : 'stand' })),
       gold: [],
+      props: propsIn(text),
     };
   });
 }
 
-function prompt(sentences, { title, context }) {
+function prompt(sentences, { title, context, first = true, last = true, cast: castList }) {
   const cast = CAST_KEYS.filter((k) => k !== 'silhouette').map((k) => `${k}${CAST[k].hi.length ? ` (${CAST[k].hi.slice(0, 2).join('/')})` : ''}`).join(', ');
   const bgs = BG_KEYS.map((k) => `${k} = ${BG_HINTS[k]}`).join('; ');
   return {
@@ -107,18 +118,23 @@ function prompt(sentences, { title, context }) {
       'Narration, numbered by sentence:',
       ...sentences.map((s, i) => `${i}. ${s}`),
       '',
-      'Group the sentences, in order, into beats of 1-2 sentences (about 5-9 seconds each). Every sentence belongs to exactly one beat.',
+      'Group the sentences, in order, into beats of 1-2 sentences (about 4-7 seconds each). Every sentence belongs to exactly one beat.',
+      'Krishna as a child (Gokul, Yashoda, makhan, Kanha, Putana, Kaliya, Govardhan) is balkrishna, not krishna.',
       'For each beat give:',
       '- "from", "to": its first and last sentence numbers;',
       '- "title": 0-3 Hindi words drawn big and gold mid-screen, naming the idea of the beat (a name, place, number or key word from the narration), or "" — about every second beat;',
       '- "chips": 0-3 very short Hindi labels (max 4 words each) only when the beat lists things (lessons, boons, rules, steps), else [];',
       `- "bg": one of: ${bgs};`,
       '- "chars": 0-3 characters on screen, each {"key","pose"}; pose is talk (speaking in this beat), stand, point, namaste (praying, bowing), bless (a deity granting a boon) or fallen (lying down, dead, defeated);',
-      '- "gold": 1-3 key words exactly as they appear in the beat\'s sentences (names, numbers, places).',
+      '- "gold": 1-3 key words exactly as they appear in the beat\'s sentences (names, numbers, places);',
+      `- "props": 0-2 story objects on screen when the beat is about them, from: ${PROP_KEYS.join(', ')} (govardhan = the hill Krishna lifts, ganga = Ganga descending from the sky, fire = yagna/havan/pyre, amrit = the pot of nectar, brahmand = the whole universe shown, e.g. inside Krishna's mouth or in a vishwaroop), else [].`,
       `Character keys (use only these): ${cast}.`,
       'Use the generic keys (sage, king, queen, devotee, devotee_woman, child, demon) for people without their own key.',
-      'The first beat is the hook: a dramatic backdrop (glow or night). The last beat ends warm (sunburst or heaven).',
-      'JSON: {"beats":[{"from":0,"to":0,"title":"","chips":[],"bg":"glow","chars":[{"key":"shiva","pose":"talk"}],"gold":["शिव"]}]}',
+      ...(first ? ['The first beat is the hook: a dramatic backdrop (glow or night).'] : ['These sentences continue a longer story; keep its setting and characters consistent.']),
+      'The story is told as a mystery: the beat where its opening question is finally answered gets a gold title naming the answer, and a turn in the story (लेकिन तभी…) gets a new backdrop or pose, so the picture changes with the story.',
+      ...(last ? ['The last beat ends warm (sunburst or heaven).'] : []),
+      ...(castList ? [`This story's own characters, in order of preference: ${castList}.`] : []),
+      'JSON: {"beats":[{"from":0,"to":0,"title":"","chips":[],"bg":"glow","chars":[{"key":"shiva","pose":"talk"}],"gold":["शिव"],"props":[]}]}',
     ].join('\n'),
   };
 }
@@ -127,27 +143,52 @@ function prompt(sentences, { title, context }) {
  * Plans the beats for `text`. `ask(sys, user)` returns the model's JSON text
  * (or throws); pass null to skip the model. Returns { sentences, beats, source }.
  */
-async function planBeats(text, { ask, title = '', context = '', deityKey } = {}) {
+// A long episode is storyboarded ~30 sentences at a time: one reply for 300
+// sentences runs past what the models return in one go.
+const CHUNK = 30;
+
+async function planChunk(sentences, ask, opts) {
+  const { sys, user } = prompt(sentences, opts);
+  const raw = await ask(sys, user);
+  const parsed = typeof raw === 'string' ? JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)) : raw;
+  return validate(parsed, sentences);
+}
+
+async function planBeats(text, { ask, title = '', context = '', deityKey, cast } = {}) {
   const sentences = sentencesOf(text);
+  const about = `${title} ${context} ${text}`;
+  const lead = DEITY_CAST[deityKey];
+  const finish = (beats) => {
+    // A beat with nobody on screen gets the katha's deity.
+    beats.forEach((b) => { if (!b.bg) b.bg = DEITY_BG[deityKey] || 'night'; });
+    if (lead) beats.forEach((b, i) => { if (!b.chars.length && i > 0 && b.bg !== 'lanka' && !b.props?.length) b.chars = [{ key: lead, pose: 'stand' }]; });
+    return childKrishna(beats, about);
+  };
   if (ask) {
-    try {
-      const { sys, user } = prompt(sentences, { title, context });
-      const raw = await ask(sys, user);
-      const parsed = typeof raw === 'string' ? JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)) : raw;
-      const beats = validate(parsed, sentences);
-      if (beats) {
-        // A beat with nobody on screen gets the katha's deity.
-        const lead = DEITY_CAST[deityKey];
-        beats.forEach((b) => { if (!b.bg) b.bg = DEITY_BG[deityKey] || 'night'; });
-        if (lead) beats.forEach((b, i) => { if (!b.chars.length && i > 0 && b.bg !== 'lanka') b.chars = [{ key: lead, pose: 'stand' }]; });
-        return { sentences, beats, source: 'model' };
-      }
-      console.warn('  ⚠️  Explainer plan from the model did not validate; using the text-only plan');
-    } catch (e) {
-      console.warn(`  ⚠️  Explainer plan failed (${e.message}); using the text-only plan`);
+    const chunks = [];
+    for (let i = 0; i < sentences.length; i += CHUNK) chunks.push([i, sentences.slice(i, i + CHUNK)]);
+    // A last chunk of a few sentences joins the one before.
+    if (chunks.length > 1 && chunks[chunks.length - 1][1].length < 8) {
+      const [, tail] = chunks.pop();
+      chunks[chunks.length - 1][1].push(...tail);
     }
+    const beats = [];
+    let fromModel = 0;
+    for (const [k, [offset, part]] of chunks.entries()) {
+      let planned = null;
+      try {
+        planned = await planChunk(part, ask, { title, context, first: k === 0, last: k === chunks.length - 1, cast });
+        if (!planned) console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1} did not validate; using the text-only plan there`);
+      } catch (e) {
+        console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1} failed (${e.message}); using the text-only plan there`);
+      }
+      if (planned) fromModel++;
+      const local = planned || fallbackPlan(part, { deityKey, title });
+      beats.push(...local.map((b) => ({ ...b, from: b.from + offset, to: b.to + offset })));
+    }
+    if (fromModel) return { sentences, beats: finish(beats), source: fromModel === chunks.length ? 'model' : `model ${fromModel}/${chunks.length}` };
   }
-  return { sentences, beats: fallbackPlan(sentences, { deityKey, title }), source: 'fallback' };
+  return { sentences, beats: finish(fallbackPlan(sentences, { deityKey, title })), source: 'fallback' };
 }
 
 module.exports = { planBeats, sentencesOf, fallbackPlan, validate, DEITY_CAST };

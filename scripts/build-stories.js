@@ -39,16 +39,17 @@ const { postStoryCarousel, postStoryReel, commentOnInstagram } = require('./lib/
 const { postStoryToFacebook, postStoryVideo, commentOnFacebook } = require('./lib/facebook');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { postStoryToYouTube, commentOnYouTube } = require('./lib/youtube');
-const { occasionPhrase } = require('./occasions');
+const { occasionPhrase, getOccasion } = require('./occasions');
 const { kathaOfDay, nextKatha, eveKathaOf, describeKatha, istDate, addDays, GENERAL_HASHTAGS } = require('./lib/devotional-calendar');
 const { appendSpokenTeaser, fallbackTeaser, endingCandidates } = require('./lib/teaser');
 const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
 const { slowOpening, sharpenOpening, hookTextOf } = require('./lib/hooks');
+const { whatWorks } = require('./lib/what-works');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
-const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey } = require('./lib/short-style');
+const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat } = require('./lib/short-style');
 const { mixDevotionalMusic } = require('./lib/devotional-music');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synth } = require('./lib/narrate');
@@ -153,10 +154,10 @@ const PROMPTS = {
 // Sarvam's far more natural Bulbul voices (lib/sarvam-tts.js).
 const DAILY_SLOT = {
   language: 'hi', genre: 'devotional', vertical: 'hindi',
-  // The explainer Shorts are narrated at the reference reels' brisk pace
-  // (video-studio/Editing Style: ~2.7 words a second, almost no pauses).
+  // StoryByte's voice everywhere: the Lakshman-Ravan reel's narrator, Madhur
+  // (male) at its brisk +30% pace (video-studio/Editing Style).
   voice: process.env.DEVOTIONAL_VOICE || 'hi-IN-MadhurNeural',
-  rate: process.env.DEVOTIONAL_RATE || (explainerEnabled() ? '+30%' : '-5%'),
+  rate: process.env.DEVOTIONAL_RATE || '+30%',
 };
 const SLOTS = [DAILY_SLOT];
 
@@ -202,7 +203,18 @@ async function generateText(groq, slot) {
     : '';
   // A known katha, retold — the audience already loves these stories, so
   // the job is to tell them vividly and faithfully, not invent new ones.
-  const kathaInstruction = slot.deity
+  // The fact day: one lesser-known fact, ritual or "why" about the katha's
+  // deity, explained in ~70s the way the Antarman Katha reels do it.
+  const factInstruction = slot.deity && slot.format === 'fact'
+    ? ` Today is not a full retelling: make a ~70-second explainer of ONE lesser-known, true fact, ritual or "why" about ` +
+      `${slot.deity.name} (${slot.deity.hindi}) from the scriptures or living tradition — e.g. why a certain offering is ` +
+      'forbidden, a rule broken only once a year, what a symbol really means, what happens on a certain day — drawn from or ' +
+      `around this katha: "${slot.deity.katha}". Shape: (1) open with the surprising fact as a paradox or a क्यों question; ` +
+      "(2) the scripture's story that explains it, briefly; (3) where people still see it today — a temple, ritual or " +
+      'festival — only if that genuinely exists, never invented; (4) the answer and its meaning in one or two lines.' +
+      (slot.soon ? ` ${occasionPhrase(slot.soon, DATE)}: tie the fact to it if it genuinely connects, saying when it is.` : '')
+    : '';
+  const kathaInstruction = slot.deity && slot.format !== 'fact'
     ? ` Retell this well-known katha of ${slot.deity.name} (${slot.deity.hindi}): "${slot.deity.katha}". Stay faithful ` +
       'to the traditional version from the Puranas / Ramayana / Mahabharata — no invented characters or modern ' +
       'settings — but tell it vividly, with emotion, dialogue and devotion.'
@@ -213,11 +225,20 @@ async function generateText(groq, slot) {
     ? ` The first two sentences must be a gripping hook — ${slot.look?.hook || 'the most astonishing moment or question of the story'} — ` +
       'because the first seconds decide whether a Shorts viewer keeps watching. Never open with slow scene-setting ' +
       '(एक समय की बात है, बहुत समय पहले, एक बार…): the first sentence, at most 12 words, already holds the conflict, ' +
-      'the question or the astonishing moment.'
+      'the question or the astonishing moment.' +
+      // Viewers stay through a katha Short when it is a mystery they need
+      // solved, and leave halfway through a famous story told straight
+      // (reports/social: 80-100% watched vs 50-60%).
+      ' Build it as a mystery: that opening raises a question (why, how, what happened) that the katha answers only in ' +
+      'its last few sentences — never give the answer away early. Every 3-4 sentences, a turn: a new obstacle, a ' +
+      'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
+      'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
+      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
     ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: one fitting emoji, then the ' +
-      'deity\'s name first (the word people search), then the hook, e.g. \\"😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड\\"",' +
+      'deity\'s name first (the word people search), then the hook: a क्यों/क्या question or a startling claim about a specific ' +
+      'unexpected event in this katha, never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", e.g. \\"😱 धनतेरस की कथा: यमराज रुक गया क्यों?\\"",' +
       '"commentQuestion":"one warm Hindi question inviting viewers to reply in the comments about this katha, max 120 chars, ' +
       'ending with 🙏 — e.g. which moment moved them, or which katha they want next",' +
       '"hookText":"the on-screen hook drawn big over the first 3 seconds: Hindi, at most 30 characters, a question ' +
@@ -231,8 +252,10 @@ async function generateText(groq, slot) {
   // 280-340 Hindi words narrates in ~2.2-2.6 minutes — inside the 3-minute
   // Shorts limit with room to spare (see lib/short-style.js fitShort);
   // slot.maxWords tightens it for the one retry when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : '280-340';
-  const textSpec = slot.genre === 'devotional'
+  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '190-230' : '280-340';
+  const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
+    ? `${words} words, spoken style, no markdown — the complete ~70-second explainer: the fact, the why, the answer, one line of its meaning`
+    : slot.genre === 'devotional'
     ? `${words} words, spoken style, no markdown — the COMPLETE katha with a clear beginning, middle and ending: tell ` +
       'the resolution fully, then close with one line of blessing or its lesson. Never stop mid-story'
     : '450-800 words, spoken style, no markdown';
@@ -248,9 +271,10 @@ async function generateText(groq, slot) {
       (trending.length ? ` Trending in India today: ${trending.join(', ')} — if one genuinely connects to this katha, ` +
         'reference it in the description.' : '')
     : '';
-  const sys = `You are a storyteller for an audio app. ${PROMPTS[slot.genre] || PROMPTS.drama}${occasionInstruction}${kathaInstruction}${hookInstruction}${trendInstruction} Write in ${langInstruction} ` +
+  const sys = `You are a storyteller for an audio app. ${PROMPTS[slot.genre] || PROMPTS.drama}${occasionInstruction}${factInstruction}${kathaInstruction}${hookInstruction}${trendInstruction} Write in ${langInstruction} ` +
     `JSON only: {"title":"max 60 chars","description":"one sentence","text":"${textSpec}","tags":["genre"]${socialTitleSpec}}.`;
-  const userPrompt = slot.deity ? `Tell the katha: ${slot.deity.katha}.`
+  const userPrompt = slot.deity && slot.format === 'fact' ? `Explain one surprising fact or "why" about ${slot.deity.name}, around this katha: ${slot.deity.katha}.`
+    : slot.deity ? `Tell the katha: ${slot.deity.katha}.`
     : slot.occasion ? `Write a story for ${slot.occasion.name}.` : `Write a ${slot.genre} story.`;
 
   // Try each model in the fallback chain until one succeeds. The token
@@ -470,6 +494,12 @@ async function run() {
   slot.next = nextKatha(DATE);
   // The day's look: camera moves, colour grade, captions, hook style, music.
   slot.look = styleOfDay(DATE);
+  // Full katha one day, a ~70s "why / surprising fact" explainer the next
+  // (lib/short-style.js shortFormat). The festival-eve post stays a katha.
+  slot.format = EVE ? 'katha' : shortFormat(DATE);
+  // A festival in the next three days, for the fact explainer to tie into.
+  slot.soon = [0, 1, 2, 3].map((k) => getOccasion(addDays(DATE, k))).find((o) => o && o.devotional !== false) || null;
+  console.log(`📐 Format: ${slot.format === 'fact' ? 'why / surprising fact (~70s)' : 'complete katha'}`);
   if (slot.deity) console.log(`🙏 Today's katha: ${slot.deity.name} — ${slot.deity.katha}`);
   if (slot.occasion) console.log(`🎉 ${EVE ? 'Tomorrow' : 'Today'}'s occasion: ${occasion.name}`);
   console.log(`🔔 Tomorrow: ${describeKatha(slot.next)}`);
@@ -555,9 +585,10 @@ async function run() {
         // (with retries) > the backup voices, Gemini then Google Cloud TTS,
         // for when Microsoft refuses for hours (lib/backup-voice.js).
         const narrateText = async (text, out, subsOut) => {
-          // Explainer Shorts keep the Lakshman-Ravan reel's voice: edge-tts Madhur
-          // (male) at +30%, not Sarvam's. The backups below are male voices too.
-          if (slot.genre === 'devotional' && !explainerEnabled()) {
+          // StoryByte's voice is the Lakshman-Ravan reel's: edge-tts Madhur (male)
+          // at +30%, not Sarvam's (SARVAM_PRIMARY=1 brings Sarvam back first).
+          // The backups below are male voices too.
+          if (slot.genre === 'devotional' && process.env.SARVAM_PRIMARY === '1') {
             const premium = await synthSarvam(text, { out, subsOut, language: slot.language });
             if (premium) return premium;
           }
@@ -950,6 +981,8 @@ async function run() {
       socialTitle: p.content.socialTitle || null,
       hookText: p.content.hookText || null,
       deity: p.slot.deity?.key || null,
+      // 'katha' or 'fact' (lib/short-style.js shortFormat), for reports/social's comparison.
+      shortFormat: p.slot.format || null,
       createdAt: admin.firestore.FieldValue.serverTimestamp(), updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     };
     await db.collection('stories').doc(p.id).set(storyData, { merge: true });
@@ -975,6 +1008,8 @@ async function run() {
         nextTeaser: devotional ? p.content.nextTeaser : null,
         hashtags: devotional ? [...new Set([...deityTags, ...GENERAL_HASHTAGS, p.slot.occasion?.hashtag].filter(Boolean))] : null,
         isShort: devotional && p.videoSec > 0 && p.videoSec <= 180,
+        // What people search (lib/trends.js via the writer): two become hashtags (lib/hashtags.js).
+        searchTags: devotional ? (p.content.searchTags || []) : [],
         // Search tags come from the writer, who picked them from what people
         // are typing into YouTube today (lib/trends.js). The raw suggestions
         // aren't used as tags directly: some name other singers or channels,

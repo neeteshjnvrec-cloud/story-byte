@@ -77,10 +77,11 @@ function head(spec, cx, cy, r, mouthId) {
       const longHair = ''; // drawn behind the body by person()
       const beard = spec.beard ? `<path d="M${cx - r * .75} ${cy + r * .35} Q${cx} ${cy + r * 2} ${cx + r * .75} ${cy + r * .35} Q${cx} ${cy + r * .9} ${cx - r * .75} ${cy + r * .35} Z" fill="${spec.beard === 'white' ? '#F2F2F2' : '#2a2030'}"/>` : '';
       const tilak = spec.tilak ? `<rect x="${cx - .8}" y="${cy - r * .75}" width="1.6" height="${r * .45}" fill="${spec.tilak}"/>` : '';
+      const fangs = spec.fangs ? `<polygon points="${cx - r * .3},${cy + r * .55} ${cx - r * .2},${cy + r * .85} ${cx - r * .1},${cy + r * .55}" fill="#fff"/><polygon points="${cx + r * .1},${cy + r * .55} ${cx + r * .2},${cy + r * .85} ${cx + r * .3},${cy + r * .55}" fill="#fff"/>` : '';
       const third = spec.thirdEye ? `<ellipse cx="${cx}" cy="${cy - r * .55}" rx="1.1" ry="2.2" fill="#C8402A"/>` : '';
       return `${longHair}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${skin}"/>
         <path d="M${cx - r} ${cy - 2} q0 -${r} ${r} -${r} q${r} 0 ${r} ${r}" fill="${hair}" opacity=".95"/>
-        ${eyes(cx, cy, r, { angry })}${tilak}${third}${beard}${mouth(cx, cy + r * .5, r * .5, spec.beard ? null : mouthId)}${spec.beard ? mouth(cx, cy + r * .55, r * .4, mouthId) : ''}`;
+        ${eyes(cx, cy, r, { angry })}${tilak}${third}${beard}${mouth(cx, cy + r * .5, r * .5, spec.beard ? null : mouthId)}${spec.beard ? mouth(cx, cy + r * .55, r * .4, mouthId) : ''}${fangs}`;
     }
   }
 }
@@ -107,6 +108,12 @@ function held(item, x, y) {
     case 'garland': return `<path d="M${x - 8} ${y - 10} q8 22 16 0" fill="none" stroke="#F28A2A" stroke-width="4" stroke-dasharray="2 1.5"/>`;
     case 'kamandal': return `<ellipse cx="${x}" cy="${y}" rx="7" ry="6" fill="#8a5a2a"/><path d="M${x + 5} ${y - 4} q6 -8 10 -6" fill="none" stroke="#8a5a2a" stroke-width="2"/>`;
     case 'rice': return `<path d="M${x - 8} ${y - 6} q8 -8 16 0 q-2 10 -8 10 q-6 0 -8 -10 z" fill="#E6DCC4"/>`;
+    case 'sugarcane': return `<path d="M${x - 2} ${y - 50} q-14 50 0 100" fill="none" stroke="#7FB04A" stroke-width="3.5"/><line x1="${x - 2}" y1="${y - 50}" x2="${x - 2}" y2="${y + 50}" stroke="#F28AB2" stroke-width="1"/>`;
+    case 'amrit': return `<ellipse cx="${x}" cy="${y - 4}" rx="9" ry="8" fill="${GOLD}"/><rect x="${x - 4}" y="${y - 14}" width="8" height="5" fill="#B8860B"/><circle cx="${x}" cy="${y - 18}" r="3" fill="#9AD3F0"/>`;
+    case 'coins': return `<ellipse cx="${x}" cy="${y}" rx="10" ry="7" fill="#8a5a2a"/>${[-5, 0, 5].map((d) => `<circle cx="${x + d}" cy="${y - 7}" r="3.5" fill="${GOLD}"/>`).join('')}`;
+    case 'flag': return `<line x1="${x}" y1="${y - 60}" x2="${x}" y2="${y + 40}" stroke="#8a5a2a" stroke-width="2.5"/><path d="M${x} ${y - 60} q14 6 28 0 v14 q-14 6 -28 0 z" fill="#9AD3F0"/>`;
+    case 'fire': return `<path d="M${x} ${y} q-12 -8 -4 -24 q2 8 6 4 q0 -10 6 -14 q10 18 -8 34 z" fill="#FFB347"/>`;
+    case 'dice': return `<rect x="${x - 8}" y="${y - 8}" width="9" height="9" rx="2" fill="#F2EEE6" transform="rotate(-12 ${x - 4} ${y - 4})"/><rect x="${x}" y="${y - 6}" width="9" height="9" rx="2" fill="#F2EEE6" transform="rotate(14 ${x + 4} ${y - 2})"/><circle cx="${x - 4}" cy="${y - 4}" r="1.2" fill="#C8402A"/><circle cx="${x + 4}" cy="${y - 2}" r="1.2" fill="#C8402A"/>`;
     case 'scales': return `<line x1="${x}" y1="${y - 22}" x2="${x}" y2="${y + 6}" stroke="#8a6a3a" stroke-width="2"/><line x1="${x - 12}" y1="${y - 20}" x2="${x + 12}" y2="${y - 20}" stroke="#8a6a3a" stroke-width="2"/>`;
     default: return '';
   }
@@ -211,6 +218,9 @@ function person(spec, pose, ids = {}) {
   if (s.extras?.includes('moon')) parts.push(`<path d="M68 ${cy - r * 1.7} a6 6 0 1 0 6 -6 a4.5 4.5 0 1 1 -6 6 z" fill="#FFF6D6"/>`);
   if (s.extras?.includes('ganga')) parts.push(`<path d="M60 ${cy - r * 1.9} q-6 -10 2 -18" fill="none" stroke="#9AD3F0" stroke-width="3"/>`);
   if (s.extras?.includes('horns')) parts.push(`<path d="M${60 - r * .7} ${cy - r * .6} q-10 -6 -8 -18 q4 8 12 10 z M${60 + r * .7} ${cy - r * .6} q10 -6 8 -18 q-4 8 -12 10 z" fill="#E8E0D0"/>`);
+  if (s.extras?.includes('blindfold')) parts.push(`<rect x="${60 - r * 1.05}" y="${cy - r * .32}" width="${r * 2.1}" height="${r * .62}" rx="2" fill="#3a1a1a"/>`);
+  if (s.extras?.includes('blind')) parts.push(`<rect x="${60 - r * .62}" y="${cy - r * .05}" width="${r * .5}" height="1.6" fill="#555"/><rect x="${60 + r * .12}" y="${cy - r * .05}" width="${r * .5}" height="1.6" fill="#555"/>`);
+  if (s.extras?.includes('gem')) parts.push(`<circle cx="60" cy="${cy - r * .62}" r="${r * .17}" fill="#9AF0F0"/><circle cx="60" cy="${cy - r * .62}" r="${r * .32}" fill="#9AF0F0" opacity=".3"/>`);
   if (s.extras?.includes('crownRays')) parts.push(`<circle cx="60" cy="${cy}" r="${r * 2}" fill="none" stroke="#F5A623" stroke-width="3" stroke-dasharray="4 4" opacity=".8"/>`);
 
   const wrap = (inner) => child ? `<g transform="translate(60 217) scale(.74) translate(-60 -217)">${inner}</g>` : inner;
@@ -233,6 +243,29 @@ function quadruped(kind, ids = {}) {
     <ellipse cx="44" cy="100" rx="12" ry="9" fill="#F2EEE6"/><circle cx="96" cy="108" r="16" fill="#F2EEE6"/>
     <path d="M86 94 q-6 -10 2 -14 M106 94 q6 -10 -2 -14" stroke="#C9A06A" stroke-width="3" fill="none"/>${eyes(96, 106, 8)}
     <ellipse cx="98" cy="118" rx="7" ry="5" fill="#E8B8A8"/>${mouth(98, 121, 4, ids.mouth)}<path d="M40 112 q16 10 32 0" stroke="${GOLD}" stroke-width="3" fill="none"/></g></svg>`;
+}
+
+function animal(kind, ids = {}) {
+  if (kind === 'mouse') {
+    return `<svg viewBox="0 0 120 220"><g transform="translate(0 120)">
+      <ellipse cx="58" cy="70" rx="30" ry="20" fill="#8a8a96"/><circle cx="86" cy="58" r="13" fill="#8a8a96"/><circle cx="82" cy="45" r="7" fill="#C9A0A8"/>
+      ${eyes(90, 56, 7)}<circle cx="99" cy="61" r="2.5" fill="#E8889A"/>${mouth(94, 66, 4, ids.mouth)}
+      <path d="M28 72 q-22 6 -18 -14" fill="none" stroke="#8a8a96" stroke-width="3"/><rect x="44" y="84" width="7" height="10" fill="#7a7a86"/><rect x="66" y="84" width="7" height="10" fill="#7a7a86"/>
+      <path d="M78 46 l6 -10 l6 10 z" fill="${GOLD}"/></g></svg>`;
+  }
+  if (kind === 'cow') {
+    return `<svg viewBox="0 0 120 220"><g transform="translate(0 50)">
+      <rect x="16" y="104" width="74" height="42" rx="16" fill="#F7F2EA"/><ellipse cx="40" cy="118" rx="12" ry="8" fill="#8a5a3a"/><ellipse cx="70" cy="132" rx="9" ry="6" fill="#8a5a3a"/>
+      <rect x="22" y="138" width="10" height="32" fill="#EDE6DA"/><rect x="74" y="138" width="10" height="32" fill="#EDE6DA"/>
+      <circle cx="98" cy="108" r="15" fill="#F7F2EA"/><path d="M88 96 q-5 -9 1 -12 M108 96 q5 -9 -1 -12" stroke="#C9A06A" stroke-width="3" fill="none"/>
+      ${eyes(98, 106, 8)}<ellipse cx="100" cy="118" rx="7" ry="5" fill="#E8B8A8"/>${mouth(100, 121, 4, ids.mouth)}<circle cx="96" cy="128" r="3" fill="${GOLD}"/></g></svg>`;
+  }
+  // The lion Durga rides.
+  return `<svg viewBox="0 0 120 220"><g transform="translate(0 40)">
+    <rect x="16" y="106" width="72" height="40" rx="18" fill="#E8A040"/><rect x="22" y="138" width="11" height="36" fill="#D9903A"/><rect x="72" y="138" width="11" height="36" fill="#D9903A"/>
+    <path d="M18 118 q-16 -4 -12 -22" fill="none" stroke="#E8A040" stroke-width="4"/><circle cx="6" cy="96" r="4" fill="#8a4a1a"/>
+    <circle cx="96" cy="104" r="24" fill="#A85A1E"/><circle cx="96" cy="104" r="15" fill="#E8A040"/>${eyes(96, 100, 12, { angry: true })}
+    <ellipse cx="97" cy="112" rx="6" ry="4" fill="#F3D6A0"/>${mouth(97, 116, 5, ids.mouth)}</g></svg>`;
 }
 
 function serpent(ids = {}) {
@@ -321,6 +354,140 @@ const CAST = {
   devotee_woman: { hi: ['भक्तिन', 'स्त्री', 'महिला', 'माँ', 'माता', 'बेटी'], spec: { body: 'woman', skin: '#E9B48A', lower: { type: 'saree', color: '#E8842A', border: '#C8402A' }, top: '#E8842A', crown: 'veil', veil: '#E8842A' } },
   child: { hi: ['बालक', 'बच्चा', 'बेटा', 'बच्चे'], spec: { body: 'child', skin: '#E9B48A', lower: { color: '#3B4FA3' }, top: '#F2C230', crown: 'none' } },
   demon: { hi: ['राक्षस', 'असुर', 'दैत्य', 'दानव'], spec: { skin: '#5A3A5A', lower: { color: '#2a1a2a' }, top: null, crown: 'none', angry: true, held: 'mace' } },
+  // Side characters of particular kathas (the 2026-2027 calendar).
+  kansa: { hi: ['कंस', 'राजा कंस'], spec: { skin: '#B07A5A', lower: { color: '#2a1a2a' }, top: '#7A1F1F', crown: 'mukut', crownColor: '#9a9a9a', held: 'sword', angry: true, beard: 'black' } },
+  putana: { hi: ['पूतना'], spec: { body: 'woman', skin: '#5A6A4A', lower: { type: 'saree', color: '#3a1a3a' }, top: '#3a1a3a', crown: 'none', hairLong: true, angry: true, fangs: true } },
+  devaki: { hi: ['देवकी'], spec: { body: 'woman', skin: '#E9B48A', lower: { type: 'saree', color: '#E8A317', border: '#C8402A' }, top: '#E8A317', crown: 'veil', veil: '#E8A317' } },
+  nanda: { hi: ['नंद बाबा', 'नंदबाबा', 'नंद'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#E8842A', crown: 'turban', crownColor: '#E8A317', beard: 'white' } },
+  balram: { hi: ['बलराम', 'बलदाऊ', 'दाऊ'], spec: { skin: '#F2EEE6', lower: { color: '#3B4FA3' }, crown: 'mukut', held: 'mace', heldLeft: 'staff' } },
+  subhadra: { hi: ['सुभद्रा'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tiara', hairLong: true } },
+  arjuna: { hi: ['अर्जुन', 'पांडव', 'पांडवों', 'पाण्डव'], spec: { skin: '#C08060', lower: { color: '#F2F2F2' }, top: '#3B4FA3', crown: 'mukut', held: 'bow' } },
+  drona: { hi: ['द्रोणाचार्य', 'द्रोण', 'गुरु द्रोण'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: null, sash: '#fff', crown: 'bun', held: 'bow', beard: 'white', tilak: '#fff' } },
+  eklavya: { hi: ['एकलव्य'], spec: { skin: '#7A5A3E', lower: { color: '#8a5a2a' }, top: null, sash: null, crown: 'none', held: 'bow', extras: ['feather'] } },
+  sati: { hi: ['सती', 'माता सती'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'tiara', hairLong: true, tilak: '#C8102E' } },
+  daksha: { hi: ['दक्ष', 'राजा दक्ष', 'प्रजापति दक्ष'], spec: { skin: '#D9A07A', lower: { color: '#F2C230' }, top: '#7A1F1F', crown: 'mukut', beard: 'white', angry: true } },
+  himavan: { hi: ['हिमवान', 'हिमालय राज', 'पर्वतराज'], spec: { skin: '#E9DCD0', lower: { color: '#F2F2F2' }, top: '#6A8AC8', crown: 'mukut', beard: 'white' } },
+  raktabeej: { hi: ['रक्तबीज'], spec: { skin: '#9A2A2A', lower: { color: '#2a1a1a' }, top: null, crown: 'none', angry: true, fangs: true, extras: ['horns'], held: 'sword' } },
+  tarakasura: { hi: ['तारकासुर', 'तारकासुर राक्षस'], spec: { skin: '#3A4A3A', lower: { color: '#1a2a1a' }, top: '#5a1a1a', crown: 'mukut', crownColor: '#9a9a9a', angry: true, fangs: true, held: 'mace' } },
+  narakasura: { hi: ['नरकासुर'], spec: { skin: '#4A3A5A', lower: { color: '#2a1a2a' }, top: '#3a1a3a', crown: 'mukut', crownColor: '#9a9a9a', angry: true, fangs: true, held: 'sword' } },
+  holika: { hi: ['होलिका'], spec: { body: 'woman', skin: '#6A4A4A', lower: { type: 'saree', color: '#5a1a3a' }, top: '#5a1a3a', crown: 'veil', veil: '#E8842A', angry: true } },
+  bhairavnath: { hi: ['भैरवनाथ'], spec: { skin: '#5A4A4A', lower: { color: '#2a1a1a' }, top: null, sash: null, crown: 'jata', hair: '#1a1a1a', beard: 'black', angry: true, held: 'trident' } },
+  vaishno: { hi: ['वैष्णो देवी', 'माता वैष्णो', 'वैष्णो'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'tall', held: 'trident', heldLeft: 'lotus', hairLong: true, tilak: '#C8102E' } },
+  vishwamitra: { hi: ['विश्वामित्र', 'ऋषि विश्वामित्र'], spec: { skin: '#C08060', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white', held: 'staff', tilak: '#fff' } },
+  agastya: { hi: ['अगस्त्य', 'अगस्त्य मुनि', 'ऋषि अगस्त्य'], spec: { body: 'stout', skin: '#B07A5A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'bun', hair: '#F2F2F2', beard: 'white', heldLeft: 'kamandal' } },
+  vyasa: { hi: ['वेदव्यास', 'व्यास', 'महर्षि व्यास'], spec: { skin: '#6A4A3A', lower: { color: '#F2F2F2' }, top: null, sash: '#fff', crown: 'jata', beard: 'black', held: 'book' } },
+  jamadagni: { hi: ['जमदग्नि', 'ऋषि जमदग्नि'], spec: { skin: '#D9A07A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white', held: 'staff' } },
+  renuka: { hi: ['रेणुका'], spec: { body: 'woman', skin: '#E9B48A', lower: { type: 'saree', color: '#E8842A', border: '#C8402A' }, top: '#E8842A', crown: 'veil', veil: '#E8842A' } },
+  parashurama: { hi: ['परशुराम', 'भगवान परशुराम'], spec: { skin: '#E09060', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', beard: 'black', held: 'axe', heldLeft: 'bow', angry: true } },
+  janak: { hi: ['जनक', 'राजा जनक', 'जनक जी'], spec: { skin: '#E9B48A', lower: { color: '#F2F2F2' }, top: '#F2C230', crown: 'mukut', beard: 'white' } },
+  ahalya: { hi: ['अहिल्या', 'अहल्या'], spec: { body: 'woman', skin: '#EDE6E0', lower: { type: 'saree', color: '#F2F2F2', border: GOLD }, top: '#F2F2F2', crown: 'veil', veil: '#F2F2F2' } },
+  bhagiratha: { hi: ['भगीरथ', 'राजा भगीरथ'], spec: { skin: '#D9A07A', lower: { color: '#F2C230' }, top: null, crown: 'mukut', beard: 'black' } },
+  savitri: { hi: ['सावित्री'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'veil', veil: '#E05A2A', tilak: '#C8102E' } },
+  satyavan: { hi: ['सत्यवान'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: null, sash: '#8a5a2a', crown: 'none', held: 'axe' } },
+  rantidev: { hi: ['रंतिदेव', 'राजा रंतिदेव'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#E8842A', crown: 'mukut', held: 'rice' } },
+  kubera: { hi: ['कुबेर', 'धनपति कुबेर'], spec: { body: 'stout', skin: '#E8C090', lower: { color: '#F2C230' }, top: '#2F7A3A', crown: 'tall', held: 'coins', heldLeft: 'mace' } },
+  kamadeva: { hi: ['कामदेव', 'कामदेव जी'], spec: { skin: '#7FB07A', lower: { color: '#F28AB2' }, top: null, crown: 'mukut', held: 'sugarcane', garland: '#F28AB2' } },
+  rati: { hi: ['रति'], spec: { body: 'woman', skin: '#F7D0C0', lower: { type: 'saree', color: '#F28AB2', border: GOLD }, top: '#F28AB2', crown: 'tiara', hairLong: true } },
+  indrani: { hi: ['इंद्राणी', 'शची'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#3B4FA3', border: GOLD }, top: '#3B4FA3', crown: 'tall', hairLong: true } },
+  chhaya: { hi: ['छाया देवी', 'माता छाया'], spec: { body: 'woman', skin: '#5A4A5A', lower: { type: 'saree', color: '#2a2a4a', border: '#9a9a9a' }, top: '#2a2a4a', crown: 'veil', veil: '#3a3a5a' } },
+  dhanvantari: { hi: ['धन्वंतरि', 'भगवान धन्वंतरि'], spec: { skin: BLUE, lower: { color: '#F2C230' }, crown: 'tall', arms: 4, held: 'amrit', heldLeft: 'book', backHeld: ['discus', 'conch'] } },
+  vayu: { hi: ['वायुदेव', 'वायु देव', 'पवनदेव', 'पवन देव'], spec: { skin: '#BFDCEB', lower: { color: '#F2F2F2' }, top: null, crown: 'mukut', held: 'flag' } },
+  bhudevi: { hi: ['पृथ्वी माता', 'धरती माता', 'भूदेवी', 'धरती माँ'], spec: { body: 'woman', skin: '#C08A5A', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tiara', held: 'lotus', hairLong: true } },
+  mooshak: { hi: ['मूषक', 'मूषकराज', 'चूहा', 'मूषक राज'], draw: 'mouse' },
+  cow: { hi: ['गाय', 'गौ माता', 'गौमाता', 'कामधेनु', 'गायें'], draw: 'cow' },
+  lion: { hi: ['शेर', 'सिंह'], draw: 'lion' },
+  // The Ramayan's cast (scripts/epics/ramayan.js).
+  dasharath: { hi: ['दशरथ', 'राजा दशरथ', 'महाराज दशरथ'], spec: { skin: '#E9B48A', lower: { color: '#F2F2F2' }, top: '#B0283A', crown: 'tall', beard: 'white', garland: '#F28A2A' } },
+  kaushalya: { hi: ['कौशल्या', 'माता कौशल्या'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#E8A317', border: '#C8402A' }, top: '#E8A317', crown: 'tiara', hairLong: true } },
+  kaikeyi: { hi: ['कैकेयी', 'रानी कैकेयी'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#6A1F6A', border: GOLD }, top: '#6A1F6A', crown: 'tiara', hairLong: true, angry: true } },
+  sumitra: { hi: ['सुमित्रा', 'माता सुमित्रा'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tiara', hairLong: true } },
+  bharat: { hi: ['भरत'], spec: { skin: '#5A6FC0', lower: { color: '#E8842A' }, crown: 'mukut', held: 'bow' } },
+  shatrughna: { hi: ['शत्रुघ्न'], spec: { skin: '#E9B48A', lower: { color: '#3B4FA3' }, crown: 'mukut', held: 'bow' } },
+  urmila: { hi: ['उर्मिला'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#F28AB2', border: GOLD }, top: '#F28AB2', crown: 'tiara', hairLong: true } },
+  vasishtha: { hi: ['वशिष्ठ', 'गुरु वशिष्ठ', 'ऋषि वशिष्ठ'], spec: { skin: '#E9B48A', lower: { color: '#F2F2F2' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white', held: 'staff', heldLeft: 'kamandal', tilak: '#fff' } },
+  shringi: { hi: ['ऋष्यशृंग', 'श्रृंगी ऋषि', 'श्रृंगी'], spec: { skin: '#D9A07A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', beard: 'black', extras: ['horns'] } },
+  agni: { hi: ['अग्नि देव', 'अग्निदेव'], spec: { skin: '#E0503A', lower: { color: '#F2C230' }, top: null, crown: 'tall', extras: ['crownRays'], held: 'fire' } },
+  tataka: { hi: ['ताड़का', 'ताटका'], spec: { body: 'woman', skin: '#4A3A3A', lower: { type: 'saree', color: '#2a1a1a' }, crown: 'none', hairLong: true, angry: true, fangs: true } },
+  mareech: { hi: ['मारीच'], spec: { skin: '#5A4A3A', lower: { color: '#3a2a1a' }, top: null, crown: 'none', angry: true, fangs: true, held: 'sword' } },
+  subahu: { hi: ['सुबाहु'], spec: { skin: '#3A4A5A', lower: { color: '#1a1a2a' }, top: null, crown: 'none', angry: true, fangs: true, held: 'mace' } },
+  manthara: { hi: ['मंथरा'], spec: { body: 'woman', skin: '#C9A08A', lower: { type: 'saree', color: '#7A6A5A' }, top: '#7A6A5A', crown: 'veil', veil: '#7A6A5A', hair: '#F2F2F2', held: 'staff', angry: true } },
+  sumantra: { hi: ['सुमंत', 'सुमंत्र', 'मंत्री सुमंत'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#3B4FA3', crown: 'turban', crownColor: '#F2F2F2', beard: 'white' } },
+  guh: { hi: ['निषादराज गुह', 'निषादराज', 'गुह'], spec: { skin: '#7A5A3E', lower: { color: '#2F7A3A' }, top: null, crown: 'turban', crownColor: '#C8402A', held: 'bow', beard: 'black' } },
+  kevat: { hi: ['केवट'], spec: { skin: '#8A6A4E', lower: { color: '#F2F2F2' }, top: null, sash: null, crown: 'turban', crownColor: '#E8842A', held: 'staff' } },
+  valmiki: { hi: ['वाल्मीकि', 'महर्षि वाल्मीकि'], spec: { skin: '#B07A5A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white', held: 'book' } },
+  jayant: { hi: ['जयंत'], spec: { skin: '#E9B48A', lower: { color: '#F2C230' }, top: '#3B4FA3', crown: 'mukut' } },
+  anasuya: { hi: ['अनसूया', 'माता अनसूया'], spec: { body: 'woman', skin: '#E9B48A', lower: { type: 'saree', color: '#F2F2F2', border: '#E8842A' }, top: '#F2F2F2', crown: 'veil', veil: '#E8842A', hair: '#F2F2F2' } },
+  viradh: { hi: ['विराध'], spec: { body: 'stout', skin: '#4A5A3A', lower: { color: '#2a1a1a' }, top: null, crown: 'none', angry: true, fangs: true, extras: ['horns'], held: 'trident' } },
+  jatayu: { hi: ['जटायु'], spec: { head: 'eagle', skin: '#8A6A4A', lower: { color: '#5A4A3A' }, top: '#8A6A4A', sash: null, crown: 'mukut', extras: ['wings'], wingColor: '#6A5A4A', beard: null } },
+  sampati: { hi: ['सम्पाति', 'संपाति'], spec: { head: 'eagle', skin: '#7A6A5A', lower: { color: '#4A3A2A' }, top: '#7A6A5A', sash: null, crown: 'none', extras: ['wings'], wingColor: '#4A3A2A' } },
+  shurpanakha: { hi: ['शूर्पणखा', 'सूर्पणखा'], spec: { body: 'woman', skin: '#6A4A5A', lower: { type: 'saree', color: '#5a1a3a', border: GOLD }, top: '#5a1a3a', crown: 'tiara', hairLong: true, angry: true, fangs: true } },
+  khar: { hi: ['खर'], spec: { skin: '#5A3A3A', lower: { color: '#2a1a1a' }, top: '#5a1a1a', crown: 'mukut', crownColor: '#9a9a9a', angry: true, fangs: true, held: 'sword' } },
+  dushan: { hi: ['दूषण'], spec: { skin: '#3A3A5A', lower: { color: '#1a1a2a' }, top: '#3a1a3a', crown: 'mukut', crownColor: '#9a9a9a', angry: true, fangs: true, held: 'mace' } },
+  kabandh: { hi: ['कबंध'], spec: { body: 'stout', skin: '#3A2A2A', lower: { color: '#1a1a1a' }, top: null, crown: 'none', angry: true, fangs: true } },
+  shabari: { hi: ['शबरी', 'माता शबरी'], spec: { body: 'woman', skin: '#8A6A4E', lower: { type: 'saree', color: '#C9A06A' }, top: '#C9A06A', crown: 'veil', veil: '#C9A06A', hair: '#F2F2F2', held: 'pot' } },
+  sugriv: { hi: ['सुग्रीव'], spec: { head: 'monkey', skin: '#C9783A', lower: { color: '#3B4FA3' }, top: null, crown: 'mukut', held: 'mace', extras: ['tail'] } },
+  vali: { hi: ['बालि', 'वानरराज बालि'], spec: { head: 'monkey', skin: '#B05A2A', lower: { color: '#7A1F1F' }, top: null, crown: 'tall', held: 'mace', extras: ['tail'], angry: true } },
+  tara: { hi: ['रानी तारा', 'तारा रानी'], spec: { body: 'woman', head: 'monkey', skin: '#D9A07A', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tiara', extras: ['tail'] } },
+  angad: { hi: ['अंगद'], spec: { head: 'monkey', skin: '#D98A4A', lower: { color: '#2F7A3A' }, top: null, crown: 'tiara', held: 'mace', extras: ['tail'] } },
+  nal: { hi: ['नल'], spec: { head: 'monkey', skin: '#A86A3A', lower: { color: '#E8842A' }, top: null, crown: 'none', extras: ['tail'] } },
+  neel: { hi: ['नील', 'वानर नील'], spec: { head: 'monkey', skin: '#6A7A9A', lower: { color: '#E8842A' }, top: null, crown: 'none', extras: ['tail'] } },
+  sushen: { hi: ['सुषेण', 'सुषेण वैद्य', 'वैद्य सुषेण'], spec: { head: 'monkey', skin: '#B08A6A', lower: { color: '#F2F2F2' }, top: null, crown: 'none', beard: null, held: 'pot', extras: ['tail'] } },
+  surasa: { hi: ['सुरसा'], draw: 'serpent' },
+  lankini: { hi: ['लंकिनी'], spec: { body: 'woman', skin: '#5A3A4A', lower: { type: 'saree', color: '#3a1a2a' }, top: '#3a1a2a', crown: 'tall', crownColor: '#9a9a9a', angry: true, fangs: true, held: 'mace' } },
+  trijata: { hi: ['त्रिजटा'], spec: { body: 'woman', skin: '#6A5A6A', lower: { type: 'saree', color: '#3B4FA3' }, top: '#3B4FA3', crown: 'none', hairLong: true } },
+  mandodari: { hi: ['मंदोदरी'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#8B1E2B', border: GOLD }, top: '#8B1E2B', crown: 'tall', hairLong: true } },
+  meghnad: { hi: ['मेघनाद', 'इंद्रजीत', 'इन्द्रजीत'], spec: { skin: '#6A4A3A', lower: { color: '#2a1a3a' }, top: '#5a1a3a', crown: 'tall', held: 'bow', angry: true } },
+  kumbhakarna: { hi: ['कुंभकर्ण', 'कुम्भकर्ण'], spec: { body: 'stout', skin: '#4A3A2A', lower: { color: '#2a1a1a' }, top: '#5a3a1a', crown: 'mukut', crownColor: '#9a9a9a', angry: true, fangs: true, held: 'mace' } },
+  samudra: { hi: ['समुद्र देव', 'सागर देव', 'समुद्रदेव'], spec: { skin: '#4FA3C7', lower: { color: '#2A5A8A' }, top: null, crown: 'tall', held: 'conch', heldLeft: 'lotus', garland: '#9AD3F0' } },
+  kalanemi: { hi: ['कालनेमि'], spec: { skin: '#6A4A3A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', beard: 'black', angry: true, fangs: true, held: 'staff' } },
+  matali: { hi: ['मातलि'], spec: { skin: '#E9B48A', lower: { color: '#F2F2F2' }, top: '#F2C230', crown: 'turban', crownColor: '#F2F2F2', held: 'staff' } },
+  // The Mahabharat's cast (scripts/epics/mahabharat.js).
+  yudhishthira: { hi: ['युधिष्ठिर', 'धर्मराज युधिष्ठिर'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#F2C230', crown: 'mukut', beard: 'black', held: 'staff' } },
+  nakula: { hi: ['नकुल'], spec: { skin: '#E9B48A', lower: { color: '#2F7A3A' }, crown: 'mukut', held: 'sword' } },
+  sahadeva: { hi: ['सहदेव'], spec: { skin: '#E9B48A', lower: { color: '#3B4FA3' }, crown: 'mukut', held: 'book' } },
+  kunti: { hi: ['कुंती', 'माता कुंती', 'कुन्ती'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#F2F2F2', border: GOLD }, top: '#F2F2F2', crown: 'veil', veil: '#F2F2F2' } },
+  madri: { hi: ['माद्री'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tiara', hairLong: true } },
+  pandu: { hi: ['पांडु', 'राजा पांडु', 'पाण्डु'], spec: { skin: '#F2E6DA', lower: { color: '#F2C230' }, top: '#B0283A', crown: 'mukut', held: 'bow' } },
+  dhritarashtra: { hi: ['धृतराष्ट्र'], spec: { skin: '#D9A07A', lower: { color: '#7A1F1F' }, top: '#7A1F1F', crown: 'tall', beard: 'white', extras: ['blind'] } },
+  gandhari: { hi: ['गांधारी', 'गान्धारी'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#7A1F1F', border: GOLD }, top: '#7A1F1F', crown: 'tiara', hairLong: true, extras: ['blindfold'] } },
+  duryodhana: { hi: ['दुर्योधन'], spec: { skin: '#C08A6A', lower: { color: '#2a1a2a' }, top: '#8B1E2B', crown: 'tall', held: 'mace', angry: true, beard: 'black' } },
+  dushasana: { hi: ['दुःशासन', 'दुशासन'], spec: { skin: '#B07A5A', lower: { color: '#3a1a1a' }, top: '#5a1a2a', crown: 'mukut', angry: true, beard: 'black', held: 'sword' } },
+  karna: { hi: ['कर्ण', 'अंगराज कर्ण', 'दानवीर कर्ण'], spec: { skin: '#E8B070', lower: { color: '#F2C230' }, top: '#E8A317', crown: 'tall', held: 'bow', extras: ['halo'] } },
+  bhishma: { hi: ['भीष्म', 'भीष्म पितामह', 'देवव्रत', 'पितामह'], spec: { skin: '#E9DCD0', lower: { color: '#F2F2F2' }, top: '#F2F2F2', crown: 'tall', crownColor: '#C9C9C9', hair: '#F2F2F2', beard: 'white', held: 'bow' } },
+  kripa: { hi: ['कृपाचार्य'], spec: { skin: '#D9A07A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'bun', hair: '#F2F2F2', beard: 'white', held: 'staff' } },
+  ashwatthama: { hi: ['अश्वत्थामा'], spec: { skin: '#B07A5A', lower: { color: '#E8842A' }, top: null, crown: 'jata', beard: 'black', held: 'bow', angry: true, extras: ['gem'] } },
+  shakuni: { hi: ['शकुनि', 'मामा शकुनि'], spec: { skin: '#C9A08A', lower: { color: '#3a2a4a' }, top: '#4a2a5a', crown: 'turban', crownColor: '#3a2a4a', beard: 'black', held: 'dice', angry: true } },
+  vidura: { hi: ['विदुर', 'महात्मा विदुर'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#F2F2F2', crown: 'none', hair: '#9a9a9a', beard: 'white' } },
+  shantanu: { hi: ['शांतनु', 'राजा शांतनु', 'शान्तनु'], spec: { skin: '#E9B48A', lower: { color: '#F2C230' }, top: '#3B4FA3', crown: 'tall', beard: 'black' } },
+  satyavati: { hi: ['सत्यवती'], spec: { body: 'woman', skin: '#C08A5A', lower: { type: 'saree', color: '#3B7FB0', border: GOLD }, top: '#3B7FB0', crown: 'tiara', hairLong: true } },
+  amba: { hi: ['अंबा', 'अम्बा'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'tiara', hairLong: true, angry: true } },
+  shikhandi: { hi: ['शिखंडी', 'शिखण्डी'], spec: { skin: '#E9B48A', lower: { color: '#A8366B' }, top: '#A8366B', crown: 'mukut', hairLong: true, held: 'bow' } },
+  drupada: { hi: ['द्रुपद', 'राजा द्रुपद'], spec: { skin: '#C08A6A', lower: { color: '#F2F2F2' }, top: '#2F7A3A', crown: 'tall', beard: 'black' } },
+  dhrishtadyumna: { hi: ['धृष्टद्युम्न'], spec: { skin: '#B07A5A', lower: { color: '#C8402A' }, top: '#E8842A', crown: 'mukut', held: 'sword', extras: ['crownRays'] } },
+  hidimbi: { hi: ['हिडिम्बा', 'हिडिंबा', 'हिडिम्बी'], spec: { body: 'woman', skin: '#5A4A3A', lower: { type: 'saree', color: '#4E7A3A' }, top: '#4E7A3A', crown: 'none', hairLong: true } },
+  ghatotkacha: { hi: ['घटोत्कच'], spec: { body: 'stout', skin: '#4A3A3A', lower: { color: '#2a1a1a' }, top: null, crown: 'none', hair: '#2a1a1a', held: 'mace', fangs: true } },
+  abhimanyu: { hi: ['अभिमन्यु'], spec: { body: 'child', skin: '#E9B48A', lower: { color: '#F2C230' }, top: '#B0283A', crown: 'mukut', held: 'bow' } },
+  jarasandha: { hi: ['जरासंध'], spec: { body: 'stout', skin: '#7A5A3E', lower: { color: '#7A1F1F' }, top: null, crown: 'mukut', beard: 'black', angry: true } },
+  shishupala: { hi: ['शिशुपाल'], spec: { skin: '#C08A6A', lower: { color: '#3a1a3a' }, top: '#6A1F6A', crown: 'mukut', beard: 'black', angry: true } },
+  durvasa: { hi: ['दुर्वासा', 'दुर्वासा ऋषि', 'ऋषि दुर्वासा'], spec: { skin: '#D9A07A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white', angry: true, held: 'kamandal' } },
+  kichaka: { hi: ['कीचक'], spec: { body: 'stout', skin: '#B07A5A', lower: { color: '#3a2a1a' }, top: '#5a3a1a', crown: 'none', beard: 'black', angry: true } },
+  virata: { hi: ['राजा विराट', 'महाराज विराट'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#3B4FA3', crown: 'tall', beard: 'white' } },
+  uttar: { hi: ['राजकुमार उत्तर'], spec: { body: 'child', skin: '#E9B48A', lower: { color: '#3B4FA3' }, top: '#F2C230', crown: 'tiara' } },
+  uttara: { hi: ['उत्तरा'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#F28AB2', border: GOLD }, top: '#F28AB2', crown: 'tiara', hairLong: true } },
+  barbarik: { hi: ['बर्बरीक', 'खाटू श्याम', 'श्याम बाबा'], spec: { skin: '#3F5FA8', lower: { color: '#F2C230' }, top: null, crown: 'tall', held: 'bow', extras: ['halo'] } },
+  jayadratha: { hi: ['जयद्रथ'], spec: { skin: '#C08A6A', lower: { color: '#2a2a4a' }, top: '#4a4a6a', crown: 'mukut', beard: 'black', held: 'sword' } },
+  shalya: { hi: ['शल्य', 'राजा शल्य'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#5A6A3A', crown: 'mukut', beard: 'white', held: 'staff' } },
+  sanjaya: { hi: ['संजय'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#F2F2F2', crown: 'turban', crownColor: '#F2F2F2' } },
+  mandavya: { hi: ['मांडव्य', 'मांडव्य ऋषि', 'माण्डव्य'], spec: { skin: '#C08A6A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white' } },
+  nahusha: { hi: ['नहुष', 'अजगर'], draw: 'serpent' },
+  chitrasena: { hi: ['चित्रसेन'], spec: { skin: '#F2D6C0', lower: { color: '#9AD3F0' }, top: '#7FB0E8', crown: 'tall', held: 'veena', extras: ['halo'] } },
+  dushala: { hi: ['दुःशला', 'दुशला'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#7A1F1F', border: GOLD }, top: '#7A1F1F', crown: 'tiara', hairLong: true } },
+  ulupi: { hi: ['उलूपी', 'उलुपी'], spec: { body: 'woman', skin: '#D9E8D0', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tall', crownColor: '#3E7A4A', hairLong: true, extras: ['gem'] } },
+  iravan: { hi: ['इरावान', 'अरावन', 'इरावत'], spec: { skin: '#C08A6A', lower: { color: '#2F7A3A' }, top: '#B0283A', crown: 'mukut', held: 'sword' } },
+  alambusha: { hi: ['अलंबुष', 'अलम्बुष'], spec: { skin: '#3A2A3A', lower: { color: '#1a1a1a' }, top: null, crown: 'none', angry: true, fangs: true, extras: ['horns'], held: 'mace' } },
+  bhagadatta: { hi: ['भगदत्त'], spec: { skin: '#D9A07A', lower: { color: '#F2C230' }, top: '#5A6A3A', crown: 'tall', hair: '#F2F2F2', beard: 'white', held: 'staff' } },
+  babhruvahana: { hi: ['बभ्रुवाहन'], spec: { skin: '#C08A6A', lower: { color: '#C8402A' }, top: '#F2C230', crown: 'mukut', held: 'bow' } },
+  chitrangada: { hi: ['चित्रांगदा'], spec: { body: 'woman', skin: '#D9A07A', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'tiara', hairLong: true, held: 'bow' } },
   silhouette: { hi: [], draw: 'silhouette' },
 };
 
@@ -331,6 +498,7 @@ function characterSVG(key, pose = 'stand', ids = {}) {
   if (c.draw === 'elephant') return quadruped('elephant', ids);
   if (c.draw === 'bull') return quadruped('bull', ids);
   if (c.draw === 'serpent') return serpent(ids);
+  if (['mouse', 'cow', 'lion'].includes(c.draw)) return animal(c.draw, ids);
   if (c.draw === 'silhouette') return silhouette();
   return person(c.spec, pose === 'fallen' ? 'stand' : pose, ids);
 }

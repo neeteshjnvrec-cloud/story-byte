@@ -140,7 +140,9 @@ const EDGE = [
 // (src/types/story.js LANGUAGES). Keep the two lists in sync.
 const VOICES = {
   en: 'en-US-AriaNeural',
-  hi: 'hi-IN-SwaraNeural',
+  // StoryByte's voice for Hindi: Madhur (male) at +30% (RATES below), the
+  // Lakshman-Ravan reel's narrator.
+  hi: 'hi-IN-MadhurNeural',
   es: 'es-MX-DaliaNeural',
   fr: 'fr-FR-DeniseNeural',
   de: 'de-DE-KatjaNeural',
@@ -164,10 +166,13 @@ const VOICES = {
 // --write-subtitles attempt fails on every EDGE candidate (e.g. an older
 // build without the flag), we retry without it rather than let an
 // enhancement break audio synthesis, which every story needs regardless.
+// Speaking rate per voice (edge-tts --rate); unlisted voices speak at their default.
+const RATES = { 'hi-IN-MadhurNeural': '+30%' };
+
 function synth(text, voice, out, subsOut) {
   const txt = path.join(os.tmpdir(), `sb-${Date.now()}.txt`);
   fs.writeFileSync(txt, text, 'utf8');
-  const baseArgs = ['--voice', voice, '--file', txt, '--write-media', out];
+  const baseArgs = ['--voice', voice, '--file', txt, '--write-media', out, ...(RATES[voice] ? [`--rate=${RATES[voice]}`] : [])];
 
   let err;
   const attempt = (args) => {
