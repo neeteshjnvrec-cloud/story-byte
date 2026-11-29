@@ -162,6 +162,21 @@ function storyArtStyle(genre, opts = {}) {
   return `${REALISTIC_STORY}, ${framing}, no text, no words`;
 }
 
+/**
+ * The daily Short's format: 'katha' (the complete katha, ~1.5-2 min, as a
+ * mystery) or 'fact' (a ~70s "why / surprising fact" explainer, the format
+ * of the Antarman Katha reels in video-studio/References). SHORT_FORMAT
+ * (repo variable) can pin one; by default they alternate day by day, so the
+ * analytics can show which works better (reports/social: "by format").
+ */
+function shortFormat(dateStr) {
+  const pinned = String(process.env.SHORT_FORMAT || '').trim().toLowerCase();
+  if (pinned === 'katha' || pinned === 'fact') return pinned;
+  const day = Math.round(Date.parse(`${dateStr}T00:00:00Z`) / 86400000);
+  return day % 2 === 0 ? 'katha' : 'fact';
+}
+
 module.exports = {
+  shortFormat,
   styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, artStyleFor, styleKey, STYLE_KEYS, SHORTS_MAX_SEC, MAX_TEMPO,
 };

@@ -282,6 +282,7 @@ async function app() {
       generatedDate: s.generatedDate || null, duration: s.duration || null,
       plays: s.plays || 0, likes: s.likesCount || 0, shares: s.sharesCount || 0,
       rating: s.rating || 0, ratingCount: s.ratingCount || 0, hookText: s.hookText || null,
+      shortFormat: s.shortFormat || null,
     };
   });
   fs.rmSync(sa, { force: true });
@@ -359,6 +360,16 @@ function summary(report) {
       const withHook = list.filter(hasHook);
       out.push(`- **${label}:** ${avg(list, 'keptAt3s')} still watching at 3s, ${avg(list, 'keptAtHalf')} at half, ${avg(list, 'avgViewPercent')} watched on average` +
         (withHook.length ? ` · with the new hook (${withHook.length}): ${avg(withHook, 'keptAt3s')} at 3s, ${avg(withHook, 'avgViewPercent')} watched` : ''));
+    }
+    // The daily Short's two formats (lib/short-style.js shortFormat): which holds viewers better.
+    const formatOf = (v) => (report.app?.stories || []).find((st) => st.socialTitle && st.shortFormat &&
+      String(v.title || '').startsWith(st.socialTitle))?.shortFormat;
+    for (const [label, key] of [['Daily Shorts — complete katha', 'katha'], ['Daily Shorts — why / surprising fact', 'fact']]) {
+      const list = rt.videos.filter((v) => formatOf(v) === key);
+      if (list.length) {
+        out.push(`- **${label} (${list.length}):** ${avg(list, 'keptAtHalf')} at half, ${avg(list, 'avgViewPercent')} watched on average, ` +
+          `${Math.round(list.reduce((t, v) => t + (v.views || 0), 0) / list.length)} views each`);
+      }
     }
     out.push('');
     out.push(table(rt.videos, [['Views', (r) => r.views], ['At 3s', (r) => pct(r.keptAt3s)],

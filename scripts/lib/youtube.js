@@ -34,12 +34,15 @@ function client() {
 const { appLink } = require('./app-link');
 const APP_LINK = appLink('youtube', 'daily_short');
 const { teaserLines, followLines } = require('./social-extras');
+const { hashtagsFor } = require('./hashtags');
 
 function buildDescription(story) {
   const lines = [(story.description || '').trim(), '', ...teaserLines(story)];
   if (story.pageUrl) lines.push('▶️ Play the full story — free, fully narrated:', story.pageUrl, '');
   lines.push(`📱 Get the app: ${APP_LINK}`, ...followLines(), '');
-  lines.push(story.hashtags ? ['#shorts', ...story.hashtags].join(' ') : '#StoryByte #AudioStory');
+  lines.push(story.hashtags
+    ? hashtagsFor('youtube', [story.occasionHashtag, ...story.hashtags].filter(Boolean), { searchTags: story.searchTags || [], short: story.isShort !== false }).join(' ')
+    : '#StoryByte #AudioStory');
   return lines.join('\n');
 }
 

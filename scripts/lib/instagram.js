@@ -62,6 +62,7 @@ function firstSentence(text) {
 const { appLink } = require('./app-link');
 const APP_LINK = appLink('instagram', 'daily_short');
 const { teaserLines, followLines } = require('./social-extras');
+const { hashtagsFor } = require('./hashtags');
 
 // `story.description` is expected to already be the curiosity hook produced
 // alongside the slides (lib/carousel-copy) when one was generated — this
@@ -77,8 +78,10 @@ function buildCaption(story) {
     lines.push('▶️ Play the full story — free, fully narrated. Link in bio.');
   }
   lines.push('', `📱 Get the app: ${APP_LINK}`, ...followLines());
-  const hashtags = story.hashtags || ['#StoryByte', '#AudioStories', `#${tag}`, '#ShortStory', '#StoryTime'];
-  if (story.occasionHashtag && !hashtags.includes(story.occasionHashtag)) hashtags.push(story.occasionHashtag);
+  const hashtags = story.hashtags
+    ? hashtagsFor('instagram', [story.occasionHashtag, ...story.hashtags].filter(Boolean), { searchTags: story.searchTags || [] })
+    : ['#StoryByte', '#AudioStories', `#${tag}`, '#ShortStory', '#StoryTime'];
+  if (story.occasionHashtag && !hashtags.includes(story.occasionHashtag.toLowerCase()) && !hashtags.includes(story.occasionHashtag)) hashtags.push(story.occasionHashtag);
   lines.push('', hashtags.join(' '));
   return lines.join('\n');
 }

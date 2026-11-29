@@ -31,6 +31,8 @@ const { parseSrt, toCaptionLines } = require('./lib/subtitles');
 const { buildVideoScenes } = require('./lib/video-scenes');
 const { bakeInCaptions } = require('./lib/caption-frames');
 const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/caption-overlay');
+const { renderExplainerShort, explainerEnabled } = require('./lib/explainer');
+const { callGroqJson } = require('./lib/carousel-copy');
 const { hookTextOf } = require('./lib/hooks');
 const { buildStoryVideo } = require('./lib/video');
 const { mixDevotionalMusic } = require('./lib/devotional-music');
@@ -65,6 +67,16 @@ function bestFromReport() {
   return ranked[0].story.id;
 }
 
+/** The explainer's storyboard model call (GROQ_API_KEY, GROQ_MODEL as in the daily run), or null. */
+function storyboardModel() {
+  if (!process.env.GROQ_API_KEY) return null;
+  const Groq = require('groq-sdk');
+  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+  const named = String(process.env.GROQ_MODEL || '').split(',').map((m) => m.trim().replace(/^[[('"]+|[\])'"]+$/g, '')).filter(Boolean);
+  const models = named.length ? named : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile'];
+  return (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 4000 });
+}
+
 async function main() {
   const firestore = db();
   const id = process.env.REMAKE_STORY_ID || bestFromReport();
@@ -83,8 +95,9 @@ async function main() {
   const voice = path.join(outDir, 'voice.mp3');
   const subs = path.join(outDir, 'captions.srt');
   const text = story.text;
-  const narrated = (await synthSarvam(text, { out: voice, subsOut: subs, language: story.language || 'hi' })) ||
-    synth(text, { voice: process.env.DEVOTIONAL_VOICE || 'hi-IN-MadhurNeural', rate: process.env.DEVOTIONAL_RATE || '-5%' }, voice, subs);
+  // StoryByte's voice: Madhur (male) at +30%, the Lakshman-Ravan reel's.
+  const narrated = (process.env.SARVAM_PRIMARY === '1' && await synthSarvam(text, { out: voice, subsOut: subs, language: story.language || 'hi' })) ||
+    synth(text, { voice: process.env.DEVOTIONAL_VOICE || 'hi-IN-MadhurNeural', rate: process.env.DEVOTIONAL_RATE || '+30%' }, voice, subs);
   let cues = narrated.subtitlesPath ? parseSrt(fs.readFileSync(subs, 'utf8')) : [];
   if (!cues.length) throw new Error('Narration produced no caption timings');
   const dur = parseFloat(require('child_process').execFileSync('ffprobe', ['-v', 'quiet', '-show_entries', 'format=duration', '-of', 'csv=p=0', voice]).toString()) || cues[cues.length - 1].end;
@@ -94,38 +107,54 @@ async function main() {
   const total = videoDur + tailSec;
 
   const look = styleOfDay(`${id}:remake:${VARIANT}`);
-  const scenes = await buildVideoScenes({
-    storyId: `${id}-remake-${VARIANT}`, title: story.title, text, genre: 'devotional',
-    description: story.description, cues, audioDurSec: videoDur, outDir,
-    sceneCount: shortSceneCount(videoDur),
-    context: `${story.title} ${story.description || ''}`,
-  });
-  if (!scenes) throw new Error('Scene generation failed');
-  scenes.forEach((s, i) => {
-    const file = path.join(outDir, `scene-${String(i + 1).padStart(2, '0')}.jpg`);
-    fs.renameSync(s.file, file);
-    s.file = file;
-  });
-  scenes[scenes.length - 1].duration += tailSec;
-
-  const mix = mixDevotionalMusic(voice, path.join(outDir, 'mix.mp3'), { variant: look.seed, tempo, tailSec });
-  if (!mix) throw new Error('Could not mix the narration');
-
-  const frameDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-remake-frames-'));
-  // Each picture as a wide shot, then a close-up of part of it.
-  const shots = await withCloseUps(scenes, { outDir: frameDir });
-  const shortMp4 = path.join(outDir, 'short.mp4');
-  const karaoke = karaokeEnabled() && await renderKaraokeShort({
-    scenes: shots, audioPath: mix, outPath: shortMp4, look, cues, totalSec: total,
-    hookText: hookTextOf(story), gold: emphasisWords(story.title, hookTextOf(story), deity?.hindi),
-  });
-  if (!karaoke) {
-    const captioned = await bakeInCaptions(shots, toCaptionLines(cues), frameDir, total,
-      { format: 'short', look, hookText: hookTextOf(story) });
-    buildStoryVideo({ scenes: captioned, audioPath: mix, outPath: shortMp4, format: 'short', look });
+  // The explainer remake (lib/explainer/), like the daily Short: code-drawn
+  // characters, gold titles, karaoke captions. Pictures (below) if it fails
+  // or SHORTS_STYLE=pictures.
+  let explained = false;
+  if (explainerEnabled()) {
+    const explainerMix = mixDevotionalMusic(voice, path.join(outDir, 'mix.mp3'), { variant: look.seed, tempo, tailSec });
+    if (explainerMix) {
+      explained = Boolean(await renderExplainerShort({
+        text, title: story.title, context: `${story.title} ${story.description || ''}`, deityKey: story.deity,
+        hookText: hookTextOf(story), cues, audioPath: explainerMix, totalSec: total, spokenEndSec: videoDur,
+        outPath: path.join(outDir, 'short.mp4'), ask: storyboardModel(), goldWords: [deity?.hindi],
+      }));
+    }
   }
-  buildStoryVideo({ scenes: shots, audioPath: mix, outPath: path.join(outDir, 'short-clean.mp4'), format: 'short', look });
-  fs.rmSync(frameDir, { recursive: true, force: true });
+  if (!explained) {
+    const scenes = await buildVideoScenes({
+      storyId: `${id}-remake-${VARIANT}`, title: story.title, text, genre: 'devotional',
+      description: story.description, cues, audioDurSec: videoDur, outDir,
+      sceneCount: shortSceneCount(videoDur),
+      context: `${story.title} ${story.description || ''}`,
+    });
+    if (!scenes) throw new Error('Scene generation failed');
+    scenes.forEach((s, i) => {
+      const file = path.join(outDir, `scene-${String(i + 1).padStart(2, '0')}.jpg`);
+      fs.renameSync(s.file, file);
+      s.file = file;
+    });
+    scenes[scenes.length - 1].duration += tailSec;
+
+    const mix = mixDevotionalMusic(voice, path.join(outDir, 'mix.mp3'), { variant: look.seed, tempo, tailSec });
+    if (!mix) throw new Error('Could not mix the narration');
+
+    const frameDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-remake-frames-'));
+    // Each picture as a wide shot, then a close-up of part of it.
+    const shots = await withCloseUps(scenes, { outDir: frameDir });
+    const shortMp4 = path.join(outDir, 'short.mp4');
+    const karaoke = karaokeEnabled() && await renderKaraokeShort({
+      scenes: shots, audioPath: mix, outPath: shortMp4, look, cues, totalSec: total,
+      hookText: hookTextOf(story), gold: emphasisWords(story.title, hookTextOf(story), deity?.hindi),
+    });
+    if (!karaoke) {
+      const captioned = await bakeInCaptions(shots, toCaptionLines(cues), frameDir, total,
+        { format: 'short', look, hookText: hookTextOf(story) });
+      buildStoryVideo({ scenes: captioned, audioPath: mix, outPath: shortMp4, format: 'short', look });
+    }
+    buildStoryVideo({ scenes: shots, audioPath: mix, outPath: path.join(outDir, 'short-clean.mp4'), format: 'short', look });
+    fs.rmSync(frameDir, { recursive: true, force: true });
+  }
 
   const hashtags = [...new Set(['#shorts', ...(deity?.hashtags || []), ...GENERAL_HASHTAGS])];
   fs.writeFileSync(path.join(outDir, 'post.txt'), [
@@ -141,7 +170,8 @@ async function main() {
     '',
     `First comment: 🙏 ${deity?.hindi || 'भगवान'} की कौन सी कथा आप अगली बार सुनना चाहेंगे? कमेंट में लिखिए 🙏`,
     '',
-    `Look: ${look.grade.name} grade, ${look.captionColour} captions`,
+    explained ? 'Look: explainer (code-drawn characters, karaoke captions); no short-clean.mp4 or scene pictures'
+      : `Look: ${look.grade.name} grade, ${look.captionColour} captions`,
   ].join('\n'));
 
   console.log(`Remake ready in ${path.relative(ROOT, outDir)}/ (${total.toFixed(1)}s)`);

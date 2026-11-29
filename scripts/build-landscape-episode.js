@@ -55,6 +55,8 @@ const { synthSarvam } = require('./lib/sarvam-tts');
 const { synthBackup } = require('./lib/backup-voice');
 const { slowOpening, sharpenOpening } = require('./lib/hooks');
 const { deityReference } = require('./lib/video-scenes');
+const { renderExplainerEpisode, longExplainerEnabled } = require('./lib/explainer');
+const { hashtagsFor } = require('./lib/hashtags');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -87,15 +89,26 @@ const { appLink } = require('./lib/app-link');
 const APP_CAMPAIGN = KATHA ? 'weekly_katha' : EPIC ? `${EPIC.key}_series` : 'long_episode';
 const APP_LINK = appLink('youtube', APP_CAMPAIGN);
 
+// Explainer episodes (lib/explainer/): the weekly katha and the Ramayan, in
+// the Lakshman-Ravan reel's style and voice. Not the Life of Jesus (its own
+// channel and look) nor other series. LONG_STYLE=pictures turns it off.
+const EXPLAINER = language === 'hi' && Boolean(KATHA || (EPIC && EPIC.storybyte !== false)) && longExplainerEnabled();
+
+// StoryByte's voice everywhere: the Lakshman-Ravan reel's narrator, Madhur
+// (male) at +30%, for every Hindi episode. English keeps its own voices
+// (the Life of Jesus names one in its plan).
 const voice = process.env.EPISODE_VOICE || (language === 'hi'
-  ? 'hi-IN-SwaraNeural'
+  ? 'hi-IN-MadhurNeural'
   : 'en-US-AriaNeural');
+const VOICE_RATE = process.env.EPISODE_RATE || (language === 'hi' ? '+30%' : '');
 
 // ~15 minutes of narration: edge-tts runs ~140-160 words/minute depending on
 // voice and language (a real Hindi render measured 142 wpm).
 // English narration is faster: the Life of Jesus's first episode measured
 // 175 wpm (1,987 words in 11.4 minutes), so it needs more words.
-const TARGET_WORDS = language === 'en' ? 2600 : 2200;
+// Hindi is narrated ~30% faster (the reel's pace), so it needs ~30% more
+// words for the same ~15 minutes.
+const TARGET_WORDS = language === 'en' ? 2600 : 2800;
 // One model call asked for the whole 2,000-2,500 words came back with 1,292
 // in a real run (a 9-minute "15-minute" episode) — long-form output is
 // exactly what these models cut short. Planning an outline first and then
@@ -675,6 +688,7 @@ function synthesize(text, output, subtitles) {
     output,
     '--write-subtitles',
     subtitles,
+    ...(VOICE_RATE ? [`--rate=${VOICE_RATE}`] : []),
   ];
 
   // Microsoft's free endpoint sometimes refuses a cloud runner (HTTP 403)
@@ -934,7 +948,7 @@ function kathaMetadata({ plan, cues, parts }) {
     `📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: ${APP_LINK}`,
     ...followLines(),
     '',
-    [...new Set([...KATHA_HASHTAGS, '#katha', '#bhakti', '#sanatandharma', '#hindistory', '#StoryByte'])].join(' '),
+    hashtagsFor('youtube-long', [...KATHA_HASHTAGS, '#katha', '#bhaktikatha', '#hindikahani'], { short: false }).join(' '),
   ].join('\n');
   return { title: plan.title.slice(0, 100), description, tags: cappedTags, chapters };
 }
@@ -970,7 +984,9 @@ function epicMetadata({ plan, cues, parts }) {
     w.subscribe,
     ...(EPIC.storybyte ? [`📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: ${APP_LINK}`, ...followLines()] : []),
     '',
-    [...new Set([...EPIC.hashtags, `#${EPIC.name.replace(/\W+/g, '')}Episode${n}`, ...(EPIC.storybyte ? ['#StoryByte'] : [])])].join(' '),
+    (EPIC.storybyte
+      ? hashtagsFor('youtube-long', [...EPIC.hashtags, `#${EPIC.name.replace(/\W+/g, '')}Episode${n}`, '#ramayankatha'], { short: false })
+      : [...new Set(EPIC.hashtags.concat(`#${EPIC.name.replace(/\W+/g, '')}Episode${n}`))]).join(' '),
   ].join('\n');
   return { title: videoTitle, description, tags: cappedTags, chapters };
 }
@@ -1101,6 +1117,21 @@ async function main() {
   const parsed = parseSrt(fs.readFileSync(subtitlesPath, 'utf8'));
   const cues = parsed.length ? parsed : [{ start: 0, end: audioDuration, text: '' }];
 
+  const videoPath = path.join(outputDirectory, 'episode.mp4');
+  let explainerDone = false;
+  if (EXPLAINER) {
+    console.log('Rendering the explainer episode (code-drawn characters, karaoke captions)...');
+    explainerDone = Boolean(await renderExplainerEpisode({
+      text, title: plan.title,
+      context: KATHA ? `${KATHA_DEITY} ${KATHA}` : EPIC ? `${EPIC.name}: ${EPIC_EP.events}` : '',
+      deityKey: EPIC?.key === 'ramayan' ? 'ram' : null,
+      cast: EPIC ? epicCast().map((c) => `${c.name} (${c.nativeName})`).join(', ') : '',
+      cues, audioPath, totalSec: audioDuration, spokenEndSec: audioDuration, outPath: videoPath,
+      ask: (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 4000 }),
+      goldWords: [KATHA_DEITY],
+    }));
+  }
+
   // A new picture about every 20 seconds (~42 for a 14-minute episode; one
   // every 30s felt static), and the renderer cuts each one into a wide shot
   // and a close-up (lib/video-landscape.js), so the view changes every ~10s.
@@ -1110,80 +1141,93 @@ async function main() {
   const sceneCount = Math.max(12, Math.min(48, Math.round(audioDuration / sceneSeconds)));
   const segments = segmentCues(cues, sceneCount, audioDuration);
 
-  let sceneDescriptions = null;
-  try {
-    sceneDescriptions = await withRetries('Scene plan', () => planScenes(groq, plan, bible, segments));
-    console.log(`Scene plan ready (${sceneDescriptions.length} scenes)`);
-  } catch (error) {
-    console.warn(`Scene planning failed, using narration excerpts instead: ${error.message}`);
-  }
-
-  console.log(`Generating ${sceneCount} landscape scenes...`);
+  // The picture episode: drawn scenes with camera moves, as before
+  // explainer episodes existed (and their fallback when one fails).
   const scenes = [];
   const scenePrompts = [];
-  const images = [];
-  const requests = [];
-  for (let index = 0; index < sceneCount; index += 1) {
-    const sceneNumber = index + 1;
-    const segment = segments[index];
-    // Without a plan, an English excerpt is still a usable image prompt; a
-    // Hindi one isn't (image models are English-first), so fall back to the
-    // first part's English summary for those.
-    const description = sceneDescriptions?.[index] ||
-      (language === 'en' ? segment.text.slice(0, 240) : clean(plan.parts[Math.floor((index * PARTS) / sceneCount)]).slice(0, 240));
-    scenePrompts.push(description);
+  if (!explainerDone) {
+    let sceneDescriptions = null;
+    try {
+      sceneDescriptions = await withRetries('Scene plan', () => planScenes(groq, plan, bible, segments));
+      console.log(`Scene plan ready (${sceneDescriptions.length} scenes)`);
+    } catch (error) {
+      console.warn(`Scene planning failed, using narration excerpts instead: ${error.message}`);
+    }
 
-    console.log(`Generating scene ${sceneNumber}/${sceneCount}...`);
-    const portraits = await portraitsFor(description);
-    const request = [
-      `${scenePrompt(description, bible)}${portraits.note ? ` ${portraits.note}.` : ''}`,
-      hashSeed(`${title}-s${season}-${episode}-${sceneNumber}`),
-      // Native 16:9 from FLUX.2 (lib/cloudflare-image.js), scaled 1.43x to
-      // 1920x1080 — not a 1024 square cropped to a 576px strip and blown up.
-      { width: WIDTH, height: HEIGHT, steps: IMAGE_STEPS, hq: { ...HQ_LANDSCAPE, refs: portraits.refs } },
-    ];
-    requests.push(request);
-    // Checked for wrong anatomy (and, for deities, the wrong look) and
-    // redrawn when it fails (lib/image-check.js).
-    images.push(await drawChecked(
-      (extra) => fetchSceneImage(extra ? `${request[0]}. ${extra}` : request[0], request[1], request[2]),
-      { subject: description, looks: portraits.looks, style: seriesStyle }, `Scene ${sceneNumber}`,
-    ));
-  }
-  if (checkSummary()) console.log(checkSummary());
-  // A failed picture gets another try, then a reframed neighbour — never a
-  // gradient card in the middle of the episode (one only if no picture at all
-  // came through). One failed image used to abort the whole episode.
-  const failed = images.filter((image) => !image).length;
-  if (failed) console.warn(`${failed} scene image(s) failed: retrying, then reusing a neighbouring picture`);
-  const filled = await fillMissingImages(images, {
-    retry: (i) => fetchSceneImage(...requests[i]),
-    fallback: () => renderFallbackCover(themeKey, { width: WIDTH, height: HEIGHT }),
-    width: WIDTH, height: HEIGHT,
-  });
-  filled.forEach((image, index) => {
-    const imagePath = path.join(outputDirectory, `scene-${String(index + 1).padStart(2, '0')}.jpg`);
-    fs.writeFileSync(imagePath, image);
-    scenes.push({ file: imagePath, duration: Math.max(2, segments[index].end - segments[index].start) });
-  });
+    console.log(`Generating ${sceneCount} landscape scenes...`);
+    const images = [];
+    const requests = [];
+    for (let index = 0; index < sceneCount; index += 1) {
+      const sceneNumber = index + 1;
+      const segment = segments[index];
+      // Without a plan, an English excerpt is still a usable image prompt; a
+      // Hindi one isn't (image models are English-first), so fall back to the
+      // first part's English summary for those.
+      const description = sceneDescriptions?.[index] ||
+        (language === 'en' ? segment.text.slice(0, 240) : clean(plan.parts[Math.floor((index * PARTS) / sceneCount)]).slice(0, 240));
+      scenePrompts.push(description);
 
-  const videoPath = path.join(outputDirectory, 'episode.mp4');
-  console.log('Rendering 1920x1080 landscape video with captions...');
-  const captionLines = toCaptionChunks(parsed);
-  const rendered = await renderLandscapeVideo({
-    scenes,
-    audioPath,
-    outPath: videoPath,
-    captions: captionLines,
-    font: captionFont(language),
-  });
-  if (!rendered || !fs.existsSync(videoPath)) {
-    throw new Error('Landscape video rendering failed');
+      console.log(`Generating scene ${sceneNumber}/${sceneCount}...`);
+      const portraits = await portraitsFor(description);
+      const request = [
+        `${scenePrompt(description, bible)}${portraits.note ? ` ${portraits.note}.` : ''}`,
+        hashSeed(`${title}-s${season}-${episode}-${sceneNumber}`),
+        // Native 16:9 from FLUX.2 (lib/cloudflare-image.js), scaled 1.43x to
+        // 1920x1080 — not a 1024 square cropped to a 576px strip and blown up.
+        { width: WIDTH, height: HEIGHT, steps: IMAGE_STEPS, hq: { ...HQ_LANDSCAPE, refs: portraits.refs } },
+      ];
+      requests.push(request);
+      // Checked for wrong anatomy (and, for deities, the wrong look) and
+      // redrawn when it fails (lib/image-check.js).
+      images.push(await drawChecked(
+        (extra) => fetchSceneImage(extra ? `${request[0]}. ${extra}` : request[0], request[1], request[2]),
+        { subject: description, looks: portraits.looks, style: seriesStyle }, `Scene ${sceneNumber}`,
+      ));
+    }
+    if (checkSummary()) console.log(checkSummary());
+    // A failed picture gets another try, then a reframed neighbour — never a
+    // gradient card in the middle of the episode (one only if no picture at all
+    // came through). One failed image used to abort the whole episode.
+    const failed = images.filter((image) => !image).length;
+    if (failed) console.warn(`${failed} scene image(s) failed: retrying, then reusing a neighbouring picture`);
+    const filled = await fillMissingImages(images, {
+      retry: (i) => fetchSceneImage(...requests[i]),
+      fallback: () => renderFallbackCover(themeKey, { width: WIDTH, height: HEIGHT }),
+      width: WIDTH, height: HEIGHT,
+    });
+    filled.forEach((image, index) => {
+      const imagePath = path.join(outputDirectory, `scene-${String(index + 1).padStart(2, '0')}.jpg`);
+      fs.writeFileSync(imagePath, image);
+      scenes.push({ file: imagePath, duration: Math.max(2, segments[index].end - segments[index].start) });
+    });
+
+    console.log('Rendering 1920x1080 landscape video with captions...');
+    const captionLines = toCaptionChunks(parsed);
+    const rendered = await renderLandscapeVideo({
+      scenes,
+      audioPath,
+      outPath: videoPath,
+      captions: captionLines,
+      font: captionFont(language),
+    });
+    if (!rendered || !fs.existsSync(videoPath)) {
+      throw new Error('Landscape video rendering failed');
+    }
+
   }
 
   console.log('Rendering thumbnail...');
   const thumbnailPath = path.join(outputDirectory, 'thumbnail.jpg');
-  const art = await thumbnailArt(plan, bible, scenes[Math.floor(scenes.length / 2)].file);
+  let art;
+  if (explainerDone) {
+    // A frame from the middle of the explainer video: the thumbnail matches its look.
+    const frame = path.join(outputDirectory, 'thumbnail-art.jpg');
+    execFileSync('ffmpeg', ['-y', '-ss', String(Math.round(audioDuration / 2)), '-i', videoPath, '-frames:v', '1', '-q:v', '2', frame], { stdio: 'pipe' });
+    art = fs.readFileSync(frame);
+    fs.rmSync(frame, { force: true });
+  } else {
+    art = await thumbnailArt(plan, bible, scenes[Math.floor(scenes.length / 2)].file);
+  }
   fs.writeFileSync(thumbnailPath, await renderEpisodeThumbnail(KATHA
     ? { art, seriesTitle: KATHA_DEITY ? `${KATHA_DEITY} की कथा` : title, episodeTitle: plan.title.replace(/^[^:]*:\s*/, ''), accent, badge: 'पूरी कथा' }
     : EPIC

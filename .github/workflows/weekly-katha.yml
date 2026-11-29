@@ -44,12 +44,15 @@ jobs:
   katha:
     runs-on: ubuntu-latest
     # About 30-40 minutes end to end on a standard runner.
-    timeout-minutes: 150
+    # 240: an explainer episode renders frame by frame (~30-40 min for 15 min of
+    # video); a late failure then still has time for the picture episode.
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # 22: explainer episodes render with the HyperFrames CLI (scripts/lib/explainer/).
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -63,6 +66,12 @@ jobs:
       - name: Install pipeline dependencies
         working-directory: scripts
         run: npm install
+
+      # The explainer episode renders in HyperFrames' pinned headless Chrome.
+      # Fetched up front; if it fails, the episode is made from pictures instead.
+      - name: Fetch the explainer renderer
+        continue-on-error: true
+        run: npx --yes hyperframes@0.9.106 browser ensure
       - name: Render and publish this week's katha
         working-directory: scripts
         env:
@@ -88,6 +97,8 @@ jobs:
           # A scheduled run has no inputs — publish then too.
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           DEVOTIONAL_STYLE: ${{ vars.DEVOTIONAL_STYLE }}
+          # explainer (default: code-drawn characters, Madhur's voice at +30%) or pictures.
+          LONG_STYLE: ${{ vars.LONG_STYLE }}
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
