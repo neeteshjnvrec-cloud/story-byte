@@ -1190,8 +1190,10 @@ async function main() {
   // explainer episodes existed (and their fallback when one fails).
   const scenes = [];
   const scenePrompts = [];
+  // Read again by the README below, so declared out here.
+  let sceneDescriptions = null;
+  let captionLines = [];
   if (!explainerDone) {
-    let sceneDescriptions = null;
     try {
       sceneDescriptions = await withRetries('Scene plan', () => planScenes(groq, plan, bible, segments));
       console.log(`Scene plan ready (${sceneDescriptions.length} scenes)`);
@@ -1247,7 +1249,7 @@ async function main() {
     });
 
     console.log('Rendering 1920x1080 landscape video with captions...');
-    const captionLines = toCaptionChunks(parsed);
+    captionLines = toCaptionChunks(parsed);
     const rendered = await renderLandscapeVideo({
       scenes,
       audioPath,
@@ -1351,8 +1353,9 @@ async function main() {
       `Duration: ${Math.round(audioDuration)} seconds`,
       'Resolution: 1920x1080',
       'Frame rate: 30 FPS',
-      `Scenes: ${sceneCount} (${sceneDescriptions ? 'planned from narration' : 'narration excerpts'})`,
-      `Captions: ${captionLines.length} lines, burned in`,
+      explainerDone ? 'Style: explainer (code-drawn characters, karaoke captions)'
+        : `Scenes: ${sceneCount} (${sceneDescriptions ? 'planned from narration' : 'narration excerpts'})`,
+      explainerDone ? 'Captions: karaoke, word by word' : `Captions: ${captionLines.length} lines, burned in`,
       `Chapters: ${metadata.chapters.length ? metadata.chapters.map((m) => `${timestamp(m.time)} ${m.label}`).join(' | ') : 'none'}`,
       `YouTube: ${published.youtube?.url || (publish ? `failed — ${published.youtube?.reason}` : 'not published')}`,
       `Facebook: ${published.facebook?.url || (publish ? `failed — ${published.facebook?.reason}` : 'not published')}`,
