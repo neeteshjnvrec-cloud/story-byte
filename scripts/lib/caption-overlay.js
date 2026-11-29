@@ -50,6 +50,8 @@ const RED = '#D02828';
 const HINDI_STOP = new Set(('के की का है हैं में से को ने और भी तो यह ये वो वह था थी थे एक पर ही नहीं क्या क्यों कैसे जब तब फिर ' +
   'अपने अपनी अपना उस उसे उसका उसकी इस इसे जो कि लिए साथ बाद आप हम मैं तुम दिया किया कहा गया हुआ').split(' '));
 const clean = (w) => String(w).replace(/["'“”‘’…।॥:;,.?!()\-—]/g, '');
+const ENGLISH_STOP = new Set(('the a an and or but of to in on at by for with from as is was were are be been his her their its he she '
+  + 'they them him it this that these those who whom which what when where why how not no so then than all one life').split(' '));
 const escapeMarkup = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** Words to colour gold: the title's and hook's content words, and numbers. */
@@ -58,7 +60,7 @@ function emphasisWords(...texts) {
   for (const t of texts) {
     for (const w of String(t || '').split(/\s+/)) {
       const c = clean(w);
-      if (c.length >= 2 && !HINDI_STOP.has(c)) set.add(c);
+      if (c.length >= 2 && !HINDI_STOP.has(c) && !ENGLISH_STOP.has(c.toLowerCase())) set.add(c);
     }
   }
   return set;

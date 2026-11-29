@@ -12,19 +12,20 @@ const { PROP_KEYS, propsIn } = require('./props');
 
 const POSES = ['stand', 'talk', 'point', 'namaste', 'bless', 'fallen'];
 // Stand-ins for people without a key of their own.
-const GENERIC = new Set(['sage', 'king', 'queen', 'devotee', 'devotee_woman', 'child', 'demon', 'silhouette']);
+const GENERIC = new Set(['sage', 'king', 'queen', 'devotee', 'devotee_woman', 'child', 'demon', 'silhouette', 'bible_man', 'bible_woman']);
 // The daily deity (lib/devotional-calendar.js) -> cast key and usual setting.
-const DEITY_CAST = { ram: 'ram', krishna: 'krishna', shiva: 'shiva', hanuman: 'hanuman', ganesh: 'ganesha', vishnu: 'vishnu', devi: 'durga', shani: 'shani' };
-const DEITY_BG = { ram: 'forest', krishna: 'river', shiva: 'kailash', hanuman: 'forest', ganesh: 'temple', vishnu: 'ocean', devi: 'temple', shani: 'night' };
+const DEITY_CAST = { jesus: 'jesus', ram: 'ram', krishna: 'krishna', shiva: 'shiva', hanuman: 'hanuman', ganesh: 'ganesha', vishnu: 'vishnu', devi: 'durga', shani: 'shani' };
+const DEITY_BG = { jesus: 'jerusalem', ram: 'forest', krishna: 'river', shiva: 'kailash', hanuman: 'forest', ganesh: 'temple', vishnu: 'ocean', devi: 'temple', shani: 'night' };
 const BG_HINTS = {
   night: 'starry night, mystery', dusk: 'dusk mountains with flags, a camp', battlefield: 'battle, war', palace: 'royal court, throne hall',
   glow: 'dark dramatic glow, a question', sunburst: 'divine reveal, blessing, happy ending', lanka: 'golden Lanka city', kailash: 'Mount Kailash, Shiva',
   forest: 'forest, exile, ashram', river: 'river bank, Yamuna, Ganga, ghat', temple: 'temple, puja', ocean: 'cosmic milk ocean, Vaikuntha',
-  heaven: 'heaven, the gods, clouds', sea: 'sea shore, ocean crossing, Ram Setu, Dwarka by the sea', village: 'village, home, Gokul', yamlok: 'Yamlok, death, the underworld',
+  heaven: 'heaven, the gods, angels, clouds', jerusalem: 'Jerusalem, the temple, a city', desert: 'desert, the wilderness', sea: 'sea shore, ocean crossing, Ram Setu, Dwarka by the sea', village: 'village, home, Gokul', yamlok: 'Yamlok, death, the underworld',
 };
 
-function sentencesOf(text) {
-  return String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[।॥!?]["”’]?)\s+/).filter(Boolean);
+function sentencesOf(text, language = 'hi') {
+  const ends = language === 'en' ? /(?<=[.!?]["”’]?)\s+/ : /(?<=[।॥!?]["”’]?)\s+/;
+  return String(text || '').replace(/\s+/g, ' ').trim().split(ends).filter(Boolean);
 }
 const wordsOf = (s) => String(s).split(/\s+/).filter(Boolean);
 
@@ -70,7 +71,16 @@ const PLACE_BG = [
   [/कैलाश/, 'kailash'], [/वन|जंगल|आश्रम|वनवास/, 'forest'], [/नदी|गंगा|यमुना|घाट|सरयू/, 'river'], [/मंदिर|पूजा|आरती/, 'temple'],
   [/स्वर्ग|देवलोक|इंद्रलोक/, 'heaven'], [/गाँव|गांव|गोकुल|घर/, 'village'], [/यमलोक|मृत्यु|मौत|नरक/, 'yamlok'],
   [/क्षीरसागर|वैकुंठ/, 'ocean'], [/समुद्र|सागर|सेतु|द्वारका|तट|किनारे/, 'sea'], [/रात|अँधेरे|अंधेरे/, 'night'],
+  // English narration (the Life of Jesus).
+  [/\b(Jerusalem|temple|city)\b/i, 'jerusalem'], [/\b(desert|wilderness)\b/i, 'desert'], [/\b(Galilee|sea|lake|boat|storm)\b/i, 'sea'],
+  [/\b(Jordan|river)\b/i, 'river'], [/\b(garden|Gethsemane|olive)\b/i, 'forest'], [/\b(heaven|angels?)\b/i, 'heaven'],
+  [/\b(night|dark|star)\b/i, 'night'], [/\b(mountain|hill|Mount|Golgotha|Calvary)\b/i, 'desert'], [/\b(village|Nazareth|Bethany|Bethlehem|house)\b/i, 'village'],
 ];
+// Backdrops for an English (Life of Jesus) series: the others carry Indian
+// details (flags, bunting, a Hindu temple, Kailash, Lanka). Any other pick is
+// swapped for the nearest fitting one.
+const EN_BGS = ['night', 'glow', 'sunburst', 'forest', 'river', 'heaven', 'village', 'sea', 'jerusalem', 'desert'];
+const EN_SWAP = { palace: 'jerusalem', temple: 'jerusalem', lanka: 'jerusalem', dusk: 'desert', kailash: 'desert', battlefield: 'desert', ocean: 'sea', yamlok: 'night' };
 const placeBg = (text) => (PLACE_BG.find(([re]) => re.test(text)) || [])[1] || null;
 
 /** A plan from the text alone: ~20 words a beat, the people named in it. */
@@ -110,11 +120,12 @@ function fallbackPlan(sentences, { deityKey, title } = {}) {
   });
 }
 
-function prompt(sentences, { title, context, first = true, last = true, cast: castList }) {
+function prompt(sentences, { title, context, first = true, last = true, cast: castList, language = 'hi' }) {
+  const lang = language === 'en' ? 'English' : 'Hindi';
   const cast = CAST_KEYS.filter((k) => k !== 'silhouette').map((k) => `${k}${CAST[k].hi.length ? ` (${CAST[k].hi.slice(0, 2).join('/')})` : ''}`).join(', ');
-  const bgs = BG_KEYS.map((k) => `${k} = ${BG_HINTS[k]}`).join('; ');
+  const bgs = BG_KEYS.filter((k) => language !== 'en' || EN_BGS.includes(k)).map((k) => `${k} = ${BG_HINTS[k]}`).join('; ');
   return {
-    sys: 'You storyboard short Hindi devotional katha videos in a flat 2D explainer-animation style. Reply with JSON only.',
+    sys: `You storyboard ${lang} devotional story videos in a flat 2D explainer-animation style. Reply with JSON only.`,
     user: [
       `Katha: ${title}${context ? ` (${context})` : ''}`,
       'Narration, numbered by sentence:',
@@ -124,8 +135,8 @@ function prompt(sentences, { title, context, first = true, last = true, cast: ca
       'Krishna as a child (Gokul, Yashoda, makhan, Kanha, Putana, Kaliya, Govardhan) is balkrishna, not krishna.',
       'For each beat give:',
       '- "from", "to": its first and last sentence numbers;',
-      '- "title": 0-3 Hindi words drawn big and gold mid-screen, naming the idea of the beat (a name, place, number or key word from the narration), or "" — about every second beat;',
-      '- "chips": 0-3 very short Hindi labels (max 4 words each) only when the beat lists things (lessons, boons, rules, steps), else [];',
+      `- "title": 0-3 ${lang} words drawn big and gold mid-screen, naming the idea of the beat (a name, place, number or key word from the narration), or "" — about every second beat;`,
+      `- "chips": 0-3 very short ${lang} labels (max 4 words each) only when the beat lists things (lessons, boons, rules, steps), else [];`,
       `- "bg": one of: ${bgs};`,
       '- "chars": 0-3 characters on screen, each {"key","pose"}; pose is talk (speaking in this beat), stand, point, namaste (praying, bowing), bless (a deity granting a boon) or fallen (lying down, dead, defeated);',
       '- "gold": 1-3 key words exactly as they appear in the beat\'s sentences (names, numbers, places);',
@@ -156,12 +167,13 @@ async function planChunk(sentences, ask, opts) {
   return validate(parsed, sentences);
 }
 
-async function planBeats(text, { ask, title = '', context = '', deityKey, cast } = {}) {
-  const sentences = sentencesOf(text);
+async function planBeats(text, { ask, title = '', context = '', deityKey, cast, language = 'hi' } = {}) {
+  const sentences = sentencesOf(text, language);
   const about = `${title} ${context} ${text}`;
   const lead = DEITY_CAST[deityKey];
   const finish = (beats) => {
     beats.forEach((b) => {
+      if (language === 'en' && b.bg && !EN_BGS.includes(b.bg)) b.bg = EN_SWAP[b.bg] || 'desert';
       const said = sentences.slice(b.from, b.to + 1).join(' ');
       // A named character drawn as a generic one (Shantanu as "king") would
       // look like two different people: swap in the character the beat names.
@@ -195,7 +207,7 @@ async function planBeats(text, { ask, title = '', context = '', deityKey, cast }
     for (const [k, [offset, part]] of chunks.entries()) {
       let planned = null;
       try {
-        planned = await planChunk(part, ask, { title, context, first: k === 0, last: k === chunks.length - 1, cast });
+        planned = await planChunk(part, ask, { title, context, first: k === 0, last: k === chunks.length - 1, cast, language });
         if (!planned) console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1} did not validate; using the text-only plan there`);
       } catch (e) {
         console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1} failed (${e.message}); using the text-only plan there`);

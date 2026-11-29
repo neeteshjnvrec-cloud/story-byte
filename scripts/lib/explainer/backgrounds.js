@@ -79,6 +79,17 @@ const BACKGROUNDS = {
     <polygon points="110,158 130,140 150,150 172,136 190,158" fill="#5A6A8A" opacity=".7"/>
     <rect y="156" width="180" height="100" fill="#2E6FA8"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M0 ${172 + i * 16} q22 -7 45 0 t45 0 t45 0 t45 0" fill="none" stroke="#9AD3F0" stroke-width="2" opacity=".8"/>`).join('')}
     <path d="M0 262 Q90 246 180 262 L180 320 L0 320 Z" fill="#E2C48A"/>${topBand(id, '#5a2a10')}`,
+  jerusalem: (id) => `<defs>${lin(`${id}g`, [[0, '#E8A060'], [.6, '#F2D0A0'], [1, '#E2C48A']])}</defs>
+    <rect width="180" height="320" fill="url(#${id}g)"/><circle cx="140" cy="70" r="13" fill="#FFF1CF"/>
+    <rect x="0" y="176" width="180" height="70" fill="#D9C09A"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${i * 15 + 2}" y="168" width="9" height="10" fill="#D9C09A"/>`).join('')}
+    <rect x="60" y="112" width="60" height="66" fill="#EDE0C8"/><rect x="66" y="100" width="48" height="14" fill="#F2C230"/><polygon points="62,112 90,84 118,112" fill="#E8D6B0"/>
+    ${[70, 84, 98, 112].map((x) => `<rect x="${x - 2}" y="122" width="5" height="40" fill="#C9B08A"/>`).join('')}<rect x="80" y="196" width="20" height="30" rx="10" fill="#6a4a2a"/>
+    ${[[16, 140], [150, 146]].map(([x, y]) => `<rect x="${x}" y="${y}" width="16" height="32" fill="#E2D2B0"/><rect x="${x + 5}" y="${y + 6}" width="5" height="7" fill="#8a6a4a"/>`).join('')}
+    <rect y="246" width="180" height="74" fill="#C9A87A"/>${topBand(id, '#5a3a1a')}`,
+  desert: (id) => `<defs>${lin(`${id}g`, [[0, '#F2B56B'], [1, '#F7D9A0']])}</defs>
+    <rect width="180" height="320" fill="url(#${id}g)"/><circle cx="130" cy="80" r="18" fill="#FFF6D6"/>
+    <path d="M0 210 Q50 180 100 205 T180 196 L180 320 L0 320 Z" fill="#E2B070"/><path d="M0 250 Q60 226 120 248 T180 240 L180 320 L0 320 Z" fill="#D9A060"/>
+    <rect x="148" y="200" width="4" height="40" fill="#5E8A4A"/><rect x="142" y="210" width="16" height="4" rx="2" fill="#5E8A4A"/>${topBand(id, '#6a3a10')}`,
   yamlok: (id) => `<defs>${rad(`${id}g`, '50%', '55%', '70%', [[0, '#7A1F1F'], [1, '#1a0a14']])}</defs>
     <rect width="180" height="320" fill="url(#${id}g)"/>
     ${[18, 50, 130, 162].map((x) => `<rect x="${x - 7}" y="90" width="14" height="170" fill="#2a1420"/>`).join('')}
@@ -87,7 +98,7 @@ const BACKGROUNDS = {
 };
 
 const BG_KEYS = Object.keys(BACKGROUNDS);
-const LIGHT_BGS = new Set(['sunburst', 'forest', 'river', 'temple', 'heaven', 'village', 'dusk', 'sea']);
+const LIGHT_BGS = new Set(['sunburst', 'forest', 'river', 'temple', 'heaven', 'village', 'dusk', 'sea', 'jerusalem', 'desert']);
 
 function backgroundSVG(key, id) {
   return (BACKGROUNDS[key] || BACKGROUNDS.night)(id);

@@ -92,7 +92,8 @@ const APP_LINK = appLink('youtube', APP_CAMPAIGN);
 // Explainer episodes (lib/explainer/): the weekly katha and the Ramayan, in
 // the Lakshman-Ravan reel's style and voice. Not the Life of Jesus (its own
 // channel and look) nor other series. LONG_STYLE=pictures turns it off.
-const EXPLAINER = language === 'hi' && Boolean(KATHA || (EPIC && EPIC.storybyte !== false)) && longExplainerEnabled();
+const EXPLAINER = (language === 'hi' && Boolean(KATHA || (EPIC && EPIC.storybyte !== false)) || EPIC?.explainer === true) &&
+  longExplainerEnabled();
 
 // StoryByte's voice everywhere: the Lakshman-Ravan reel's narrator, Madhur
 // (male) at +30%, for every Hindi episode. English keeps its own voices
@@ -110,7 +111,8 @@ const VOICE_RATE = process.env.EPISODE_RATE || (language === 'hi' ? '+30%' : '')
 // words for the same ~15 minutes.
 // A real Mahabharat run asked for 2,800 got 2,417 words (12.5 minutes): the
 // models write ~85% of the budget, so Hindi asks for more.
-const TARGET_WORDS = language === 'en' ? 2600 : 3200;
+// (English: the Life of Jesus's episodes came out ~11.4 minutes at 2,600 asked.)
+const TARGET_WORDS = language === 'en' ? 3000 : 3200;
 // One model call asked for the whole 2,000-2,500 words came back with 1,292
 // in a real run (a 9-minute "15-minute" episode) — long-form output is
 // exactly what these models cut short. Planning an outline first and then
@@ -1170,6 +1172,9 @@ async function main() {
       context: KATHA ? `${KATHA_DEITY} ${KATHA}` : EPIC ? `${EPIC.name}: ${EPIC_EP.events}` : '',
       // The epic's lead (epics/*.js `lead`: Ram, Krishna) stands in beats with nobody named.
       deityKey: EPIC?.lead || null,
+      language,
+      // The watermark: the series' own channel (the Life of Jesus: TheMysteryJesus), else StoryByte's.
+      mark: EPIC?.mark || (EPIC && EPIC.storybyte === false ? '' : 'STORYBYTE'),
       cast: EPIC ? epicCast().map((c) => `${c.name} (${c.nativeName})`).join(', ') : '',
       cues, audioPath, totalSec: audioDuration, spokenEndSec: audioDuration, outPath: videoPath,
       ask: (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 4000 }),
