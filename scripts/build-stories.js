@@ -27,11 +27,13 @@ const { writeStoryPage } = require('./lib/story-page');
 const { fetchStoryImage } = require('./lib/scene-image');
 const { renderFallbackCover } = require('./lib/fallback-cover');
 const { buildCarouselSlides } = require('./lib/carousel-slides');
-const { extractJson } = require('./lib/carousel-copy');
+const { extractJson, callGroqJson } = require('./lib/carousel-copy');
 const { buildStoryVideo } = require('./lib/video');
 const { buildVideoScenes } = require('./lib/video-scenes');
 const { parseSrt, toCaptionLines } = require('./lib/subtitles');
 const { bakeInCaptions } = require('./lib/caption-frames');
+const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/caption-overlay');
+const { renderExplainerShort, explainerEnabled } = require('./lib/explainer');
 const { REEL_MAX_SEC, clipScenes, clipAudio } = require('./lib/video-clip');
 const { postStoryCarousel, postStoryReel, commentOnInstagram } = require('./lib/instagram');
 const { postStoryToFacebook, postStoryVideo, commentOnFacebook } = require('./lib/facebook');
@@ -146,7 +148,10 @@ const PROMPTS = {
 // Sarvam's far more natural Bulbul voices (lib/sarvam-tts.js).
 const DAILY_SLOT = {
   language: 'hi', genre: 'devotional', vertical: 'hindi',
-  voice: process.env.DEVOTIONAL_VOICE || 'hi-IN-MadhurNeural', rate: process.env.DEVOTIONAL_RATE || '-5%',
+  // The explainer Shorts are narrated at the reference reels' brisk pace
+  // (video-studio/Editing Style: ~2.7 words a second, almost no pauses).
+  voice: process.env.DEVOTIONAL_VOICE || 'hi-IN-MadhurNeural',
+  rate: process.env.DEVOTIONAL_RATE || (explainerEnabled() ? '+30%' : '-5%'),
 };
 const SLOTS = [DAILY_SLOT];
 
@@ -545,7 +550,9 @@ async function run() {
         // (with retries) > the backup voices, Gemini then Google Cloud TTS,
         // for when Microsoft refuses for hours (lib/backup-voice.js).
         const narrateText = async (text, out, subsOut) => {
-          if (slot.genre === 'devotional') {
+          // Explainer Shorts keep the Lakshman-Ravan reel's voice: edge-tts Madhur
+          // (male) at +30%, not Sarvam's. The backups below are male voices too.
+          if (slot.genre === 'devotional' && !explainerEnabled()) {
             const premium = await synthSarvam(text, { out, subsOut, language: slot.language });
             if (premium) return premium;
           }
@@ -660,107 +667,161 @@ async function run() {
             // (~25MB a day of 1080x1920 frames) — keep them out of the
             // public/instagram folder the daily commit carries.
             const workDir = devotional ? fs.mkdtempSync(path.join(os.tmpdir(), 'sb-short-')) : outDir;
-            if (cues) {
-              try {
-                scenes = await buildVideoScenes({
-                  storyId: id, title: content.title, text: content.text, genre: slot.genre,
-                  description: content.description, cues, audioDurSec: videoDur, outDir: workDir,
-                  // A new picture about every 8s, each also cut into a
-                  // close-up below, so the view changes every ~4s.
-                  sceneCount: devotional ? shortSceneCount(videoDur) : undefined,
-                  // Which katha this is — e.g. Govardhan means Krishna is drawn as a child.
+            // The explainer Short (lib/explainer/): code-drawn characters, gold
+            // titles and karaoke captions in the reference reels' style
+            // (video-studio/). On success the picture Short below isn't made
+            // at all (no scene pictures drawn); on any failure, or with
+            // SHORTS_STYLE=pictures, it is made exactly as before.
+            let explainerPath = null;
+            if (devotional && cues && explainerEnabled()) {
+              const explainerAudio = mixDevotionalMusic(narration, path.join(workDir, 'explainer-audio.mp3'),
+                { variant: slot.look.seed, tempo, tailSec });
+              if (explainerAudio) {
+                explainerPath = await renderExplainerShort({
+                  text: content.text, title: content.title,
                   context: [slot.deity?.katha, slot.occasion?.name].filter(Boolean).join(' '),
+                  deityKey: slot.deity?.key, hookText: hookTextOf(content), cues,
+                  audioPath: explainerAudio, totalSec: videoDur + tailSec, spokenEndSec: videoDur,
+                  outPath: path.join(outDir, 'story.mp4'),
+                  ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 4000 }),
+                  goldWords: [slot.deity?.hindi, slot.occasion?.name],
                 });
+              }
+            }
+            if (explainerPath) {
+              // The YouTube thumbnail: an early frame under the hook line.
+              try {
+                const frame = path.join(workDir, 'thumb-art.jpg');
+                execFileSync('ffmpeg', ['-y', '-ss', '1.2', '-i', explainerPath, '-frames:v', '1', '-q:v', '2', frame], { stdio: 'pipe' });
+                thumbPath = path.join(os.tmpdir(), `sb-thumb-${id}.jpg`);
+                fs.writeFileSync(thumbPath, await renderShortThumbnail({
+                  art: fs.readFileSync(frame), title: hookTextOf(content) || content.title, accent: theme(slot.genre).accent,
+                }));
               } catch (e) {
-                console.warn(`  ⚠️  Narration-synced scenes failed for ${id}, using plain backgrounds: ${e.message}`);
+                thumbPath = null;
+                console.warn(`  ⚠️  Thumbnail failed for ${id}: ${e.message}`);
               }
-            }
-            if (!scenes) {
-              scenes = igPlainSceneFiles.map((file) => ({ file }));
-            }
-            // clipScenes below needs a real per-scene duration regardless of
-            // which path produced `scenes` — the plain-background fallback
-            // has none (buildStoryVideo splits the audio evenly on its own),
-            // so backfill the same even split explicitly here. Must happen
-            // before bakeInCaptions, which needs every scene's duration to
-            // know which background is on screen at a given caption's time.
-            if (scenes.some((s) => !s.duration)) {
-              const per = Math.max(2, videoDur / scenes.length);
-              scenes = scenes.map((s) => ({ file: s.file, duration: s.duration || per }));
-            }
-            // The YouTube thumbnail: the opening picture (before captions are
-            // drawn on it) under the hook line. A render input only, so it
-            // stays out of the committed public/ folder.
-            try {
-              thumbPath = path.join(os.tmpdir(), `sb-thumb-${id}.jpg`);
-              fs.writeFileSync(thumbPath, await renderShortThumbnail({
-                art: fs.readFileSync(scenes[0].file), title: hookTextOf(content) || content.title,
-                accent: theme(slot.genre).accent,
-              }));
-            } catch (e) {
-              thumbPath = null;
-              console.warn(`  ⚠️  Thumbnail failed for ${id}: ${e.message}`);
-            }
-            if (devotional) {
-              // The whole katha, full-screen 9:16 in the day's look, over a
-              // soft devotional music bed that carries on for a moment after
-              // the last word and fades — posted to YouTube (as a Short when
-              // it fits), Instagram and Facebook. The app's own mp3 stays
-              // plain narration.
-              const look = slot.look;
-              const mixed = mixDevotionalMusic(narration, path.join(outDir, 'video-audio.mp3'),
-                { variant: look.seed, tempo, tailSec });
-              const total = videoDur + tailSec;
-              // The last picture holds through the music's closing seconds.
-              scenes[scenes.length - 1] = { ...scenes[scenes.length - 1], duration: scenes[scenes.length - 1].duration + tailSec };
-              // Each picture as a wide shot, then a close-up of part of it
-              // (lib/close-ups.js), before the captions are drawn on.
-              scenes = await withCloseUps(scenes, { outDir: workDir });
-              if (cues) {
-                scenes = await bakeInCaptions(scenes, toCaptionLines(cues), workDir, total,
-                  { format: 'short', look, hookText: hookTextOf(content) });
-              }
-              const videoPath = mixed &&
-                buildStoryVideo({ scenes, audioPath: mixed, outPath: path.join(outDir, 'story.mp4'), format: 'short', look });
-              // Intermediates — don't let the daily commit carry them.
-              if (mixed) fs.rmSync(mixed, { force: true });
               fs.rmSync(workDir, { recursive: true, force: true });
               fs.rmSync(teaserDir, { recursive: true, force: true });
-              if (videoPath) {
-                videoUrl = `${SITE}/instagram/${media}/story.mp4`;
-                reelVideoUrl = videoUrl;
-                shortPath = videoPath;
-                videoSec = durationSec(videoPath);
-              }
-            } else {
-              // Captions track the real narration regardless of which path
-              // produced the backgrounds above — skipping this on the plain-
-              // background fallback previously meant a fallback video played
-              // the full narration with no on-screen text at all past
-              // whatever the first background happened to be.
-              if (cues) {
-                const captionLines = toCaptionLines(cues);
-                scenes = await bakeInCaptions(scenes, captionLines, outDir, dur);
-              }
-              const videoPath = buildStoryVideo({ scenes, audioPath: audio, outPath: path.join(outDir, 'story.mp4') });
-              if (videoPath) videoUrl = `${SITE}/instagram/${media}/story.mp4`;
+              videoUrl = `${SITE}/instagram/${media}/story.mp4`;
               reelVideoUrl = videoUrl;
-
-              // Instagram Reels only reliably process clips up to ~90s — a
-              // long narration that publishes fine as a Facebook video
-              // consistently fails Reels' async processing if sent in full.
-              // Facebook keeps the full-length video; Instagram gets a short
-              // clipped one instead.
-              if (videoPath && dur > REEL_MAX_SEC) {
+              shortPath = explainerPath;
+              videoSec = durationSec(explainerPath);
+            } else {
+              if (cues) {
                 try {
-                  const clippedAudio = clipAudio(audio, REEL_MAX_SEC, path.join(outDir, 'reel-audio.mp3'));
-                  if (clippedAudio) {
-                    const clippedScenes = clipScenes(scenes, REEL_MAX_SEC);
-                    const reelPath = buildStoryVideo({ scenes: clippedScenes, audioPath: clippedAudio, outPath: path.join(outDir, 'story-reel.mp4') });
-                    if (reelPath) reelVideoUrl = `${SITE}/instagram/${media}/story-reel.mp4`;
-                  }
+                  scenes = await buildVideoScenes({
+                    storyId: id, title: content.title, text: content.text, genre: slot.genre,
+                    description: content.description, cues, audioDurSec: videoDur, outDir: workDir,
+                    // A new picture about every 8s, each also cut into a
+                    // close-up below, so the view changes every ~4s.
+                    sceneCount: devotional ? shortSceneCount(videoDur) : undefined,
+                    // Which katha this is — e.g. Govardhan means Krishna is drawn as a child.
+                    context: [slot.deity?.katha, slot.occasion?.name].filter(Boolean).join(' '),
+                  });
                 } catch (e) {
-                  console.warn(`  ⚠️  Reel clip failed for ${id}, Instagram will use the full video: ${e.message}`);
+                  console.warn(`  ⚠️  Narration-synced scenes failed for ${id}, using plain backgrounds: ${e.message}`);
+                }
+              }
+              if (!scenes) {
+                scenes = igPlainSceneFiles.map((file) => ({ file }));
+              }
+              // clipScenes below needs a real per-scene duration regardless of
+              // which path produced `scenes` — the plain-background fallback
+              // has none (buildStoryVideo splits the audio evenly on its own),
+              // so backfill the same even split explicitly here. Must happen
+              // before bakeInCaptions, which needs every scene's duration to
+              // know which background is on screen at a given caption's time.
+              if (scenes.some((s) => !s.duration)) {
+                const per = Math.max(2, videoDur / scenes.length);
+                scenes = scenes.map((s) => ({ file: s.file, duration: s.duration || per }));
+              }
+              // The YouTube thumbnail: the opening picture (before captions are
+              // drawn on it) under the hook line. A render input only, so it
+              // stays out of the committed public/ folder.
+              try {
+                thumbPath = path.join(os.tmpdir(), `sb-thumb-${id}.jpg`);
+                fs.writeFileSync(thumbPath, await renderShortThumbnail({
+                  art: fs.readFileSync(scenes[0].file), title: hookTextOf(content) || content.title,
+                  accent: theme(slot.genre).accent,
+                }));
+              } catch (e) {
+                thumbPath = null;
+                console.warn(`  ⚠️  Thumbnail failed for ${id}: ${e.message}`);
+              }
+              if (devotional) {
+                // The whole katha, full-screen 9:16 in the day's look, over a
+                // soft devotional music bed that carries on for a moment after
+                // the last word and fades — posted to YouTube (as a Short when
+                // it fits), Instagram and Facebook. The app's own mp3 stays
+                // plain narration.
+                const look = slot.look;
+                const mixed = mixDevotionalMusic(narration, path.join(outDir, 'video-audio.mp3'),
+                  { variant: look.seed, tempo, tailSec });
+                const total = videoDur + tailSec;
+                // The last picture holds through the music's closing seconds.
+                scenes[scenes.length - 1] = { ...scenes[scenes.length - 1], duration: scenes[scenes.length - 1].duration + tailSec };
+                // Each picture as a wide shot, then a close-up of part of it
+                // (lib/close-ups.js), before the captions are drawn on.
+                scenes = await withCloseUps(scenes, { outDir: workDir });
+                const storyMp4 = path.join(outDir, 'story.mp4');
+                // Karaoke captions in the reference reels' style (lib/caption-overlay.js);
+                // on any failure, or with SHORTS_CAPTIONS=classic, the captions baked
+                // into the frames as before.
+                let videoPath = mixed && cues && karaokeEnabled()
+                  ? await renderKaraokeShort({
+                    scenes, audioPath: mixed, outPath: storyMp4, look, cues, totalSec: total,
+                    hookText: hookTextOf(content),
+                    gold: emphasisWords(content.title, hookTextOf(content), slot.deity?.hindi, slot.occasion?.name),
+                  })
+                  : null;
+                if (!videoPath && mixed) {
+                  if (cues) {
+                    scenes = await bakeInCaptions(scenes, toCaptionLines(cues), workDir, total,
+                      { format: 'short', look, hookText: hookTextOf(content) });
+                  }
+                  videoPath = buildStoryVideo({ scenes, audioPath: mixed, outPath: storyMp4, format: 'short', look });
+                }
+                // Intermediates — don't let the daily commit carry them.
+                if (mixed) fs.rmSync(mixed, { force: true });
+                fs.rmSync(workDir, { recursive: true, force: true });
+                fs.rmSync(teaserDir, { recursive: true, force: true });
+                if (videoPath) {
+                  videoUrl = `${SITE}/instagram/${media}/story.mp4`;
+                  reelVideoUrl = videoUrl;
+                  shortPath = videoPath;
+                  videoSec = durationSec(videoPath);
+                }
+              } else {
+                // Captions track the real narration regardless of which path
+                // produced the backgrounds above — skipping this on the plain-
+                // background fallback previously meant a fallback video played
+                // the full narration with no on-screen text at all past
+                // whatever the first background happened to be.
+                if (cues) {
+                  const captionLines = toCaptionLines(cues);
+                  scenes = await bakeInCaptions(scenes, captionLines, outDir, dur);
+                }
+                const videoPath = buildStoryVideo({ scenes, audioPath: audio, outPath: path.join(outDir, 'story.mp4') });
+                if (videoPath) videoUrl = `${SITE}/instagram/${media}/story.mp4`;
+                reelVideoUrl = videoUrl;
+
+                // Instagram Reels only reliably process clips up to ~90s — a
+                // long narration that publishes fine as a Facebook video
+                // consistently fails Reels' async processing if sent in full.
+                // Facebook keeps the full-length video; Instagram gets a short
+                // clipped one instead.
+                if (videoPath && dur > REEL_MAX_SEC) {
+                  try {
+                    const clippedAudio = clipAudio(audio, REEL_MAX_SEC, path.join(outDir, 'reel-audio.mp3'));
+                    if (clippedAudio) {
+                      const clippedScenes = clipScenes(scenes, REEL_MAX_SEC);
+                      const reelPath = buildStoryVideo({ scenes: clippedScenes, audioPath: clippedAudio, outPath: path.join(outDir, 'story-reel.mp4') });
+                      if (reelPath) reelVideoUrl = `${SITE}/instagram/${media}/story-reel.mp4`;
+                    }
+                  } catch (e) {
+                    console.warn(`  ⚠️  Reel clip failed for ${id}, Instagram will use the full video: ${e.message}`);
+                  }
                 }
               }
             }

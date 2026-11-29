@@ -12,7 +12,7 @@ on:
         required: false
         default: ''
         type: choice
-        options: ['', realistic, epic, cartoon3d, cartoon2d, stickman]
+        options: ['', realistic, epic, cartoon3d, cartoon2d, flat2d, stickman]
   # Older app versions trigger this from the app; current ones don't (that
   # needed a GitHub token readable by every client).
   repository_dispatch:

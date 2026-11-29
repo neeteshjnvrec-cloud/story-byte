@@ -81,4 +81,4 @@ function toCaptionLines(cues, { maxWords = 6, maxDurSec = 2.5 } = {}) {
   return lines.map((l) => ({ start: l.start, end: l.end, text: l.words.join(' ') }));
 }
 
-module.exports = { parseSrt, toCaptionLines };
+module.exports = { parseSrt, toCaptionLines, toWordCues };

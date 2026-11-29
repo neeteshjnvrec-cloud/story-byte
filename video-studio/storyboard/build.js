@@ -1,7 +1,8 @@
 const beats = require('./beats.js');
 const fs = require('fs'), path = require('path');
 // Real timings from the edge-tts voice-over (Raw/<video>/vo): speech length + the pause after it.
-const VO = path.join(__dirname, '..', 'Raw', 'lakshman-ravan-samvaad', 'vo');
+const VIDEO = process.env.VIDEO || 'lakshman-ravan-samvaad';
+const VO = path.join(__dirname, '..', 'Raw', VIDEO, 'vo');
 const read = f => fs.existsSync(path.join(VO, f)) ? fs.readFileSync(path.join(VO, f), 'utf8').trim().split('\n').map(l => l.split(/\s+/)) : [];
 const speech = Object.fromEntries(read('durations.txt').map(([f, d]) => [+f.match(/\d+/)[0], +d]));
 const gaps = Object.fromEntries(read('gaps.txt').map(([i, g]) => [+i, +g]));

@@ -4,7 +4,9 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const root = __dirname, deities = path.join(root, '..', '..', 'assets', 'deities');
 const notesFile = path.join(root, 'notes.json');
 const kit = path.join(root, '..', 'Brand Kit', 'brand-kit.md');
-const vo = path.join(root, '..', 'Raw', 'lakshman-ravan-samvaad', 'vo');
+// The video being storyboarded: VIDEO=<folder under Raw/> (default: the first one made here).
+const VIDEO = process.env.VIDEO || 'lakshman-ravan-samvaad';
+const vo = path.join(root, '..', 'Raw', VIDEO, 'vo');
 const types = { '.wav': 'audio/wav', '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const readNotes = () => { try { return JSON.parse(fs.readFileSync(notesFile, 'utf8')); } catch { return {}; } };
 

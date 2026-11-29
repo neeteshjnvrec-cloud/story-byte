@@ -24,7 +24,7 @@ on:
         required: false
         default: ''
         type: choice
-        options: ['', realistic, epic, cartoon3d, cartoon2d, stickman]
+        options: ['', realistic, epic, cartoon3d, cartoon2d, flat2d, stickman]
 
 concurrency:
   group: daily-stories
@@ -41,7 +41,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # 22: the explainer Shorts render with the HyperFrames CLI (scripts/lib/explainer/), which needs it.
+          node-version: '22'
 
       # The 12:53 PM IST run (or a manual festival-eve run) only goes on when
       # tomorrow is a festival with an eve katha. Checked before any install,
@@ -80,6 +81,14 @@ jobs:
         if: steps.eve.outputs.skip != 'true'
         working-directory: scripts
         run: npm install
+
+      # The explainer Short renders in HyperFrames' pinned headless Chrome
+      # (scripts/lib/explainer/). Fetched up front so a download problem
+      # shows here; if it fails, the day's Short is made as pictures instead.
+      - name: Fetch the explainer renderer
+        if: steps.eve.outputs.skip != 'true'
+        continue-on-error: true
+        run: npx --yes hyperframes@0.9.106 browser ensure
 
       - name: Generate + host stories
         if: steps.eve.outputs.skip != 'true'
@@ -127,9 +136,15 @@ jobs:
           # pipeline narrates with edge-tts as before.
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
-          # Art style for every picture: realistic (default), epic, cartoon3d, cartoon2d or stickman —
+          # Art style for every picture: realistic (default), epic, cartoon3d, cartoon2d, flat2d or stickman —
           # set as a repository variable (Settings → Secrets and variables → Actions → Variables).
           DEVOTIONAL_STYLE: ${{ inputs.style || vars.DEVOTIONAL_STYLE }}
+          # Short captions: karaoke (default; the reference reels' red word box,
+          # scripts/lib/caption-overlay.js) or classic (captions baked into the frames).
+          SHORTS_CAPTIONS: ${{ vars.SHORTS_CAPTIONS }}
+          # Short style: explainer (default; code-drawn animated characters, scripts/lib/explainer/)
+          # or pictures (AI scene pictures with camera moves, as before).
+          SHORTS_STYLE: ${{ vars.SHORTS_STYLE }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}

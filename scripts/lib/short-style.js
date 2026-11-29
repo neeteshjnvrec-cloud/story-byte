@@ -90,6 +90,9 @@ function fitShort(durSec) {
 //   epic — dramatic devotional digital painting: fiery and golden glow, god
 //     rays, deep contrast, rich saturated colour (the look of the big viral
 //     katha Shorts, e.g. "काशी में हनुमान जी को काल भैरव ने क्यों बाँध दिया?").
+//   flat2d — flat paper-cut vector cartoon, the look of the reference reels
+//     in video-studio/References: geometric figures with no outlines, solid
+//     colours, layered simple backdrops (night sky, mountains, temple halls).
 //   stickman — the viral stick-figure look: black stick figures with round
 //     heads on a plain background, a few flat colour accents. AI-drawn like
 //     the others (not the code-drawn animation of the stickman demo).
@@ -105,6 +108,10 @@ const ART_STYLES = {
   epic: 'epic cinematic devotional digital painting, dramatic fiery orange and divine golden glow, radiant aura and ' +
     'god rays, deep contrast with rich shadows, intensely saturated warm colours, ornate temples, sacred fire and ' +
     'smoke, heroic larger-than-life figures, intricate fine detail, ultra-detailed concept art',
+  flat2d: 'flat 2D vector paper-cut cartoon illustration, simple geometric characters with round faces and big ' +
+    'expressive eyes, no outlines, solid flat colours with at most one darker shade, layered simple backdrop shapes ' +
+    '(starry deep indigo night sky, terracotta dusk mountains, temple pillars with bunting), marigold gold and royal ' +
+    'blue accents, clean minimal explainer-animation look, no texture, no gradients on characters',
   stickman: 'minimalist stick-figure drawing in the viral stickman animation style: simple black stick figures with ' +
     'round white heads and thick clean black outlines, simple expressive faces, a few flat bright colour accents only ' +
     'on key props and clothing, plain off-white background with a simple ground line, flat 2D vector art, no shading, ' +

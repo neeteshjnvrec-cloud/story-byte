@@ -6,3 +6,9 @@
 *.m4a
 *.wav
 *.mp3
+
+# Tool caches and renders (HyperFrames preview/snapshot cache, render output).
+.hyperframes/
+renders/
+node_modules/
+.DS_Store

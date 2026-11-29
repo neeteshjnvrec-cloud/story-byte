@@ -25,7 +25,7 @@ on:
         required: false
         default: ''
         type: choice
-        options: ['', realistic, epic, cartoon3d, cartoon2d, stickman]
+        options: ['', realistic, epic, cartoon3d, cartoon2d, flat2d, stickman]
 
 permissions:
   contents: read

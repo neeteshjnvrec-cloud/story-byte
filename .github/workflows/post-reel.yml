@@ -1,0 +1,80 @@
+# Posts a hand-made reel (video-studio/) through the pipeline's posting code:
+# YouTube Short, Instagram Reel, Facebook video and Telegram, with the
+# first-comment question. The video travels as a GitHub Release asset (an
+# mp4 in git would sit in the history forever):
+#   gh release create reel-<slug> --prerelease --title "Reel: <slug>" \
+#     video-studio/Exports/<video>.mp4#story.mp4 video-studio/Raw/<video>/post.json
+# (scripts/post-reel.js stage … prints the exact command), then run this
+# workflow with tag = reel-<slug>.
+name: Post Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag holding story.mp4 + post.json (e.g. reel-lakshman-ravan-samvaad)'
+        required: true
+        type: string
+
+concurrency:
+  group: post-reel
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      # Always main: the Hosting deploy replaces the whole website with this
+      # checkout's public/, and an older branch would take down the stories
+      # the daily bot published since.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install pipeline deps
+        working-directory: scripts
+        run: npm install
+
+      # Into public/instagram/<IST date>_reel_<slug>/, where Hosting serves it
+      # to Instagram and Facebook and prune-old-videos.js would clear it.
+      - name: Fetch the reel
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          case "$TAG" in reel-*) ;; *) echo "tag must start with reel-"; exit 1 ;; esac
+          slug="${TAG#reel-}"
+          folder="$(TZ=Asia/Kolkata date +%F)_reel_${slug//[^a-z0-9-]/-}"
+          mkdir -p "public/instagram/$folder"
+          gh release download "$TAG" --dir "public/instagram/$folder" --pattern story.mp4 --pattern post.json
+          ls -la "public/instagram/$folder"
+          echo "folder=$folder" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy + post
+        working-directory: scripts
+        env:
+          FOLDER: ${{ steps.fetch.outputs.folder }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: storybyte-76716
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL || secrets.TELEGRAM_CHANNEL }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
+        run: node post-reel.js post "$FOLDER"
