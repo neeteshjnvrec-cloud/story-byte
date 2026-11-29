@@ -75,6 +75,11 @@ const WIDE = {
     <rect width="320" height="180" fill="url(#${id}g)"/><circle cx="270" cy="34" r="13" fill="#FFE08A"/>
     ${[[14, 104], [70, 96], [216, 102], [270, 98]].map(([x, y]) => `<rect x="${x}" y="${y}" width="40" height="44" fill="#D9A760"/><polygon points="${x - 6},${y} ${x + 20},${y - 22} ${x + 46},${y}" fill="#8a5a2a"/><rect x="${x + 15}" y="${y + 20}" width="10" height="24" fill="#5c3418"/>`).join('')}
     <rect y="146" width="320" height="34" fill="#A8C46A"/>`,
+  sea: (id) => `<defs>${lin(`${id}g`, [[0, '#F2B56B'], [.5, '#7FB0D8'], [1, '#2E6FA8']])}</defs>
+    <rect width="320" height="180" fill="url(#${id}g)"/><circle cx="60" cy="36" r="13" fill="#FFF1CF"/>
+    <polygon points="210,92 238,74 262,84 292,70 330,92" fill="#5A6A8A" opacity=".7"/>
+    <rect y="90" width="320" height="52" fill="#2E6FA8"/>${[0, 1, 2].map((i) => `<path d="M0 ${102 + i * 13} q26 -6 53 0 t53 0 t53 0 t53 0 t53 0 t53 0" fill="none" stroke="#9AD3F0" stroke-width="2" opacity=".8"/>`).join('')}
+    <path d="M0 146 Q160 136 320 146 L320 180 L0 180 Z" fill="#E2C48A"/>`,
   yamlok: (id) => `<defs>${rad(`${id}g`, '50%', '55%', '70%', [[0, '#7A1F1F'], [1, '#1a0a14']])}</defs>
     <rect width="320" height="180" fill="url(#${id}g)"/>${[20, 70, 250, 300].map((x) => `<rect x="${x - 7}" y="30" width="14" height="120" fill="#2a1420"/>`).join('')}
     <path d="M130 150 v-70 a30 30 0 0 1 60 0 v70 z" fill="#3a1a24"/><path d="M140 150 v-62 a20 20 0 0 1 40 0 v62 z" fill="#FF8A3A" opacity=".55"/><rect y="150" width="320" height="30" fill="#1a0a14"/>`,

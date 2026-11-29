@@ -38,7 +38,7 @@ const LAYOUTS = {
     cap: 'top: 300px; left: 120px; width: 768px;', capFont: 66,
     wm: 'bottom: 72px; left: 0; width: 100%; text-align: center;', wmFont: 45,
     icon: { top: 900, left: 330, size: 420 }, play: { top: 700, left: 150, width: 708 },
-    prop: (place) => place,
+    prop: (place) => ({ ...place }),
   },
   landscape: {
     W: 1920, H: 1080, box: '0 0 320 180', bg: backgroundWideSVG, raysOrigin: '160 110',
@@ -50,8 +50,7 @@ const LAYOUTS = {
     wm: 'top: 28px; right: 36px; text-align: right;', wmFont: 30,
     icon: { top: 360, left: 760, size: 400 }, play: { top: 230, left: 610, width: 700 },
     // Same size relative to the characters, standing on the same floor.
-    prop: ({ left, top, width, height }) => {
-      const k = 0.6;
+    prop: ({ left, top, width, height }, k = 0.6) => {
       const w = width * k;
       const h = height * k;
       const bottom = (1080 - 110) - ((1920 - 276) - (top + height)) * k;
@@ -206,7 +205,13 @@ function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait }) {
     if (p.motion === 'pour') tw.push(`tl.fromTo("#${pid}-in",{scaleY:0},{scaleY:1,duration:1.2,ease:"power2.out",transformOrigin:"50% 0%"},0.1);`);
     if (p.motion === 'spin') tw.push(`tl.fromTo("#${pid}-in",{scale:0.2,rotation:-40},{scale:1,rotation:0,duration:0.8,ease:"back.out(1.6)",transformOrigin:"50% 50%"},0.2);tl.fromTo("#${pid} .swirl",{rotation:0},{rotation:60,duration:${r2(Math.max(1, d - 1))},ease:"none",transformOrigin:"50% 50%"},1);`);
     if (p.motion === 'pop') tw.push(`tl.fromTo("#${pid}-in",{scale:0.3},{scale:1,duration:0.35,ease:"back.out(2)",transformOrigin:"50% 100%"},0.2);`);
-    const { left, top, width, height } = o.prop(p.place);
+    const box = o.prop(p.place, p.wideScale);
+    // Props that belong to a character: the bed of arrows under whoever lies
+    // fallen, the endless saree beside the first character (Draupadi).
+    const at = (pose) => b.chars.findIndex((c) => (pose === 'fallen' ? c.pose === 'fallen' : true));
+    if (p.anchor === 'fallen' && at('fallen') >= 0) box.left = Math.round(xs[at('fallen')] / 100 * W - box.width / 2);
+    if (p.anchor === 'beside-first' && b.chars.length) box.left = Math.round(xs[0] / 100 * W + o.chr.w * 0.25);
+    const { left, top, width, height } = box;
     return `<div id="${pid}" class="prop" style="left:${left}px;top:${top}px;width:${width}px;height:${height}px;z-index:${layer === 'back' ? 2 : 4}"><div id="${pid}-in" class="prop-in">${p.svg}</div></div>`;
   }).join('\n');
   const backProps = propHTML('back');

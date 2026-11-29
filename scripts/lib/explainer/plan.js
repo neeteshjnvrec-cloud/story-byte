@@ -20,7 +20,7 @@ const BG_HINTS = {
   night: 'starry night, mystery', dusk: 'dusk mountains with flags, a camp', battlefield: 'battle, war', palace: 'royal court, throne hall',
   glow: 'dark dramatic glow, a question', sunburst: 'divine reveal, blessing, happy ending', lanka: 'golden Lanka city', kailash: 'Mount Kailash, Shiva',
   forest: 'forest, exile, ashram', river: 'river bank, Yamuna, Ganga, ghat', temple: 'temple, puja', ocean: 'cosmic milk ocean, Vaikuntha',
-  heaven: 'heaven, the gods, clouds', village: 'village, home, Gokul', yamlok: 'Yamlok, death, the underworld',
+  heaven: 'heaven, the gods, clouds', sea: 'sea shore, ocean crossing, Ram Setu, Dwarka by the sea', village: 'village, home, Gokul', yamlok: 'Yamlok, death, the underworld',
 };
 
 function sentencesOf(text) {
@@ -69,7 +69,7 @@ const PLACE_BG = [
   [/रणभूमि|युद्ध|लड़ाई|रण\b/, 'battlefield'], [/लंका/, 'lanka'], [/महल|राजसभा|दरबार|सिंहासन|राजमहल/, 'palace'],
   [/कैलाश/, 'kailash'], [/वन|जंगल|आश्रम|वनवास/, 'forest'], [/नदी|गंगा|यमुना|घाट|सरयू/, 'river'], [/मंदिर|पूजा|आरती/, 'temple'],
   [/स्वर्ग|देवलोक|इंद्रलोक/, 'heaven'], [/गाँव|गांव|गोकुल|घर/, 'village'], [/यमलोक|मृत्यु|मौत|नरक/, 'yamlok'],
-  [/क्षीरसागर|वैकुंठ|समुद्र|सागर/, 'ocean'], [/रात|अँधेरे|अंधेरे/, 'night'],
+  [/क्षीरसागर|वैकुंठ/, 'ocean'], [/समुद्र|सागर|सेतु|द्वारका|तट|किनारे/, 'sea'], [/रात|अँधेरे|अंधेरे/, 'night'],
 ];
 const placeBg = (text) => (PLACE_BG.find(([re]) => re.test(text)) || [])[1] || null;
 
