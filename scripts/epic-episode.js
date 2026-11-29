@@ -59,6 +59,12 @@ function main() {
   const publishAt = Number.isFinite(hour) && hour > 0 ? todayAtIst(hour) : '';
   console.log(`📖 ${epic.name} episode ${n}/${epic.episodes.length}: ${epic.episodes[n - 1].title}` +
     (publishAt ? ` (public on YouTube at ${publishAt})` : ''));
+  // Anything the explainer can't draw in this episode (scripts/check-epics.js): reported, never blocking.
+  try {
+    execFileSync('node', [path.join(__dirname, 'check-epics.js'), KEY, String(n)], { stdio: 'inherit' });
+  } catch {
+    /* a report only */
+  }
   execFileSync('node', [path.join(__dirname, 'build-landscape-episode.js')], {
     stdio: 'inherit',
     env: {

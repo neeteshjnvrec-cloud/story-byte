@@ -74,6 +74,11 @@ const BACKGROUNDS = {
     <rect width="180" height="320" fill="url(#${id}g)"/><circle cx="140" cy="70" r="14" fill="#FFE08A"/>
     ${[[14, 200], [70, 192], [128, 204]].map(([x, y]) => `<rect x="${x}" y="${y}" width="40" height="44" fill="#D9A760"/><polygon points="${x - 6},${y} ${x + 20},${y - 22} ${x + 46},${y}" fill="#8a5a2a"/><rect x="${x + 15}" y="${y + 20}" width="10" height="24" fill="#5c3418"/>`).join('')}
     <rect y="244" width="180" height="76" fill="#A8C46A"/>${topBand(id, '#2a3a5a')}`,
+  sea: (id) => `<defs>${lin(`${id}g`, [[0, '#F2B56B'], [.45, '#7FB0D8'], [1, '#2E6FA8']])}</defs>
+    <rect width="180" height="320" fill="url(#${id}g)"/><circle cx="40" cy="80" r="14" fill="#FFF1CF"/>
+    <polygon points="110,158 130,140 150,150 172,136 190,158" fill="#5A6A8A" opacity=".7"/>
+    <rect y="156" width="180" height="100" fill="#2E6FA8"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M0 ${172 + i * 16} q22 -7 45 0 t45 0 t45 0 t45 0" fill="none" stroke="#9AD3F0" stroke-width="2" opacity=".8"/>`).join('')}
+    <path d="M0 262 Q90 246 180 262 L180 320 L0 320 Z" fill="#E2C48A"/>${topBand(id, '#5a2a10')}`,
   yamlok: (id) => `<defs>${rad(`${id}g`, '50%', '55%', '70%', [[0, '#7A1F1F'], [1, '#1a0a14']])}</defs>
     <rect width="180" height="320" fill="url(#${id}g)"/>
     ${[18, 50, 130, 162].map((x) => `<rect x="${x - 7}" y="90" width="14" height="170" fill="#2a1420"/>`).join('')}
@@ -82,7 +87,7 @@ const BACKGROUNDS = {
 };
 
 const BG_KEYS = Object.keys(BACKGROUNDS);
-const LIGHT_BGS = new Set(['sunburst', 'forest', 'river', 'temple', 'heaven', 'village', 'dusk']);
+const LIGHT_BGS = new Set(['sunburst', 'forest', 'river', 'temple', 'heaven', 'village', 'dusk', 'sea']);
 
 function backgroundSVG(key, id) {
   return (BACKGROUNDS[key] || BACKGROUNDS.night)(id);

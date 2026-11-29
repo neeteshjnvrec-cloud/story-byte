@@ -76,6 +76,103 @@ const PROPS = {
       <circle cx="50" cy="50" r="7" fill="#FFF1A8"/><circle cx="50" cy="50" r="14" fill="#FFF1A8" opacity=".3"/>
       ${[[24, 30, 4, '#4FA3C7'], [74, 34, 3, '#E8842A'], [30, 72, 5, '#7FB07A'], [70, 70, 3.5, '#C8402A'], [50, 18, 2.5, '#F2F2F2'], [16, 54, 2, '#F2F2F2'], [84, 56, 2, '#F2F2F2']].map(([x, y, r, c]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('')}</svg>`,
   },
+  chariot: {
+    hi: ['रथ', 'रथी', 'सारथी', 'सारथि', 'पहिया', 'रथ का पहिया'], layer: 'back', motion: 'float', wideScale: 0.95,
+    place: { left: 90, top: 1010, width: 900, height: 620 },
+    svg: `<svg viewBox="0 0 200 138"><rect x="30" y="62" width="120" height="34" rx="6" fill="#C9962A"/><rect x="30" y="56" width="120" height="8" fill="#F2C230"/>
+      <path d="M150 70 q30 -6 44 12" fill="none" stroke="#8a5a2a" stroke-width="4"/><rect x="88" y="6" width="4" height="56" fill="#8a5a2a"/><path d="M92 6 h24 l-6 7 l6 7 h-24 z" fill="#E8842A"/>
+      ${[[56, 112], [128, 112]].map(([cx, cy]) => `<g class="wheel"><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="#6a3a1a" stroke-width="5"/>${[0, 45, 90, 135].map((a) => `<line x1="${cx}" y1="${cy}" x2="${(cx + 22 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(cy + 22 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#6a3a1a" stroke-width="2.5"/><line x1="${cx}" y1="${cy}" x2="${(cx - 22 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(cy - 22 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#6a3a1a" stroke-width="2.5"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="4" fill="#F2C230"/></g>`).join('')}</svg>`,
+  },
+  arrowbed: {
+    hi: ['शरशय्या', 'बाणों की शय्या', 'बाणों की सेज', 'तीरों की शय्या'], layer: 'back', motion: 'none', anchor: 'fallen', wideScale: 0.8,
+    place: { left: 200, top: 1360, width: 680, height: 260 },
+    svg: `<svg viewBox="0 0 200 76">${Array.from({ length: 26 }, (_, i) => { const x = 10 + i * 7; return `<line x1="${x}" y1="74" x2="${x + (i % 2 ? 3 : -3)}" y2="30" stroke="#8a6a4a" stroke-width="2"/><polygon points="${x + (i % 2 ? 3 : -3) - 3},32 ${x + (i % 2 ? 3 : -3) + 3},32 ${x + (i % 2 ? 3 : -3)},24" fill="#C9C9C9"/><path d="M${x - 3} 70 l3 -6 l3 6" fill="#C8402A"/>`; }).join('')}</svg>`,
+  },
+  saree: {
+    hi: ['चीरहरण', 'चीर', 'साड़ी बढ़ती', 'वस्त्र बढ़ता'], layer: 'front', motion: 'pour', anchor: 'beside-first',
+    place: { left: 330, top: 380, width: 420, height: 1280 },
+    svg: `<svg viewBox="0 0 60 180" preserveAspectRatio="none"><path d="M20 0 Q4 60 24 100 Q40 140 18 180 L44 180 Q60 140 46 100 Q30 60 42 0 Z" fill="#C8102E" opacity=".92"/>
+      <path d="M26 0 Q14 60 30 100 Q44 140 26 180" fill="none" stroke="#F2C230" stroke-width="3"/><circle cx="31" cy="40" r="2" fill="#F2C230"/><circle cx="34" cy="120" r="2" fill="#F2C230"/></svg>`,
+  },
+  deer: {
+    hi: ['हिरण', 'मृग', 'स्वर्ण मृग', 'सोने का हिरण', 'सुनहरा हिरण'], layer: 'front', motion: 'float', wideScale: 1,
+    place: { left: 640, top: 1300, width: 320, height: 330 },
+    svg: `<svg viewBox="0 0 100 104"><ellipse cx="48" cy="58" rx="30" ry="15" fill="#E8B040"/>${[[30, 70], [40, 72], [58, 72], [68, 70]].map(([x, y]) => `<rect x="${x}" y="${y}" width="4" height="26" fill="#C9902A"/>`).join('')}
+      <path d="M72 50 q8 -18 6 -26" stroke="#E8B040" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="22" rx="9" ry="7" fill="#E8B040"/>
+      <path d="M78 15 l-6 -12 M76 9 l-6 -2 M84 15 l6 -12 M86 9 l6 -2" stroke="#8a5a2a" stroke-width="2"/>${[[40, 52], [52, 56], [34, 60], [58, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#FFF1CF"/>`).join('')}
+      <circle cx="83" cy="21" r="1.6" fill="#111"/></svg>`,
+  },
+  dog: {
+    hi: ['कुत्ता', 'श्वान'], layer: 'front', motion: 'none', wideScale: 1,
+    place: { left: 690, top: 1440, width: 220, height: 190 },
+    svg: `<svg viewBox="0 0 80 70"><ellipse cx="36" cy="40" rx="22" ry="12" fill="#C9A06A"/>${[18, 26, 44, 52].map((x) => `<rect x="${x}" y="46" width="5" height="20" fill="#B08A5A"/>`).join('')}
+      <circle cx="60" cy="28" r="10" fill="#C9A06A"/><ellipse cx="56" cy="20" rx="4" ry="7" fill="#8a6a4a"/><circle cx="63" cy="27" r="1.6" fill="#111"/><circle cx="69" cy="31" r="2" fill="#2a1a1a"/>
+      <path d="M14 36 q-12 -8 -8 -18" stroke="#C9A06A" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+  },
+  birdtarget: {
+    hi: ['चिड़िया की आँख', 'पक्षी की आँख'], layer: 'back', motion: 'float',
+    place: { left: 640, top: 600, width: 360, height: 360 },
+    svg: `<svg viewBox="0 0 100 100"><rect x="44" y="40" width="10" height="60" fill="#6A4A2A"/><ellipse cx="50" cy="38" rx="44" ry="28" fill="#2F6B3A"/>
+      <g transform="translate(58 26)"><ellipse cx="0" cy="0" rx="9" ry="6" fill="#E05A2A"/><circle cx="7" cy="-3" r="4" fill="#E05A2A"/><circle cx="8" cy="-4" r="1.4" fill="#111"/><polygon points="11,-3 15,-2 11,-1" fill="#F2C230"/>
+      <circle cx="8" cy="-4" r="6" fill="none" stroke="#C8102E" stroke-width="1"/></g></svg>`,
+  },
+  fishtarget: {
+    hi: ['मछली की आँख', 'घूमती मछली', 'मत्स्य भेद'], layer: 'back', motion: 'spin',
+    place: { left: 390, top: 560, width: 300, height: 300 },
+    svg: `<svg viewBox="0 0 100 100"><rect x="48" y="50" width="4" height="50" fill="#8a5a2a"/><g class="swirl"><circle cx="50" cy="40" r="24" fill="none" stroke="#C9962A" stroke-width="3"/>
+      <g transform="translate(50 18)"><ellipse cx="0" cy="0" rx="9" ry="4" fill="#4FA3C7"/><polygon points="-9,0 -14,-4 -14,4" fill="#4FA3C7"/><circle cx="5" cy="-1" r="1.4" fill="#111"/></g></g></svg>`,
+  },
+  mongoose: {
+    hi: ['नेवला', 'सुनहरा नेवला'], layer: 'front', motion: 'glow',
+    place: { left: 640, top: 1470, width: 300, height: 160 },
+    svg: `<svg viewBox="0 0 100 52"><defs><linearGradient id="mgGold" x1="0" x2="1"><stop offset=".5" stop-color="#8a7a6a"/><stop offset=".5" stop-color="#F2C230"/></linearGradient></defs>
+      <ellipse cx="46" cy="30" rx="30" ry="10" fill="url(#mgGold)"/><path d="M16 30 q-14 -2 -14 12" stroke="#8a7a6a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="80" cy="26" rx="10" ry="7" fill="#F2C230"/><circle cx="84" cy="24" r="1.4" fill="#111"/>${[30, 40, 54, 62].map((x) => `<rect x="${x}" y="36" width="3.5" height="12" fill="${x < 46 ? '#7a6a5a' : '#C9962A'}"/>`).join('')}</svg>`,
+  },
+  vimana: {
+    hi: ['पुष्पक', 'पुष्पक विमान', 'विमान'], layer: 'back', motion: 'float',
+    place: { left: 120, top: 560, width: 840, height: 420 },
+    svg: `<svg viewBox="0 0 200 100"><path d="M10 70 Q100 100 190 70 L176 58 L24 58 Z" fill="#C9962A"/><rect x="40" y="40" width="120" height="20" rx="4" fill="#F2C230"/>
+      <polygon points="70,40 100,8 130,40" fill="#E8A317"/><polygon points="96,10 100,0 104,10" fill="#C8402A"/>${[50, 74, 126, 150].map((x) => `<rect x="${x}" y="44" width="10" height="12" rx="5" fill="#7a3a22"/>`).join('')}
+      ${[0, 1, 2, 3, 4].map((i) => `<circle cx="${30 + i * 35}" cy="80" r="6" fill="#FFF6D6" opacity=".7"/>`).join('')}</svg>`,
+  },
+  setu: {
+    hi: ['रामसेतु', 'राम सेतु', 'सेतु', 'पुल'], layer: 'back', motion: 'none',
+    place: { left: -60, top: 1380, width: 1200, height: 220 },
+    svg: `<svg viewBox="0 0 300 55">${Array.from({ length: 20 }, (_, i) => `<ellipse cx="${8 + i * 15}" cy="${30 + (i % 2) * 4}" rx="9" ry="6" fill="${i % 3 ? '#9a9aa8' : '#8a8a96'}"/><text x="${4 + i * 15}" y="${33 + (i % 2) * 4}" font-size="6" fill="#C8402A">राम</text>`).join('')}
+      <rect y="40" width="300" height="15" fill="#3E7FB0" opacity=".8"/></svg>`,
+  },
+  crow: {
+    hi: ['कौआ', 'कौवा', 'काक'], layer: 'back', motion: 'float',
+    place: { left: 620, top: 760, width: 260, height: 200 },
+    svg: `<svg viewBox="0 0 80 60"><ellipse cx="38" cy="32" rx="18" ry="10" fill="#1a1a22"/><circle cx="56" cy="24" r="8" fill="#1a1a22"/><polygon points="62,24 72,26 62,28" fill="#3a3a42"/>
+      <circle cx="58" cy="22" r="1.6" fill="#fff"/><path d="M28 26 q-10 -22 -24 -16 q12 4 18 20 z" fill="#2a2a32"/><path d="M20 34 l-12 6 l14 -2 z" fill="#1a1a22"/></svg>`,
+  },
+  sudarshan: {
+    hi: ['सुदर्शन', 'सुदर्शन चक्र'], layer: 'front', motion: 'spin',
+    place: { left: 560, top: 560, width: 300, height: 300 },
+    svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFE9A8" opacity=".3"/><g class="swirl"><circle cx="50" cy="50" r="30" fill="none" stroke="#F2C230" stroke-width="6"/>
+      ${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<polygon points="${(50 + 30 * Math.cos(a)).toFixed(1)},${(50 + 30 * Math.sin(a)).toFixed(1)} ${(50 + 42 * Math.cos(a + 0.12)).toFixed(1)},${(50 + 42 * Math.sin(a + 0.12)).toFixed(1)} ${(50 + 30 * Math.cos(a + 0.26)).toFixed(1)},${(50 + 30 * Math.sin(a + 0.26)).toFixed(1)}" fill="#F2C230"/>`; }).join('')}
+      ${[0, 45, 90, 135].map((a) => `<line x1="${(50 + 30 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y1="${(50 + 30 * Math.sin(a * Math.PI / 180)).toFixed(1)}" x2="${(50 - 30 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(50 - 30 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#E8A317" stroke-width="3"/>`).join('')}</g>
+      <circle cx="50" cy="50" r="7" fill="#C8402A"/></svg>`,
+  },
+  chakravyuh: {
+    hi: ['चक्रव्यूह'], layer: 'back', motion: 'spin',
+    place: { left: 140, top: 540, width: 800, height: 800 },
+    svg: `<svg viewBox="0 0 100 100"><g class="swirl">${[44, 36, 28, 20, 12].map((r, i) => `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${i % 2 ? '#8B1E2B' : '#5a1a2a'}" stroke-width="4" stroke-dasharray="${2 + i} 2" opacity=".85"/>`).join('')}</g>
+      <path d="M50 6 L50 50" stroke="#F2C230" stroke-width="2" stroke-dasharray="3 3"/><circle cx="50" cy="50" r="5" fill="#F2C230"/></svg>`,
+  },
+  diceboard: {
+    hi: ['द्यूत', 'चौसर', 'पासे', 'जुआ', 'द्यूत क्रीड़ा'], layer: 'front', motion: 'glow', wideScale: 0.9,
+    place: { left: 300, top: 1380, width: 480, height: 260 },
+    svg: `<svg viewBox="0 0 160 86"><rect x="10" y="30" width="140" height="50" rx="6" fill="#7a3a22"/><rect x="10" y="26" width="140" height="8" fill="#C9962A"/>
+      <path d="M80 34 v46 M20 57 h120" stroke="#F2C230" stroke-width="3"/>${[[50, 44], [110, 64]].map(([x, y]) => `<rect x="${x}" y="${y}" width="12" height="12" rx="2" fill="#F2EEE6"/><circle cx="${x + 4}" cy="${y + 4}" r="1.5" fill="#C8402A"/><circle cx="${x + 8}" cy="${y + 8}" r="1.5" fill="#C8402A"/>`).join('')}</svg>`,
+  },
+  vanarsena: {
+    hi: ['वानर सेना', 'वानरसेना', 'वानरों की सेना', 'वानर'], layer: 'back', motion: 'float',
+    place: { left: -40, top: 1180, width: 1160, height: 420 },
+    svg: `<svg viewBox="0 0 300 108">${Array.from({ length: 16 }, (_, i) => { const x = 10 + i * 18; const y = 40 + (i % 3) * 14; const c = ['#C9783A', '#B05A2A', '#D98A4A'][i % 3]; return `<g opacity=".9"><circle cx="${x}" cy="${y}" r="8" fill="${c}"/><ellipse cx="${x}" cy="${y + 3}" rx="5" ry="3.5" fill="#E8B07A"/><rect x="${x - 6}" y="${y + 7}" width="12" height="22" rx="4" fill="${c}"/><path d="M${x + 6} ${y + 24} q8 6 4 -10" stroke="${c}" stroke-width="2" fill="none"/>${i % 4 === 0 ? `<line x1="${x + 7}" y1="${y + 6}" x2="${x + 7}" y2="${y - 14}" stroke="#8a5a2a" stroke-width="2"/><circle cx="${x + 7}" cy="${y - 16}" r="3.5" fill="#F2C230"/>` : ''}</g>`; }).join('')}</svg>`,
+  },
   amrit: {
     hi: ['अमृत', 'अमृत कलश', 'समुद्र मंथन'], layer: 'front', motion: 'glow',
     place: { left: 420, top: 1330, width: 240, height: 280 },

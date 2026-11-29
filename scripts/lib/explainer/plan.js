@@ -11,6 +11,8 @@ const { BG_KEYS } = require('./backgrounds');
 const { PROP_KEYS, propsIn } = require('./props');
 
 const POSES = ['stand', 'talk', 'point', 'namaste', 'bless', 'fallen'];
+// Stand-ins for people without a key of their own.
+const GENERIC = new Set(['sage', 'king', 'queen', 'devotee', 'devotee_woman', 'child', 'demon', 'silhouette']);
 // The daily deity (lib/devotional-calendar.js) -> cast key and usual setting.
 const DEITY_CAST = { ram: 'ram', krishna: 'krishna', shiva: 'shiva', hanuman: 'hanuman', ganesh: 'ganesha', vishnu: 'vishnu', devi: 'durga', shani: 'shani' };
 const DEITY_BG = { ram: 'forest', krishna: 'river', shiva: 'kailash', hanuman: 'forest', ganesh: 'temple', vishnu: 'ocean', devi: 'temple', shani: 'night' };
@@ -18,7 +20,7 @@ const BG_HINTS = {
   night: 'starry night, mystery', dusk: 'dusk mountains with flags, a camp', battlefield: 'battle, war', palace: 'royal court, throne hall',
   glow: 'dark dramatic glow, a question', sunburst: 'divine reveal, blessing, happy ending', lanka: 'golden Lanka city', kailash: 'Mount Kailash, Shiva',
   forest: 'forest, exile, ashram', river: 'river bank, Yamuna, Ganga, ghat', temple: 'temple, puja', ocean: 'cosmic milk ocean, Vaikuntha',
-  heaven: 'heaven, the gods, clouds', village: 'village, home, Gokul', yamlok: 'Yamlok, death, the underworld',
+  heaven: 'heaven, the gods, clouds', sea: 'sea shore, ocean crossing, Ram Setu, Dwarka by the sea', village: 'village, home, Gokul', yamlok: 'Yamlok, death, the underworld',
 };
 
 function sentencesOf(text) {
@@ -67,7 +69,7 @@ const PLACE_BG = [
   [/रणभूमि|युद्ध|लड़ाई|रण\b/, 'battlefield'], [/लंका/, 'lanka'], [/महल|राजसभा|दरबार|सिंहासन|राजमहल/, 'palace'],
   [/कैलाश/, 'kailash'], [/वन|जंगल|आश्रम|वनवास/, 'forest'], [/नदी|गंगा|यमुना|घाट|सरयू/, 'river'], [/मंदिर|पूजा|आरती/, 'temple'],
   [/स्वर्ग|देवलोक|इंद्रलोक/, 'heaven'], [/गाँव|गांव|गोकुल|घर/, 'village'], [/यमलोक|मृत्यु|मौत|नरक/, 'yamlok'],
-  [/क्षीरसागर|वैकुंठ|समुद्र|सागर/, 'ocean'], [/रात|अँधेरे|अंधेरे/, 'night'],
+  [/क्षीरसागर|वैकुंठ/, 'ocean'], [/समुद्र|सागर|सेतु|द्वारका|तट|किनारे/, 'sea'], [/रात|अँधेरे|अंधेरे/, 'night'],
 ];
 const placeBg = (text) => (PLACE_BG.find(([re]) => re.test(text)) || [])[1] || null;
 
@@ -127,9 +129,9 @@ function prompt(sentences, { title, context, first = true, last = true, cast: ca
       `- "bg": one of: ${bgs};`,
       '- "chars": 0-3 characters on screen, each {"key","pose"}; pose is talk (speaking in this beat), stand, point, namaste (praying, bowing), bless (a deity granting a boon) or fallen (lying down, dead, defeated);',
       '- "gold": 1-3 key words exactly as they appear in the beat\'s sentences (names, numbers, places);',
-      `- "props": 0-2 story objects on screen when the beat is about them, from: ${PROP_KEYS.join(', ')} (govardhan = the hill Krishna lifts, ganga = Ganga descending from the sky, fire = yagna/havan/pyre, amrit = the pot of nectar, brahmand = the whole universe shown, e.g. inside Krishna's mouth or in a vishwaroop), else [].`,
+      `- "props": 0-2 story objects on screen when the beat is about them, from: ${PROP_KEYS.join(', ')} (govardhan = the hill Krishna lifts, ganga = only the river Ganga descending from the sky to earth (Bhagiratha, Shiva's hair) — never when Ganga appears as a woman, fire = yagna/havan/pyre, amrit = the pot of nectar, brahmand = the whole universe shown, e.g. inside Krishna's mouth or in a vishwaroop), else [].`,
       `Character keys (use only these): ${cast}.`,
-      'Use the generic keys (sage, king, queen, devotee, devotee_woman, child, demon) for people without their own key.',
+      'Use the generic keys (sage, king, queen, devotee, devotee_woman, child, demon) only for people without their own key — a named character always keeps their own key in every beat, so they look the same throughout.',
       ...(first ? ['The first beat is the hook: a dramatic backdrop (glow or night).'] : ['These sentences continue a longer story; keep its setting and characters consistent.']),
       'The story is told as a mystery: the beat where its opening question is finally answered gets a gold title naming the answer, and a turn in the story (लेकिन तभी…) gets a new backdrop or pose, so the picture changes with the story.',
       ...(last ? ['The last beat ends warm (sunburst or heaven).'] : []),
@@ -159,6 +161,22 @@ async function planBeats(text, { ask, title = '', context = '', deityKey, cast }
   const about = `${title} ${context} ${text}`;
   const lead = DEITY_CAST[deityKey];
   const finish = (beats) => {
+    beats.forEach((b) => {
+      const said = sentences.slice(b.from, b.to + 1).join(' ');
+      // A named character drawn as a generic one (Shantanu as "king") would
+      // look like two different people: swap in the character the beat names.
+      const named = castIn(said).filter((k) => !GENERIC.has(k));
+      b.chars.forEach((c) => {
+        if (!GENERIC.has(c.key)) return;
+        const swap = named.find((k) => !b.chars.some((o) => o.key === k));
+        if (swap) c.key = swap;
+      });
+      // The descending-Ganga waterfall only when Ganga comes down from the
+      // sky, never when Ganga stands in the scene as a woman.
+      if (b.props?.includes('ganga') && (b.chars.some((c) => c.key === 'ganga') || !/अवतरण|उतर|धरती पर|जटा|स्वर्ग से|आकाश से/.test(said))) {
+        b.props = b.props.filter((k) => k !== 'ganga');
+      }
+    });
     // A beat with nobody on screen gets the katha's deity.
     beats.forEach((b) => { if (!b.bg) b.bg = DEITY_BG[deityKey] || 'night'; });
     if (lead) beats.forEach((b, i) => { if (!b.chars.length && i > 0 && b.bg !== 'lanka' && !b.props?.length) b.chars = [{ key: lead, pose: 'stand' }]; });

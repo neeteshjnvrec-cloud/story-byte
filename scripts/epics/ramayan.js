@@ -135,7 +135,7 @@ module.exports = {
       look: 'Sugriv: a vanara king with a monkey face, golden-brown fur, a gold crown and a red dhoti' },
     { name: 'Vali', nativeName: 'बालि', role: 'Sugriv\'s mighty elder brother, king of Kishkindha',
       look: 'Vali: a mighty vanara king, bigger than Sugriv, with a monkey face, golden fur, a gold crown and a gold necklace' },
-    { name: 'Tara', nativeName: 'तारा', role: 'Vali\'s wise queen',
+    { name: 'Tara', nativeName: 'रानी तारा', role: 'Vali\'s wise queen',
       look: 'Tara: a wise vanara queen with a gentle monkey face, a gold crown and a red silk saree' },
     { name: 'Angad', nativeName: 'अंगद', role: 'Vali\'s son, the young vanara prince',
       look: 'Angad: a young, strong vanara prince with a monkey face, golden-brown fur, a gold crown and armlets' },
