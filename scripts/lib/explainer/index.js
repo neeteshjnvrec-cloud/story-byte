@@ -75,6 +75,38 @@ const explainerEnabled = () => String(process.env.SHORTS_STYLE || 'explainer').t
  * end) become one closing beat; the music tail after the last word is the
  * end card.
  */
+// A beat longer than this is split at a sentence boundary into two shots
+// (the second with its characters swapped and no title), so long episodes
+// don't hold one picture for 12+ seconds.
+const MAX_BEAT_SEC = 9;
+
+function splitLongBeats(timed, sentenceStart, at) {
+  const out = [];
+  for (const b of timed) {
+    if (b.end || b.teaser || b.duration <= MAX_BEAT_SEC || b.to <= b.from) {
+      out.push(b);
+      continue;
+    }
+    // The sentence boundary closest to the middle of the beat.
+    let best = null;
+    for (let k = b.from + 1; k <= b.to; k++) {
+      const t = at(sentenceStart[k]);
+      if (t - b.start > 2.5 && b.start + b.duration - t > 2.5 && (!best || Math.abs(t - (b.start + b.duration / 2)) < Math.abs(best.t - (b.start + b.duration / 2)))) best = { k, t };
+    }
+    if (!best) {
+      out.push(b);
+      continue;
+    }
+    const first = { ...b, to: best.k - 1, duration: best.t - b.start };
+    const second = { ...b, from: best.k, title: '', chips: [], start: best.t, duration: b.start + b.duration - best.t,
+      chars: b.chars.length > 1 ? [...b.chars].reverse() : b.chars };
+    first.spoken = first.duration;
+    second.spoken = second.duration;
+    out.push(first, second);
+  }
+  return out;
+}
+
 function timeBeats({ beats, sentences, words, spokenEndSec, totalSec }) {
   const textWords = sentences.map((s) => s.split(/\s+/).filter(Boolean).length);
   const textTotal = textWords.reduce((a, b) => a + b, 0);
@@ -99,6 +131,9 @@ function timeBeats({ beats, sentences, words, spokenEndSec, totalSec }) {
     timed[i].duration = Math.max(0.4, next - timed[i].start);
     timed[i].spoken = timed[i].end ? 0 : timed[i].duration;
   }
+  const split = splitLongBeats(timed, sentenceStart, at);
+  timed.length = 0;
+  timed.push(...split);
   // A tail shorter than a beat isn't worth an end card: give it to the last beat.
   const endCard = timed[timed.length - 1];
   if (endCard.duration < 1.2) {
