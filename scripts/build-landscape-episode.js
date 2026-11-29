@@ -108,7 +108,9 @@ const VOICE_RATE = process.env.EPISODE_RATE || (language === 'hi' ? '+30%' : '')
 // 175 wpm (1,987 words in 11.4 minutes), so it needs more words.
 // Hindi is narrated ~30% faster (the reel's pace), so it needs ~30% more
 // words for the same ~15 minutes.
-const TARGET_WORDS = language === 'en' ? 2600 : 2800;
+// A real Mahabharat run asked for 2,800 got 2,417 words (12.5 minutes): the
+// models write ~85% of the budget, so Hindi asks for more.
+const TARGET_WORDS = language === 'en' ? 2600 : 3200;
 // One model call asked for the whole 2,000-2,500 words came back with 1,292
 // in a real run (a 9-minute "15-minute" episode) — long-form output is
 // exactly what these models cut short. Planning an outline first and then
@@ -671,29 +673,44 @@ async function generateStory(groq) {
 // Narration
 // ---------------------------------------------------------------------------
 
-function synthesize(text, output, subtitles) {
-  const input = path.join(
-    os.tmpdir(),
-    `storybyte-landscape-${Date.now()}.txt`
-  );
+// Long narration goes to Microsoft's free voice in pieces of ~450 words: a
+// refused request then repeats one piece, not 15 minutes. Each piece keeps
+// edge-tts's own word timings, shifted to where the piece starts.
+const NARRATION_CHUNK_WORDS = 450;
 
+function srtTime(sec) {
+  const ms = Math.max(0, Math.round(sec * 1000));
+  const pad = (n, w = 2) => String(n).padStart(w, '0');
+  return `${pad(Math.floor(ms / 3600000))}:${pad(Math.floor(ms / 60000) % 60)}:${pad(Math.floor(ms / 1000) % 60)},${pad(ms % 1000, 3)}`;
+}
+
+function narrationChunks(text) {
+  const chunks = [];
+  let cur = [];
+  let words = 0;
+  for (const para of String(text).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)) {
+    const n = para.split(/\s+/).length;
+    if (cur.length && words + n > NARRATION_CHUNK_WORDS) {
+      chunks.push(cur.join('\n\n'));
+      cur = [];
+      words = 0;
+    }
+    cur.push(para);
+    words += n;
+  }
+  if (cur.length) chunks.push(cur.join('\n\n'));
+  return chunks;
+}
+
+/** One piece with edge-tts, retried with growing waits (lib/narrate.js
+ *  RETRY_WAITS_SEC, ~10 minutes in all) before giving up. */
+function synthesizeChunk(text, output, subtitles, label) {
+  const input = path.join(os.tmpdir(), `storybyte-landscape-${Date.now()}.txt`);
   fs.writeFileSync(input, text, 'utf8');
-
-  const args = [
-    '--voice',
-    voice,
-    '--file',
-    input,
-    '--write-media',
-    output,
-    '--write-subtitles',
-    subtitles,
-    ...(VOICE_RATE ? [`--rate=${VOICE_RATE}`] : []),
-  ];
-
-  // Microsoft's free endpoint sometimes refuses a cloud runner (HTTP 403)
-  // and accepts it a minute later; a run once died here with the whole
-  // story already written. Retry with growing waits (lib/narrate.js).
+  const args = ['--voice', voice, '--file', input, '--write-media', output, '--write-subtitles', subtitles,
+    ...(VOICE_RATE ? [`--rate=${VOICE_RATE}`] : [])];
+  // Microsoft's free endpoint sometimes refuses a cloud runner (HTTP 403,
+  // NoAudioReceived) and accepts it a minute later.
   let lastError;
   const once = () => {
     try {
@@ -702,7 +719,7 @@ function synthesize(text, output, subtitles) {
       } catch {
         shell('python3', ['-m', 'edge_tts', ...args]);
       }
-      return fs.existsSync(output) && fs.statSync(output).size > 0;
+      return fs.existsSync(output) && fs.statSync(output).size > 0 && fs.existsSync(subtitles) && fs.statSync(subtitles).size > 0;
     } catch (error) {
       lastError = error;
       return false;
@@ -713,21 +730,48 @@ function synthesize(text, output, subtitles) {
     for (const wait of RETRY_WAITS_SEC) {
       if (ok) break;
       const reason = String(lastError?.stderr || lastError?.message || '').split('\n').filter(Boolean).pop() || 'no audio';
-      console.warn(`edge-tts failed (${reason.slice(0, 160)}); retrying in ${wait}s`);
+      console.warn(`edge-tts failed on ${label} (${reason.slice(0, 160)}); retrying in ${wait}s`);
       pause(wait);
       ok = once();
     }
+    if (!ok) throw new Error(`Audio generation failed on ${label}`);
   } finally {
     fs.rmSync(input, { force: true });
   }
+}
 
-  if (!fs.existsSync(output) || fs.statSync(output).size === 0) {
-    throw new Error('Audio generation failed');
+/**
+ * Narrates `text` with StoryByte's voice (Madhur, +30% for Hindi) in pieces,
+ * then joins the audio and the word-timed captions. Throws only when a piece
+ * is still refused after every retry; the caller then uses a backup voice.
+ */
+function synthesize(text, output, subtitles) {
+  const chunks = narrationChunks(text);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'storybyte-narration-'));
+  try {
+    const files = [];
+    const cueBlocks = [];
+    let offset = 0;
+    chunks.forEach((chunk, i) => {
+      const mp3 = path.join(dir, `part-${i}.mp3`);
+      const srt = path.join(dir, `part-${i}.srt`);
+      synthesizeChunk(chunk, mp3, srt, `piece ${i + 1}/${chunks.length}`);
+      for (const cue of parseSrt(fs.readFileSync(srt, 'utf8'))) {
+        cueBlocks.push({ start: cue.start + offset, end: cue.end + offset, text: cue.text });
+      }
+      offset += getDuration(mp3);
+      files.push(mp3);
+    });
+    const list = path.join(dir, 'list.txt');
+    fs.writeFileSync(list, files.map((f) => `file '${f}'`).join('\n'));
+    shell('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', list, '-c:a', 'libmp3lame', '-b:a', '128k', output]);
+    fs.writeFileSync(subtitles, cueBlocks.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text}\n`).join('\n'));
+    console.log(`Narrated in ${chunks.length} pieces with ${voice}${VOICE_RATE ? ` at ${VOICE_RATE}` : ''}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
-
-  if (!fs.existsSync(subtitles) || fs.statSync(subtitles).size === 0) {
-    throw new Error('Subtitle generation failed');
-  }
+  if (!fs.existsSync(output) || fs.statSync(output).size === 0) throw new Error('Audio generation failed');
+  if (!fs.existsSync(subtitles) || fs.statSync(subtitles).size === 0) throw new Error('Subtitle generation failed');
 }
 
 // ---------------------------------------------------------------------------
@@ -1096,7 +1140,7 @@ async function main() {
   } catch (error) {
     // Still refused after every retry: narrate with Sarvam (if a key is
     // set) or the backup voices instead, rather than lose the written episode.
-    console.warn(`edge-tts gave up: ${error.message.split('\n')[0]}`);
+    console.warn(`⚠️  StoryByte's voice (${voice}) was still refused after every retry: ${error.message.split('\n')[0]} — narrating with a BACKUP voice, which sounds different`);
     const backup = await synthSarvam(text, { out: audioPath, subsOut: subtitlesPath, language }) ||
       await synthBackup(text, { out: audioPath, subsOut: subtitlesPath, edgeVoice: voice, long: true });
     if (!backup) throw error;

@@ -453,7 +453,9 @@ const CAST = {
   duryodhana: { hi: ['दुर्योधन'], spec: { skin: '#C08A6A', lower: { color: '#2a1a2a' }, top: '#8B1E2B', crown: 'tall', held: 'mace', angry: true, beard: 'black' } },
   dushasana: { hi: ['दुःशासन', 'दुशासन'], spec: { skin: '#B07A5A', lower: { color: '#3a1a1a' }, top: '#5a1a2a', crown: 'mukut', angry: true, beard: 'black', held: 'sword' } },
   karna: { hi: ['कर्ण', 'अंगराज कर्ण', 'दानवीर कर्ण'], spec: { skin: '#E8B070', lower: { color: '#F2C230' }, top: '#E8A317', crown: 'tall', held: 'bow', extras: ['halo'] } },
-  bhishma: { hi: ['भीष्म', 'भीष्म पितामह', 'देवव्रत', 'पितामह'], spec: { skin: '#E9DCD0', lower: { color: '#F2F2F2' }, top: '#F2F2F2', crown: 'tall', crownColor: '#C9C9C9', hair: '#F2F2F2', beard: 'white', held: 'bow' } },
+  bhishma: { hi: ['भीष्म', 'भीष्म पितामह', 'पितामह'], spec: { skin: '#E9DCD0', lower: { color: '#F2F2F2' }, top: '#F2F2F2', crown: 'tall', crownColor: '#C9C9C9', hair: '#F2F2F2', beard: 'white', held: 'bow' } },
+  // Bhishma before his vow (Mahabharat episodes 1-2): a young prince, not the white-bearded grandsire.
+  devavrata: { hi: ['देवव्रत', 'गंगापुत्र देवव्रत'], spec: { skin: '#E9B48A', lower: { color: '#F2F2F2' }, top: '#3B7FB0', crown: 'tall', held: 'bow' } },
   kripa: { hi: ['कृपाचार्य'], spec: { skin: '#D9A07A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'bun', hair: '#F2F2F2', beard: 'white', held: 'staff' } },
   ashwatthama: { hi: ['अश्वत्थामा'], spec: { skin: '#B07A5A', lower: { color: '#E8842A' }, top: null, crown: 'jata', beard: 'black', held: 'bow', angry: true, extras: ['gem'] } },
   shakuni: { hi: ['शकुनि', 'मामा शकुनि'], spec: { skin: '#C9A08A', lower: { color: '#3a2a4a' }, top: '#4a2a5a', crown: 'turban', crownColor: '#3a2a4a', beard: 'black', held: 'dice', angry: true } },

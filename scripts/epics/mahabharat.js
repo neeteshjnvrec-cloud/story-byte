@@ -69,6 +69,8 @@ module.exports = {
       look: 'Dushasana: an arrogant prince with a moustache, dark armour and a cruel grin' },
     { name: 'Karna', nativeName: 'कर्ण', role: 'Kunti\'s first son by Surya, raised by a charioteer, Duryodhana\'s friend',
       look: 'Karna: a radiant warrior with golden divine armour and earrings (kavach-kundal), a gold crown and a great bow' },
+    { name: 'Devavrata', nativeName: 'देवव्रत', role: 'Ganga and Shantanu\'s son, who becomes Bhishma by his vow',
+      look: 'Devavrata: a radiant young prince with a tall gold crown, a blue and white dhoti and a great bow' },
     { name: 'Bhishma', nativeName: 'भीष्म', role: 'the grand-uncle of the Kurus, bound by his vow',
       look: 'Bhishma Pitamah: a tall, very old warrior with a long white beard and hair, white robes, a silver crown and a bow' },
     { name: 'Drona', nativeName: 'द्रोणाचार्य', role: 'the teacher of the Kuru princes' },

@@ -11,7 +11,9 @@ const EDGE = [['edge-tts', []], ['python3', ['-m', 'edge_tts']], ['uvx', ['edge-
 // runner outright (HTTP 403 at the WebSocket handshake) and accepts it a
 // minute later — a real 15-minute run died on exactly that, after the
 // whole story was written. So a failed round waits and tries again.
-const RETRY_WAITS_SEC = [20, 60, 120];
+// ~10 minutes in all before a backup voice (which sounds different) takes over:
+// StoryByte keeps the Lakshman-Ravan reel's voice whenever Microsoft allows.
+const RETRY_WAITS_SEC = [20, 60, 120, 180, 240];
 
 /** Blocks for `sec` seconds (synth is synchronous; its callers rely on that). */
 function pause(sec) {
