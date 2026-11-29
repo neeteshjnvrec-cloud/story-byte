@@ -1,15 +1,15 @@
 name: Mahabharat Episodes
 
-# The Mahabharat in 48 episodes of ~15 minutes, in order, every Wednesday and
-# Friday (Mondays are the Ramayan's, ramayan.yml): public on YouTube at 10:00 IST (Facebook as soon as
+# The Mahabharat in 48 episodes of ~15 minutes, in order, every Monday and
+# Friday (Wednesdays are the Ramayan's, ramayan.yml): public on YouTube at 10:00 IST (Facebook as soon as
 # it's rendered), each in the series playlist. The episode plan is
 # scripts/epics/mahabharat.js; see scripts/epic-episode.js. It starts at
 # episode 1 (the next episode is the one after the highest published).
 on:
   schedule:
-    # Wed/Fri 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
+    # Mon/Fri 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
     # the video is scheduled for 10:00.
-    - cron: '7 3 * * 3,5'
+    - cron: '7 3 * * 1,5'
   workflow_dispatch:
     inputs:
       episode:

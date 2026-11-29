@@ -1,8 +1,8 @@
 /**
  * The next episode of an epic series (EPIC, default "ramayan": its plan is
  * scripts/epics/<EPIC>.js), rendered by build-landscape-episode.js in epic
- * mode. Run by .github/workflows/ramayan.yml (Mondays), mahabharat.yml
- * (Wed/Fri) and
+ * mode. Run by .github/workflows/ramayan.yml (Wednesdays), mahabharat.yml
+ * (Mon/Fri) and
  * life-of-jesus.yml (Tue/Thu/Sat, on its own YouTube channel).
  *
  * The next episode is the one after the highest already published (see
