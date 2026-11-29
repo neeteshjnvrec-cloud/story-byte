@@ -20,11 +20,17 @@ on:
         type: boolean
         default: false
       style:
-        description: 'Art style for this run (blank = the DEVOTIONAL_STYLE variable, else realistic)'
+        description: 'Picture art style, used only when the Short is made from pictures (blank = the DEVOTIONAL_STYLE variable, else realistic)'
         required: false
         default: ''
         type: choice
         options: ['', realistic, epic, cartoon3d, cartoon2d, flat2d, stickman]
+      shorts_style:
+        description: 'Short style for this run (blank = the SHORTS_STYLE variable, else explainer)'
+        required: false
+        default: ''
+        type: choice
+        options: ['', explainer, pictures]
 
 concurrency:
   group: daily-stories
@@ -144,7 +150,7 @@ jobs:
           SHORTS_CAPTIONS: ${{ vars.SHORTS_CAPTIONS }}
           # Short style: explainer (default; code-drawn animated characters, scripts/lib/explainer/)
           # or pictures (AI scene pictures with camera moves, as before).
-          SHORTS_STYLE: ${{ vars.SHORTS_STYLE }}
+          SHORTS_STYLE: ${{ inputs.shorts_style || vars.SHORTS_STYLE }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
