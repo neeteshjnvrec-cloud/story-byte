@@ -1177,7 +1177,7 @@ async function main() {
       mark: EPIC?.mark || (EPIC && EPIC.storybyte === false ? '' : 'STORYBYTE'),
       cast: EPIC ? epicCast().map((c) => `${c.name} (${c.nativeName})`).join(', ') : '',
       cues, audioPath, totalSec: audioDuration, spokenEndSec: audioDuration, outPath: videoPath,
-      ask: (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 4000 }),
+      ask: (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 8000 }),
       goldWords: [KATHA_DEITY],
     }));
   }

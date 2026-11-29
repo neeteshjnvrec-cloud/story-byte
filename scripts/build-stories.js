@@ -719,7 +719,7 @@ async function run() {
                   deityKey: slot.deity?.key, hookText: hookTextOf(content), cues,
                   audioPath: explainerAudio, totalSec: videoDur + tailSec, spokenEndSec: videoDur,
                   outPath: path.join(outDir, 'story.mp4'),
-                  ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 4000 }),
+                  ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 }),
                   goldWords: [slot.deity?.hindi, slot.occasion?.name],
                 });
               }
