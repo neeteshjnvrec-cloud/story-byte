@@ -478,6 +478,16 @@ const CAST = {
   jayadratha: { hi: ['जयद्रथ'], spec: { skin: '#C08A6A', lower: { color: '#2a2a4a' }, top: '#4a4a6a', crown: 'mukut', beard: 'black', held: 'sword' } },
   shalya: { hi: ['शल्य', 'राजा शल्य'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#5A6A3A', crown: 'mukut', beard: 'white', held: 'staff' } },
   sanjaya: { hi: ['संजय'], spec: { skin: '#D9A07A', lower: { color: '#F2F2F2' }, top: '#F2F2F2', crown: 'turban', crownColor: '#F2F2F2' } },
+  mandavya: { hi: ['मांडव्य', 'मांडव्य ऋषि', 'माण्डव्य'], spec: { skin: '#C08A6A', lower: { color: '#E8842A' }, top: null, sash: '#fff', crown: 'jata', hair: '#F2F2F2', beard: 'white' } },
+  nahusha: { hi: ['नहुष', 'अजगर'], draw: 'serpent' },
+  chitrasena: { hi: ['चित्रसेन'], spec: { skin: '#F2D6C0', lower: { color: '#9AD3F0' }, top: '#7FB0E8', crown: 'tall', held: 'veena', extras: ['halo'] } },
+  dushala: { hi: ['दुःशला', 'दुशला'], spec: { body: 'woman', skin: '#F2C9A8', lower: { type: 'saree', color: '#7A1F1F', border: GOLD }, top: '#7A1F1F', crown: 'tiara', hairLong: true } },
+  ulupi: { hi: ['उलूपी', 'उलुपी'], spec: { body: 'woman', skin: '#D9E8D0', lower: { type: 'saree', color: '#2F7A3A', border: GOLD }, top: '#2F7A3A', crown: 'tall', crownColor: '#3E7A4A', hairLong: true, extras: ['gem'] } },
+  iravan: { hi: ['इरावान', 'अरावन', 'इरावत'], spec: { skin: '#C08A6A', lower: { color: '#2F7A3A' }, top: '#B0283A', crown: 'mukut', held: 'sword' } },
+  alambusha: { hi: ['अलंबुष', 'अलम्बुष'], spec: { skin: '#3A2A3A', lower: { color: '#1a1a1a' }, top: null, crown: 'none', angry: true, fangs: true, extras: ['horns'], held: 'mace' } },
+  bhagadatta: { hi: ['भगदत्त'], spec: { skin: '#D9A07A', lower: { color: '#F2C230' }, top: '#5A6A3A', crown: 'tall', hair: '#F2F2F2', beard: 'white', held: 'staff' } },
+  babhruvahana: { hi: ['बभ्रुवाहन'], spec: { skin: '#C08A6A', lower: { color: '#C8402A' }, top: '#F2C230', crown: 'mukut', held: 'bow' } },
+  chitrangada: { hi: ['चित्रांगदा'], spec: { body: 'woman', skin: '#D9A07A', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'tiara', hairLong: true, held: 'bow' } },
   silhouette: { hi: [], draw: 'silhouette' },
 };
 

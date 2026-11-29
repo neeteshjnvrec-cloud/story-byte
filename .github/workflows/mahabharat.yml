@@ -1,6 +1,6 @@
 name: Mahabharat Episodes
 
-# The Mahabharat in 48 episodes of ~15 minutes, in order, every Monday and
+# The Mahabharat in 61 episodes of ~15 minutes, in order, every Monday and
 # Friday (Wednesdays are the Ramayan's, ramayan.yml): public on YouTube at 10:00 IST (Facebook as soon as
 # it's rendered), each in the series playlist. The episode plan is
 # scripts/epics/mahabharat.js; see scripts/epic-episode.js. It starts at

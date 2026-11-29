@@ -127,6 +127,28 @@ module.exports = {
     { name: 'Sanjaya', nativeName: 'संजय', role: 'Dhritarashtra\'s charioteer, who sees the war with divine sight',
       look: 'Sanjaya: a calm minister in white robes and a turban' },
     { name: 'Parshuram', nativeName: 'परशुराम', role: 'the warrior-sage, Bhishma\'s and Karna\'s teacher' },
+    { name: 'Yama', nativeName: 'यमराज', role: 'the god of death and dharma, born as Vidura by Mandavya\'s curse' },
+    { name: 'Mandavya', nativeName: 'मांडव्य ऋषि', role: 'the silent sage impaled as a thief',
+      look: 'Sage Mandavya: a thin, serene old sage with matted hair and a white beard, in simple saffron robes' },
+    { name: 'Nahusha', nativeName: 'नहुष', role: 'the ancient king cursed to be a python',
+      look: 'Nahusha: a gigantic dark python coiled in a mountain forest, with wise, ancient eyes' },
+    { name: 'Agastya', nativeName: 'अगस्त्य', role: 'the great sage who cursed Nahusha' },
+    { name: 'Chitrasena', nativeName: 'चित्रसेन', role: 'the gandharva king, Arjuna\'s friend',
+      look: 'Chitrasena: a radiant celestial gandharva king with a jewelled crown, flowing silk and a veena' },
+    { name: 'Dushala', nativeName: 'दुःशला', role: 'the only daughter of Dhritarashtra and Gandhari, Jayadratha\'s wife',
+      look: 'Dushala: a young princess in a maroon and gold saree' },
+    { name: 'Ulupi', nativeName: 'उलूपी', role: 'the naga princess, Arjuna\'s wife, mother of Iravan',
+      look: 'Ulupi: a naga princess with a jewelled serpent-hood crown, a green and gold saree and a glowing gem' },
+    { name: 'Iravan', nativeName: 'इरावान', role: 'son of Arjuna and Ulupi',
+      look: 'Iravan: a brave young warrior with a gold crown, a small naga emblem and a sword' },
+    { name: 'Alambusha', nativeName: 'अलंबुष', role: 'the rakshasa who fights for the Kauravas',
+      look: 'Alambusha: a fierce rakshasa with fangs, wild hair and dark armour' },
+    { name: 'Bhagadatta', nativeName: 'भगदत्त', role: 'the old king of Pragjyotisha on his elephant Supratika',
+      look: 'King Bhagadatta: a very old warrior king with a white beard, a cloth band holding up his eyelids, a gold crown, on a huge armoured elephant' },
+    { name: 'Babhruvahana', nativeName: 'बभ्रुवाहन', role: 'son of Arjuna and Chitrangada, king of Manipur',
+      look: 'Babhruvahana: a young king of Manipur with a gold crown, armour and a bow' },
+    { name: 'Chitrangada', nativeName: 'चित्रांगदा', role: 'the warrior princess of Manipur, Arjuna\'s wife',
+      look: 'Chitrangada: a warrior princess of Manipur in a red and gold dress with a bow' },
   ],
 
   episodes: [
@@ -149,6 +171,14 @@ module.exports = {
         'Bhishma lets her go, but Shalva rejects her, and Bhishma will not marry her because of his vow. Amba swears to ' +
         'be the cause of Bhishma\'s death. Vichitravirya dies without a son; by Satyavati\'s wish the sage Vyasa blesses ' +
         'the queens: Dhritarashtra is born blind, Pandu pale, and Vidura to a maid. Ends with the three boys growing up under Bhishma.' },
+    { parva: 'आदि पर्व', title: 'मांडव्य ऋषि का श्राप: यमराज बने विदुर',
+      events: 'Long ago, thieves hid stolen treasure in the ashram of the silent sage Mandavya, who was deep in a vow of ' +
+        'silence; the king\'s men found it and the king had the sage impaled on a stake as a thief. Mandavya did not die, ' +
+        'and other sages gathered around him in wonder. Freed at last, he went to Yamraj and asked what sin had earned ' +
+        'such pain; Yama said that as a child he had pierced an insect with a blade of grass. Mandavya declared that no ' +
+        'act of a child is a sin, laid down that a child is not punished for what it does before it understands, and ' +
+        'cursed Yama to be born on earth as a man of a maid\'s womb. Ends with the reveal that the wise Vidura, born to ' +
+        'the maid in Hastinapur, is Dharma himself.' },
     { parva: 'आदि पर्व', title: 'पांडु का श्राप',
       events: 'Because Dhritarashtra is blind, Pandu becomes king. Dhritarashtra marries Gandhari, who ties a cloth over her ' +
         'eyes for life to share her husband\'s darkness. Pandu marries Kunti and Madri and wins many kingdoms. While ' +
@@ -160,8 +190,16 @@ module.exports = {
         'in shame, that she once tried it on Surya and a radiant boy with golden armour and earrings was born, whom she ' +
         'set afloat in a basket on the river; the charioteer Adhiratha and his wife Radha found him and named him Karna. ' +
         'Now, with Pandu\'s blessing, she calls Dharma, Vayu and Indra: Yudhishthira, Bhima and Arjuna are born; Madri ' +
-        'calls the Ashvins: Nakula and Sahadeva. In Hastinapur, Gandhari bears a hundred sons, Duryodhana the eldest. Ends ' +
-        'as Pandu dies, Madri follows him, and Kunti returns to Hastinapur with the five boys.' },
+        'calls the Ashvins: Nakula and Sahadeva. Ends as Pandu dies, Madri follows him, and Kunti returns to Hastinapur ' +
+        'with the five boys.' },
+    { parva: 'आदि पर्व', title: 'गांधारी के सौ पुत्र और अपशकुन',
+      events: 'Meanwhile in Hastinapur, Gandhari had carried her child for two years without giving birth. When news came that ' +
+        'Kunti\'s son Yudhishthira was born in the forest, in grief and jealousy she struck her own womb, and a hard lump ' +
+        'of flesh came out. Vyasa came, sprinkled it with water and divided it into a hundred and one pieces, each placed ' +
+        'in a pot of ghee. The first to open was Duryodhana: at his birth jackals howled, donkeys brayed and fires broke ' +
+        'out across the city. Vidura and the brahmins begged Dhritarashtra to give up this one child to save the dynasty; ' +
+        'out of a father\'s love he refused. Then came the ninety-nine brothers and one sister, Dushala. Ends on the ' +
+        'omens that hang over the house of the Kurus.' },
     { parva: 'आदि पर्व', title: 'भीम और दुर्योधन',
       events: 'The Pandavas and the hundred Kauravas grow up together; Bhima\'s strength makes fun of the Kauravas and ' +
         'Duryodhana\'s jealousy grows. At a river picnic Duryodhana feeds Bhima poisoned sweets, ties him and throws him ' +
@@ -181,9 +219,17 @@ module.exports = {
         'on the question of what that sacrifice means.' },
     { parva: 'आदि पर्व', title: 'रंगभूमि में कर्ण',
       events: 'Drona holds a tournament to show the princes\' skill; Arjuna amazes everyone. Then an unknown warrior with ' +
-        'golden armour, Karna, repeats every feat and challenges Arjuna. Kripacharya asks his lineage, and he is mocked as ' +
+        'golden armour, Karna, repeats every feat and challenges Arjuna. Kripa asks his lineage, and he is mocked as ' +
         'a charioteer\'s son. Duryodhana makes Karna king of Anga on the spot, and Karna gives him his friendship for life. ' +
         'Kunti recognises the golden armour and faints. Ends as the sun sets on two rivals who do not know they are brothers.' },
+    { parva: 'आदि पर्व', title: 'कर्ण के दो श्राप',
+      events: 'Before the tournament, rejected by Drona, the young Karna went to Parashurama, who taught only brahmins, and ' +
+        'said he was a brahmin. Parashurama taught him everything, even the Brahmastra. One afternoon the guru slept with ' +
+        'his head on Karna\'s lap; a stinging insect bored into Karna\'s thigh and he bore the pain without moving so his ' +
+        'guru would not wake. Parashurama woke in a pool of blood and knew no brahmin could bear such pain: Karna ' +
+        'confessed he was a charioteer\'s son, and the guru cursed him to forget the Brahmastra at the moment he needed ' +
+        'it most. Later Karna\'s arrow killed a brahmin\'s cow by mistake, and the brahmin cursed that his chariot wheel ' +
+        'would sink in his last battle. Ends with Karna carrying two curses he cannot escape.' },
     { parva: 'आदि पर्व', title: 'द्रुपद और गुरुदक्षिणा',
       events: 'As guru-dakshina Drona asks the princes to capture King Drupada; the Kauravas fail, and Arjuna brings Drupada ' +
         'bound. Drona takes half of Panchal and returns the rest, settling the old insult. Burning for revenge, Drupada ' +
@@ -253,11 +299,32 @@ module.exports = {
         'a garland to a Shivling, it appears on the hunter\'s neck. The hunter is Shiva, who gives him the Pashupatastra. ' +
         'Indra takes Arjuna to heaven, where he refuses the apsara Urvashi and is cursed to live a year as a eunuch. Ends ' +
         'with Indra telling him the curse will be a blessing in the year of hiding.' },
+    { parva: 'वन पर्व', title: 'भीम और अजगर नहुष',
+      events: 'In the Himalayan forest a giant python seizes Bhima, the strongest of men, and Bhima cannot break free. The ' +
+        'python is King Nahusha, once so great he ruled heaven as Indra, cursed by the sage Agastya for his pride. ' +
+        'Yudhishthira finds his brother in the python\'s coils; Nahusha will free Bhima only if Yudhishthira answers his ' +
+        'questions on who a true brahmin is and what truth is. Yudhishthira answers that a brahmin is known by his ' +
+        'conduct, not his birth. Nahusha is freed from the curse and rises to heaven. Ends with Bhima saved by his ' +
+        'brother\'s wisdom, not his own strength.' },
     { parva: 'वन पर्व', title: 'भीम और हनुमान',
       events: 'Draupadi asks for the fragrant Saugandhika flower, and Bhima sets off. An old monkey lies across the path and ' +
         'asks Bhima to move his tail himself; Bhima cannot even lift it. The monkey is Hanuman, his elder brother, also a son ' +
         'of Vayu; he shows Bhima his huge form and promises to sit on Arjuna\'s flag in the war. Ends as Bhima returns with ' +
         'the flowers.' },
+    { parva: 'वन पर्व', title: 'दुर्योधन बंदी: पांडवों ने बचाया शत्रु',
+      events: 'To mock the Pandavas in their poverty, Duryodhana, Karna and the Kauravas camp near their forest in royal ' +
+        'splendour on the pretext of counting cattle (ghosha yatra). They quarrel with the gandharva king Chitrasena, who ' +
+        'defeats them and carries Duryodhana away in chains while Karna flees. Duryodhana\'s men beg the Pandavas for ' +
+        'help; Bhima laughs, but Yudhishthira says that among themselves they may be a hundred and five, against ' +
+        'outsiders they are one family, and Arjuna frees Duryodhana. Rescued by his enemies, Duryodhana is so humiliated ' +
+        'that he sits to fast unto death, until the daityas of the underworld appear to him and promise victory. Ends ' +
+        'with Duryodhana rising, more bitter than before.' },
+    { parva: 'वन पर्व', title: 'जयद्रथ द्वारा द्रौपदी हरण',
+      events: 'While the Pandavas are out hunting, King Jayadratha of Sindhu, Duryodhana\'s brother-in-law, passes their ' +
+        'ashram, sees Draupadi alone and carries her off in his chariot. The Pandavas chase him down and Bhima drags him ' +
+        'to the ground; for Dushala\'s sake they spare his life, but Bhima shaves his head in five tufts to shame him. ' +
+        'Burning with humiliation, Jayadratha does fierce tapasya to Shiva, who grants him a boon: for one day he can ' +
+        'hold back all the Pandavas except Arjuna. Ends with that boon waiting for the day it will matter most.' },
     { parva: 'वन पर्व', title: 'यक्ष प्रश्न',
       events: 'Thirsty, the Pandavas reach a lake; a voice warns them to answer its questions before drinking. Nakula, Sahadeva, ' +
         'Arjuna and Bhima ignore it, drink and fall dead. Yudhishthira answers the Yaksha\'s riddles: what is faster than the ' +
@@ -292,6 +359,13 @@ module.exports = {
       events: 'Krishna tells Karna the secret of his birth and offers him the throne if he joins the Pandavas; Karna refuses to ' +
         'betray Duryodhana. Then Kunti meets him on the river bank and calls him her son; Karna, in tears, promises he will ' +
         'not kill any of her sons except Arjuna, so she will still have five sons. Ends as both armies march to Kurukshetra.' },
+    { parva: 'उद्योग पर्व', title: 'भीष्म और परशुराम का युद्ध',
+      events: 'On the eve of war Bhishma tells Duryodhana why he will not fight Shikhandi. Long ago Amba, rejected by Shalva ' +
+        'and refused by Bhishma, went to Bhishma\'s own guru Parashurama, who ordered Bhishma to marry her. Bhishma ' +
+        'refused to break his vow, and guru and disciple fought for twenty-three days at Kurukshetra, neither able to ' +
+        'win, until the gods and the sages stopped them. Amba then did fierce tapasya, won Shiva\'s boon that she would ' +
+        'be the cause of Bhishma\'s death in her next life, and walked into fire. She was reborn as Drupada\'s child ' +
+        'Shikhandi. Ends with Bhishma\'s quiet words: he will lay down his bow before Shikhandi.' },
     { parva: 'उद्योग पर्व', title: 'बर्बरीक का शीश दान (खाटू श्याम)',
       events: 'Told as the well-loved folk tradition: Ghatotkacha\'s son Barbarik comes to the war with three arrows that can ' +
         'end it alone, vowing to fight for whichever side is losing. Krishna, disguised as a brahmin, tests him: one arrow ' +
@@ -309,6 +383,13 @@ module.exports = {
         'gods, the past and future, and the warriors entering his mouths. Terrified, Arjuna begs him to return to his gentle ' +
         'form. Arjuna lifts the Gandiva, and the conch shells sound: Krishna\'s Panchajanya and Arjuna\'s Devadatta. Ends as ' +
         'the war begins.' },
+    { parva: 'भीष्म पर्व', title: 'इरावान का बलिदान',
+      events: 'Iravan, Arjuna\'s son by the naga princess Ulupi, comes to fight for his father. In Vyasa\'s telling he fights ' +
+        'with great valour and is killed on the eighth day by the rakshasa Alambusha, and Arjuna learns of the son he ' +
+        'barely knew only after he is gone. Told also as the well-loved folk tradition of South India: before the war a ' +
+        'perfect sacrifice was needed for victory, and Iravan offered himself to Kali, asking only to be married before ' +
+        'he died; no woman would marry a man who would die the next day, so Krishna took the form of Mohini and married ' +
+        'him, and mourned him as a widow. Ends with the cost the war takes even before its first great battles.' },
     { parva: 'भीष्म पर्व', title: 'भीष्म का पराक्रम',
       events: 'For nine days Bhishma destroys the Pandava army, and Arjuna cannot bring himself to fight his grandfather with ' +
         'full force. Angry, Krishna breaks his own vow not to take up arms: he leaps from the chariot with a chariot wheel to ' +
@@ -320,6 +401,13 @@ module.exports = {
         'pillow and Arjuna gives him three arrows; he asks for water and Arjuna shoots an arrow into the earth, and a stream ' +
         'of Ganga rises to his lips. Bhishma decides to wait for the sun\'s northward turn (Uttarayan) to die. Ends as both ' +
         'armies stand silent around him.' },
+    { parva: 'द्रोण पर्व', title: 'भगदत्त का वैष्णवास्त्र',
+      events: 'On the twelfth day the old King Bhagadatta of Pragjyotisha rides into battle on his mighty elephant Supratika, ' +
+        'crushing the Pandava ranks; he is so old that his eyelids are tied up with a cloth so that he can see. Arjuna ' +
+        'rushes to stop him, and Bhagadatta releases the Vaishnavastra, a weapon no one can survive. Krishna rises in the ' +
+        'chariot and takes it on his own chest, where it becomes a garland. He explains that the weapon was his own, ' +
+        'given long ago to Bhagadatta\'s father, and no one but he could receive it. Arjuna cuts the cloth that held the ' +
+        'king\'s eyelids and kills him. Ends with Drona\'s plan for tomorrow: the chakravyuh.' },
     // ── द्रोण पर्व ──────────────────────────────────────────────────────────
     { parva: 'द्रोण पर्व', title: 'चक्रव्यूह और अभिमन्यु',
       events: 'Drona becomes commander and arranges the chakravyuh while Arjuna is drawn away. Only Abhimanyu knows how to break ' +
@@ -342,12 +430,26 @@ module.exports = {
         'Ashwatthama is dead. Drona asks Yudhishthira, who never lies; he says "Ashwatthama is dead", and adds softly "the ' +
         'elephant" as Krishna blows the conch. Yudhishthira\'s chariot, which always ran above the ground, touches the earth. ' +
         'Drona lays down his weapons in grief, and Dhrishtadyumna beheads him. Ends with Ashwatthama\'s fury at his father\'s death.' },
+    { parva: 'द्रोण पर्व', title: 'नारायणास्त्र',
+      events: 'Mad with grief at his father\'s killing, Ashwatthama releases the Narayanastra on the Pandava army: thousands of ' +
+        'blazing weapons rain from the sky, and the more anyone fights it, the stronger it grows. Krishna shouts to ' +
+        'everyone to get down from their chariots and lay down their weapons, because the weapon spares those who bow to ' +
+        'it. Everyone obeys except Bhima, who charges it in pride, and the fire closes around him until Krishna and ' +
+        'Arjuna drag him from his chariot and force his weapons from his hands. The weapon passes. Ends with Ashwatthama ' +
+        'learning that it can never be used again.' },
     // ── कर्ण पर्व ───────────────────────────────────────────────────────────
     { parva: 'कर्ण पर्व', title: 'कर्ण-अर्जुन युद्ध',
       events: 'Karna becomes commander, with Shalya as his charioteer, who keeps praising Arjuna to break his spirit. Bhima ' +
         'fulfils his vow against Dushasana. Karna and Arjuna fight their great duel; Karna\'s chariot wheel sinks into the ' +
         'earth, and his old curses come true: he forgets the Brahmastra mantra Parshuram taught him. While he lifts the wheel, ' +
         'Krishna reminds Arjuna of Abhimanyu, and Arjuna\'s arrow kills Karna. Ends as Kunti weeps for her eldest son.' },
+    { parva: 'कर्ण पर्व', title: 'कर्ण का अंतिम दान',
+      events: 'Told as the well-loved folk tradition: as Karna lies dying on the battlefield, Krishna and Arjuna come to him ' +
+        'disguised as a poor brahmin asking for alms. Karna has nothing left, so he breaks the gold tooth from his own ' +
+        'mouth with a stone and offers it; when the brahmin says it is unclean with blood, Karna shoots an arrow into the ' +
+        'earth and washes it in the water that springs up. Krishna reveals himself and offers Karna a boon. Karna asks to ' +
+        'be cremated where no one has ever been cremated before, and that his next birth be among the poor so he can ' +
+        'serve them. Ends with Arjuna understanding at last why Krishna called Karna the greatest giver.' },
     // ── शल्य और गदा पर्व ─────────────────────────────────────────────────────
     { parva: 'शल्य पर्व', title: 'भीम-दुर्योधन गदा युद्ध',
       events: 'Yudhishthira kills Shalya; the Kaurava army is gone. Duryodhana hides in a lake. Earlier Gandhari had opened her ' +
@@ -369,6 +471,13 @@ module.exports = {
       events: 'Yudhishthira is crowned but wants to renounce everything. Krishna takes him to Bhishma on his bed of arrows, who ' +
         'teaches him rajdharma, the duties of a king, and the Vishnu Sahasranama. When the sun turns north, Bhishma bows to ' +
         'Krishna and gives up his body by his own wish. Ends as Ganga mourns her son.' },
+    { parva: 'आश्वमेधिक पर्व', title: 'अर्जुन और बभ्रुवाहन',
+      events: 'Arjuna follows the horse of Yudhishthira\'s Ashwamedha yagya to Manipur, ruled by Babhruvahana, his son by the ' +
+        'princess Chitrangada. Babhruvahana comes to welcome his father with gifts, but Arjuna rebukes him for not ' +
+        'fighting like a kshatriya. Urged by the naga princess Ulupi, Babhruvahana fights, and his arrow kills his own ' +
+        'father. Chitrangada arrives weeping, and Babhruvahana prepares to die beside him. Ulupi brings the sanjivani gem ' +
+        'of the nagas and places it on Arjuna\'s chest; Arjuna rises alive. Ulupi reveals why: this freed Arjuna from the ' +
+        'curse of the Vasus for killing Bhishma unfairly. Ends with father and son embracing.' },
     { parva: 'आश्वमेधिक पर्व', title: 'अश्वमेध और सुनहरा नेवला',
       events: 'Yudhishthira performs the great Ashwamedha yagya and gives countless gifts. A mongoose, half its body golden, ' +
         'rolls in the yagya ground and says this yagya is nothing compared to a poor brahmin family who once gave their last ' +
@@ -386,8 +495,15 @@ module.exports = {
     { parva: 'स्वर्गारोहण पर्व', title: 'पांडवों का स्वर्गारोहण',
       events: 'The Pandavas crown Parikshit and set out for the Himalayas with Draupadi; a dog follows them. One by one Draupadi, ' +
         'Sahadeva, Nakula, Arjuna and Bhima fall, and Yudhishthira explains each one\'s single weakness. Indra comes in his ' +
-        'chariot for Yudhishthira, who will not enter heaven without the faithful dog; the dog is Dharma himself. After a ' +
-        'last test Yudhishthira meets all his family in heaven. Ends the series with Krishna\'s message of dharma and blessings ' +
-        'for every listener.' },
+        'chariot for Yudhishthira, who will not enter heaven without the faithful dog; the dog is Dharma himself. Ends as ' +
+        'Yudhishthira enters heaven in his own body, and the first face he sees there is Duryodhana\'s.' },
+    { parva: 'स्वर्गारोहण पर्व', title: 'युधिष्ठिर की अंतिम परीक्षा',
+      events: 'In heaven Yudhishthira finds Duryodhana seated in glory and asks where his brothers and Draupadi are. A divine ' +
+        'messenger leads him down a dark, foul path of torment, where voices beg him to stay because his presence eases ' +
+        'their pain: they are Karna, Bhima, Arjuna, Nakula, Sahadeva and Draupadi. Yudhishthira refuses to return to ' +
+        'heaven and chooses to stay in hell with them. At once the darkness vanishes: Indra and Dharma reveal it was an ' +
+        'illusion, a last test, and that he once had to glimpse hell for the half-truth about Ashwatthama. Yudhishthira ' +
+        'bathes in the heavenly Ganga, leaves his human body and meets all his family, Karna among them, shining in ' +
+        'heaven. Ends the series with Krishna\'s message of dharma and blessings for every listener.' },
   ],
 };
