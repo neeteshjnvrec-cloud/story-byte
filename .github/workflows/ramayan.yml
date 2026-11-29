@@ -1,14 +1,14 @@
 name: Ramayan Episodes
 
-# The Ramayan in ~55 episodes of ~15 minutes, in order, every Monday,
-# Wednesday and Friday: public on YouTube at 10:00 IST (Facebook as soon as
+# The Ramayan in ~55 episodes of ~15 minutes, in order, every Monday (Wed
+# and Fri are the Mahabharat's, mahabharat.yml): public on YouTube at 10:00 IST (Facebook as soon as
 # it's rendered), each in the series playlist. The episode plan is
 # scripts/epics/ramayan.js; see scripts/epic-episode.js.
 on:
   schedule:
-    # Mon/Wed/Fri 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
+    # Mondays 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
     # the video is scheduled for 10:00.
-    - cron: '7 3 * * 1,3,5'
+    - cron: '7 3 * * 1'
   workflow_dispatch:
     inputs:
       episode:

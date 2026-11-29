@@ -985,7 +985,7 @@ function epicMetadata({ plan, cues, parts }) {
     ...(EPIC.storybyte ? [`📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: ${APP_LINK}`, ...followLines()] : []),
     '',
     (EPIC.storybyte
-      ? hashtagsFor('youtube-long', [...EPIC.hashtags, `#${EPIC.name.replace(/\W+/g, '')}Episode${n}`, '#ramayankatha'], { short: false })
+      ? hashtagsFor('youtube-long', [...EPIC.hashtags, `#${EPIC.name.replace(/\W+/g, '')}Episode${n}`, `#${EPIC.key}katha`], { short: false })
       : [...new Set(EPIC.hashtags.concat(`#${EPIC.name.replace(/\W+/g, '')}Episode${n}`))]).join(' '),
   ].join('\n');
   return { title: videoTitle, description, tags: cappedTags, chapters };
@@ -1124,7 +1124,8 @@ async function main() {
     explainerDone = Boolean(await renderExplainerEpisode({
       text, title: plan.title,
       context: KATHA ? `${KATHA_DEITY} ${KATHA}` : EPIC ? `${EPIC.name}: ${EPIC_EP.events}` : '',
-      deityKey: EPIC?.key === 'ramayan' ? 'ram' : null,
+      // The epic's lead (epics/*.js `lead`: Ram, Krishna) stands in beats with nobody named.
+      deityKey: EPIC?.lead || null,
       cast: EPIC ? epicCast().map((c) => `${c.name} (${c.nativeName})`).join(', ') : '',
       cues, audioPath, totalSec: audioDuration, spokenEndSec: audioDuration, outPath: videoPath,
       ask: (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 4000 }),
