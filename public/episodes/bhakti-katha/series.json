@@ -4,38 +4,32 @@
   "language": "hi",
   "characters": [
     {
-      "name": "Priyavrat",
-      "nativeName": "प्रियव्रत",
-      "role": "King of Kosala",
-      "look": "Majestic king wearing golden crown, royal robes, holding scepter"
+      "name": "Shiva",
+      "nativeName": "शिव",
+      "role": "Deity",
+      "look": "ash‑smeared skin, matted hair with crescent moon, third eye, serpents, trident, damaru"
     },
     {
-      "name": "Queen",
-      "nativeName": "रानी",
-      "role": "Priyavrat's wife",
-      "look": "Regal queen in silk sari, gold jewelry, gentle demeanor"
+      "name": "Brahma",
+      "nativeName": "ब्रह्मा",
+      "role": "Creator",
+      "look": "four heads, four arms, holding Vedas, rosary, water pot, seated on lotus"
     },
     {
-      "name": "Shishu",
-      "nativeName": "शिशु",
-      "role": "Priyavrat's newborn son",
-      "look": "Newborn wrapped in white cloth, limp body"
-    },
-    {
-      "name": "ChhathiMaiya",
-      "nativeName": "छठी माँ",
-      "role": "Divine goddess of the sun",
-      "look": "Golden complexion, seated on lotus, holding a pitcher of water, halo of light"
+      "name": "Vishnu",
+      "nativeName": "विष्णु",
+      "role": "Preserver",
+      "look": "blue skin, four arms, holding conch, discus, mace, lotus, crown"
     }
   ],
-  "setting": "Ancient kingdom of Kosala during the early Vedic age.",
+  "setting": "The story unfolds on the celestial plane, amidst the boundless sky where the three gods convene.",
   "episodes": [
     {
       "season": "2026",
-      "episode": "1115",
-      "title": "छठ माँ की कथा: राजा प्रियव्रत के शिशु को जीवन मिला",
-      "description": "एक भावनात्मक कथा जहाँ राजा प्रियव्रत की निराशा, दिव्य करुणा और छठी माँ की असीम शक्ति एकत्रित होती है। सुनिए कैसे एक मृत शिशु को जीवन का उपहार मिला और छठ व्रत की उत्पत्ति हुई।",
-      "summary": "In the ancient kingdom of Kosala, King Priyavrat, haunted by childlessness, performed intense prayers to the heavens, yearning for an heir. The people whispered about a divine mother who could grant his wish, and his desperation set the stage for a miraculous tale. This opening draws listeners into a world where hope battles despair. When the queen finally gave birth, the newborn lay lifeless in her arms, and the kingdom fell into deep sorrow. Priyavrat’s heart shattered, but the radiant form of Chhathi Maiya appeared, her golden complexion glowing as she held a pitcher of sacred water. With compassion, she poured the holy water over the infant, breathing divine life back into the child, turning grief into joy. The revived child’s cries echoed across the palace, signaling the triumph of divine grace. Chhathi Maiya instructed the king to observe a sacred fast and worship the sun, birthing the tradition of Chhath Vrat. As the story concludes, listeners are blessed with the lesson that devotion and divine mercy restore life, and they receive Chhathi Maiya’s blessings for prosperity and health."
+      "episode": "1129",
+      "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
+      "description": "शिव जी ने ब्रह्मा और विष्णु को दिखाया अपने असीम प्रकाश का अद्भुत रूप। इस कथा में मिलती है आध्यात्मिक शक्ति और विनम्रता का सन्देश।",
+      "summary": "In the beginning, the universe quivers as Brahma and Vishnu, the great creator and preserver, wander in search of a true seat of power, their hearts heavy with pride and curiosity. Suddenly, a blinding column of radiant light pierces the heavens, and Shiva appears, his presence overwhelming and serene, challenging their ego with the infinite Jyotirlinga. The story concludes with Shiva revealing the lesson of humility, urging the gods to respect the boundless cosmic truth, and bestowing blessings upon all seekers. The middle of the tale deepens as Brahma, with his four faces, attempts to measure the pillar, while Vishnu, bearing his conch and discus, circles it in devotion. Their efforts fail, and the endless light reflects their inner turmoil, showcasing Shiva’s timeless form—ash‑smeared skin, matted hair, crescent moon, and trident—standing as the eternal axis. Emotions rise, pride gives way to awe, and the divine trio experiences a profound transformation. Finally, Shiva dissolves the pillar, reminding Brahma and Vishnu that true power lies beyond form, in the boundless spirit. He grants them wisdom, restores balance, and blesses humanity with the promise of the Jyotirlinga’s protective light. The katha ends with a heartfelt invocation: May the infinite light of Mahadev guide you toward peace and devotion."
     }
   ],
   "style": "realistic"
