@@ -1,0 +1,36 @@
+{
+  "seriesTitle": "Mahabharat",
+  "genre": "devotional mythology",
+  "language": "hi",
+  "episodes": [
+    {
+      "season": "1",
+      "episode": "1",
+      "title": "शांतनु और गंगा",
+      "description": "प्राचीन हृष्टहस्तिनापुर के राजा शांतनु की प्रेम कहानी, जहाँ नदियों की देवी गंगा ने अनोखे शर्तों के साथ विवाह किया। सात जन्मों की त्रासदी और अष्टम पुत्र के साथ मिलती है अनन्त बंधन की कथा।",
+      "summary": "Shantanu, the king of Hastinapur, encounters the beautiful Ganga by the riverbank and asks for her hand in marriage. Ganga agrees on one condition: he must never question any of her actions. Bound by his word, Shantanu consents, sealing their union with this solemn promise. The couple bears seven sons, and each time a child is born, Ganga gently places the infant in the flowing river, drowning him. Shantanu watches in silent anguish, his vow preventing him from protesting or intervening. His heart breaks with each loss, yet his resolve remains unshaken, honoring his promise to Ganga. When the eighth son, Devavrata, is born, Shantanu finally speaks, stopping Ganga from drowning the child. Ganga reveals her divine nature as the river goddess and explains that the first seven infants were the cursed Vasus she liberated. She departs with Devavrata, who grows into a brilliant youth, and years later returns him to his father, completing the cycle of their extraordinary bond."
+    }
+  ],
+  "characters": [
+    {
+      "name": "Shantanu",
+      "nativeName": "शांतनु",
+      "role": "king of Hastinapur, Bhishma's father",
+      "look": "King Shantanu: a handsome king with a dark beard, a gold crown and royal robes"
+    },
+    {
+      "name": "Ganga",
+      "nativeName": "गंगा",
+      "role": "River goddess and Shantanu's wife",
+      "look": "a radiant celestial woman with flowing blue‑white robes, long dark hair, and a crown of river lilies"
+    },
+    {
+      "name": "Devavrata",
+      "nativeName": "देवव्रत",
+      "role": "Eighth son of Shantanu and Ganga",
+      "look": "a handsome youth with dark hair, wearing simple royal garments, exuding brilliance and noble bearing"
+    }
+  ],
+  "setting": "Ancient India at the end of the Dvapara Yuga: the royal city of Hastinapur on the Ganga, the forests of exile, Indraprastha, Dwarka by the sea and the battlefield of Kurukshetra.",
+  "style": "realistic"
+}
