@@ -111,6 +111,11 @@ const EVE_OF = EVE ? addDays(DATE, 1) : null;
 // morning run's so the two never read each other's retries.
 const RUN_KEY = EVE ? `${DATE}_eve` : DATE;
 const DAILY_COUNT = 1; // Exactly 1 story per day
+// TEST_RUN=1 (the Daily Stories workflow's "test run" box): makes a story and
+// its Short even when today's already exists, then stops — no Firestore
+// writes, no website deploy, no commit, no posts. The video, audio and text
+// land in test-output/ (uploaded as the run's artifact).
+const TEST_RUN = process.env.TEST_RUN === '1' || process.env.TEST_RUN === 'true';
 const MAX_RETRIES = 6; // Retry each slot up to 6 times (trying different models)
 
 // --- credentials: resolve a service-account file path ---
@@ -436,7 +441,7 @@ async function run() {
   // Filter out slots that already have stories today. The festival-eve story
   // is posted on the same date as the morning one, so each run only counts
   // its own kind: the eve run its eveOf story, the morning run the rest.
-  for (const slot of SLOTS) {
+  for (const slot of TEST_RUN ? [] : SLOTS) {
     const q = EVE
       ? db.collection('stories').where('eveOf', '==', EVE_OF)
       : db.collection('stories')
@@ -522,7 +527,7 @@ async function run() {
         if (slot.next && !content.nextTeaser) content.nextTeaser = fallbackTeaser(slot.next);
         const id = `${DATE}_${slot.language}_${slot.genre}_${EVE ? 'eve_' : ''}${slug(content.title)}`;
         const existing = await db.collection('stories').doc(id).get();
-        if (existing.exists && existing.data().audioUrl) {
+        if (!TEST_RUN && existing.exists && existing.data().audioUrl) {
           console.log('skip (exists):', id);
           generated = { id, slot, content, duration: existing.data().duration, skip: true };
           continue;
@@ -831,7 +836,7 @@ async function run() {
         }
 
         generated = { id, slot, content, duration: dur, igSlideUrls, igHook, videoUrl, reelVideoUrl, shortPath, thumbPath, videoSec };
-        await markSlotSuccess(slot);
+        if (!TEST_RUN) await markSlotSuccess(slot);
         usedSlots.add(slotKey);
       } catch (e) {
         console.error(`✗ attempt ${attempts}:`, e.message);
@@ -858,6 +863,22 @@ async function run() {
         pendingSlots.push({ ...replacement, retry: false });
       }
     }
+  }
+
+  if (TEST_RUN) {
+    const testDir = path.join(ROOT, 'test-output');
+    fs.mkdirSync(testDir, { recursive: true });
+    for (const p of pending) {
+      const video = p.shortPath || path.join(PUB, 'instagram', mediaKey(p.id), 'story.mp4');
+      if (fs.existsSync(video)) fs.copyFileSync(video, path.join(testDir, 'short.mp4'));
+      const audioFile = path.join(PUB, 'audio', `${p.id}.mp3`);
+      if (fs.existsSync(audioFile)) fs.copyFileSync(audioFile, path.join(testDir, 'audio.mp3'));
+      if (p.thumbPath && fs.existsSync(p.thumbPath)) fs.copyFileSync(p.thumbPath, path.join(testDir, 'thumbnail.jpg'));
+      fs.writeFileSync(path.join(testDir, 'story.txt'), [p.content.socialTitle || p.content.title, '', p.content.text].join('\n'));
+      console.log(`\n🧪 Test run: ${p.id} (${p.videoSec || 0}s) → test-output/ — nothing saved or posted.`);
+    }
+    if (!pending.length) console.log('\n🧪 Test run: no story was made (see the errors above).');
+    process.exit(pending.length ? 0 : 1);
   }
 
   // Save failed slots for retry tomorrow

@@ -93,3 +93,6 @@ ios/build/
 /test_bundle.js
 test_models.js
 test_bundle.js
+
+# Daily Stories test runs (TEST_RUN)
+/test-output/
