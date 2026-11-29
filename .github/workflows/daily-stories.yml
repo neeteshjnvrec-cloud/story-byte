@@ -19,6 +19,10 @@ on:
         description: "Festival-eve run: post tomorrow's festival katha now (does nothing if tomorrow isn't a festival)"
         type: boolean
         default: false
+      test_run:
+        description: 'Test run: make a story + Short even if today has one, post and save nothing, download the video from this run'
+        type: boolean
+        default: false
       style:
         description: 'Picture art style, used only when the Short is made from pictures (blank = the DEVOTIONAL_STYLE variable, else realistic)'
         required: false
@@ -151,11 +155,14 @@ jobs:
           # Short style: explainer (default; code-drawn animated characters, scripts/lib/explainer/)
           # or pictures (AI scene pictures with camera moves, as before).
           SHORTS_STYLE: ${{ inputs.shorts_style || vars.SHORTS_STYLE }}
+          TEST_RUN: ${{ inputs.test_run && '1' || '' }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
         run: |
           node build-stories.js
+          # A test run stops after making the Short: no pages, no deploy.
+          if [ -n "$TEST_RUN" ]; then exit 0; fi
           node build-story-pages.js
           # Long YouTube videos as app stories, and older Shorts onto their stories.
           node sync-video-stories.js
@@ -163,8 +170,16 @@ jobs:
       # always(): assets already written to public/ must reach the repo even if
       # the generate step failed partway. A Hosting deploy serves only what a
       # fresh checkout contains, so an uncommitted mp3 becomes a 404 later.
+      - name: Test run output
+        if: always() && inputs.test_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-short
+          path: test-output/
+          if-no-files-found: warn
+
       - name: Persist generated audio + covers
-        if: always() && steps.eve.outputs.skip != 'true'
+        if: always() && steps.eve.outputs.skip != 'true' && !inputs.test_run
         run: |
           git config user.name "storybyte-bot"
           git config user.email "bot@storybyte.app"
