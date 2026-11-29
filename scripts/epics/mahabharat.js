@@ -26,6 +26,9 @@ module.exports = {
   playlistTitle: 'महाभारत — सम्पूर्ण कथा | Mahabharat All Episodes in Hindi',
   playlistDescription: 'महाभारत की सम्पूर्ण कथा, क्रम से — हर सोमवार और शुक्रवार सुबह 10 बजे नया एपिसोड। StoryByte',
   storybyte: true,
+  // The picture style if an episode ever falls back from the explainer: flat paper-cut,
+  // so even a fallback looks like the series.
+  style: 'flat2d',
   // Who stands in a beat with nobody named (lib/explainer/plan.js).
   lead: 'krishna',
   words: {

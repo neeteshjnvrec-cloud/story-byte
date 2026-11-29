@@ -33,6 +33,9 @@ module.exports = {
   // A StoryByte series: app link and channels in the description, and the
   // episodes in the app and on the website.
   storybyte: true,
+  // The picture style if an episode ever falls back from the explainer: flat paper-cut,
+  // so even a fallback looks like the series.
+  style: 'flat2d',
   // Who stands in a beat with nobody named (lib/explainer/plan.js).
   lead: 'ram',
   words: {
