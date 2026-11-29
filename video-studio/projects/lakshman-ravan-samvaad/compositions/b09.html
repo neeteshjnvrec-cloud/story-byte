@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face { font-family: "Mukta XB"; src: url('assets/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+    @font-face { font-family: "Hind B"; src: url('assets/fonts/Hind-Bold.ttf'); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140F3A; }
+    #b09-stage, #b09-zoom { position: absolute; inset: 0; }
+    #root .bg, #b09 .prop { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #b09-ttl { position: absolute; top: 540px; left: 120px; width: 768px; text-align: center; font: 800 128px/1.1 "Mukta XB", sans-serif;
+      color: #F5C542; text-shadow: 0 0 22px #f5a623, 0 0 5px #3a1a00; z-index: 4; }
+    #root .chips { position: absolute; top: 720px; left: 150px; width: 708px; display: flex; flex-direction: column; gap: 18px; z-index: 4; }
+    #root .chip { background: #3B4FA3; border: 7px solid #F2C230; border-radius: 40px; font: 700 46px/1.25 "Hind B", sans-serif; color: #fff; text-align: center; padding: 8px 12px; position: relative; }
+    #root .chip:nth-child(2) { background: #A8366B; } #root .chip:nth-child(3) { background: #2F7A3A; }
+    #root .chip.x { background: #5a1c1c; }
+    #b09-x { position: absolute; left: 0; top: -20px; width: 100%; text-align: center; font: 800 110px/1 "Mukta XB", sans-serif; color: #D02828; }
+    #root .chr { position: absolute; bottom: 276px; width: 396px; height: 720px; z-index: 3; }
+    #root .chr.fallen { width: 605px; height: 260px; bottom: 262px; }
+    #root .cbody, #b09 .bob { position: absolute; inset: 0; }
+    #root .chr svg { width: 100%; height: 100%; overflow: visible; }
+    #root .chr.fallen svg { position: absolute; width: 260px; height: 605px; left: 172px; top: -172px; transform: rotate(-90deg); }
+    #b09-dim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, transparent 20%, #000 75%); z-index: 5; }
+    #root .stamp { position: absolute; font: 800 150px/1 "Mukta XB", sans-serif; color: #F5C542; text-shadow: 0 0 10px #000; z-index: 4; }
+    #b09-icon { position: absolute; top: 960px; left: 330px; width: 420px; height: 420px; border-radius: 96px; box-shadow: 0 0 120px #F5C54288; z-index: 4; }
+    #root .wm { position: absolute; bottom: 72px; left: 0; width: 100%; text-align: center; font: 800 45px "Mukta XB", sans-serif; letter-spacing: 3px; color: #fff; text-shadow: 0 0 12px #000; z-index: 6; }
+    #root .wm i { display: inline-block; width: 72px; height: 51px; border-radius: 12px; background: #D02828; vertical-align: -6px; margin-right: 20px; position: relative; }
+    #root .wm i:after { content: ""; position: absolute; left: 27px; top: 12px; border-left: 24px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+  </style>
+  <div id="root" data-composition-id="b09" data-width="1080" data-height="1920">
+    <div id="b09-stage" data-layout-allow-overflow>
+      <div id="b09-zoom" data-layout-allow-overflow>
+        <svg class="bg" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" data-layout-ignore><defs><linearGradient id="b09gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2c3c"/><stop offset=".6" stop-color="#B5523B"/></linearGradient></defs>
+   <rect width="180" height="320" fill="url(#b09gB)"/><polygon points="0,215 50,180 100,205 150,175 180,195 180,320 0,320" fill="#7a3a2e"/>
+   <rect y="228" width="180" height="92" fill="#B98552"/>
+   <line x1="20" y1="290" x2="45" y2="270" stroke="#4a2c18" stroke-width="2"/><line x1="140" y1="300" x2="165" y2="285" stroke="#4a2c18" stroke-width="2"/>
+   <path d="M120 296 q12 -14 24 0" fill="none" stroke="#5a341c" stroke-width="2"/><circle cx="160" cy="60" r="9" fill="#F2B56B" opacity=".8"/></svg>
+        
+        <div class="chr fallen" style="left:130px"><div id="b09-c0-body" class="cbody"><div id="b09-c0-bob" class="bob"><svg viewBox="0 0 120 220"><circle cx="47" cy="53" r="10" fill="#7A4A2E"/>
+  <path d="M37 51 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="43.5" cy="53" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="50.5" cy="53" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="44" cy="54" r="1.1" fill="#111"/><circle cx="51" cy="54" r="1.1" fill="#111"/>
+  
+  <polygon points="39,44.5 55,44.5 52.5,35.5 47,30.5 41.5,35.5" fill="#F2C230"/>
+  <circle cx="47" cy="39.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="73" cy="53" r="10" fill="#7A4A2E"/>
+  <path d="M63 51 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="69.5" cy="53" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="76.5" cy="53" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="70" cy="54" r="1.1" fill="#111"/><circle cx="77" cy="54" r="1.1" fill="#111"/>
+  
+  <polygon points="65,44.5 81,44.5 78.5,35.5 73,30.5 67.5,35.5" fill="#F2C230"/>
+  <circle cx="73" cy="39.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="34" cy="54" r="10" fill="#7A4A2E"/>
+  <path d="M24 52 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="30.5" cy="54" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="37.5" cy="54" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="31" cy="55" r="1.1" fill="#111"/><circle cx="38" cy="55" r="1.1" fill="#111"/>
+  
+  <polygon points="26,45.5 42,45.5 39.5,36.5 34,31.5 28.5,36.5" fill="#F2C230"/>
+  <circle cx="34" cy="40.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="86" cy="54" r="10" fill="#7A4A2E"/>
+  <path d="M76 52 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="82.5" cy="54" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="89.5" cy="54" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="83" cy="55" r="1.1" fill="#111"/><circle cx="90" cy="55" r="1.1" fill="#111"/>
+  
+  <polygon points="78,45.5 94,45.5 91.5,36.5 86,31.5 80.5,36.5" fill="#F2C230"/>
+  <circle cx="86" cy="40.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="21" cy="55" r="10" fill="#7A4A2E"/>
+  <path d="M11 53 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="17.5" cy="55" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="24.5" cy="55" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="18" cy="56" r="1.1" fill="#111"/><circle cx="25" cy="56" r="1.1" fill="#111"/>
+  
+  <polygon points="13,46.5 29,46.5 26.5,37.5 21,32.5 15.5,37.5" fill="#F2C230"/>
+  <circle cx="21" cy="41.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="99" cy="55" r="10" fill="#7A4A2E"/>
+  <path d="M89 53 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="95.5" cy="55" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="102.5" cy="55" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="96" cy="56" r="1.1" fill="#111"/><circle cx="103" cy="56" r="1.1" fill="#111"/>
+  
+  <polygon points="91,46.5 107,46.5 104.5,37.5 99,32.5 93.5,37.5" fill="#F2C230"/>
+  <circle cx="99" cy="41.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="8" cy="56" r="10" fill="#7A4A2E"/>
+  <path d="M-2 54 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="4.5" cy="56" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="11.5" cy="56" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="5" cy="57" r="1.1" fill="#111"/><circle cx="12" cy="57" r="1.1" fill="#111"/>
+  
+  <polygon points="0,47.5 16,47.5 13.5,38.5 8,33.5 2.5,38.5" fill="#F2C230"/>
+  <circle cx="8" cy="42.5" r="1.7999999999999998" fill="#C8402A"/><circle cx="112" cy="56" r="10" fill="#7A4A2E"/>
+  <path d="M102 54 q0 -10 10 -10 q10 0 10 10" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="108.5" cy="56" rx="2.2" ry="2.7" fill="#fff"/><ellipse cx="115.5" cy="56" rx="2.2" ry="2.7" fill="#fff"/>
+  <circle cx="109" cy="57" r="1.1" fill="#111"/><circle cx="116" cy="57" r="1.1" fill="#111"/>
+  
+  <polygon points="104,47.5 120,47.5 117.5,38.5 112,33.5 106.5,38.5" fill="#F2C230"/>
+  <circle cx="112" cy="42.5" r="1.7999999999999998" fill="#C8402A"/>
+    <rect x="45" y="175" width="11" height="42" fill="#7A4A2E"/><rect x="64" y="175" width="11" height="42" fill="#7A4A2E"/>
+    <polygon points="38,120 82,120 88,185 32,185" fill="#3a1a24"/><polygon points="56,120 64,120 66,185 54,185" fill="#0002"/>
+    <rect x="40" y="70" width="40" height="54" rx="6" fill="#8B1E2B"/>
+    <line x1="43" y1="72" x2="78" y2="118" stroke="#F2C230" stroke-width="5"/>
+    <path d="M48 72 q12 10 24 0" fill="none" stroke="#F2C230" stroke-width="2"/>
+    <rect x="32" y="74" width="9" height="50" rx="4" fill="#7A4A2E"/><rect x="79" y="74" width="9" height="50" rx="4" fill="#7A4A2E"/>
+    
+    <circle cx="60" cy="50" r="17" fill="#7A4A2E"/>
+  <path d="M43 48 q0 -17 17 -17 q17 0 17 17" fill="#0d0810" opacity=".9"/>
+  <ellipse cx="54.05" cy="50" rx="3.74" ry="4.59" fill="#fff"/><ellipse cx="65.95" cy="50" rx="3.74" ry="4.59" fill="#fff"/>
+  <circle cx="54.9" cy="51" r="1.87" fill="#111"/><circle cx="66.8" cy="51" r="1.87" fill="#111"/>
+  <rect id="b09-c0-mouth" x="55.75" y="58.5" width="8.5" height="1.4" rx=".7" fill="#5a1a1a"/>
+  <polygon points="46.4,35.55 73.6,35.55 69.35,20.25 60,11.75 50.65,20.25" fill="#F2C230"/>
+  <circle cx="60" cy="27.049999999999997" r="3.06" fill="#C8402A"/></svg></div></div></div>
+      <div class="chr" style="left:666px"><div id="b09-c1-body" class="cbody"><div id="b09-c1-bob" class="bob"><svg viewBox="0 0 120 220">
+    <rect x="45" y="175" width="11" height="42" fill="#E9B48A"/><rect x="64" y="175" width="11" height="42" fill="#E9B48A"/>
+    <polygon points="38,120 82,120 88,185 32,185" fill="#E8842A"/><polygon points="56,120 64,120 66,185 54,185" fill="#0002"/>
+    <rect x="40" y="70" width="40" height="54" rx="6" fill="#E9B48A"/>
+    <line x1="43" y1="72" x2="78" y2="118" stroke="#F2C230" stroke-width="5"/>
+    <path d="M48 72 q12 10 24 0" fill="none" stroke="#F2C230" stroke-width="2"/>
+    <polygon points="42,76 50,76 62,104 56,108" fill="#E9B48A"/><polygon points="78,76 70,76 58,104 64,108" fill="#E9B48A"/>
+    
+    <circle cx="60" cy="50" r="17" fill="#E9B48A"/>
+  <path d="M43 48 q0 -17 17 -17 q17 0 17 17" fill="#1a1230" opacity=".9"/>
+  <ellipse cx="54.05" cy="50" rx="3.74" ry="4.59" fill="#fff"/><ellipse cx="65.95" cy="50" rx="3.74" ry="4.59" fill="#fff"/>
+  <circle cx="54.9" cy="51" r="1.87" fill="#111"/><circle cx="66.8" cy="51" r="1.87" fill="#111"/>
+  <rect id="b09-c1-mouth" x="55.75" y="58.5" width="8.5" height="1.4" rx=".7" fill="#5a1a1a"/>
+  <polygon points="46.4,35.55 73.6,35.55 69.35,20.25 60,11.75 50.65,20.25" fill="#F2C230"/>
+  <circle cx="60" cy="27.049999999999997" r="3.06" fill="#C8402A"/></svg></div></div></div>
+      </div>
+      
+      <div class="chips"><div id="b09-chip0" class="chip ">पैरों के पास</div></div>
+      
+      
+    </div>
+    <div class="wm" data-layout-allow-caption-zone><i></i>STORYBYTE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b09-stage",{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},0);
+    tl.fromTo("#b09-chip0",{y:40,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power2.out"},0.6);
+    tl.fromTo("#b09-c0-body",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power2.out"},0.05);
+    tl.fromTo("#b09-c1-body",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power2.out"},0.16999999999999998);
+    window.__timelines["b09"] = tl;
+  </script>
+</template>

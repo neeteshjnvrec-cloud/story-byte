@@ -1,0 +1,8 @@
+# Local video files stay out of git (repo history is already large).
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4a
+*.wav
+*.mp3

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #140F3A; }
+      #root { position: relative; width: 100%; height: 100%; }
+      #ground { position: absolute; inset: 0; background: #140F3A; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.5" data-width="1080" data-height="1920">
+      <div id="ground"></div>
+      <div id="b01" data-composition-id="b01" data-composition-src="compositions/b01.html" data-start="0" data-duration="4.21" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b02" data-composition-id="b02" data-composition-src="compositions/b02.html" data-start="4.21" data-duration="6.22" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b03" data-composition-id="b03" data-composition-src="compositions/b03.html" data-start="10.43" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b04" data-composition-id="b04" data-composition-src="compositions/b04.html" data-start="17.43" data-duration="5.72" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b05" data-composition-id="b05" data-composition-src="compositions/b05.html" data-start="23.15" data-duration="4.43" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b06" data-composition-id="b06" data-composition-src="compositions/b06.html" data-start="27.58" data-duration="3.13" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b07" data-composition-id="b07" data-composition-src="compositions/b07.html" data-start="30.71" data-duration="3.72" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b08" data-composition-id="b08" data-composition-src="compositions/b08.html" data-start="34.43" data-duration="3.59" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b09" data-composition-id="b09" data-composition-src="compositions/b09.html" data-start="38.02" data-duration="3.85" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b10" data-composition-id="b10" data-composition-src="compositions/b10.html" data-start="41.87" data-duration="6.82" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b11" data-composition-id="b11" data-composition-src="compositions/b11.html" data-start="48.69" data-duration="6.46" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b12" data-composition-id="b12" data-composition-src="compositions/b12.html" data-start="55.15" data-duration="7.39" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b13" data-composition-id="b13" data-composition-src="compositions/b13.html" data-start="62.54" data-duration="2.53" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b14" data-composition-id="b14" data-composition-src="compositions/b14.html" data-start="65.07" data-duration="3.56" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b15" data-composition-id="b15" data-composition-src="compositions/b15.html" data-start="68.63" data-duration="2.76" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b16" data-composition-id="b16" data-composition-src="compositions/b16.html" data-start="71.39" data-duration="3.9" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="b17" data-composition-id="b17" data-composition-src="compositions/b17.html" data-start="75.29" data-duration="4.21" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="79.5" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:10"></div>
+      <audio id="voiceover" class="clip" src="assets/voiceover.wav" data-start="0" data-duration="79.5" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
