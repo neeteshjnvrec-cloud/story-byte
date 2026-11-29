@@ -145,7 +145,7 @@ function timeBeats({ beats, sentences, words, spokenEndSec, totalSec }) {
 // ---------- scenes ----------
 const titleSize = (t) => (t.length <= 8 ? 128 : t.length <= 14 ? 104 : 84);
 
-function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait }) {
+function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait, mark = 'STORYBYTE' }) {
   const { W, H } = o;
   const id = `b${String(idx + 1).padStart(2, '0')}`;
   const d = b.duration;
@@ -257,7 +257,7 @@ function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait }) {
       ${o.W > o.H && light ? '<div class="scrim" data-layout-ignore></div>' : ''}
       ${b.end ? `<div id="${id}-play">▶ Google Play से StoryByte ऐप</div><img id="${id}-icon" src="assets/app-icon.png" alt="StoryByte">` : ''}
     </div>
-    <div class="wm" data-layout-allow-caption-zone><i></i>STORYBYTE</div>
+    ${mark ? `<div class="wm" data-layout-allow-caption-zone><i></i>${esc(mark)}</div>` : ''}
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -310,7 +310,7 @@ ${groups}  </div>
 `;
 }
 
-function writeProject(dir, { timed, words, totalSec, audioFile, hookText, goldSet, orientation = 'portrait' }) {
+function writeProject(dir, { timed, words, totalSec, audioFile, hookText, goldSet, orientation = 'portrait', mark = 'STORYBYTE' }) {
   const o = LAYOUTS[orientation];
   const { W, H } = o;
   fs.mkdirSync(path.join(dir, 'compositions'), { recursive: true });
@@ -321,7 +321,7 @@ function writeProject(dir, { timed, words, totalSec, audioFile, hookText, goldSe
   let hosts = '';
   timed.forEach((b, i) => {
     const id = `b${String(i + 1).padStart(2, '0')}`;
-    fs.writeFileSync(path.join(dir, 'compositions', `${id}.html`), sceneHTML(b, i, { hookText, o }));
+    fs.writeFileSync(path.join(dir, 'compositions', `${id}.html`), sceneHTML(b, i, { hookText, o, mark }));
     hosts += `<div id="${id}" data-composition-id="${id}" data-composition-src="compositions/${id}.html" data-start="${r2(b.start)}" data-duration="${r2(b.duration)}" data-track-index="0" data-track-kind="graphics" data-width="${W}" data-height="${H}"></div>\n`;
   });
   const lastSpoken = timed.filter((b) => !b.end).pop();
@@ -364,15 +364,15 @@ function writeProject(dir, { timed, words, totalSec, audioFile, hookText, goldSe
  * `totalSec`; `spokenEndSec`: where the narration ends. `ask(sys, user)`:
  * the storyboard model call (null = text-only plan). Returns outPath or null.
  */
-async function renderExplainer({ text, title, context, deityKey, cast, hookText, cues, audioPath, totalSec, spokenEndSec, outPath, ask, goldWords = [], keepDir, orientation = 'portrait', timeoutMin = 45 }) {
+async function renderExplainer({ text, title, context, deityKey, cast, language = 'hi', mark = 'STORYBYTE', hookText, cues, audioPath, totalSec, spokenEndSec, outPath, ask, goldWords = [], keepDir, orientation = 'portrait', timeoutMin = 45 }) {
   if (!cues?.length || !fs.existsSync(audioPath) || !fs.existsSync(FONT_FILE)) return null;
   const dir = keepDir || fs.mkdtempSync(path.join(os.tmpdir(), 'sb-explainer-'));
   try {
-    const { sentences, beats, source } = await planBeats(text, { ask, title, context, deityKey, cast });
+    const { sentences, beats, source } = await planBeats(text, { ask, title, context, deityKey, cast, language });
     const words = toWordCues(cues);
     const timed = timeBeats({ beats, sentences, words, spokenEndSec: spokenEndSec || words[words.length - 1].end, totalSec });
     console.log(`  🎬 Explainer (${orientation}): ${timed.length} beats (${source} plan), ${totalSec.toFixed(1)}s`);
-    writeProject(dir, { timed, words, totalSec, audioFile: audioPath, hookText, goldSet: emphasisWords(title, hookText, ...goldWords), orientation });
+    writeProject(dir, { timed, words, totalSec, audioFile: audioPath, hookText, goldSet: emphasisWords(title, hookText, ...goldWords), orientation, mark });
     execFileSync('npx', ['--yes', HYPERFRAMES, 'render', '-q', 'delivery', '-o', outPath, '--quiet'], {
       cwd: dir, stdio: ['ignore', 'inherit', 'inherit'], timeout: timeoutMin * 60 * 1000, env: { ...process.env, CI: process.env.CI || '1' },
     });

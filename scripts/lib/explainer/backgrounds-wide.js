@@ -80,6 +80,16 @@ const WIDE = {
     <polygon points="210,92 238,74 262,84 292,70 330,92" fill="#5A6A8A" opacity=".7"/>
     <rect y="90" width="320" height="52" fill="#2E6FA8"/>${[0, 1, 2].map((i) => `<path d="M0 ${102 + i * 13} q26 -6 53 0 t53 0 t53 0 t53 0 t53 0 t53 0" fill="none" stroke="#9AD3F0" stroke-width="2" opacity=".8"/>`).join('')}
     <path d="M0 146 Q160 136 320 146 L320 180 L0 180 Z" fill="#E2C48A"/>`,
+  jerusalem: (id) => `<defs>${lin(`${id}g`, [[0, '#E8A060'], [.6, '#F2D0A0'], [1, '#E2C48A']])}</defs>
+    <rect width="320" height="180" fill="url(#${id}g)"/><circle cx="250" cy="34" r="12" fill="#FFF1CF"/>
+    <rect y="100" width="320" height="48" fill="#D9C09A"/>${Array.from({ length: 22 }, (_, i) => `<rect x="${i * 15 + 2}" y="94" width="9" height="8" fill="#D9C09A"/>`).join('')}
+    <rect x="120" y="50" width="80" height="52" fill="#EDE0C8"/><rect x="128" y="40" width="64" height="12" fill="#F2C230"/><polygon points="122,50 160,24 198,50" fill="#E8D6B0"/>
+    ${[134, 150, 166, 182].map((x) => `<rect x="${x - 2}" y="58" width="5" height="34" fill="#C9B08A"/>`).join('')}
+    ${[[30, 70], [70, 80], [240, 74], [280, 82]].map(([x, y]) => `<rect x="${x}" y="${y}" width="18" height="${100 - y}" fill="#E2D2B0"/><rect x="${x + 6}" y="${y + 6}" width="5" height="7" fill="#8a6a4a"/>`).join('')}
+    <rect y="146" width="320" height="34" fill="#C9A87A"/>`,
+  desert: (id) => `<defs>${lin(`${id}g`, [[0, '#F2B56B'], [1, '#F7D9A0']])}</defs>
+    <rect width="320" height="180" fill="url(#${id}g)"/><circle cx="240" cy="40" r="16" fill="#FFF6D6"/>
+    <path d="M0 118 Q80 96 160 116 T320 108 L320 180 L0 180 Z" fill="#E2B070"/><path d="M0 146 Q100 130 200 146 T320 140 L320 180 L0 180 Z" fill="#D9A060"/>`,
   yamlok: (id) => `<defs>${rad(`${id}g`, '50%', '55%', '70%', [[0, '#7A1F1F'], [1, '#1a0a14']])}</defs>
     <rect width="320" height="180" fill="url(#${id}g)"/>${[20, 70, 250, 300].map((x) => `<rect x="${x - 7}" y="30" width="14" height="120" fill="#2a1420"/>`).join('')}
     <path d="M130 150 v-70 a30 30 0 0 1 60 0 v70 z" fill="#3a1a24"/><path d="M140 150 v-62 a20 20 0 0 1 40 0 v62 z" fill="#FF8A3A" opacity=".55"/><rect y="150" width="320" height="30" fill="#1a0a14"/>`,

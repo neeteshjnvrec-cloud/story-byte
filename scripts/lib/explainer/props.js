@@ -173,6 +173,69 @@ const PROPS = {
     place: { left: -40, top: 1180, width: 1160, height: 420 },
     svg: `<svg viewBox="0 0 300 108">${Array.from({ length: 16 }, (_, i) => { const x = 10 + i * 18; const y = 40 + (i % 3) * 14; const c = ['#C9783A', '#B05A2A', '#D98A4A'][i % 3]; return `<g opacity=".9"><circle cx="${x}" cy="${y}" r="8" fill="${c}"/><ellipse cx="${x}" cy="${y + 3}" rx="5" ry="3.5" fill="#E8B07A"/><rect x="${x - 6}" y="${y + 7}" width="12" height="22" rx="4" fill="${c}"/><path d="M${x + 6} ${y + 24} q8 6 4 -10" stroke="${c}" stroke-width="2" fill="none"/>${i % 4 === 0 ? `<line x1="${x + 7}" y1="${y + 6}" x2="${x + 7}" y2="${y - 14}" stroke="#8a5a2a" stroke-width="2"/><circle cx="${x + 7}" cy="${y - 16}" r="3.5" fill="#F2C230"/>` : ''}</g>`; }).join('')}</svg>`,
   },
+  manger: {
+    hi: ['चरनी', 'गौशाला'], en: ['manger', 'stable'], layer: 'back', motion: 'glow', wideScale: 0.9,
+    place: { left: 280, top: 1220, width: 520, height: 420 },
+    svg: `<svg viewBox="0 0 130 105"><polygon points="6,40 65,6 124,40" fill="#8a5a2a"/><rect x="14" y="40" width="102" height="62" fill="#6a4a2a" opacity=".6"/>
+      <path d="M40 80 L52 98 L78 98 L90 80 Z" fill="#B08A5A"/><path d="M44 80 q21 -10 42 0" fill="#E8C070"/><ellipse cx="65" cy="78" rx="12" ry="7" fill="#F2EEE6"/><circle cx="58" cy="76" r="4" fill="#E9C8A8"/>
+      <circle cx="65" cy="78" r="20" fill="#FFF1A8" opacity=".25"/></svg>`,
+  },
+  star: {
+    hi: ['तारा', 'सितारा'], en: ['star'], layer: 'back', motion: 'glow',
+    place: { left: 640, top: 380, width: 260, height: 260 },
+    svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFF6D6" opacity=".25"/><polygon points="50,6 59,40 94,50 59,60 50,94 41,60 6,50 41,40" fill="#FFF1CF"/><circle cx="50" cy="50" r="8" fill="#FFFFFF"/></svg>`,
+  },
+  cross: {
+    hi: ['क्रूस', 'सूली'], en: ['cross', 'crucified', 'crucifixion', 'Golgotha', 'Calvary'], layer: 'back', motion: 'none', wideScale: 0.8,
+    place: { left: 140, top: 560, width: 800, height: 760 },
+    svg: `<svg viewBox="0 0 200 190"><path d="M0 190 Q100 130 200 190 Z" fill="#8a6a4a"/>${[[100, 30, 1], [48, 70, .75], [152, 70, .75]].map(([x, y, k]) => `<rect x="${x - 4 * k}" y="${y}" width="${8 * k}" height="${150 - y}" fill="#5a3a1a"/><rect x="${x - 26 * k}" y="${y + 18 * k}" width="${52 * k}" height="${8 * k}" fill="#5a3a1a"/>`).join('')}
+      <circle cx="100" cy="40" r="22" fill="#FFF1A8" opacity=".25"/></svg>`,
+  },
+  tomb: {
+    hi: ['कब्र', 'समाधि'], en: ['tomb', 'grave'], layer: 'back', motion: 'glow', wideScale: 0.9,
+    place: { left: 160, top: 1080, width: 760, height: 560 },
+    svg: `<svg viewBox="0 0 160 118"><path d="M10 118 Q10 20 80 14 Q150 20 150 118 Z" fill="#9a8a7a"/><path d="M52 118 Q52 64 80 62 Q108 64 108 118 Z" fill="#2a2018"/>
+      <circle cx="80" cy="90" r="22" fill="#FFF6D6" opacity=".35"/><circle cx="132" cy="100" r="18" fill="#8a7a6a"/><circle cx="132" cy="100" r="18" fill="none" stroke="#6a5a4a" stroke-width="2"/></svg>`,
+  },
+  loaves: {
+    hi: ['पाँच रोटियाँ', 'रोटियाँ'], en: ['loaves', 'five loaves', 'bread and fish', 'two fish'], layer: 'front', motion: 'glow',
+    place: { left: 400, top: 1430, width: 300, height: 200 },
+    svg: `<svg viewBox="0 0 100 66"><path d="M10 34 Q50 70 90 34 Z" fill="#B08A5A"/>${[[30, 30], [46, 26], [62, 30]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="10" ry="6" fill="#E2B070"/>`).join('')}
+      <path d="M68 24 q10 -6 18 0 q-8 6 -18 0 z" fill="#9AB0C0"/><path d="M70 30 q10 -6 18 0 q-8 6 -18 0 z" fill="#9AB0C0"/></svg>`,
+  },
+  jars: {
+    hi: ['घड़े', 'मटके'], en: ['jars', 'water into wine'], layer: 'front', motion: 'glow',
+    place: { left: 340, top: 1400, width: 400, height: 230 },
+    svg: `<svg viewBox="0 0 120 70">${[20, 50, 80, 105].map((x, i) => `<path d="M${x - 10} 22 q-4 30 4 44 h12 q8 -14 4 -44 z" fill="#C9A87A"/><ellipse cx="${x}" cy="22" rx="10" ry="3" fill="${i % 2 ? '#8B1E2B' : '#9AD3F0'}"/>`).join('')}</svg>`,
+  },
+  dove: {
+    hi: ['कबूतर'], en: ['dove', 'Spirit descends', 'like a dove'], layer: 'back', motion: 'float',
+    place: { left: 440, top: 520, width: 220, height: 180 },
+    svg: `<svg viewBox="0 0 80 64"><circle cx="40" cy="32" r="30" fill="#FFF6D6" opacity=".35"/><ellipse cx="40" cy="36" rx="16" ry="8" fill="#FFFFFF"/><circle cx="54" cy="30" r="6" fill="#FFFFFF"/><polygon points="59,30 65,31 59,33" fill="#F2C230"/>
+      <path d="M34 34 Q20 6 6 14 Q22 18 30 38 Z" fill="#F2F2F2"/><path d="M44 34 Q54 6 70 12 Q54 18 48 38 Z" fill="#F2F2F2"/></svg>`,
+  },
+  supper: {
+    hi: ['अंतिम भोज'], en: ['Last Supper', 'supper', 'bread and the cup', 'the cup'], layer: 'front', motion: 'none', wideScale: 0.95,
+    place: { left: 60, top: 1380, width: 960, height: 260 },
+    svg: `<svg viewBox="0 0 300 80"><rect x="10" y="30" width="280" height="12" fill="#8a5a2a"/><rect x="10" y="40" width="280" height="6" fill="#F2EEE6"/>${[40, 260].map((x) => `<rect x="${x}" y="46" width="8" height="34" fill="#6a4a2a"/>`).join('')}
+      ${[[80, 22], [150, 18], [220, 22]].map(([x, y]) => `<ellipse cx="${x}" cy="${y + 8}" rx="14" ry="5" fill="#E2B070"/>`).join('')}<path d="M142 6 h16 l-3 18 h-10 z" fill="#C9962A"/><rect x="148" y="24" width="4" height="6" fill="#C9962A"/></svg>`,
+  },
+  palms: {
+    hi: ['खजूर की डालियाँ'], en: ['palm branches', 'palm', 'Hosanna'], layer: 'front', motion: 'float',
+    place: { left: -20, top: 1150, width: 1120, height: 480 },
+    svg: `<svg viewBox="0 0 300 130">${[20, 70, 230, 280].map((x, i) => `<path d="M${x} 130 Q${x + (i < 2 ? 10 : -10)} 70 ${x + (i < 2 ? 30 : -30)} 20" fill="none" stroke="#5E8A3A" stroke-width="3"/>${Array.from({ length: 7 }, (_, k) => { const y = 120 - k * 14; const xx = x + (i < 2 ? 1 : -1) * k * 4; return `<path d="M${xx} ${y} l${(i < 2 ? 1 : -1) * 16} -8 M${xx} ${y} l${(i < 2 ? -1 : 1) * 12} -10" stroke="#7FB04A" stroke-width="3"/>`; }).join('')}`).join('')}</svg>`,
+  },
+  net: {
+    hi: ['जाल'], en: ['nets', 'net', 'catch of fish', 'fishing'], layer: 'front', motion: 'float',
+    place: { left: 220, top: 1400, width: 640, height: 230 },
+    svg: `<svg viewBox="0 0 200 72"><path d="M10 10 Q100 80 190 10" fill="none" stroke="#C9A87A" stroke-width="2"/>${Array.from({ length: 9 }, (_, i) => `<line x1="${20 + i * 20}" y1="12" x2="${30 + i * 16}" y2="58" stroke="#C9A87A" stroke-width="1.2"/>`).join('')}
+      ${[[60, 40], [90, 50], [120, 46], [140, 36]].map(([x, y]) => `<path d="M${x} ${y} q8 -5 16 0 q-8 5 -16 0 z" fill="#9AB0C0"/>`).join('')}</svg>`,
+  },
+  crowd: {
+    hi: ['भीड़'], en: ['crowd', 'crowds', 'five thousand', 'the people'], layer: 'back', motion: 'none',
+    place: { left: -40, top: 1180, width: 1160, height: 420 },
+    svg: `<svg viewBox="0 0 300 108">${Array.from({ length: 18 }, (_, i) => { const x = 8 + i * 16.5; const y = 40 + (i % 3) * 12; const c = ['#C9B08A', '#8a7a9a', '#B07A5A', '#6A8A9A'][i % 4]; return `<g opacity=".85"><circle cx="${x}" cy="${y}" r="7" fill="#C99A72"/><path d="M${x - 8} ${y + 2} Q${x} ${y - 12} ${x + 8} ${y + 2}" fill="${c}"/><rect x="${x - 7}" y="${y + 7}" width="14" height="34" rx="4" fill="${c}"/></g>`; }).join('')}</svg>`,
+  },
   amrit: {
     hi: ['अमृत', 'अमृत कलश', 'समुद्र मंथन'], layer: 'front', motion: 'glow',
     place: { left: 420, top: 1330, width: 240, height: 280 },
@@ -188,7 +251,7 @@ function propsIn(text) {
   const tokens = String(text || '').split(/\s+/).map((w) => w.replace(/["'“”‘’…।॥:;,.?!()\-—]/g, '')).filter(Boolean);
   const out = [];
   for (const [key, p] of Object.entries(PROPS)) {
-    if (p.hi.some((name) => {
+    if ([...p.hi, ...(p.en || [])].some((name) => {
       const parts = name.split(/\s+/);
       return tokens.some((_, i) => parts.every((w, j) => tokens[i + j] === w));
     })) out.push(key);

@@ -39,6 +39,14 @@ function crown(kind, cx, cy, r, { color = GOLD, hair = DARK } = {}) {
       return `<ellipse cx="${cx}" cy="${cy - r * .9}" rx="${r * 1.05}" ry="${r * .55}" fill="${color}"/><circle cx="${cx + r * .3}" cy="${cy - r * 1.1}" r="${r * .15}" fill="#C8402A"/>`;
     case 'veil': // a saree end over the head
       return `<path d="M${cx - r * 1.15} ${cy + r * 1.3} Q${cx - r * 1.3} ${cy - r * 1.5} ${cx} ${cy - r * 1.25} Q${cx + r * 1.3} ${cy - r * 1.5} ${cx + r * 1.15} ${cy + r * 1.3} Z" fill="${color}"/>`;
+    case 'headcloth': // a draped head cloth with a band (first-century Judea)
+      return `<path d="M${cx - r * 1.2} ${cy + r * 1.6} Q${cx - r * 1.35} ${cy - r * 1.4} ${cx} ${cy - r * 1.2} Q${cx + r * 1.35} ${cy - r * 1.4} ${cx + r * 1.2} ${cy + r * 1.6} L${cx + r * .9} ${cy + r * .2} Q${cx} ${cy - r * .9} ${cx - r * .9} ${cy + r * .2} Z" fill="${color}"/><rect x="${cx - r * .95}" y="${cy - r * .9}" width="${r * 1.9}" height="${r * .22}" fill="#6a4a2a"/>`;
+    case 'priesthat':
+      return `<path d="M${cx - r * .9} ${cy - r * .8} Q${cx} ${cy - r * 2.4} ${cx + r * .9} ${cy - r * .8} Z" fill="#F2F2F2"/><rect x="${cx - r * .9}" y="${cy - r * 1.05}" width="${r * 1.8}" height="${r * .3}" fill="${GOLD}"/>`;
+    case 'laurel':
+      return `<path d="M${cx - r} ${cy - r * .55} Q${cx} ${cy - r * 1.4} ${cx + r} ${cy - r * .55}" fill="none" stroke="#5E8A3A" stroke-width="3" stroke-dasharray="2 1.5"/>`;
+    case 'helmet':
+      return `<path d="M${cx - r * 1.05} ${cy - r * .2} Q${cx - r} ${cy - r * 1.5} ${cx} ${cy - r * 1.4} Q${cx + r} ${cy - r * 1.5} ${cx + r * 1.05} ${cy - r * .2} Z" fill="#9a9aa8"/><path d="M${cx - r * .4} ${cy - r * 1.4} Q${cx} ${cy - r * 2.5} ${cx + r * .4} ${cy - r * 1.4} Z" fill="#B0283A"/>`;
     case 'tiara':
       return `<polygon points="${cx - r * .7},${cy - r * .85} ${cx + r * .7},${cy - r * .85} ${cx + r * .45},${cy - r * 1.4} ${cx},${cy - r * 1.7} ${cx - r * .45},${cy - r * 1.4}" fill="${color}"/>`;
     default:
@@ -162,6 +170,10 @@ function person(spec, pose, ids = {}) {
     parts.push(`<path d="M38 120 L82 120 Q86 170 62 200 L74 216 L46 216 L58 200 Q34 170 38 120 Z" fill="${lower.color || '#4FA3C7'}"/>`);
   } else if (lower.type === 'turtle') {
     parts.push(`<ellipse cx="60" cy="182" rx="44" ry="26" fill="${lower.color || '#5E8A4A'}"/><ellipse cx="60" cy="176" rx="34" ry="18" fill="#7FA866"/><circle cx="18" cy="190" r="7" fill="${skin}"/>`);
+  } else if (lower.type === 'robe') {
+    // A long tunic to the ankles (biblical figures), with sandalled feet.
+    parts.push(`<polygon points="37,118 83,118 88,212 32,212" fill="${lower.color || '#EDE6D6'}"/><polygon points="57,118 63,118 64,212 56,212" fill="#0001"/>`);
+    parts.push(`<rect x="45" y="209" width="11" height="8" rx="2" fill="${skin}"/><rect x="64" y="209" width="11" height="8" rx="2" fill="${skin}"/><line x1="45" y1="213" x2="56" y2="213" stroke="#6a4a2a" stroke-width="1.5"/><line x1="64" y1="213" x2="75" y2="213" stroke="#6a4a2a" stroke-width="1.5"/>`);
   } else if (woman || lower.type === 'saree' || lower.type === 'lehenga') {
     parts.push(`<polygon points="38,118 82,118 92,214 28,214" fill="${lower.color || '#C8402A'}"/>`);
     if (lower.border) parts.push(`<rect x="28" y="208" width="64" height="6" fill="${lower.border}"/>`);
@@ -179,9 +191,11 @@ function person(spec, pose, ids = {}) {
   parts.push(`<rect x="${tx}" y="70" width="${torsoW}" height="54" rx="${stout ? 16 : 6}" fill="${s.top || skin}"/>`);
   if (stout) parts.push(`<ellipse cx="60" cy="108" rx="24" ry="18" fill="${s.top || skin}"/>`);
   if (woman && s.top) parts.push(`<path d="M${tx} 72 L${tx + torsoW} 120 L${tx + torsoW} 128 L${tx} 82 Z" fill="${lower.color || '#C8402A'}" opacity=".95"/>`);
-  if (s.sash !== null) parts.push(`<line x1="${tx + 3}" y1="72" x2="${tx + torsoW - 2}" y2="118" stroke="${s.sash || GOLD}" stroke-width="5"/>`);
+  // A broad mantle over one shoulder (Jesus's red, the apostles' cloaks).
+  if (s.mantle) parts.push(`<path d="M${tx - 2} 70 L${tx + 16} 70 L${tx + torsoW + 4} 150 L${tx + torsoW - 14} 160 Z" fill="${s.mantle}"/>`);
+  if (s.sash !== null && !s.mantle) parts.push(`<line x1="${tx + 3}" y1="72" x2="${tx + torsoW - 2}" y2="118" stroke="${s.sash || GOLD}" stroke-width="5"/>`);
   if (s.garland) parts.push(`<path d="M${tx + 6} 72 Q60 ${stout ? 128 : 116} ${tx + torsoW - 6} 72" fill="none" stroke="${s.garland}" stroke-width="4" stroke-dasharray="3 2"/>`);
-  else parts.push(`<path d="M48 72 q12 10 24 0" fill="none" stroke="${GOLD}" stroke-width="2"/>`);
+  else if (lower.type !== 'robe') parts.push(`<path d="M48 72 q12 10 24 0" fill="none" stroke="${GOLD}" stroke-width="2"/>`);
   if (s.extras?.includes('snakeNeck')) parts.push(`<path d="M46 70 q14 12 28 0" fill="none" stroke="#3E7A4A" stroke-width="4"/><circle cx="74" cy="68" r="3" fill="#3E7A4A"/>`);
   if (s.extras?.includes('sacredThread')) parts.push(`<line x1="${tx + 3}" y1="72" x2="${tx + torsoW - 2}" y2="118" stroke="#FFF" stroke-width="1.2"/>`);
 
@@ -252,6 +266,19 @@ function animal(kind, ids = {}) {
       ${eyes(90, 56, 7)}<circle cx="99" cy="61" r="2.5" fill="#E8889A"/>${mouth(94, 66, 4, ids.mouth)}
       <path d="M28 72 q-22 6 -18 -14" fill="none" stroke="#8a8a96" stroke-width="3"/><rect x="44" y="84" width="7" height="10" fill="#7a7a86"/><rect x="66" y="84" width="7" height="10" fill="#7a7a86"/>
       <path d="M78 46 l6 -10 l6 10 z" fill="${GOLD}"/></g></svg>`;
+  }
+  if (kind === 'donkey') {
+    return `<svg viewBox="0 0 120 220"><g transform="translate(0 50)">
+      <rect x="18" y="104" width="70" height="40" rx="14" fill="#8A8278"/>${[24, 38, 64, 76].map((x) => `<rect x="${x}" y="136" width="9" height="34" fill="#7A7268"/>`).join('')}
+      <path d="M84 110 q10 -20 16 -24" stroke="#8A8278" stroke-width="13" stroke-linecap="round" fill="none"/><ellipse cx="102" cy="90" rx="10" ry="8" fill="#8A8278"/>
+      <path d="M96 82 l-4 -16 l6 12 M104 82 l4 -16 l-2 14" fill="#8A8278" stroke="#6A6258" stroke-width="2"/>${eyes(103, 88, 7)}<ellipse cx="108" cy="95" rx="5" ry="4" fill="#C9C0B0"/>${mouth(107, 97, 4, ids.mouth)}
+      <rect x="40" y="98" width="30" height="10" fill="#B0283A"/></g></svg>`;
+  }
+  if (kind === 'sheep') {
+    return `<svg viewBox="0 0 120 220"><g transform="translate(0 110)">
+      ${[[34, 44], [48, 38], [62, 40], [76, 46], [42, 56], [58, 58], [72, 56]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13" fill="#F7F4EC"/>`).join('')}
+      ${[38, 50, 66, 76].map((x) => `<rect x="${x}" y="64" width="5" height="22" fill="#2a2a2a"/>`).join('')}
+      <ellipse cx="92" cy="44" rx="10" ry="8" fill="#2a2a2a"/><circle cx="95" cy="42" r="1.6" fill="#fff"/>${mouth(97, 48, 3, ids.mouth)}</g></svg>`;
   }
   if (kind === 'cow') {
     return `<svg viewBox="0 0 120 220"><g transform="translate(0 50)">
@@ -490,6 +517,52 @@ const CAST = {
   bhagadatta: { hi: ['भगदत्त'], spec: { skin: '#D9A07A', lower: { color: '#F2C230' }, top: '#5A6A3A', crown: 'tall', hair: '#F2F2F2', beard: 'white', held: 'staff' } },
   babhruvahana: { hi: ['बभ्रुवाहन'], spec: { skin: '#C08A6A', lower: { color: '#C8402A' }, top: '#F2C230', crown: 'mukut', held: 'bow' } },
   chitrangada: { hi: ['चित्रांगदा'], spec: { body: 'woman', skin: '#D9A07A', lower: { type: 'saree', color: '#C8102E', border: GOLD }, top: '#C8102E', crown: 'tiara', hairLong: true, held: 'bow' } },
+  // The Life of Jesus (scripts/epics/life-of-jesus.js): long robes, head cloths. `en` names match English narration.
+  jesus: { hi: ['यीशु', 'ईसा मसीह'], en: ['Jesus', 'Jesus Christ'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#F2EEE6' }, top: '#F2EEE6', mantle: '#B0283A', crown: 'none', hair: '#4a2e1a', hairLong: true, beard: 'black', extras: ['halo'] } },
+  mother_mary: { hi: ['मरियम', 'माता मरियम'], en: ['Mother Mary', 'Virgin Mary'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#EDE6D6' }, top: '#EDE6D6', crown: 'veil', veil: '#6A9AD8' } },
+  joseph_carpenter: { hi: ['यूसुफ़', 'यूसुफ'], en: ['Joseph'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#8a6a4a' }, top: '#8a6a4a', crown: 'headcloth', crownColor: '#C9A06A', beard: 'black', held: 'staff' } },
+  gabriel: { hi: ['गेब्रियल', 'जिब्राईल'], en: ['Gabriel', 'the angel', 'an angel', 'angels'], spec: { skin: '#F2D6C0', lower: { type: 'robe', color: '#FFFFFF' }, top: '#FFFFFF', crown: 'none', hair: '#E8C070', extras: ['wings', 'halo'], wingColor: '#F2F2F2' } },
+  elizabeth: { hi: ['एलीशिबा'], en: ['Elizabeth'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#C9A06A' }, top: '#C9A06A', crown: 'veil', veil: '#E2C48A', hair: '#E2E2E2' } },
+  zechariah: { hi: ['जकरयाह'], en: ['Zechariah'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#F2F2F2' }, top: '#F2F2F2', crown: 'priesthat', beard: 'white', hair: '#E2E2E2' } },
+  john_baptist: { hi: ['यूहन्ना बपतिस्मा देने वाला'], en: ['John the Baptist'], spec: { skin: '#B07A5A', lower: { type: 'robe', color: '#8a6a3a' }, top: '#8a6a3a', crown: 'none', hair: '#2a1a1a', hairLong: true, beard: 'black', held: 'staff' } },
+  king_herod: { hi: ['हेरोदेस'], en: ['King Herod'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#6A1F6A' }, top: '#6A1F6A', mantle: '#F2C230', crown: 'mukut', beard: 'black', angry: true } },
+  herod_antipas: { hi: [], en: ['Herod Antipas'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#3a1a4a' }, top: '#3a1a4a', mantle: '#C9962A', crown: 'tiara', beard: 'black' } },
+  herodias: { hi: [], en: ['Herodias'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#7A1F4A', border: GOLD }, top: '#7A1F4A', crown: 'tiara', hairLong: true, angry: true } },
+  simeon: { hi: [], en: ['Simeon'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#F2F2F2' }, top: '#F2F2F2', crown: 'headcloth', crownColor: '#F2F2F2', beard: 'white' } },
+  satan: { hi: ['शैतान'], en: ['Satan', 'the devil'], spec: { skin: '#5a4a5a', lower: { type: 'robe', color: '#1a1a22' }, top: '#1a1a22', crown: 'headcloth', crownColor: '#1a1a22', angry: true } },
+  peter: { hi: ['पतरस'], en: ['Peter', 'Simon Peter'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#C9A06A' }, top: '#C9A06A', mantle: '#3B4FA3', crown: 'none', hair: '#9a9a9a', beard: 'white' } },
+  andrew: { hi: ['अन्द्रियास'], en: ['Andrew'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#B0A080' }, top: '#B0A080', mantle: '#2F7A3A', crown: 'none', beard: 'black' } },
+  james: { hi: ['याकूब'], en: ['James'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#D9C9A6' }, top: '#D9C9A6', mantle: '#8B1E2B', crown: 'none', beard: 'black' } },
+  apostle_john: { hi: ['प्रेरित यूहन्ना'], en: ['Apostle John'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#EDE6D6' }, top: '#EDE6D6', mantle: '#2F7A3A', crown: 'none', hair: '#4a2e1a' } },
+  philip: { hi: ['फिलिप्पुस'], en: ['Philip'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#C9B08A' }, top: '#C9B08A', mantle: '#E8842A', crown: 'none', beard: 'black' } },
+  nathanael: { hi: ['नतनएल'], en: ['Nathanael'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#D9C9A6' }, top: '#D9C9A6', mantle: '#6A1F6A', crown: 'none', beard: 'black' } },
+  matthew: { hi: ['मत्ती'], en: ['Matthew'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#3B4FA3' }, top: '#3B4FA3', mantle: '#F2C230', crown: 'headcloth', crownColor: '#C9A06A', beard: 'black', held: 'coins' } },
+  thomas: { hi: ['थोमा'], en: ['Thomas'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#B0A080' }, top: '#B0A080', mantle: '#5A6A3A', crown: 'none', beard: 'black' } },
+  judas: { hi: ['यहूदा इस्करियोती'], en: ['Judas'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#7a6a3a' }, top: '#7a6a3a', mantle: '#4a4a2a', crown: 'headcloth', crownColor: '#5a4a2a', beard: 'black', held: 'coins' } },
+  nicodemus: { hi: ['नीकुदेमुस'], en: ['Nicodemus'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#3a3a6a' }, top: '#3a3a6a', crown: 'headcloth', crownColor: '#F2F2F2', beard: 'white' } },
+  mary_magdalene: { hi: ['मरियम मगदलीनी'], en: ['Mary Magdalene'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#A8366B' }, top: '#A8366B', crown: 'veil', veil: '#C9566B', hairLong: true } },
+  martha: { hi: ['मार्था'], en: ['Martha'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#8a6a4a' }, top: '#8a6a4a', crown: 'veil', veil: '#C9A06A' } },
+  mary_bethany: { hi: [], en: ['Mary of Bethany'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#5A8A6A' }, top: '#5A8A6A', crown: 'veil', veil: '#8AB09A' } },
+  lazarus: { hi: ['लाज़र'], en: ['Lazarus'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#F2F2F2' }, top: '#F2F2F2', crown: 'headcloth', crownColor: '#F2F2F2', beard: 'black' } },
+  jairus: { hi: [], en: ['Jairus'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#3B4FA3' }, top: '#3B4FA3', crown: 'headcloth', crownColor: '#D9C9A6', beard: 'black' } },
+  zacchaeus: { hi: ['जक्कई'], en: ['Zacchaeus'], spec: { body: 'child', skin: '#C99A72', lower: { type: 'robe', color: '#6A1F6A' }, top: '#6A1F6A', crown: 'headcloth', crownColor: '#C9962A', beard: 'black', held: 'coins' } },
+  bartimaeus: { hi: [], en: ['Bartimaeus'], spec: { skin: '#B07A5A', lower: { type: 'robe', color: '#8a7a6a' }, top: '#8a7a6a', crown: 'headcloth', crownColor: '#6a5a4a', beard: 'black', held: 'staff', extras: ['blind'] } },
+  moses: { hi: ['मूसा'], en: ['Moses'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#C8402A' }, top: '#C8402A', crown: 'none', hair: '#F2F2F2', hairLong: true, beard: 'white', held: 'staff', extras: ['halo'] } },
+  elijah: { hi: ['एलिय्याह'], en: ['Elijah'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#8a6a3a' }, top: '#8a6a3a', crown: 'none', hair: '#F2F2F2', hairLong: true, beard: 'white', extras: ['halo'] } },
+  caiaphas: { hi: ['कैफ़ा'], en: ['Caiaphas', 'high priest'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#3B4FA3' }, top: '#3B4FA3', mantle: '#F2C230', crown: 'priesthat', beard: 'black', angry: true } },
+  pilate: { hi: ['पिलातुस'], en: ['Pilate', 'Pontius Pilate'], spec: { skin: '#E9C8A8', lower: { type: 'robe', color: '#F2F2F2' }, top: '#F2F2F2', mantle: '#8B1E2B', crown: 'laurel', hair: '#4a3a2a' } },
+  barabbas: { hi: ['बरअब्बा'], en: ['Barabbas'], spec: { skin: '#B07A5A', lower: { type: 'robe', color: '#5a4a3a' }, top: '#5a4a3a', crown: 'none', hair: '#1a1a1a', beard: 'black', angry: true } },
+  simon_cyrene: { hi: [], en: ['Simon of Cyrene'], spec: { skin: '#7A5A3E', lower: { type: 'robe', color: '#C9A06A' }, top: '#C9A06A', crown: 'headcloth', crownColor: '#E8842A', beard: 'black' } },
+  joseph_arimathea: { hi: [], en: ['Joseph of Arimathea'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#2a4a3a' }, top: '#2a4a3a', mantle: '#C9962A', crown: 'headcloth', crownColor: '#F2F2F2', beard: 'white' } },
+  // Unnamed biblical roles.
+  shepherd: { hi: ['चरवाहा', 'गड़रिया'], en: ['shepherd', 'shepherds'], spec: { skin: '#B07A5A', lower: { type: 'robe', color: '#C9B08A' }, top: '#C9B08A', crown: 'headcloth', crownColor: '#8a6a4a', beard: 'black', held: 'staff' } },
+  magus: { hi: ['ज्योतिषी'], en: ['wise men', 'Magi'], spec: { skin: '#8A5A3E', lower: { type: 'robe', color: '#3B2A6A' }, top: '#3B2A6A', mantle: '#F2C230', crown: 'tall', crownColor: '#F2C230', beard: 'black', held: 'pot' } },
+  roman_soldier: { hi: ['सिपाही'], en: ['soldiers', 'soldier', 'centurion'], spec: { skin: '#E9C8A8', lower: { type: 'robe', color: '#8B1E2B' }, top: '#9a9aa8', crown: 'helmet', held: 'staff' } },
+  pharisee: { hi: ['फरीसी'], en: ['Pharisees', 'Pharisee', 'priests', 'scribes'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#2a2a4a' }, top: '#2a2a4a', mantle: '#F2F2F2', crown: 'headcloth', crownColor: '#F2F2F2', beard: 'black', angry: true } },
+  bible_man: { hi: [], en: ['man', 'leper', 'servant', 'Samaritan'], spec: { skin: '#C99A72', lower: { type: 'robe', color: '#C9B08A' }, top: '#C9B08A', crown: 'headcloth', crownColor: '#E2C48A', beard: 'black' } },
+  bible_woman: { hi: [], en: ['woman', 'widow'], spec: { body: 'woman', skin: '#C99A72', lower: { type: 'saree', color: '#8a7a9a' }, top: '#8a7a9a', crown: 'veil', veil: '#B0A0C0' } },
+  donkey: { hi: ['गधा'], en: ['donkey', 'colt'], draw: 'donkey' },
+  sheep: { hi: ['भेड़', 'मेमना'], en: ['sheep', 'lamb'], draw: 'sheep' },
   silhouette: { hi: [], draw: 'silhouette' },
 };
 
@@ -500,7 +573,7 @@ function characterSVG(key, pose = 'stand', ids = {}) {
   if (c.draw === 'elephant') return quadruped('elephant', ids);
   if (c.draw === 'bull') return quadruped('bull', ids);
   if (c.draw === 'serpent') return serpent(ids);
-  if (['mouse', 'cow', 'lion'].includes(c.draw)) return animal(c.draw, ids);
+  if (['mouse', 'cow', 'lion', 'donkey', 'sheep'].includes(c.draw)) return animal(c.draw, ids);
   if (c.draw === 'silhouette') return silhouette();
   return person(c.spec, pose === 'fallen' ? 'stand' : pose, ids);
 }
@@ -511,7 +584,7 @@ function castIn(text) {
   const tokens = String(text || '').split(/\s+/).map((w) => w.replace(/["'“”‘’…।॥:;,.?!()\-—]/g, '')).filter(Boolean);
   const hits = [];
   for (const [key, c] of Object.entries(CAST)) {
-    for (const name of c.hi) {
+    for (const name of [...c.hi, ...(c.en || [])]) {
       const parts = name.split(/\s+/);
       for (let i = 0; i + parts.length <= tokens.length; i++) {
         if (parts.every((p, j) => tokens[i + j] === p)) {

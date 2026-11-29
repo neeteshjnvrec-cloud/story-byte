@@ -26,11 +26,14 @@ const OBJECTS = [
   [/\blamps?\b|diya/i, 'diyas'], [/kalash/i, 'kalash'], [/banyan|vat tree/i, 'banyan'], [/\bboat|boatman|ferr/i, 'boat'],
   [/amrit|nectar/i, 'amrit'], [/universe|vishwaroop|cosmic form/i, 'brahmand'],
   // Not drawn yet: a gap if an episode needs it.
+  [/manger|stable/i, 'manger'], [/\bstar\b/i, 'star'], [/\bcross\b|crucif/i, 'cross'], [/\btomb\b/i, 'tomb'],
+  [/loaves/i, 'loaves'], [/\bjars?\b/i, 'jars'], [/\bdove\b/i, 'dove'], [/last supper|\bsupper\b/i, 'supper'],
+  [/\bpalm/i, 'palms'], [/\bnets?\b/i, 'net'],
   [/\bthrone\b/i, 'throne?'], [/\bcow(s)?\b/i, 'cow (character)'], [/\belephant\b/i, 'gajendra (character)'],
 ];
 
 function episodeGaps(events, cast) {
-  const missingCast = cast.filter((c) => new RegExp(`\\b${c.name}\\b`).test(events) && !castIn(c.nativeName).length).map((c) => c.name);
+  const missingCast = cast.filter((c) => new RegExp(`\\b${c.name}\\b`).test(events) && !castIn(c.nativeName || c.name).length).map((c) => c.name);
   const missingProps = OBJECTS.filter(([re, key]) => re.test(events) && !PROP_KEYS.includes(key) && !/\?|\(character\)$/.test(key))
     .map(([, key]) => key);
   return { missingCast, missingProps };
@@ -38,7 +41,7 @@ function episodeGaps(events, cast) {
 
 function checkEpic(key, only) {
   const epic = require(`./epics/${key}`);
-  if (epic.language !== 'hi' || epic.storybyte === false) return [];
+  if (!(epic.explainer || (epic.language === 'hi' && epic.storybyte !== false))) return [];
   const out = [];
   epic.episodes.forEach((ep, i) => {
     if (only && i + 1 !== only) return;

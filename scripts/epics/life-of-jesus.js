@@ -4,7 +4,7 @@
  * .github/workflows/life-of-jesus.yml), on its own YouTube channel.
  *
  * Not a StoryByte series (`storybyte: false`): no app link, channels or
- * StoryByte mark, not in the app or on the website, no Facebook or Telegram.
+ * StoryByte mark (its videos carry TheMysteryJesus), not in the app or on the website, no Facebook or Telegram.
  *
  * As in ramayan.js, each episode lists exactly the events it tells, in the
  * cast's English names (which decide who may appear). "Mother Mary", "Mary
@@ -33,6 +33,11 @@ module.exports = {
   playlistDescription: 'The life of Jesus from the four Gospels, told in order: from the angel\'s message to Mary to ' +
     'the resurrection. A new episode every Tuesday, Thursday and Saturday.',
   storybyte: false,
+  // Told as an explainer like the Hindi epics (scripts/lib/explainer/), in English with this series' own
+  // narrator, English captions and its channel's mark; pictures (artStyle) only if a render fails.
+  explainer: true,
+  lead: 'jesus',
+  mark: 'TheMysteryJesus',
   words: {
     episode: 'Episode', previous: '⏪ Previous episode', next: '⏩ Next episode', chapters: '⏱️ Chapters',
     subscribe: '🙏 Subscribe to follow the whole life of Jesus, episode by episode',
