@@ -1,0 +1,512 @@
+<template>
+  <style>
+    @font-face { font-family: "Mukta XB"; src: url('assets/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+    #root { position: absolute; inset: 0; }
+    #root .grp { position: absolute; top: 300px; left: 120px; width: 768px; text-align: center; overflow: visible;
+      font: 800 66px/1.45 "Mukta XB", sans-serif; color: #fff;
+      text-shadow: 0 0 6px #000, 0 4px 6px #000, 0 0 16px #000; }
+    #root .grp span { padding: 0 8px; border-radius: 12px; background-color: rgba(208,40,40,0); }
+    #root .grp span.em { color: #F5C542; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+      <div id="cap-1-0" class="clip grp" data-start="0.08" data-duration="1.681" data-track-index="0"><span id="cap-1-0-w0" class="em">रावण</span> <span id="cap-1-0-w1" class="">मर</span> <span id="cap-1-0-w2" class="">रहा</span> <span id="cap-1-0-w3" class="">था…</span> <span id="cap-1-0-w4" class="">और</span> <span id="cap-1-0-w5" class="em">राम</span> <span id="cap-1-0-w6" class="">ने</span></div>
+      <div id="cap-1-1" class="clip grp" data-start="1.761" data-duration="1.121" data-track-index="0"><span id="cap-1-1-w0" class="em">लक्ष्मण</span> <span id="cap-1-1-w1" class="">से</span> <span id="cap-1-1-w2" class="">कहा:</span></div>
+      <div id="cap-1-2" class="clip grp" data-start="2.882" data-duration="1.328" data-track-index="0"><span id="cap-1-2-w0" class="">&quot;जाओ,</span> <span id="cap-1-2-w1" class="">उससे</span> <span id="cap-1-2-w2" class="em">सीखो।&quot;</span></div>
+      <div id="cap-2-0" class="clip grp" data-start="4.29" data-duration="2.647" data-track-index="0"><span id="cap-2-0-w0" class="">क्यों?</span> <span id="cap-2-0-w1" class="">क्योंकि</span> <span id="cap-2-0-w2" class="em">रावण</span> <span id="cap-2-0-w3" class="">सिर्फ़</span> <span id="cap-2-0-w4" class="">राक्षस</span> <span id="cap-2-0-w5" class="">नहीं</span> <span id="cap-2-0-w6" class="">था।</span></div>
+      <div id="cap-2-1" class="clip grp" data-start="6.937" data-duration="1.09" data-track-index="0"><span id="cap-2-1-w0" class="">वो</span> <span id="cap-2-1-w1" class="em">महा-ज्ञानी</span> <span id="cap-2-1-w2" class="">था,</span></div>
+      <div id="cap-2-2" class="clip grp" data-start="8.028" data-duration="0.934" data-track-index="0"><span id="cap-2-2-w0" class="">वेदों</span> <span id="cap-2-2-w1" class="">का</span> <span id="cap-2-2-w2" class="">पंडित,</span></div>
+      <div id="cap-2-3" class="clip grp" data-start="8.962" data-duration="1.468" data-track-index="0"><span id="cap-2-3-w0" class="">राजनीति</span> <span id="cap-2-3-w1" class="">का</span> <span id="cap-2-3-w2" class="">ज्ञाता।</span></div>
+      <div id="cap-3-0" class="clip grp" data-start="10.51" data-duration="1.276" data-track-index="0"><span id="cap-3-0-w0" class="">लोक</span> <span id="cap-3-0-w1" class="">कथाओं</span> <span id="cap-3-0-w2" class="">के</span> <span id="cap-3-0-w3" class="">अनुसार,</span></div>
+      <div id="cap-3-1" class="clip grp" data-start="11.786" data-duration="1.117" data-track-index="0"><span id="cap-3-1-w0" class="em">राम</span> <span id="cap-3-1-w1" class="">बोले:</span> <span id="cap-3-1-w2" class="">&quot;लक्ष्मण,</span></div>
+      <div id="cap-3-2" class="clip grp" data-start="12.903" data-duration="1.914" data-track-index="0"><span id="cap-3-2-w0" class="">जब</span> <span id="cap-3-2-w1" class="">ऐसा</span> <span id="cap-3-2-w2" class="em">ज्ञानी</span> <span id="cap-3-2-w3" class="">संसार</span> <span id="cap-3-2-w4" class="">छोड़ता</span> <span id="cap-3-2-w5" class="">है,</span></div>
+      <div id="cap-3-3" class="clip grp" data-start="14.817" data-duration="2.613" data-track-index="0"><span id="cap-3-3-w0" class="">तो</span> <span id="cap-3-3-w1" class="">उसका</span> <span id="cap-3-3-w2" class="em">ज्ञान</span> <span id="cap-3-3-w3" class="">भी</span> <span id="cap-3-3-w4" class="">उसके</span> <span id="cap-3-3-w5" class="">साथ</span> <span id="cap-3-3-w6" class="">चला</span> <span id="cap-3-3-w7" class="">जाता</span> <span id="cap-3-3-w8" class="">है।&quot;</span></div>
+      <div id="cap-4-0" class="clip grp" data-start="17.51" data-duration="1.753" data-track-index="0"><span id="cap-4-0-w0" class="">लक्ष्मण</span> <span id="cap-4-0-w1" class="em">रणभूमि</span> <span id="cap-4-0-w2" class="">में</span> <span id="cap-4-0-w3" class="">पहुँचे।</span></div>
+      <div id="cap-4-1" class="clip grp" data-start="19.263" data-duration="1.355" data-track-index="0"><span id="cap-4-1-w0" class="em">रावण</span> <span id="cap-4-1-w1" class="">ज़मीन</span> <span id="cap-4-1-w2" class="">पर</span> <span id="cap-4-1-w3" class="">पड़ा</span> <span id="cap-4-1-w4" class="">था,</span></div>
+      <div id="cap-4-2" class="clip grp" data-start="20.618" data-duration="2.532" data-track-index="0"><span id="cap-4-2-w0" class="">साँसें</span> <span id="cap-4-2-w1" class="">धीमी,</span> <span id="cap-4-2-w2" class="">पर</span> <span id="cap-4-2-w3" class="">आँखों</span> <span id="cap-4-2-w4" class="">में</span> <span id="cap-4-2-w5" class="">अब</span> <span id="cap-4-2-w6" class="">भी</span> <span id="cap-4-2-w7" class="em">तेज़।</span></div>
+      <div id="cap-5-0" class="clip grp" data-start="23.23" data-duration="2.025" data-track-index="0"><span id="cap-5-0-w0" class="em">लक्ष्मण</span> <span id="cap-5-0-w1" class="">उसके</span> <span id="cap-5-0-w2" class="em">सिर</span> <span id="cap-5-0-w3" class="">के</span> <span id="cap-5-0-w4" class="">पास</span> <span id="cap-5-0-w5" class="">खड़े</span> <span id="cap-5-0-w6" class="">हो</span></div>
+      <div id="cap-5-1" class="clip grp" data-start="25.255" data-duration="0.648" data-track-index="0"><span id="cap-5-1-w0" class="">गए,</span> <span id="cap-5-1-w1" class="">और</span> <span id="cap-5-1-w2" class="">बोले:</span></div>
+      <div id="cap-5-2" class="clip grp" data-start="25.903" data-duration="1.677" data-track-index="0"><span id="cap-5-2-w0" class="em">&quot;लंकेश,</span> <span id="cap-5-2-w1" class="">मुझे</span> <span id="cap-5-2-w2" class="">सीख</span> <span id="cap-5-2-w3" class="">दीजिए।&quot;</span></div>
+      <div id="cap-6-0" class="clip grp" data-start="27.66" data-duration="1.429" data-track-index="0"><span id="cap-6-0-w0" class="em">रावण</span> <span id="cap-6-0-w1" class="">ने</span> <span id="cap-6-0-w2" class="em">कुछ</span> <span id="cap-6-0-w3" class="em">नहीं</span> <span id="cap-6-0-w4" class="">कहा।</span></div>
+      <div id="cap-6-1" class="clip grp" data-start="29.089" data-duration="1.621" data-track-index="0"><span id="cap-6-1-w0" class="">लक्ष्मण</span> <span id="cap-6-1-w1" class="">लौट</span> <span id="cap-6-1-w2" class="">आए।</span></div>
+      <div id="cap-7-0" class="clip grp" data-start="30.79" data-duration="0.668" data-track-index="0"><span id="cap-7-0-w0" class="em">राम</span> <span id="cap-7-0-w1" class="">ने</span> <span id="cap-7-0-w2" class="">पूछा,</span></div>
+      <div id="cap-7-1" class="clip grp" data-start="31.458" data-duration="1.41" data-track-index="0"><span id="cap-7-1-w0" class="em">&quot;क्या</span> <span id="cap-7-1-w1" class="em">सीखा?&quot;</span> <span id="cap-7-1-w2" class="em">लक्ष्मण</span> <span id="cap-7-1-w3" class="">बोले:</span></div>
+      <div id="cap-7-2" class="clip grp" data-start="32.868" data-duration="1.562" data-track-index="0"><span id="cap-7-2-w0" class="">&quot;वो</span> <span id="cap-7-2-w1" class="">तो</span> <span id="cap-7-2-w2" class="">कुछ</span> <span id="cap-7-2-w3" class="">बोले</span> <span id="cap-7-2-w4" class="">ही</span> <span id="cap-7-2-w5" class="">नहीं।&quot;</span></div>
+      <div id="cap-8-0" class="clip grp" data-start="34.51" data-duration="1.703" data-track-index="0"><span id="cap-8-0-w0" class="em">राम</span> <span id="cap-8-0-w1" class="">मुस्कुराए:</span> <span id="cap-8-0-w2" class="em">&quot;गुरु</span> <span id="cap-8-0-w3" class="">के</span> <span id="cap-8-0-w4" class="">सिर</span> <span id="cap-8-0-w5" class="">के</span> <span id="cap-8-0-w6" class="">पास</span></div>
+      <div id="cap-8-1" class="clip grp" data-start="36.213" data-duration="1.807" data-track-index="0"><span id="cap-8-1-w0" class="">नहीं,</span> <span id="cap-8-1-w1" class="em">चरणों</span> <span id="cap-8-1-w2" class="">में</span> <span id="cap-8-1-w3" class="">खड़े</span> <span id="cap-8-1-w4" class="">होते</span> <span id="cap-8-1-w5" class="">हैं।&quot;</span></div>
+      <div id="cap-9-0" class="clip grp" data-start="38.1" data-duration="0.991" data-track-index="0"><span id="cap-9-0-w0" class="em">लक्ष्मण</span> <span id="cap-9-0-w1" class="">फिर</span> <span id="cap-9-0-w2" class="">गए।</span></div>
+      <div id="cap-9-1" class="clip grp" data-start="39.091" data-duration="2.779" data-track-index="0"><span id="cap-9-1-w0" class="">इस</span> <span id="cap-9-1-w1" class="">बार</span> <span id="cap-9-1-w2" class="">रावण</span> <span id="cap-9-1-w3" class="">के</span> <span id="cap-9-1-w4" class="em">पैरों</span> <span id="cap-9-1-w5" class="">के</span> <span id="cap-9-1-w6" class="">पास,</span> <span id="cap-9-1-w7" class="em">हाथ</span> <span id="cap-9-1-w8" class="em">जोड़कर।</span></div>
+      <div id="cap-10-0" class="clip grp" data-start="41.95" data-duration="1.03" data-track-index="0"><span id="cap-10-0-w0" class="">और</span> <span id="cap-10-0-w1" class="">तब</span> <span id="cap-10-0-w2" class="">रावण</span> <span id="cap-10-0-w3" class="">बोला।</span></div>
+      <div id="cap-10-1" class="clip grp" data-start="42.98" data-duration="1.803" data-track-index="0"><span id="cap-10-1-w0" class="em">पहली</span> <span id="cap-10-1-w1" class="em">सीख:</span> <span id="cap-10-1-w2" class="em">&quot;शुभ</span> <span id="cap-10-1-w3" class="em">काम</span> <span id="cap-10-1-w4" class="">में</span> <span id="cap-10-1-w5" class="">देर</span> <span id="cap-10-1-w6" class="">मत</span></div>
+      <div id="cap-10-2" class="clip grp" data-start="44.784" data-duration="2.576" data-track-index="0"><span id="cap-10-2-w0" class="">करना।</span> <span id="cap-10-2-w1" class="">मैं</span> <span id="cap-10-2-w2" class="">स्वर्ग</span> <span id="cap-10-2-w3" class="">तक</span> <span id="cap-10-2-w4" class="">सीढ़ी</span> <span id="cap-10-2-w5" class="">बनाना</span> <span id="cap-10-2-w6" class="">चाहता</span></div>
+      <div id="cap-10-3" class="clip grp" data-start="47.36" data-duration="1.33" data-track-index="0"><span id="cap-10-3-w0" class="">था,</span> <span id="cap-10-3-w1" class="">पर</span> <span id="cap-10-3-w2" class="">टालता</span> <span id="cap-10-3-w3" class="">रहा।&quot;</span></div>
+      <div id="cap-11-0" class="clip grp" data-start="48.77" data-duration="1.972" data-track-index="0"><span id="cap-11-0-w0" class="em">दूसरी</span> <span id="cap-11-0-w1" class="em">सीख:</span> <span id="cap-11-0-w2" class="em">&quot;शत्रु</span> <span id="cap-11-0-w3" class="">को</span> <span id="cap-11-0-w4" class="">कभी</span> <span id="cap-11-0-w5" class="">छोटा</span> <span id="cap-11-0-w6" class="">मत</span></div>
+      <div id="cap-11-1" class="clip grp" data-start="50.742" data-duration="2.794" data-track-index="0"><span id="cap-11-1-w0" class="">समझना।</span> <span id="cap-11-1-w1" class="">मैंने</span> <span id="cap-11-1-w2" class="">वानरों</span> <span id="cap-11-1-w3" class="">और</span> <span id="cap-11-1-w4" class="">मनुष्यों</span> <span id="cap-11-1-w5" class="">को</span> <span id="cap-11-1-w6" class="">कमज़ोर</span></div>
+      <div id="cap-11-2" class="clip grp" data-start="53.535" data-duration="1.615" data-track-index="0"><span id="cap-11-2-w0" class="">समझा,</span> <span id="cap-11-2-w1" class="">यही</span> <span id="cap-11-2-w2" class="">मेरी</span> <span id="cap-11-2-w3" class="">भूल</span> <span id="cap-11-2-w4" class="">थी।&quot;</span></div>
+      <div id="cap-12-0" class="clip grp" data-start="55.23" data-duration="1.89" data-track-index="0"><span id="cap-12-0-w0" class="em">तीसरी</span> <span id="cap-12-0-w1" class="em">सीख:</span> <span id="cap-12-0-w2" class="">&quot;अपना</span> <span id="cap-12-0-w3" class="em">राज़</span> <span id="cap-12-0-w4" class="">किसी</span> <span id="cap-12-0-w5" class="">को</span> <span id="cap-12-0-w6" class="">मत</span></div>
+      <div id="cap-12-1" class="clip grp" data-start="57.12" data-duration="2.363" data-track-index="0"><span id="cap-12-1-w0" class="">बताना।</span> <span id="cap-12-1-w1" class="">मैंने</span> <span id="cap-12-1-w2" class="">अपनी</span> <span id="cap-12-1-w3" class="">मृत्यु</span> <span id="cap-12-1-w4" class="">का</span> <span id="cap-12-1-w5" class="em">राज़</span> <span id="cap-12-1-w6" class="">अपने</span></div>
+      <div id="cap-12-2" class="clip grp" data-start="59.483" data-duration="0.945" data-track-index="0"><span id="cap-12-2-w0" class="">भाई</span> <span id="cap-12-2-w1" class="">को</span> <span id="cap-12-2-w2" class="">बता</span> <span id="cap-12-2-w3" class="">दिया,</span></div>
+      <div id="cap-12-3" class="clip grp" data-start="60.428" data-duration="2.112" data-track-index="0"><span id="cap-12-3-w0" class="">और</span> <span id="cap-12-3-w1" class="">वही</span> <span id="cap-12-3-w2" class="">मेरे</span> <span id="cap-12-3-w3" class="">विनाश</span> <span id="cap-12-3-w4" class="">का</span> <span id="cap-12-3-w5" class="">कारण</span> <span id="cap-12-3-w6" class="">बना।&quot;</span></div>
+      <div id="cap-13-0" class="clip grp" data-start="62.62" data-duration="2.45" data-track-index="0"><span id="cap-13-0-w0" class="">इतना</span> <span id="cap-13-0-w1" class="">कहकर</span> <span id="cap-13-0-w2" class="em">रावण</span> <span id="cap-13-0-w3" class="">ने</span> <span id="cap-13-0-w4" class="em">आँखें</span> <span id="cap-13-0-w5" class="em">बंद</span> <span id="cap-13-0-w6" class="">कर</span> <span id="cap-13-0-w7" class="">लीं।</span></div>
+      <div id="cap-14-0" class="clip grp" data-start="65.15" data-duration="1.373" data-track-index="0"><span id="cap-14-0-w0" class="">जिसने</span> <span id="cap-14-0-w1" class="em">सोने</span> <span id="cap-14-0-w2" class="em">की</span> <span id="cap-14-0-w3" class="em">लंका</span> <span id="cap-14-0-w4" class="">बनाई,</span></div>
+      <div id="cap-14-1" class="clip grp" data-start="66.523" data-duration="2.107" data-track-index="0"><span id="cap-14-1-w0" class="">वो</span> <span id="cap-14-1-w1" class="">आख़िर</span> <span id="cap-14-1-w2" class="">में</span> <span id="cap-14-1-w3" class="em">तीन</span> <span id="cap-14-1-w4" class="em">बातें</span> <span id="cap-14-1-w5" class="">छोड़</span> <span id="cap-14-1-w6" class="">गया।</span></div>
+      <div id="cap-15-0" class="clip grp" data-start="68.71" data-duration="1.305" data-track-index="0"><span id="cap-15-0-w0" class="em">ज्ञान</span> <span id="cap-15-0-w1" class="">उसी</span> <span id="cap-15-0-w2" class="">को</span> <span id="cap-15-0-w3" class="">मिलता</span> <span id="cap-15-0-w4" class="">है,</span></div>
+      <div id="cap-15-1" class="clip grp" data-start="70.015" data-duration="1.375" data-track-index="0"><span id="cap-15-1-w0" class="">जो</span> <span id="cap-15-1-w1" class="em">झुकना</span> <span id="cap-15-1-w2" class="">जानता</span> <span id="cap-15-1-w3" class="">है।</span></div>
+      <div id="cap-16-0" class="clip grp" data-start="71.47" data-duration="1.774" data-track-index="0"><span id="cap-16-0-w0" class="">आपको</span> <span id="cap-16-0-w1" class="">इनमें</span> <span id="cap-16-0-w2" class="">से</span> <span id="cap-16-0-w3" class="">कौन</span> <span id="cap-16-0-w4" class="">सी</span> <span id="cap-16-0-w5" class="">सीख</span> <span id="cap-16-0-w6" class="em">सबसे</span></div>
+      <div id="cap-16-1" class="clip grp" data-start="73.244" data-duration="2.046" data-track-index="0"><span id="cap-16-1-w0" class="em">ज़रूरी</span> <span id="cap-16-1-w1" class="">लगी?</span> <span id="cap-16-1-w2" class="em">कमेंट</span> <span id="cap-16-1-w3" class="">में</span> <span id="cap-16-1-w4" class="">बताइए।</span></div>
+      <div id="cap-17-0" class="clip grp" data-start="75.37" data-duration="1.205" data-track-index="0"><span id="cap-17-0-w0" class="">ऐसी</span> <span id="cap-17-0-w1" class="">और</span> <span id="cap-17-0-w2" class="em">कहानियों</span> <span id="cap-17-0-w3" class="">के</span> <span id="cap-17-0-w4" class="">लिए,</span></div>
+      <div id="cap-17-1" class="clip grp" data-start="76.575" data-duration="2.925" data-track-index="0"><span id="cap-17-1-w0" class="em">प्ले</span> <span id="cap-17-1-w1" class="em">स्टोर</span> <span id="cap-17-1-w2" class="">से</span> <span id="cap-17-1-w3" class="em">स्टोरीबाइट</span> <span id="cap-17-1-w4" class="">ऐप</span> <span id="cap-17-1-w5" class="">डाउनलोड</span> <span id="cap-17-1-w6" class="">करें।</span></div>
+      
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cap-1-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},0.08);
+    tl.set("#cap-1-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},0.454);
+    tl.set("#cap-1-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},0.454);
+    tl.set("#cap-1-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},0.64);
+    tl.set("#cap-1-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},0.64);
+    tl.set("#cap-1-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},0.921);
+    tl.set("#cap-1-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},0.921);
+    tl.set("#cap-1-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},1.108);
+    tl.set("#cap-1-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},1.108);
+    tl.set("#cap-1-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},1.294);
+    tl.set("#cap-1-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},1.294);
+    tl.set("#cap-1-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},1.575);
+    tl.set("#cap-1-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},1.575);
+    tl.set("#cap-1-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},1.761);
+    tl.set("#cap-1-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},2.415);
+    tl.set("#cap-1-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},2.415);
+    tl.set("#cap-1-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},2.602);
+    tl.set("#cap-1-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},2.602);
+    tl.set("#cap-1-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},2.882);
+    tl.set("#cap-1-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},3.163);
+    tl.set("#cap-1-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},3.163);
+    tl.set("#cap-1-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},3.536);
+    tl.set("#cap-1-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},3.536);
+    tl.set("#cap-2-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},4.29);
+    tl.set("#cap-2-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},4.679);
+    tl.set("#cap-2-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},4.679);
+    tl.set("#cap-2-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},5.224);
+    tl.set("#cap-2-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},5.224);
+    tl.set("#cap-2-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},5.536);
+    tl.set("#cap-2-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},5.536);
+    tl.set("#cap-2-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},6.003);
+    tl.set("#cap-2-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},6.003);
+    tl.set("#cap-2-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},6.47);
+    tl.set("#cap-2-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},6.47);
+    tl.set("#cap-2-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},6.782);
+    tl.set("#cap-2-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},6.782);
+    tl.set("#cap-2-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},6.937);
+    tl.set("#cap-2-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},7.093);
+    tl.set("#cap-2-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},7.093);
+    tl.set("#cap-2-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},7.872);
+    tl.set("#cap-2-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},7.872);
+    tl.set("#cap-2-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},8.028);
+    tl.set("#cap-2-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},8.417);
+    tl.set("#cap-2-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},8.417);
+    tl.set("#cap-2-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},8.573);
+    tl.set("#cap-2-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},8.573);
+    tl.set("#cap-2-3-w0",{backgroundColor:"#D02828",color:"#ffffff"},8.962);
+    tl.set("#cap-2-3-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},9.507);
+    tl.set("#cap-2-3-w1",{backgroundColor:"#D02828",color:"#ffffff"},9.507);
+    tl.set("#cap-2-3-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},9.663);
+    tl.set("#cap-2-3-w2",{backgroundColor:"#D02828",color:"#ffffff"},9.663);
+    tl.set("#cap-3-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},10.51);
+    tl.set("#cap-3-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},10.749);
+    tl.set("#cap-3-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},10.749);
+    tl.set("#cap-3-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},11.148);
+    tl.set("#cap-3-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},11.148);
+    tl.set("#cap-3-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},11.308);
+    tl.set("#cap-3-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},11.308);
+    tl.set("#cap-3-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},11.786);
+    tl.set("#cap-3-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},12.025);
+    tl.set("#cap-3-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},12.025);
+    tl.set("#cap-3-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},12.344);
+    tl.set("#cap-3-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},12.344);
+    tl.set("#cap-3-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},12.903);
+    tl.set("#cap-3-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},13.062);
+    tl.set("#cap-3-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},13.062);
+    tl.set("#cap-3-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},13.302);
+    tl.set("#cap-3-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},13.302);
+    tl.set("#cap-3-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},13.78);
+    tl.set("#cap-3-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},13.78);
+    tl.set("#cap-3-2-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},14.179);
+    tl.set("#cap-3-2-w4",{backgroundColor:"#D02828",color:"#ffffff"},14.179);
+    tl.set("#cap-3-2-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},14.657);
+    tl.set("#cap-3-2-w5",{backgroundColor:"#D02828",color:"#ffffff"},14.657);
+    tl.set("#cap-3-3-w0",{backgroundColor:"#D02828",color:"#ffffff"},14.817);
+    tl.set("#cap-3-3-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},14.977);
+    tl.set("#cap-3-3-w1",{backgroundColor:"#D02828",color:"#ffffff"},14.977);
+    tl.set("#cap-3-3-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},15.296);
+    tl.set("#cap-3-3-w2",{backgroundColor:"#D02828",color:"#ffffff"},15.296);
+    tl.set("#cap-3-3-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},15.694);
+    tl.set("#cap-3-3-w3",{backgroundColor:"#D02828",color:"#ffffff"},15.694);
+    tl.set("#cap-3-3-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},15.854);
+    tl.set("#cap-3-3-w4",{backgroundColor:"#D02828",color:"#ffffff"},15.854);
+    tl.set("#cap-3-3-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},16.173);
+    tl.set("#cap-3-3-w5",{backgroundColor:"#D02828",color:"#ffffff"},16.173);
+    tl.set("#cap-3-3-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},16.412);
+    tl.set("#cap-3-3-w6",{backgroundColor:"#D02828",color:"#ffffff"},16.412);
+    tl.set("#cap-3-3-w6",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},16.651);
+    tl.set("#cap-3-3-w7",{backgroundColor:"#D02828",color:"#ffffff"},16.651);
+    tl.set("#cap-3-3-w7",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},16.97);
+    tl.set("#cap-3-3-w8",{backgroundColor:"#D02828",color:"#ffffff"},16.97);
+    tl.set("#cap-4-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},17.51);
+    tl.set("#cap-4-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},18.068);
+    tl.set("#cap-4-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},18.068);
+    tl.set("#cap-4-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},18.546);
+    tl.set("#cap-4-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},18.546);
+    tl.set("#cap-4-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},18.785);
+    tl.set("#cap-4-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},18.785);
+    tl.set("#cap-4-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},19.263);
+    tl.set("#cap-4-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},19.582);
+    tl.set("#cap-4-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},19.582);
+    tl.set("#cap-4-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},19.981);
+    tl.set("#cap-4-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},19.981);
+    tl.set("#cap-4-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},20.14);
+    tl.set("#cap-4-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},20.14);
+    tl.set("#cap-4-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},20.459);
+    tl.set("#cap-4-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},20.459);
+    tl.set("#cap-4-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},20.618);
+    tl.set("#cap-4-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},21.097);
+    tl.set("#cap-4-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},21.097);
+    tl.set("#cap-4-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},21.415);
+    tl.set("#cap-4-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},21.415);
+    tl.set("#cap-4-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},21.575);
+    tl.set("#cap-4-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},21.575);
+    tl.set("#cap-4-2-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},21.973);
+    tl.set("#cap-4-2-w4",{backgroundColor:"#D02828",color:"#ffffff"},21.973);
+    tl.set("#cap-4-2-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},22.212);
+    tl.set("#cap-4-2-w5",{backgroundColor:"#D02828",color:"#ffffff"},22.212);
+    tl.set("#cap-4-2-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},22.372);
+    tl.set("#cap-4-2-w6",{backgroundColor:"#D02828",color:"#ffffff"},22.372);
+    tl.set("#cap-4-2-w6",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},22.531);
+    tl.set("#cap-4-2-w7",{backgroundColor:"#D02828",color:"#ffffff"},22.531);
+    tl.set("#cap-5-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},23.23);
+    tl.set("#cap-5-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},23.797);
+    tl.set("#cap-5-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},23.797);
+    tl.set("#cap-5-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},24.121);
+    tl.set("#cap-5-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},24.121);
+    tl.set("#cap-5-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},24.364);
+    tl.set("#cap-5-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},24.364);
+    tl.set("#cap-5-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},24.526);
+    tl.set("#cap-5-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},24.526);
+    tl.set("#cap-5-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},24.769);
+    tl.set("#cap-5-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},24.769);
+    tl.set("#cap-5-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},25.093);
+    tl.set("#cap-5-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},25.093);
+    tl.set("#cap-5-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},25.255);
+    tl.set("#cap-5-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},25.417);
+    tl.set("#cap-5-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},25.417);
+    tl.set("#cap-5-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},25.579);
+    tl.set("#cap-5-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},25.579);
+    tl.set("#cap-5-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},25.903);
+    tl.set("#cap-5-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},26.308);
+    tl.set("#cap-5-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},26.308);
+    tl.set("#cap-5-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},26.632);
+    tl.set("#cap-5-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},26.632);
+    tl.set("#cap-5-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},26.875);
+    tl.set("#cap-5-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},26.875);
+    tl.set("#cap-6-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},27.66);
+    tl.set("#cap-6-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},28.017);
+    tl.set("#cap-6-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},28.017);
+    tl.set("#cap-6-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},28.196);
+    tl.set("#cap-6-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},28.196);
+    tl.set("#cap-6-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},28.464);
+    tl.set("#cap-6-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},28.464);
+    tl.set("#cap-6-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},28.821);
+    tl.set("#cap-6-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},28.821);
+    tl.set("#cap-6-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},29.089);
+    tl.set("#cap-6-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},29.714);
+    tl.set("#cap-6-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},29.714);
+    tl.set("#cap-6-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},29.981);
+    tl.set("#cap-6-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},29.981);
+    tl.set("#cap-7-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},30.79);
+    tl.set("#cap-7-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},31.013);
+    tl.set("#cap-7-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},31.013);
+    tl.set("#cap-7-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},31.161);
+    tl.set("#cap-7-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},31.161);
+    tl.set("#cap-7-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},31.458);
+    tl.set("#cap-7-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},31.755);
+    tl.set("#cap-7-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},31.755);
+    tl.set("#cap-7-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},32.052);
+    tl.set("#cap-7-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},32.052);
+    tl.set("#cap-7-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},32.571);
+    tl.set("#cap-7-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},32.571);
+    tl.set("#cap-7-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},32.868);
+    tl.set("#cap-7-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},33.017);
+    tl.set("#cap-7-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},33.017);
+    tl.set("#cap-7-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},33.165);
+    tl.set("#cap-7-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},33.165);
+    tl.set("#cap-7-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},33.388);
+    tl.set("#cap-7-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},33.388);
+    tl.set("#cap-7-2-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},33.685);
+    tl.set("#cap-7-2-w4",{backgroundColor:"#D02828",color:"#ffffff"},33.685);
+    tl.set("#cap-7-2-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},33.833);
+    tl.set("#cap-7-2-w5",{backgroundColor:"#D02828",color:"#ffffff"},33.833);
+    tl.set("#cap-8-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},34.51);
+    tl.set("#cap-8-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},34.707);
+    tl.set("#cap-8-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},34.707);
+    tl.set("#cap-8-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},35.296);
+    tl.set("#cap-8-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},35.296);
+    tl.set("#cap-8-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},35.558);
+    tl.set("#cap-8-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},35.558);
+    tl.set("#cap-8-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},35.689);
+    tl.set("#cap-8-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},35.689);
+    tl.set("#cap-8-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},35.886);
+    tl.set("#cap-8-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},35.886);
+    tl.set("#cap-8-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},36.017);
+    tl.set("#cap-8-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},36.017);
+    tl.set("#cap-8-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},36.213);
+    tl.set("#cap-8-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},36.475);
+    tl.set("#cap-8-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},36.475);
+    tl.set("#cap-8-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},36.803);
+    tl.set("#cap-8-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},36.803);
+    tl.set("#cap-8-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},36.999);
+    tl.set("#cap-8-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},36.999);
+    tl.set("#cap-8-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},37.261);
+    tl.set("#cap-8-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},37.261);
+    tl.set("#cap-8-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},37.523);
+    tl.set("#cap-8-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},37.523);
+    tl.set("#cap-9-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},38.1);
+    tl.set("#cap-9-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},38.678);
+    tl.set("#cap-9-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},38.678);
+    tl.set("#cap-9-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},38.926);
+    tl.set("#cap-9-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},38.926);
+    tl.set("#cap-9-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},39.091);
+    tl.set("#cap-9-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},39.257);
+    tl.set("#cap-9-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},39.257);
+    tl.set("#cap-9-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},39.505);
+    tl.set("#cap-9-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},39.505);
+    tl.set("#cap-9-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},39.835);
+    tl.set("#cap-9-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},39.835);
+    tl.set("#cap-9-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},40);
+    tl.set("#cap-9-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},40);
+    tl.set("#cap-9-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},40.413);
+    tl.set("#cap-9-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},40.413);
+    tl.set("#cap-9-1-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},40.579);
+    tl.set("#cap-9-1-w6",{backgroundColor:"#D02828",color:"#ffffff"},40.579);
+    tl.set("#cap-9-1-w6",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},40.826);
+    tl.set("#cap-9-1-w7",{backgroundColor:"#D02828",color:"#ffffff"},40.826);
+    tl.set("#cap-9-1-w7",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},41.074);
+    tl.set("#cap-9-1-w8",{backgroundColor:"#D02828",color:"#ffffff"},41.074);
+    tl.set("#cap-10-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},41.95);
+    tl.set("#cap-10-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},42.122);
+    tl.set("#cap-10-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},42.122);
+    tl.set("#cap-10-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},42.293);
+    tl.set("#cap-10-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},42.293);
+    tl.set("#cap-10-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},42.637);
+    tl.set("#cap-10-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},42.637);
+    tl.set("#cap-10-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},42.98);
+    tl.set("#cap-10-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},43.324);
+    tl.set("#cap-10-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},43.324);
+    tl.set("#cap-10-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},43.581);
+    tl.set("#cap-10-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},43.581);
+    tl.set("#cap-10-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},43.839);
+    tl.set("#cap-10-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},43.839);
+    tl.set("#cap-10-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},44.097);
+    tl.set("#cap-10-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},44.097);
+    tl.set("#cap-10-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},44.354);
+    tl.set("#cap-10-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},44.354);
+    tl.set("#cap-10-1-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},44.612);
+    tl.set("#cap-10-1-w6",{backgroundColor:"#D02828",color:"#ffffff"},44.612);
+    tl.set("#cap-10-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},44.784);
+    tl.set("#cap-10-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},45.127);
+    tl.set("#cap-10-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},45.127);
+    tl.set("#cap-10-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},45.385);
+    tl.set("#cap-10-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},45.385);
+    tl.set("#cap-10-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},45.9);
+    tl.set("#cap-10-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},45.9);
+    tl.set("#cap-10-2-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},46.072);
+    tl.set("#cap-10-2-w4",{backgroundColor:"#D02828",color:"#ffffff"},46.072);
+    tl.set("#cap-10-2-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},46.501);
+    tl.set("#cap-10-2-w5",{backgroundColor:"#D02828",color:"#ffffff"},46.501);
+    tl.set("#cap-10-2-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},46.93);
+    tl.set("#cap-10-2-w6",{backgroundColor:"#D02828",color:"#ffffff"},46.93);
+    tl.set("#cap-10-3-w0",{backgroundColor:"#D02828",color:"#ffffff"},47.36);
+    tl.set("#cap-10-3-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},47.531);
+    tl.set("#cap-10-3-w1",{backgroundColor:"#D02828",color:"#ffffff"},47.531);
+    tl.set("#cap-10-3-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},47.703);
+    tl.set("#cap-10-3-w2",{backgroundColor:"#D02828",color:"#ffffff"},47.703);
+    tl.set("#cap-10-3-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},48.132);
+    tl.set("#cap-10-3-w3",{backgroundColor:"#D02828",color:"#ffffff"},48.132);
+    tl.set("#cap-11-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},48.77);
+    tl.set("#cap-11-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},49.181);
+    tl.set("#cap-11-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},49.181);
+    tl.set("#cap-11-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},49.427);
+    tl.set("#cap-11-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},49.427);
+    tl.set("#cap-11-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},49.838);
+    tl.set("#cap-11-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},49.838);
+    tl.set("#cap-11-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},50.002);
+    tl.set("#cap-11-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},50.002);
+    tl.set("#cap-11-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},50.249);
+    tl.set("#cap-11-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},50.249);
+    tl.set("#cap-11-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},50.578);
+    tl.set("#cap-11-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},50.578);
+    tl.set("#cap-11-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},50.742);
+    tl.set("#cap-11-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},51.153);
+    tl.set("#cap-11-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},51.153);
+    tl.set("#cap-11-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},51.564);
+    tl.set("#cap-11-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},51.564);
+    tl.set("#cap-11-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},52.056);
+    tl.set("#cap-11-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},52.056);
+    tl.set("#cap-11-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},52.221);
+    tl.set("#cap-11-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},52.221);
+    tl.set("#cap-11-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},52.878);
+    tl.set("#cap-11-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},52.878);
+    tl.set("#cap-11-1-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},53.042);
+    tl.set("#cap-11-1-w6",{backgroundColor:"#D02828",color:"#ffffff"},53.042);
+    tl.set("#cap-11-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},53.535);
+    tl.set("#cap-11-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},53.864);
+    tl.set("#cap-11-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},53.864);
+    tl.set("#cap-11-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},54.111);
+    tl.set("#cap-11-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},54.111);
+    tl.set("#cap-11-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},54.439);
+    tl.set("#cap-11-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},54.439);
+    tl.set("#cap-11-2-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},54.686);
+    tl.set("#cap-11-2-w4",{backgroundColor:"#D02828",color:"#ffffff"},54.686);
+    tl.set("#cap-12-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},55.23);
+    tl.set("#cap-12-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},55.624);
+    tl.set("#cap-12-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},55.624);
+    tl.set("#cap-12-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},55.86);
+    tl.set("#cap-12-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},55.86);
+    tl.set("#cap-12-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},56.175);
+    tl.set("#cap-12-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},56.175);
+    tl.set("#cap-12-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},56.49);
+    tl.set("#cap-12-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},56.49);
+    tl.set("#cap-12-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},56.805);
+    tl.set("#cap-12-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},56.805);
+    tl.set("#cap-12-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},56.963);
+    tl.set("#cap-12-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},56.963);
+    tl.set("#cap-12-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},57.12);
+    tl.set("#cap-12-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},57.514);
+    tl.set("#cap-12-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},57.514);
+    tl.set("#cap-12-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},57.908);
+    tl.set("#cap-12-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},57.908);
+    tl.set("#cap-12-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},58.223);
+    tl.set("#cap-12-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},58.223);
+    tl.set("#cap-12-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},58.696);
+    tl.set("#cap-12-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},58.696);
+    tl.set("#cap-12-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},58.853);
+    tl.set("#cap-12-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},58.853);
+    tl.set("#cap-12-1-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},59.168);
+    tl.set("#cap-12-1-w6",{backgroundColor:"#D02828",color:"#ffffff"},59.168);
+    tl.set("#cap-12-2-w0",{backgroundColor:"#D02828",color:"#ffffff"},59.483);
+    tl.set("#cap-12-2-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},59.72);
+    tl.set("#cap-12-2-w1",{backgroundColor:"#D02828",color:"#ffffff"},59.72);
+    tl.set("#cap-12-2-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},59.877);
+    tl.set("#cap-12-2-w2",{backgroundColor:"#D02828",color:"#ffffff"},59.877);
+    tl.set("#cap-12-2-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},60.113);
+    tl.set("#cap-12-2-w3",{backgroundColor:"#D02828",color:"#ffffff"},60.113);
+    tl.set("#cap-12-3-w0",{backgroundColor:"#D02828",color:"#ffffff"},60.428);
+    tl.set("#cap-12-3-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},60.586);
+    tl.set("#cap-12-3-w1",{backgroundColor:"#D02828",color:"#ffffff"},60.586);
+    tl.set("#cap-12-3-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},60.822);
+    tl.set("#cap-12-3-w2",{backgroundColor:"#D02828",color:"#ffffff"},60.822);
+    tl.set("#cap-12-3-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},61.137);
+    tl.set("#cap-12-3-w3",{backgroundColor:"#D02828",color:"#ffffff"},61.137);
+    tl.set("#cap-12-3-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},61.531);
+    tl.set("#cap-12-3-w4",{backgroundColor:"#D02828",color:"#ffffff"},61.531);
+    tl.set("#cap-12-3-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},61.689);
+    tl.set("#cap-12-3-w5",{backgroundColor:"#D02828",color:"#ffffff"},61.689);
+    tl.set("#cap-12-3-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},62.004);
+    tl.set("#cap-12-3-w6",{backgroundColor:"#D02828",color:"#ffffff"},62.004);
+    tl.set("#cap-13-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},62.62);
+    tl.set("#cap-13-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},62.916);
+    tl.set("#cap-13-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},62.916);
+    tl.set("#cap-13-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},63.213);
+    tl.set("#cap-13-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},63.213);
+    tl.set("#cap-13-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},63.509);
+    tl.set("#cap-13-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},63.509);
+    tl.set("#cap-13-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},63.657);
+    tl.set("#cap-13-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},63.657);
+    tl.set("#cap-13-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},64.027);
+    tl.set("#cap-13-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},64.027);
+    tl.set("#cap-13-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},64.25);
+    tl.set("#cap-13-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},64.25);
+    tl.set("#cap-13-0-w6",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},64.398);
+    tl.set("#cap-13-0-w7",{backgroundColor:"#D02828",color:"#ffffff"},64.398);
+    tl.set("#cap-14-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},65.15);
+    tl.set("#cap-14-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},65.511);
+    tl.set("#cap-14-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},65.511);
+    tl.set("#cap-14-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},65.8);
+    tl.set("#cap-14-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},65.8);
+    tl.set("#cap-14-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},65.945);
+    tl.set("#cap-14-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},65.945);
+    tl.set("#cap-14-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},66.234);
+    tl.set("#cap-14-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},66.234);
+    tl.set("#cap-14-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},66.523);
+    tl.set("#cap-14-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},66.668);
+    tl.set("#cap-14-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},66.668);
+    tl.set("#cap-14-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},67.029);
+    tl.set("#cap-14-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},67.029);
+    tl.set("#cap-14-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},67.246);
+    tl.set("#cap-14-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},67.246);
+    tl.set("#cap-14-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},67.463);
+    tl.set("#cap-14-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},67.463);
+    tl.set("#cap-14-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},67.824);
+    tl.set("#cap-14-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},67.824);
+    tl.set("#cap-14-1-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},68.113);
+    tl.set("#cap-14-1-w6",{backgroundColor:"#D02828",color:"#ffffff"},68.113);
+    tl.set("#cap-15-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},68.71);
+    tl.set("#cap-15-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},69.094);
+    tl.set("#cap-15-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},69.094);
+    tl.set("#cap-15-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},69.324);
+    tl.set("#cap-15-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},69.324);
+    tl.set("#cap-15-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},69.478);
+    tl.set("#cap-15-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},69.478);
+    tl.set("#cap-15-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},69.862);
+    tl.set("#cap-15-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},69.862);
+    tl.set("#cap-15-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},70.015);
+    tl.set("#cap-15-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},70.169);
+    tl.set("#cap-15-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},70.169);
+    tl.set("#cap-15-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},70.553);
+    tl.set("#cap-15-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},70.553);
+    tl.set("#cap-15-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},70.936);
+    tl.set("#cap-15-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},70.936);
+    tl.set("#cap-16-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},71.47);
+    tl.set("#cap-16-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},71.778);
+    tl.set("#cap-16-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},71.778);
+    tl.set("#cap-16-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},72.164);
+    tl.set("#cap-16-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},72.164);
+    tl.set("#cap-16-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},72.318);
+    tl.set("#cap-16-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},72.318);
+    tl.set("#cap-16-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},72.55);
+    tl.set("#cap-16-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},72.55);
+    tl.set("#cap-16-0-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},72.704);
+    tl.set("#cap-16-0-w5",{backgroundColor:"#D02828",color:"#ffffff"},72.704);
+    tl.set("#cap-16-0-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},72.935);
+    tl.set("#cap-16-0-w6",{backgroundColor:"#D02828",color:"#ffffff"},72.935);
+    tl.set("#cap-16-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},73.244);
+    tl.set("#cap-16-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},73.706);
+    tl.set("#cap-16-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},73.706);
+    tl.set("#cap-16-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},73.938);
+    tl.set("#cap-16-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},73.938);
+    tl.set("#cap-16-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},74.323);
+    tl.set("#cap-16-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},74.323);
+    tl.set("#cap-16-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},74.554);
+    tl.set("#cap-16-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},74.554);
+    tl.set("#cap-17-0-w0",{backgroundColor:"#D02828",color:"#ffffff"},75.37);
+    tl.set("#cap-17-0-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},75.571);
+    tl.set("#cap-17-0-w1",{backgroundColor:"#D02828",color:"#ffffff"},75.571);
+    tl.set("#cap-17-0-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},75.705);
+    tl.set("#cap-17-0-w2",{backgroundColor:"#D02828",color:"#ffffff"},75.705);
+    tl.set("#cap-17-0-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},76.24);
+    tl.set("#cap-17-0-w3",{backgroundColor:"#D02828",color:"#ffffff"},76.24);
+    tl.set("#cap-17-0-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},76.374);
+    tl.set("#cap-17-0-w4",{backgroundColor:"#D02828",color:"#ffffff"},76.374);
+    tl.set("#cap-17-1-w0",{backgroundColor:"#D02828",color:"#ffffff"},76.575);
+    tl.set("#cap-17-1-w0",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},76.842);
+    tl.set("#cap-17-1-w1",{backgroundColor:"#D02828",color:"#ffffff"},76.842);
+    tl.set("#cap-17-1-w1",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},77.177);
+    tl.set("#cap-17-1-w2",{backgroundColor:"#D02828",color:"#ffffff"},77.177);
+    tl.set("#cap-17-1-w2",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},77.311);
+    tl.set("#cap-17-1-w3",{backgroundColor:"#D02828",color:"#ffffff"},77.311);
+    tl.set("#cap-17-1-w3",{backgroundColor:"rgba(208,40,40,0)",color:"#F5C542"},77.98);
+    tl.set("#cap-17-1-w4",{backgroundColor:"#D02828",color:"#ffffff"},77.98);
+    tl.set("#cap-17-1-w4",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},78.114);
+    tl.set("#cap-17-1-w5",{backgroundColor:"#D02828",color:"#ffffff"},78.114);
+    tl.set("#cap-17-1-w5",{backgroundColor:"rgba(208,40,40,0)",color:"#ffffff"},78.582);
+    tl.set("#cap-17-1-w6",{backgroundColor:"#D02828",color:"#ffffff"},78.582);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

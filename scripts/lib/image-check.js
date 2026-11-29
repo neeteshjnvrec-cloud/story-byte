@@ -51,6 +51,7 @@ const STICKMAN_RULES = [
   'Fail the picture only for clear defects:',
   '- a broken or unreadable picture (garbled shapes, a figure fused into another, a face or head growing from a body part)',
   '- a stick figure with clearly extra heads or limbs that the story does not call for',
+  '- clearly not stickman at all (a detailed painted or realistic picture)',
   '- text, letters, watermarks or logos in the picture',
   '- blood, gore or nudity',
   'Reply with JSON only: {"ok": true|false, "score": 1-10 (overall quality), "problems": ["short description", ...]}',
@@ -217,7 +218,8 @@ const CAREFUL = 'Anatomically correct: every figure has exactly the right number
 async function drawChecked(draw, context = {}, label = 'picture') {
   let best = null;
   let bestScore = -1;
-  for (let attempt = 0; attempt <= MAX_REDRAWS; attempt++) {
+  const maxRedraws = context.maxRedraws ?? MAX_REDRAWS;
+  for (let attempt = 0; attempt <= maxRedraws; attempt++) {
     const extra = attempt === 0 ? '' : `${CAREFUL}${best?.problems?.length ? `. Fix: ${best.problems.join('; ')}` : ''}`;
     const buf = await draw(extra);
     if (!buf) return best?.buf || null;
@@ -231,9 +233,9 @@ async function drawChecked(draw, context = {}, label = 'picture') {
     stats.failed++;
     console.warn(`    🔁 ${label}: failed the check (${verdict.problems.join('; ').slice(0, 160) || 'no detail'})`);
     if (verdict.score > bestScore) { best = { buf, problems: verdict.problems }; bestScore = verdict.score; }
-    if (attempt < MAX_REDRAWS) stats.redrawn++;
+    if (attempt < maxRedraws) stats.redrawn++;
   }
-  console.warn(`    ⚠️  ${label}: no redraw passed; using the best of ${MAX_REDRAWS + 1}`);
+  console.warn(`    ⚠️  ${label}: no redraw passed; using the best of ${maxRedraws + 1}`);
   return best.buf;
 }
 

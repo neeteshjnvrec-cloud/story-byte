@@ -1,0 +1,3802 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 504 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/neeteshkumar/Documents/cooking/story-byte/video-studio/projects/lakshman-ravan-samvaad/compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 46 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/neeteshkumar/Documents/cooking/story-byte/video-studio/projects/lakshman-ravan-samvaad/compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 19
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 27,
+    "warningCount": 18,
+    "infoCount": 11,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 0.447,
+        "selector": "#b01 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-1-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 0.447,
+        "lastSeen": 4.02,
+        "occurrences": 9,
+        "heldMs": 3572.9999999999995,
+        "times": [
+          0.447,
+          0.893,
+          1.34,
+          1.787,
+          2.233,
+          2.68,
+          3.126,
+          3.573,
+          4.02
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 4.417,
+        "selector": "#b02 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-2-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 4.417,
+        "lastSeen": 10.272,
+        "occurrences": 15,
+        "heldMs": 5855,
+        "times": [
+          4.417,
+          4.466,
+          4.913,
+          5.36,
+          5.806,
+          6.253,
+          6.699,
+          7.146,
+          7.593,
+          8.039,
+          8.486,
+          8.933,
+          9.379,
+          9.826,
+          10.272
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 4.913,
+        "selector": "#b02-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 13.72,
+          "right": 81.94,
+          "bottom": 39.72,
+          "width": 81.94,
+          "height": 26
+        },
+        "containerSelector": "#b02 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "वेदों का पंडित",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b02.html",
+        "bbox": {
+          "x": 0,
+          "y": 13.72,
+          "width": 81.94,
+          "height": 26
+        },
+        "firstSeen": 4.913,
+        "lastSeen": 10.272,
+        "occurrences": 13,
+        "heldMs": 5359,
+        "times": [
+          4.913,
+          5.36,
+          5.806,
+          6.253,
+          6.699,
+          7.146,
+          7.593,
+          8.039,
+          8.486,
+          8.933,
+          9.379,
+          9.826,
+          10.272
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 13.25,
+        "selector": "#b03 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-3-2-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 10.719,
+        "lastSeen": 17.419,
+        "occurrences": 17,
+        "heldMs": 6700.000000000001,
+        "times": [
+          10.719,
+          11.166,
+          11.612,
+          12.059,
+          12.506,
+          12.952,
+          13.25,
+          13.399,
+          13.846,
+          14.292,
+          14.739,
+          15.185,
+          15.632,
+          16.079,
+          16.525,
+          16.972,
+          17.419
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 22.083,
+        "selector": "#b04 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-4-2-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 17.865,
+        "lastSeen": 22.778,
+        "occurrences": 13,
+        "heldMs": 4913,
+        "times": [
+          17.865,
+          18.312,
+          18.758,
+          19.205,
+          19.652,
+          20.098,
+          20.545,
+          20.992,
+          21.438,
+          21.885,
+          22.083,
+          22.331,
+          22.778
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 23.671,
+        "selector": "#b05 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-5-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 23.671,
+        "lastSeen": 27.244,
+        "occurrences": 9,
+        "heldMs": 3573.0000000000005,
+        "times": [
+          23.671,
+          24.118,
+          24.565,
+          25.011,
+          25.458,
+          25.904,
+          26.351,
+          26.798,
+          27.244
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 24.118,
+        "selector": "#b05-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 68.61,
+          "bottom": 26,
+          "width": 68.61,
+          "height": 26
+        },
+        "containerSelector": "#b05 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "सिर के पास",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 68.61,
+          "height": 26
+        },
+        "firstSeen": 24.118,
+        "lastSeen": 27.244,
+        "occurrences": 8,
+        "heldMs": 3126.0000000000014,
+        "times": [
+          24.118,
+          24.565,
+          25.011,
+          25.458,
+          25.904,
+          26.351,
+          26.798,
+          27.244
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 27.691,
+        "selector": "#b06 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-6-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 27.691,
+        "lastSeen": 30.371,
+        "occurrences": 7,
+        "heldMs": 2679.9999999999995,
+        "times": [
+          27.691,
+          28.138,
+          28.584,
+          29.031,
+          29.478,
+          29.924,
+          30.371
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 31.711,
+        "selector": "#b07 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-7-1-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 30.817,
+        "lastSeen": 34.39,
+        "occurrences": 10,
+        "heldMs": 3573.0000000000005,
+        "times": [
+          30.817,
+          30.917,
+          31.264,
+          31.711,
+          32.157,
+          32.604,
+          33.051,
+          33.497,
+          33.944,
+          34.39
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 34.837,
+        "selector": "#b08 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-8-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 34.837,
+        "lastSeen": 37.963,
+        "occurrences": 8,
+        "heldMs": 3125.9999999999977,
+        "times": [
+          34.837,
+          35.284,
+          35.73,
+          36.177,
+          36.624,
+          37.07,
+          37.517,
+          37.963
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 35.284,
+        "selector": "#b08-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0.38,
+          "right": 68.61,
+          "bottom": 26.38,
+          "width": 68.61,
+          "height": 26
+        },
+        "containerSelector": "#b08 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "सिर के पास ✗",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0.38,
+          "width": 68.61,
+          "height": 26
+        },
+        "firstSeen": 35.284,
+        "lastSeen": 37.963,
+        "occurrences": 7,
+        "heldMs": 2679.000000000002,
+        "times": [
+          35.284,
+          35.73,
+          36.177,
+          36.624,
+          37.07,
+          37.517,
+          37.963
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 39.75,
+        "selector": "#b09-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 67.3,
+          "bottom": 26,
+          "width": 67.3,
+          "height": 26
+        },
+        "containerSelector": "#b09 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "पैरों के पास",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 67.3,
+          "height": 26
+        },
+        "firstSeen": 38.857,
+        "lastSeen": 41.537,
+        "occurrences": 7,
+        "heldMs": 2679.9999999999995,
+        "times": [
+          38.857,
+          39.303,
+          39.75,
+          40.197,
+          40.643,
+          41.09,
+          41.537
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 39.75,
+        "selector": "#b09 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-9-1-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 38.41,
+        "lastSeen": 41.537,
+        "occurrences": 8,
+        "heldMs": 3127.0000000000023,
+        "times": [
+          38.41,
+          38.857,
+          39.303,
+          39.75,
+          40.197,
+          40.643,
+          41.09,
+          41.537
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 48.583,
+        "selector": "#b10-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "containerSelector": "#b10 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "शुभ काम में देर नहीं",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "firstSeen": 42.876,
+        "lastSeen": 48.683,
+        "occurrences": 15,
+        "heldMs": 5807.000000000002,
+        "times": [
+          42.876,
+          43.323,
+          43.77,
+          44.216,
+          44.663,
+          45.11,
+          45.556,
+          46.003,
+          46.449,
+          46.896,
+          47.343,
+          47.789,
+          48.236,
+          48.583,
+          48.683
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 48.583,
+        "selector": "#b10 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-10-3-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 41.983,
+        "lastSeen": 48.683,
+        "occurrences": 17,
+        "heldMs": 6700.000000000003,
+        "times": [
+          41.983,
+          42.43,
+          42.876,
+          43.323,
+          43.77,
+          44.216,
+          44.663,
+          45.11,
+          45.556,
+          46.003,
+          46.449,
+          46.896,
+          47.343,
+          47.789,
+          48.236,
+          48.583,
+          48.683
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 49.129,
+        "selector": "#b11 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-11-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 49.129,
+        "lastSeen": 54.935,
+        "occurrences": 14,
+        "heldMs": 5806.000000000005,
+        "times": [
+          49.129,
+          49.576,
+          50.022,
+          50.469,
+          50.916,
+          51.362,
+          51.809,
+          52.256,
+          52.702,
+          53.149,
+          53.596,
+          54.042,
+          54.489,
+          54.935
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 49.576,
+        "selector": "#b11-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0.02,
+          "right": 117.95,
+          "bottom": 26.02,
+          "width": 117.95,
+          "height": 26
+        },
+        "containerSelector": "#b11 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "शुभ काम में देर नहीं",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0.02,
+          "width": 117.95,
+          "height": 26
+        },
+        "firstSeen": 49.576,
+        "lastSeen": 54.935,
+        "occurrences": 13,
+        "heldMs": 5359.000000000002,
+        "times": [
+          49.576,
+          50.022,
+          50.469,
+          50.916,
+          51.362,
+          51.809,
+          52.256,
+          52.702,
+          53.149,
+          53.596,
+          54.042,
+          54.489,
+          54.935
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 57.417,
+        "selector": "#b12-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "containerSelector": "#b12 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "शुभ काम में देर नहीं",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "firstSeen": 56.275,
+        "lastSeen": 62.528,
+        "occurrences": 16,
+        "heldMs": 6253,
+        "times": [
+          56.275,
+          56.722,
+          57.169,
+          57.417,
+          57.615,
+          58.062,
+          58.508,
+          58.955,
+          59.402,
+          59.848,
+          60.295,
+          60.742,
+          61.188,
+          61.635,
+          62.081,
+          62.528
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 57.417,
+        "selector": "#b12 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-12-1-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 55.382,
+        "lastSeen": 62.528,
+        "occurrences": 18,
+        "heldMs": 7146.000000000001,
+        "times": [
+          55.382,
+          55.829,
+          56.275,
+          56.722,
+          57.169,
+          57.417,
+          57.615,
+          58.062,
+          58.508,
+          58.955,
+          59.402,
+          59.848,
+          60.295,
+          60.742,
+          61.188,
+          61.635,
+          62.081,
+          62.528
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 62.975,
+        "selector": "#b13 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-13-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b13.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 62.975,
+        "lastSeen": 64.761,
+        "occurrences": 5,
+        "heldMs": 1785.9999999999943,
+        "times": [
+          62.975,
+          63.421,
+          63.868,
+          64.315,
+          64.761
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 66.25,
+        "selector": "#b14-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 40.58,
+          "bottom": 26,
+          "width": 40.58,
+          "height": 26
+        },
+        "containerSelector": "#b14 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "3 सीख",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b14.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 40.58,
+          "height": 26
+        },
+        "firstSeen": 66.101,
+        "lastSeen": 68.334,
+        "occurrences": 7,
+        "heldMs": 2233.000000000004,
+        "times": [
+          66.101,
+          66.25,
+          66.548,
+          66.994,
+          67.441,
+          67.888,
+          68.334
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 66.25,
+        "selector": "#b14 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-14-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b14.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 65.208,
+        "lastSeen": 68.334,
+        "occurrences": 9,
+        "heldMs": 3126.0000000000045,
+        "times": [
+          65.208,
+          65.654,
+          66.101,
+          66.25,
+          66.548,
+          66.994,
+          67.441,
+          67.888,
+          68.334
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 68.781,
+        "selector": "#b15 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-15-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b15.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 68.781,
+        "lastSeen": 71.014,
+        "occurrences": 6,
+        "heldMs": 2232.99999999999,
+        "times": [
+          68.781,
+          69.228,
+          69.674,
+          70.121,
+          70.567,
+          71.014
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 75.083,
+        "selector": "#b16-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "containerSelector": "#b16 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "शुभ काम में देर नहीं",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "firstSeen": 72.354,
+        "lastSeen": 75.083,
+        "occurrences": 8,
+        "heldMs": 2728.999999999999,
+        "times": [
+          72.354,
+          72.801,
+          73.247,
+          73.694,
+          74.14,
+          74.587,
+          75.034,
+          75.083
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 75.083,
+        "selector": "#b16 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-16-1-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 71.907,
+        "lastSeen": 75.083,
+        "occurrences": 9,
+        "heldMs": 3176.000000000002,
+        "times": [
+          71.907,
+          72.354,
+          72.801,
+          73.247,
+          73.694,
+          74.14,
+          74.587,
+          75.034,
+          75.083
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 75.48,
+        "selector": "#b17 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-17-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b17.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 75.48,
+        "lastSeen": 79.5,
+        "occurrences": 10,
+        "heldMs": 4019.999999999996,
+        "times": [
+          75.48,
+          75.927,
+          76.374,
+          76.82,
+          77.267,
+          77.713,
+          78.16,
+          78.607,
+          79.053,
+          79.5
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 76.374,
+        "selector": "#b17-chip0",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 203.02,
+          "bottom": 26,
+          "width": 203.02,
+          "height": 26
+        },
+        "containerSelector": "#b17 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "▶ Google Play से डाउनलोड करें",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b17.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 203.02,
+          "height": 26
+        },
+        "firstSeen": 76.374,
+        "lastSeen": 79.5,
+        "occurrences": 8,
+        "heldMs": 3126.0000000000045,
+        "times": [
+          76.374,
+          76.82,
+          77.267,
+          77.713,
+          78.16,
+          78.607,
+          79.053,
+          79.5
+        ]
+      },
+      {
+        "selector": "#b02 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 4.417,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.417,
+        "lastSeen": 4.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "1",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "79.5"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 238.03,
+          "height": 26
+        },
+        "time": 4.417,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 238.03,
+          "bottom": 26,
+          "width": 238.03,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "क्यों? क्योंकि रावण सिर्फ़ राक्षस नहीं था।",
+        "message": "<div> \"क्यों? क्योंकि रावण सिर्फ़ राक्षस नहीं था।\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.417,
+        "lastSeen": 75.083,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          4.417,
+          13.25,
+          22.083,
+          30.917,
+          39.75,
+          48.583,
+          57.417,
+          66.25,
+          75.083
+        ]
+      },
+      {
+        "selector": "#b03 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 13.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.25,
+        "lastSeen": 13.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.25
+        ]
+      },
+      {
+        "selector": "#b04 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 22.083,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.083,
+        "lastSeen": 22.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "selector": "#b07 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 30.917,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.917,
+        "lastSeen": 30.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.917
+        ]
+      },
+      {
+        "selector": "#b09-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 67.3,
+          "height": 26
+        },
+        "time": 39.75,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 67.3,
+          "bottom": 26,
+          "width": 67.3,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "पैरों के पास",
+        "message": "<div> \"पैरों के पास\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.75,
+        "lastSeen": 39.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "selector": "#b09 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 39.75,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.75,
+        "lastSeen": 39.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "selector": "#b10-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "time": 48.583,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "शुभ काम में देर नहीं",
+        "message": "<div> \"शुभ काम में देर नहीं\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.583,
+        "lastSeen": 48.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          48.583
+        ]
+      },
+      {
+        "selector": "#b10 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 48.583,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.583,
+        "lastSeen": 48.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          48.583
+        ]
+      },
+      {
+        "selector": "#b12-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "time": 57.417,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "शुभ काम में देर नहीं",
+        "message": "<div> \"शुभ काम में देर नहीं\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 57.417,
+        "lastSeen": 57.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "selector": "#b12-chip1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 26.7,
+          "width": 104.75,
+          "height": 26
+        },
+        "time": 57.417,
+        "rect": {
+          "left": 0,
+          "top": 26.7,
+          "right": 104.75,
+          "bottom": 52.7,
+          "width": 104.75,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "शत्रु को छोटा नहीं",
+        "message": "<div> \"शत्रु को छोटा नहीं\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 57.417,
+        "lastSeen": 57.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "selector": "#b12 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 57.417,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 57.417,
+        "lastSeen": 57.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "selector": "#b14-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b14.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 40.58,
+          "height": 26
+        },
+        "time": 66.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 40.58,
+          "bottom": 26,
+          "width": 40.58,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "3 सीख",
+        "message": "<div> \"3 सीख\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 66.25,
+        "lastSeen": 66.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          66.25
+        ]
+      },
+      {
+        "selector": "#b14 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b14.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 66.25,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 66.25,
+        "lastSeen": 66.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          66.25
+        ]
+      },
+      {
+        "selector": "#b16-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "time": 75.083,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "शुभ काम में देर नहीं",
+        "message": "<div> \"शुभ काम में देर नहीं\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 75.083,
+        "lastSeen": 75.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "selector": "#b16-chip1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 26,
+          "width": 104.75,
+          "height": 26
+        },
+        "time": 75.083,
+        "rect": {
+          "left": 0,
+          "top": 26,
+          "right": 104.75,
+          "bottom": 52,
+          "width": 104.75,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "शत्रु को छोटा नहीं",
+        "message": "<div> \"शत्रु को छोटा नहीं\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 75.083,
+        "lastSeen": 75.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "selector": "#b16-chip2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 52,
+          "width": 109.42,
+          "height": 26
+        },
+        "time": 75.083,
+        "rect": {
+          "left": 0,
+          "top": 52,
+          "right": 109.42,
+          "bottom": 78,
+          "width": 109.42,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "राज़ किसी को नहीं",
+        "message": "<div> \"राज़ किसी को नहीं\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 75.083,
+        "lastSeen": 75.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "selector": "#b16 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 75.083,
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STORYBYTE",
+        "message": "<div> \"STORYBYTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 75.083,
+        "lastSeen": 75.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 4.417,
+        "selector": "#b02 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-2-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 4.417,
+        "lastSeen": 4.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 13.25,
+        "selector": "#b03 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-3-2-w1",
+        "text": "STORYBYTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.22,
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 13.25,
+        "lastSeen": 13.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.25
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 22.083,
+        "selector": "#cap-4-2-w0",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 0,
+          "top": -3.35,
+          "right": 25.8,
+          "bottom": 20.41,
+          "width": 25.8,
+          "height": 23.76
+        },
+        "containerSelector": "#root",
+        "text": "साँसें",
+        "fixHint": "Text is 26px x 24px inside 1080px x 1920px and overflows by up to 3px; increase the container height to at least ~1923px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 3.35
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": -3.35,
+          "width": 25.8,
+          "height": 23.76
+        },
+        "firstSeen": 22.083,
+        "lastSeen": 22.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 22.083,
+        "selector": "#cap-4-2-w3",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 92.73,
+          "top": -3.35,
+          "right": 124.13,
+          "bottom": 20.34,
+          "width": 31.4,
+          "height": 23.69
+        },
+        "containerSelector": "#root",
+        "text": "आँखों",
+        "fixHint": "Text is 31px x 24px inside 1080px x 1920px and overflows by up to 3px; increase the container height to at least ~1923px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 3.35
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 92.73,
+          "y": -3.35,
+          "width": 31.4,
+          "height": 23.69
+        },
+        "firstSeen": 22.083,
+        "lastSeen": 22.083,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 30.917,
+        "selector": "#b07 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-7-0-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 30.917,
+        "lastSeen": 30.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.917
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 39.75,
+        "selector": "#b09-chip0",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 67.3,
+          "bottom": 26,
+          "width": 67.3,
+          "height": 26
+        },
+        "containerSelector": "#cap-9-1-w2",
+        "text": "पैरों के पास",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "dataAttributes": {},
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 67.3,
+          "height": 26
+        },
+        "firstSeen": 39.75,
+        "lastSeen": 39.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 39.75,
+        "selector": "#b09 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-9-1-w2",
+        "text": "STORYBYTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 39.75,
+        "lastSeen": 39.75,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 48.583,
+        "selector": "#b10-chip0",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "containerSelector": "#cap-10-3-w3",
+        "text": "शुभ काम में देर नहीं",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "dataAttributes": {},
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "firstSeen": 48.583,
+        "lastSeen": 48.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          48.583
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 48.583,
+        "selector": "#b10 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-10-3-w3",
+        "text": "STORYBYTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.11,
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 48.583,
+        "lastSeen": 48.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          48.583
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 57.417,
+        "selector": "#b12-chip0",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 117.95,
+          "bottom": 26,
+          "width": 117.95,
+          "height": 26
+        },
+        "containerSelector": "#cap-12-1-w0",
+        "text": "शुभ काम में देर नहीं",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.44,
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 117.95,
+          "height": 26
+        },
+        "firstSeen": 57.417,
+        "lastSeen": 57.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 57.417,
+        "selector": "#b12 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 93.06,
+          "bottom": 26,
+          "width": 93.06,
+          "height": 26
+        },
+        "containerSelector": "#cap-12-1-w0",
+        "text": "STORYBYTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.44,
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "firstSeen": 57.417,
+        "lastSeen": 57.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          57.417
+        ]
+      }
+    ],
+    "duration": 79.5,
+    "samples": [
+      4.417,
+      13.25,
+      22.083,
+      30.917,
+      39.75,
+      48.583,
+      57.417,
+      66.25,
+      75.083
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 56,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 32,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.32:1; WCAG AA requires 4.5:1.",
+        "text": "STORYBYTE",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(55,23,42)",
+        "ratio": 1.32,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(137,137,137)",
+        "large": false,
+        "selector": "div > div:nth-of-type(3) > div > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.19:1; WCAG AA requires 4.5:1.",
+        "text": "क्योंकि",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(40,16,37)",
+        "ratio": 1.19,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(129,129,129)",
+        "large": false,
+        "selector": "#cap-2-0-w1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 35.46875,
+          "y": 0,
+          "width": 38.609375,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.22:1; WCAG AA requires 4.5:1.",
+        "text": "रावण",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(43,18,38)",
+        "ratio": 1.22,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(131,131,131)",
+        "large": false,
+        "selector": "#cap-2-0-w2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 79.1875,
+          "y": 0,
+          "width": 33.421875,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.23:1; WCAG AA requires 4.5:1.",
+        "text": "सिर्फ़",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(46,18,40)",
+        "ratio": 1.23,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(132,132,132)",
+        "large": false,
+        "selector": "#cap-2-0-w3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 117.71875,
+          "y": 0,
+          "width": 31.75,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.25:1; WCAG AA requires 4.5:1.",
+        "text": "राक्षस",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(48,19,40)",
+        "ratio": 1.25,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(133,133,133)",
+        "large": false,
+        "selector": "#cap-2-0-w4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 149.46875,
+          "y": 0,
+          "width": 34.53125,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.27:1; WCAG AA requires 4.5:1.",
+        "text": "नहीं",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(50,20,41)",
+        "ratio": 1.27,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(134,134,134)",
+        "large": false,
+        "selector": "#cap-2-0-w5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 189.109375,
+          "y": 0,
+          "width": 23.203125,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.29:1; WCAG AA requires 4.5:1.",
+        "text": "था।",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(52,21,42)",
+        "ratio": 1.29,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(135,135,135)",
+        "large": false,
+        "selector": "#cap-2-0-w6",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 217.421875,
+          "y": 0,
+          "width": 20.609375,
+          "height": 26
+        },
+        "time": 4.417,
+        "times": [
+          4.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "STORYBYTE",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "div > div:nth-of-type(5) > div > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 22.083,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "अब",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-4-2-w5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 144.46875,
+          "y": 0,
+          "width": 20.546875,
+          "height": 26
+        },
+        "time": 22.083,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "भी",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-4-2-w6",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 170.125,
+          "y": 0,
+          "width": 16.140625,
+          "height": 26
+        },
+        "time": 22.083,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.87:1; WCAG AA requires 4.5:1.",
+        "text": "तेज़।",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,44,60)",
+        "ratio": 1.87,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(164,164,164)",
+        "large": false,
+        "selector": "#cap-4-2-w7",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 191.375,
+          "y": 0,
+          "width": 25.65625,
+          "height": 26
+        },
+        "time": 22.083,
+        "times": [
+          22.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "पैरों के पास",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#b09-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "STORYBYTE",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "के",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-9-1-w3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 89.96875,
+          "y": 0,
+          "width": 10.671875,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "पैरों",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-9-1-w4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 105.75,
+          "y": 0,
+          "width": 21.921875,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "के",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-9-1-w5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 132.78125,
+          "y": 0,
+          "width": 10.671875,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "पास,",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-9-1-w6",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 148.5625,
+          "y": 0,
+          "width": 28.703125,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "हाथ",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-9-1-w7",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 182.375,
+          "y": 0,
+          "width": 24.046875,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.89:1; WCAG AA requires 4.5:1.",
+        "text": "जोड़कर।",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(91,45,60)",
+        "ratio": 1.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(165,165,165)",
+        "large": false,
+        "selector": "#cap-9-1-w8",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 211.53125,
+          "y": 0,
+          "width": 49.171875,
+          "height": 26
+        },
+        "time": 39.75,
+        "times": [
+          39.75
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.36:1; WCAG AA requires 4.5:1.",
+        "text": "शुभ काम में देर नहीं",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(41,26,80)",
+        "ratio": 1.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(139,139,139)",
+        "large": false,
+        "selector": "#b12-chip0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.31:1; WCAG AA requires 4.5:1.",
+        "text": "शत्रु को छोटा नहीं",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(36,23,80)",
+        "ratio": 1.31,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(136,136,136)",
+        "large": false,
+        "selector": "#b12-chip1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 26.702999114990234,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.36:1; WCAG AA requires 4.5:1.",
+        "text": "STORYBYTE",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(41,26,80)",
+        "ratio": 1.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(139,139,139)",
+        "large": false,
+        "selector": "div > div:nth-of-type(13) > div > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-layout-allow-caption-zone": ""
+        },
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "मैंने",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(20,15,58)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(127,127,127)",
+        "large": false,
+        "selector": "#cap-12-1-w1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 48.8125,
+          "y": 0,
+          "width": 19.484375,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "अपनी",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(20,15,58)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(127,127,127)",
+        "large": false,
+        "selector": "#cap-12-1-w2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 73.40625,
+          "y": 0,
+          "width": 34.59375,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "मृत्यु",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(20,15,58)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(127,127,127)",
+        "large": false,
+        "selector": "#cap-12-1-w3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 113.109375,
+          "y": 0,
+          "width": 24.59375,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "का",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(20,15,58)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(127,127,127)",
+        "large": false,
+        "selector": "#cap-12-1-w4",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 142.8125,
+          "y": 0,
+          "width": 15.78125,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "राज़",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(20,15,58)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(127,127,127)",
+        "large": false,
+        "selector": "#cap-12-1-w5",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 163.703125,
+          "y": 0,
+          "width": 23.875,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.16:1; WCAG AA requires 4.5:1.",
+        "text": "अपने",
+        "fg": "rgb(0,0,0)",
+        "bg": "rgb(20,15,58)",
+        "ratio": 1.16,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(127,127,127)",
+        "large": false,
+        "selector": "#cap-12-1-w6",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 192.6875,
+          "y": 0,
+          "width": 29.484375,
+          "height": 26
+        },
+        "time": 57.417,
+        "times": [
+          57.417
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.04:1; WCAG AA requires 4.5:1.",
+        "text": "ज़रूरी",
+        "fg": "rgb(245,197,66)",
+        "bg": "rgb(241,190,128)",
+        "ratio": 1.04,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(101,81,27)",
+        "large": false,
+        "selector": "#cap-16-1-w0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 35.15625,
+          "height": 26
+        },
+        "time": 75.083,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.69:1; WCAG AA requires 4.5:1.",
+        "text": "लगी?",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(241,190,128)",
+        "ratio": 1.69,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(83,83,83)",
+        "large": false,
+        "selector": "#cap-16-1-w1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 40.265625,
+          "y": 0,
+          "width": 33,
+          "height": 26
+        },
+        "time": 75.083,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.04:1; WCAG AA requires 4.5:1.",
+        "text": "कमेंट",
+        "fg": "rgb(245,197,66)",
+        "bg": "rgb(241,190,128)",
+        "ratio": 1.04,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(101,81,27)",
+        "large": false,
+        "selector": "#cap-16-1-w2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 78.375,
+          "y": 0,
+          "width": 28.828125,
+          "height": 26
+        },
+        "time": 75.083,
+        "times": [
+          75.083
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.69:1; WCAG AA requires 4.5:1.",
+        "text": "में",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(241,190,128)",
+        "ratio": 1.69,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(83,83,83)",
+        "large": false,
+        "selector": "#cap-16-1-w3",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 112.3125,
+          "y": 0,
+          "width": 10.125,
+          "height": 26
+        },
+        "time": 75.083,
+        "times": [
+          75.083
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      4.417,
+      22.083,
+      39.75,
+      57.417,
+      75.083
+    ],
+    "checked": 50,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 17,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 4.25 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b01 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 4.247,
+        "elements": [
+          {
+            "selector": "#b01 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 0,
+            "seconds": 4.247
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b02 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 4.247,
+        "times": [
+          4.247,
+          4.911,
+          6.769
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 6.238,
+        "elements": [
+          {
+            "selector": "#b02 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 4.247,
+            "seconds": 6.238
+          },
+          {
+            "selector": "#b02-chip0",
+            "text": "वेदों का पंडित",
+            "fontPx": 16,
+            "time": 4.911,
+            "seconds": 5.574
+          },
+          {
+            "selector": "#b02-chip1",
+            "text": "राजनीति का ज्ञाता",
+            "fontPx": 16,
+            "time": 6.769,
+            "seconds": 3.716
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 7.03 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b03 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 10.485,
+        "times": [
+          10.485
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 7.034,
+        "elements": [
+          {
+            "selector": "#b03 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 10.485,
+            "seconds": 7.034
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 5.71 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b04 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 17.519,
+        "times": [
+          17.519
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 5.707,
+        "elements": [
+          {
+            "selector": "#b04 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 17.519,
+            "seconds": 5.707
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b05 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 23.226,
+        "times": [
+          23.226,
+          23.89
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 4.38,
+        "elements": [
+          {
+            "selector": "#b05 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 23.226,
+            "seconds": 4.38
+          },
+          {
+            "selector": "#b05-chip0",
+            "text": "सिर के पास",
+            "fontPx": 16,
+            "time": 23.89,
+            "seconds": 3.716
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 3.19 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b06 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 27.606,
+        "times": [
+          27.606
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 3.186,
+        "elements": [
+          {
+            "selector": "#b06 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 27.606,
+            "seconds": 3.186
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 3.72 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b07 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 30.791,
+        "times": [
+          30.791
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 3.717,
+        "elements": [
+          {
+            "selector": "#b07 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 30.791,
+            "seconds": 3.717
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b08 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 34.508,
+        "times": [
+          34.508,
+          35.171
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 3.583,
+        "elements": [
+          {
+            "selector": "#b08 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 34.508,
+            "seconds": 3.583
+          },
+          {
+            "selector": "#b08-chip0",
+            "text": "सिर के पास",
+            "fontPx": 16,
+            "time": 35.171,
+            "seconds": 2.92
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b09 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 38.091,
+        "times": [
+          38.091,
+          38.755
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 3.849,
+        "elements": [
+          {
+            "selector": "#b09 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 38.091,
+            "seconds": 3.849
+          },
+          {
+            "selector": "#b09-chip0",
+            "text": "पैरों के पास",
+            "fontPx": 16,
+            "time": 38.755,
+            "seconds": 3.185
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b10 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 41.94,
+        "times": [
+          41.94,
+          42.604
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 6.769,
+        "elements": [
+          {
+            "selector": "#b10 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 41.94,
+            "seconds": 6.769
+          },
+          {
+            "selector": "#b10-chip0",
+            "text": "शुभ काम में देर नहीं",
+            "fontPx": 16,
+            "time": 42.604,
+            "seconds": 6.105
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b11 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b11.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 48.709,
+        "times": [
+          48.709,
+          49.372,
+          51.363
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 6.503,
+        "elements": [
+          {
+            "selector": "#b11 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 48.709,
+            "seconds": 6.503
+          },
+          {
+            "selector": "#b11-chip0",
+            "text": "शुभ काम में देर नहीं",
+            "fontPx": 16,
+            "time": 49.372,
+            "seconds": 5.84
+          },
+          {
+            "selector": "#b11-chip1",
+            "text": "शत्रु को छोटा नहीं",
+            "fontPx": 16,
+            "time": 51.363,
+            "seconds": 3.849
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b12 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b12.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 55.212,
+        "times": [
+          55.212,
+          55.876,
+          57.336,
+          58.795
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 7.433,
+        "elements": [
+          {
+            "selector": "#b12 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 55.212,
+            "seconds": 7.433
+          },
+          {
+            "selector": "#b12-chip0",
+            "text": "शुभ काम में देर नहीं",
+            "fontPx": 16,
+            "time": 55.876,
+            "seconds": 6.769
+          },
+          {
+            "selector": "#b12-chip1",
+            "text": "शत्रु को छोटा नहीं",
+            "fontPx": 16,
+            "time": 57.336,
+            "seconds": 5.309
+          },
+          {
+            "selector": "#b12-chip2",
+            "text": "राज़ किसी को नहीं",
+            "fontPx": 16,
+            "time": 58.795,
+            "seconds": 3.85
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 2.52 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b13 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b13.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 62.644,
+        "times": [
+          62.644
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 2.522,
+        "elements": [
+          {
+            "selector": "#b13 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 62.644,
+            "seconds": 2.522
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b14 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b14.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 65.166,
+        "times": [
+          65.166,
+          65.83
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 3.584,
+        "elements": [
+          {
+            "selector": "#b14 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 65.166,
+            "seconds": 3.584
+          },
+          {
+            "selector": "#b14-chip0",
+            "text": "3 सीख",
+            "fontPx": 16,
+            "time": 65.83,
+            "seconds": 2.92
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"STORYBYTE\" renders at 16 px for 2.65 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b15 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b15.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 68.75,
+        "times": [
+          68.75
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 2.654,
+        "elements": [
+          {
+            "selector": "#b15 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 68.75,
+            "seconds": 2.654
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b16 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b16.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 71.404,
+        "times": [
+          71.404,
+          72.068,
+          72.864,
+          73.528
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 3.982,
+        "elements": [
+          {
+            "selector": "#b16 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 71.404,
+            "seconds": 3.982
+          },
+          {
+            "selector": "#b16-chip0",
+            "text": "शुभ काम में देर नहीं",
+            "fontPx": 16,
+            "time": 72.068,
+            "seconds": 3.318
+          },
+          {
+            "selector": "#b16-chip1",
+            "text": "शत्रु को छोटा नहीं",
+            "fontPx": 16,
+            "time": 72.864,
+            "seconds": 2.522
+          },
+          {
+            "selector": "#b16-chip2",
+            "text": "राज़ किसी को नहीं",
+            "fontPx": 16,
+            "time": 73.528,
+            "seconds": 1.858
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"STORYBYTE\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STORYBYTE",
+        "selector": "#b17 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/b17.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 93.06,
+          "height": 26
+        },
+        "time": 75.386,
+        "times": [
+          75.386,
+          76.049
+        ],
+        "fontPx": 16,
+        "floorPx": 28,
+        "seconds": 4.114,
+        "elements": [
+          {
+            "selector": "#b17 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "STORYBYTE",
+            "fontPx": 16,
+            "time": 75.386,
+            "seconds": 4.114
+          },
+          {
+            "selector": "#b17-chip0",
+            "text": "▶ Google Play से डाउनलोड करें",
+            "fontPx": 16,
+            "time": 76.049,
+            "seconds": 3.451
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.13299999999999912,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

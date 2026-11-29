@@ -20,7 +20,7 @@ on:
         required: false
         default: ''
         type: choice
-        options: ['', realistic, epic, cartoon3d, cartoon2d, stickman]
+        options: ['', realistic, epic, cartoon3d, cartoon2d, flat2d, stickman]
 
 permissions:
   contents: read
@@ -59,9 +59,12 @@ jobs:
           CLOUDFLARE_ACCOUNTS: ${{ secrets.CLOUDFLARE_ACCOUNTS }}
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
-          # Art style for every picture: realistic (default), epic, cartoon3d, cartoon2d or stickman —
+          # Art style for every picture: realistic (default), epic, cartoon3d, cartoon2d, flat2d or stickman —
           # set as a repository variable (Settings → Secrets and variables → Actions → Variables).
           DEVOTIONAL_STYLE: ${{ inputs.style || vars.DEVOTIONAL_STYLE }}
+          # Short captions: karaoke (default; the reference reels' red word box,
+          # scripts/lib/caption-overlay.js) or classic (captions baked into the frames).
+          SHORTS_CAPTIONS: ${{ vars.SHORTS_CAPTIONS }}
         run: node remake-short.js
       - uses: actions/upload-artifact@v4
         with:

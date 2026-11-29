@@ -1,0 +1,17 @@
+b01.wav 3.96
+b02.wav 5.97
+b03.wav 6.75
+b04.wav 5.47
+b05.wav 4.18
+b06.wav 2.63
+b07.wav 3.47
+b08.wav 3.34
+b09.wav 3.60
+b10.wav 6.57
+b11.wav 6.21
+b12.wav 7.14
+b13.wav 2.13
+b14.wav 3.31
+b15.wav 2.51
+b16.wav 3.60
+b17.wav 3.61

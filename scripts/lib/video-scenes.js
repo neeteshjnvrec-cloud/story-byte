@@ -27,6 +27,11 @@ const sharp = require('sharp');
 const { iconographyFor } = require('./iconography');
 const { storyArtStyle, shortsStyleKey } = require('./short-style');
 
+// Added to every stickman scene: the model fuses figures and garbles
+// animals in a busy stickman scene.
+const STICKMAN_KEEP_SIMPLE = 'at most three figures, well apart and not overlapping, each with exactly one head, two arms ' +
+  'and two legs; any animal or chariot drawn as a few simple lines; no speech bubbles, no text';
+
 // Approved reference portraits (one per figure key, e.g. hanuman.jpg) — see
 // assets/deities/README.md. Any image works; it's shrunk under the model's
 // 512x512 reference limit.
@@ -154,6 +159,7 @@ async function buildVideoScenes({ storyId, title, text, genre, description, cues
   let mainKey = null;
   let mainRef = null;
   const devotional = genre === 'devotional';
+  const stickman = shortsStyleKey() === 'stickman';
   const size = wide ? { width: 1920, height: 1080 } : devotional ? { width: 1080, height: 1920 } : { width: 1080, height: 1350 };
   const images = [];
   const requests = [];
@@ -163,7 +169,7 @@ async function buildVideoScenes({ storyId, title, text, genre, description, cues
     const approved = [];
     // The approved portraits are lifelike: as references they'd pull a
     // stickman picture back toward realism, so that style draws without them.
-    if (shortsStyleKey() !== 'stickman') for (const f of figures) {
+    if (!stickman) for (const f of figures) {
       const ref = await deityReference(f.key);
       if (ref) approved.push({ key: f.key, ref });
     }
@@ -176,8 +182,16 @@ async function buildVideoScenes({ storyId, title, text, genre, description, cues
       refs.push(mainRef);
       refNote = `${figures.find((f) => f.key === mainKey).look.split(':')[0]} must keep the same face, skin colour, costume and ornaments as in reference image 0`;
     }
-    const prompt = [planned[i].prompt, looks && `Traditional iconography: ${looks}`, refNote, `${t.mood}, ${artStyle(genre, wide ? 'wide' : undefined)}`]
-      .filter(Boolean).join('. ');
+    // Stickman: the style first and the figures by name only. With each
+    // deity's full iconography (crowns, a seven-horse chariot) the model
+    // drew detailed art or fused figures, and in one run 28 of 40 pictures
+    // failed the check, 4 of 21 redraws fixing one.
+    const prompt = stickman
+      ? [artStyle(genre, wide ? 'wide' : undefined), planned[i].prompt,
+        figures.length && `stick figures: ${figures.map((f) => f.look.split(':')[0]).join(', ')}`,
+        STICKMAN_KEEP_SIMPLE, refNote].filter(Boolean).join('. ')
+      : [planned[i].prompt, looks && `Traditional iconography: ${looks}`, refNote, `${t.mood}, ${artStyle(genre, wide ? 'wide' : undefined)}`]
+        .filter(Boolean).join('. ');
     // A seed space distinct from the carousel's own scene art (`${storyId}-${i}`)
     // so a story's video doesn't just replay its carousel image set.
     // steps: 8 for when FLUX.2 is unavailable (daily allocation used up, or
@@ -190,7 +204,8 @@ async function buildVideoScenes({ storyId, title, text, genre, description, cues
     // look, and redrawn when they fail (lib/image-check.js).
     const image = devotional
       ? await drawChecked((extra) => fetchSceneImage(extra ? `${prompt}. ${extra}` : prompt, request[1], request[2]),
-        { subject: planned[i].prompt, looks, style: shortsStyleKey() }, `Scene ${i + 1}`)
+        // Stickman: one redraw, as further ones rarely fixed anything.
+        { subject: planned[i].prompt, looks, style: shortsStyleKey(), ...(stickman && { maxRedraws: 1 }) }, `Scene ${i + 1}`)
       : await fetchSceneImage(...request);
     if (image && devotional && !mainRef && figures.length) {
       mainKey = figures[0].key;

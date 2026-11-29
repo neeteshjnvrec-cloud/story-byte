@@ -1,0 +1,219 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StoryByte स्टोरीबोर्ड</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;700&family=Mukta:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0a26;--card:#1b1442;--line:#3a2d7a;--gold:#F5C542;--red:#D02828;--text:#fff;--mut:#b9b2e0;--ok:#2F7A3A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0e0a26ee;backdrop-filter:blur(6px);padding:12px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:19px;margin:0}.sum{color:var(--mut);font-size:14px}
+.voice{margin:16px 20px 0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.6}
+.voice b{color:var(--gold)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px;padding:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:12px}
+.card.approved{border-color:var(--ok)}.card.rejected{border-color:var(--red)}.card.feedback{border-color:#4B5FB8}
+.hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.hd b{color:var(--gold);font-size:15px}
+.info{font-size:13px;display:flex;flex-direction:column;gap:6px;min-width:0;line-height:1.45}
+.narr{font-size:14.5px;line-height:1.55}.k{color:var(--gold);font-weight:700}.m{color:var(--mut)}
+.act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:7px 14px;font:700 14px "Hind",sans-serif;cursor:pointer;color:#fff}
+.a{background:var(--ok)}.r{background:var(--red)}.f{background:#4B5FB8}.p{background:#6a4bb8}
+textarea{grid-column:1/-1;width:100%;min-height:56px;background:#120d33;color:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font:14px "Hind",sans-serif}
+
+/* ---------- फ़्रेम (9:16), सब कुछ em में ताकि बड़ा/छोटा हो सके ---------- */
+.frame{position:relative;width:18em;height:32em;border-radius:.8em;overflow:hidden;font-size:10px;cursor:pointer;flex:none}
+.frame.big{font-size:min(2.6vh,5vw);cursor:default}
+.bgsvg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;top:9%;left:1em;right:1em;text-align:center;font:800 1.15em/1.45 "Mukta","Hind",sans-serif;color:#fff;
+  text-shadow:0 0 .15em #000,0 .08em .12em #000,0 0 .3em #000;z-index:4}
+.cap span{padding:0 .12em;border-radius:.2em;transition:background .08s}
+.cap .em{color:var(--gold)}.cap .on{background:var(--red);color:#fff}
+.ttl{position:absolute;top:21%;width:100%;text-align:center;font:800 2.3em "Mukta","Hind",sans-serif;color:var(--gold);
+  text-shadow:0 0 .35em #f5a623,0 0 .08em #3a1a00;z-index:4}
+.bg-sunburst .ttl{color:#7A1F1F;text-shadow:0 0 .3em #fff6}
+.chips{position:absolute;top:31%;left:2.5em;right:2.5em;display:flex;flex-direction:column;gap:.35em;z-index:4}
+.chip{background:#3B4FA3;border:.15em solid #F2C230;border-radius:.7em;font:700 .85em "Hind",sans-serif;text-align:center;padding:.12em}
+.chip:nth-child(2){background:#A8366B}.chip:nth-child(3){background:#2F7A3A}
+.chip.x{background:#5a1c1c;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:.18em}
+.appicon{position:absolute;top:46%;left:50%;width:7em;height:7em;margin-left:-3.5em;border-radius:1.6em;box-shadow:0 0 2em #F5C54288;z-index:4}
+.playing .appicon{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.chr{position:absolute;bottom:4.6em;width:6.6em;height:12em;transform:translateX(-50%);transform-origin:50% 100%;z-index:3}
+.chr svg{width:100%;height:100%;overflow:visible}
+/* लेटा हुआ पात्र: डिब्बा आड़ा, अंदर का चित्र -90° घूमा (सिर बाईं ओर) */
+.chr.fallen{width:14em;height:6em;bottom:4.2em}
+.chr.fallen svg{position:absolute;width:6em;height:14em;left:4em;top:-4em;transform:rotate(-90deg)}
+.wm{position:absolute;bottom:1.2em;width:100%;text-align:center;font:800 .75em "Hind",sans-serif;letter-spacing:.06em;z-index:5;text-shadow:0 0 .2em #000}
+.wm i{display:inline-block;background:var(--red);width:1.2em;height:.85em;border-radius:.2em;vertical-align:-.08em;margin-right:.35em;position:relative}
+.wm i:after{content:"";position:absolute;left:.45em;top:.2em;border-left:.4em solid #fff;border-top:.22em solid transparent;border-bottom:.22em solid transparent}
+.playhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3em;color:#fff9;z-index:6;pointer-events:none;transition:opacity .2s}
+.frame.playing .playhint{opacity:0}
+/* एनिमेशन (रेफ़रेंस से: उछलकर आना, बोलते समय हिलना) */
+.pop{animation:pop .32s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.slide{animation:slide .3s ease-out forwards}
+@keyframes slide{0%{opacity:0;transform:translateY(.8em)}100%{opacity:1;transform:none}}
+.playing .chr.talk svg{animation:bob .45s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-.25em) rotate(-1deg)}}
+.playing .chr.talk .mouth{animation:mouth .18s steps(2) infinite}
+@keyframes mouth{50%{transform:scaleY(3)}}
+.mouth{transform-box:fill-box;transform-origin:center}
+.enter{animation:enter .5s ease-out}
+@keyframes enter{0%{opacity:0;filter:blur(.3em)}100%{opacity:1;filter:none}}
+/* पूरी रील प्लेयर */
+#player{position:fixed;inset:0;background:#000d;z-index:20;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#player.on{display:flex}
+#pinfo{color:var(--mut);font-size:14px}
+</style></head><body>
+<header><h1>StoryByte · लक्ष्मण–रावण संवाद</h1><button class="p" onclick="playAll()">▶ पूरी रील चलाएँ</button><span class="sum" id="sum"></span></header>
+<div class="voice" id="voice"></div>
+<main id="grid"></main>
+<div id="player"><div id="pslot"></div><div id="pinfo"></div><button class="r" onclick="stopAll()">✕ बंद करें</button></div>
+<script>
+let SB, notes = {};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATUS = {approved:'स्वीकृत', rejected:'अस्वीकृत', feedback:'सुझाव दिया'};
+
+/* ---------- पृष्ठभूमि (फ़्लैट वेक्टर, रेफ़रेंस जैसी) ---------- */
+function stars(n,seed){let s='',r=seed;for(let i=0;i<n;i++){r=(r*9301+49297)%233280;const x=r/233280*180;r=(r*9301+49297)%233280;const y=r/233280*200;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(i%3?0.5:0.9)}" fill="#fff" opacity=".85"/>`}return s}
+const BG = {
+ night: `<defs><radialGradient id="gN" cx="70%" cy="25%" r="80%"><stop offset="0" stop-color="#4B2A86"/><stop offset=".65" stop-color="#140F3A"/></radialGradient></defs>
+   <rect width="180" height="320" fill="url(#gN)"/>${stars(60,7)}<circle cx="135" cy="70" r="11" fill="#FFF6D6"/><circle cx="135" cy="70" r="22" fill="#FFF6D6" opacity=".12"/>
+   <polygon points="0,250 40,225 90,245 140,220 180,240 180,320 0,320" fill="#1d1540"/><rect y="262" width="180" height="58" fill="#120d30"/>`,
+ dusk: `<defs><linearGradient id="gD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C77B5A"/><stop offset=".55" stop-color="#D9906A"/><stop offset="1" stop-color="#D9A760"/></linearGradient></defs>
+   <rect width="180" height="320" fill="url(#gD)"/><polygon points="20,190 75,85 130,190" fill="#A8706A"/><polygon points="60,85 75,85 70,95 64,97" fill="#F3E1D6"/><polygon points="95,190 145,110 190,190" fill="#9a6662"/>
+   ${Array.from({length:12},(_,i)=>`<line x1="${8+i*15}" y1="178" x2="${8+i*15}" y2="200" stroke="#7a4a3a" stroke-width="1"/><polygon points="${8+i*15},178 ${16+i*15},181 ${8+i*15},184" fill="${i%2?'#E0A030':'#C8402A'}"/>`).join('')}
+   <rect y="200" width="180" height="120" fill="#D4A266"/>`,
+ battlefield: `<defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2c3c"/><stop offset=".6" stop-color="#B5523B"/></linearGradient></defs>
+   <rect width="180" height="320" fill="url(#gB)"/><polygon points="0,215 50,180 100,205 150,175 180,195 180,320 0,320" fill="#7a3a2e"/>
+   <rect y="228" width="180" height="92" fill="#B98552"/>
+   <line x1="20" y1="290" x2="45" y2="270" stroke="#4a2c18" stroke-width="2"/><line x1="140" y1="300" x2="165" y2="285" stroke="#4a2c18" stroke-width="2"/>
+   <path d="M120 296 q12 -14 24 0" fill="none" stroke="#5a341c" stroke-width="2"/><circle cx="160" cy="60" r="9" fill="#F2B56B" opacity=".8"/>`,
+ palace: `<rect width="180" height="320" fill="#7a3a22"/><rect x="0" y="0" width="180" height="14" fill="#E0A030"/>
+   ${Array.from({length:12},(_,i)=>`<polygon points="${i*15},14 ${i*15+15},14 ${i*15+7.5},24" fill="${i%2?'#C8402A':'#F2C230'}"/>`).join('')}
+   <rect x="10" y="24" width="18" height="240" fill="#A8643A"/><rect x="152" y="24" width="18" height="240" fill="#A8643A"/>
+   <rect y="250" width="180" height="70" fill="#5c2c18"/><polygon points="70,250 110,250 140,320 40,320" fill="#B0283A"/>`,
+ glow: `<defs><radialGradient id="gG" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#B5523B"/><stop offset=".6" stop-color="#4a1d2c"/><stop offset="1" stop-color="#2a1022"/></radialGradient></defs>
+   <rect width="180" height="320" fill="url(#gG)"/>`,
+ sunburst: `<defs><radialGradient id="gS" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#FFF1CF"/><stop offset="1" stop-color="#E8964F"/></radialGradient></defs>
+   <rect width="180" height="320" fill="url(#gS)"/><g class="rays" style="transform-origin:90px 190px">${Array.from({length:18},(_,i)=>`<polygon points="90,190 ${90+300*Math.cos(i*0.349)},${190+300*Math.sin(i*0.349)} ${90+300*Math.cos(i*0.349+0.17)},${190+300*Math.sin(i*0.349+0.17)}" fill="#F7D9A0" opacity=".6"/>`).join('')}</g>
+   <rect y="262" width="180" height="58" fill="#C9783E" opacity=".5"/>`,
+ lanka: `<rect width="180" height="320" fill="#140F3A"/>${stars(40,3)}
+   ${[[10,200,22,60],[34,170,18,90],[54,150,26,110],[82,120,20,140],[104,160,24,100],[130,185,20,75],[152,205,24,55]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#C9962A"/><polygon points="${x},${y} ${x+w/2},${y-14} ${x+w},${y}" fill="#F2C230"/>`).join('')}
+   <rect y="260" width="180" height="60" fill="#3a2a0a"/>`
+};
+
+/* ---------- फ़्लैट पात्र (रेफ़रेंस जैसे पेपर-कट कार्टून) ---------- */
+const LOOK = {
+ ram:      {skin:'#4A6FD6', dhoti:'#F2C230', top:null,      hair:'#1a1230', bow:true},
+ lakshman: {skin:'#E9B48A', dhoti:'#E8842A', top:null,      hair:'#1a1230', bow:true},
+ ravana:   {skin:'#7A4A2E', dhoti:'#3a1a24', top:'#8B1E2B', hair:'#0d0810', heads:true},
+ vibhishan:{sil:true}
+};
+function face(cx,cy,r,skin,hair,main){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${skin}"/>
+  <path d="M${cx-r} ${cy-2} q0 -${r} ${r} -${r} q${r} 0 ${r} ${r}" fill="${hair}" opacity=".9"/>
+  <ellipse cx="${cx-r*.35}" cy="${cy}" rx="${r*.22}" ry="${r*.27}" fill="#fff"/><ellipse cx="${cx+r*.35}" cy="${cy}" rx="${r*.22}" ry="${r*.27}" fill="#fff"/>
+  <circle cx="${cx-r*.3}" cy="${cy+1}" r="${r*.11}" fill="#111"/><circle cx="${cx+r*.4}" cy="${cy+1}" r="${r*.11}" fill="#111"/>
+  ${main?`<rect class="mouth" x="${cx-r*.25}" y="${cy+r*.5}" width="${r*.5}" height="1.4" rx=".7" fill="#5a1a1a"/>`:''}
+  <polygon points="${cx-r*.8},${cy-r*.85} ${cx+r*.8},${cy-r*.85} ${cx+r*.55},${cy-r*1.75} ${cx},${cy-r*2.25} ${cx-r*.55},${cy-r*1.75}" fill="#F2C230"/>
+  <circle cx="${cx}" cy="${cy-r*1.35}" r="${r*.18}" fill="#C8402A"/>`}
+function charSVG(a,pose){
+  const L=LOOK[a];
+  if(L.sil) return `<svg viewBox="0 0 120 220"><g fill="#000" opacity=".55"><circle cx="60" cy="50" r="17"/><rect x="40" y="70" width="40" height="110" rx="8"/><rect x="44" y="175" width="12" height="42"/><rect x="64" y="175" width="12" height="42"/></g></svg>`;
+  const armL = pose==='namaste' ? `<polygon points="42,76 50,76 62,104 56,108" fill="${L.skin}"/>` : `<rect x="32" y="74" width="9" height="50" rx="4" fill="${L.skin}"/>`;
+  const armR = pose==='talk' ? `<rect x="79" y="40" width="9" height="40" rx="4" fill="${L.skin}" transform="rotate(20 83 78)"/>`
+             : pose==='point' ? `<rect x="78" y="74" width="40" height="9" rx="4" fill="${L.skin}"/>`
+             : pose==='namaste' ? `<polygon points="78,76 70,76 58,104 64,108" fill="${L.skin}"/>`
+             : `<rect x="79" y="74" width="9" height="50" rx="4" fill="${L.skin}"/>`;
+  const heads = L.heads ? [1,2,3,4].map(i=>face(60-i*13,52+i,10,L.skin,L.hair,false)+face(60+i*13,52+i,10,L.skin,L.hair,false)).join('') : '';
+  return `<svg viewBox="0 0 120 220">${heads}
+    <rect x="45" y="175" width="11" height="42" fill="${L.skin}"/><rect x="64" y="175" width="11" height="42" fill="${L.skin}"/>
+    <polygon points="38,120 82,120 88,185 32,185" fill="${L.dhoti}"/><polygon points="56,120 64,120 66,185 54,185" fill="#0002"/>
+    <rect x="40" y="70" width="40" height="54" rx="6" fill="${L.top||L.skin}"/>
+    <line x1="43" y1="72" x2="78" y2="118" stroke="#F2C230" stroke-width="5"/>
+    <path d="M48 72 q12 10 24 0" fill="none" stroke="#F2C230" stroke-width="2"/>
+    ${armL}${armR}
+    ${L.bow && pose!=='namaste' && pose!=='talk' ? `<path d="M30 60 q-14 50 0 100" fill="none" stroke="#6b3a1a" stroke-width="3"/><line x1="30" y1="60" x2="30" y2="160" stroke="#ddd" stroke-width=".8"/>`:''}
+    ${face(60,50,17,L.skin,L.hair,true)}</svg>`;
+}
+
+/* ---------- फ़्रेम ---------- */
+// रेफ़रेंस की तरह: वॉइस-ओवर को 1-2 पंक्ति के टुकड़ों में बाँटें (विराम चिह्न पर, अधिकतम 7 शब्द)
+function pages(b){
+  if(b._pages) return b._pages;
+  const out=[];let cur=[];
+  b.text.split(/\s+/).forEach(w=>{cur.push(w);if(cur.length>=7||(/[।?!,:]["”]?$|—$/.test(w)&&cur.length>=3)){out.push(cur);cur=[]}});
+  if(cur.length){ if(cur.length<3&&out.length) out[out.length-1].push(...cur); else out.push(cur) }
+  return b._pages=out;
+}
+function capHTML(b,pi=0){
+  const emw=b.em.flatMap(e=>e.split(/\s+/)).map(w=>w.replace(/["“”…।:,.?!]/g,''));
+  return pages(b)[pi].map((w,i)=>`<span data-i="${i}" class="${emw.includes(w.replace(/["“”…।:,.?!]/g,''))?'em':''}">${esc(w)}</span>`).join(' ');
+}
+function frameHTML(b,big){
+  return `<div class="frame bg-${b.bg} ${big?'big':''}" data-id="${b.id}">
+   <svg class="bgsvg" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice">${BG[b.bg]||BG.night}</svg>
+   <div class="cap">${capHTML(b)}</div>
+   ${b.title?`<div class="ttl">${esc(b.title)}</div>`:''}
+   ${b.chips?`<div class="chips">${b.chips.map(c=>`<div class="chip ${c.includes('✗')?'x':''}">${esc(c)}</div>`).join('')}</div>`:''}
+   ${b.icon?`<img class="appicon" src="${b.icon}" alt="StoryByte">`:''}
+   ${b.chars.map(c=>`<div class="chr ${c.pose||'stand'}" style="left:${c.x}%">${charSVG(c.a,c.pose||'stand')}</div>`).join('')}
+   <div class="wm"><i></i>STORYBYTE</div>${big?'':'<div class="playhint">▶</div>'}</div>`;
+}
+/* रेफ़रेंस का एनिमेशन: पूरी पंक्ति दिखती है, लाल बॉक्स हर बोले शब्द पर; शीर्षक 0.3 से. पर उछलता है; गोलियाँ बारी-बारी */
+function animate(fr,b,onEnd){
+  const timers=[], T=(ms,f)=>timers.push(setTimeout(f,ms));
+  const P=pages(b), dur=b.duration*1000, total=P.flat().length, step=(b.spoken||b.duration)*1000/total, cap=fr.querySelector('.cap');
+  let audio=null; if(b.audio){audio=new Audio(b.audio);audio.play().catch(()=>{})}
+  fr.classList.add('playing');
+  fr.querySelectorAll('.chr').forEach(c=>{c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter')});
+  let k=0; P.forEach((pg,pi)=>pg.forEach((w,wi)=>{T((k++)*step,()=>{if(wi===0)cap.innerHTML=capHTML(b,pi);
+    cap.querySelectorAll('span').forEach(x=>x.classList.toggle('on',+x.dataset.i===wi))})}));
+  const words={forEach:f=>cap.querySelectorAll('span').forEach(f)};
+  const t=fr.querySelector('.ttl'); if(t){t.classList.remove('pop');t.style.opacity=0;T(300,()=>t.classList.add('pop'))}
+  const chips=[...fr.querySelectorAll('.chip')]; chips.forEach(c=>{c.classList.remove('slide');c.style.opacity=0});
+  chips.forEach((c,i)=>T(600+i*(dur*0.6/Math.max(1,chips.length)),()=>c.classList.add('slide')));
+  const rays=fr.querySelector('.rays'); if(rays) rays.animate([{transform:'rotate(0)'},{transform:'rotate(25deg)'}],{duration:dur,fill:'forwards'});
+  T(dur,()=>{cap.innerHTML=capHTML(b,0);fr.classList.remove('playing');if(t){t.style.opacity='';t.classList.remove('pop')}chips.forEach(c=>{c.style.opacity='';c.classList.remove('slide')});onEnd&&onEnd()});
+  return ()=>{timers.forEach(clearTimeout);fr.classList.remove('playing');if(audio)audio.pause()};
+}
+function render(){
+  document.getElementById('grid').innerHTML = SB.beats.map(b=>{const n=notes[b.id]||{};
+   return `<section class="card ${n.status||''}" id="b${b.id}">
+   <div class="hd"><span><b>बीट ${b.id}</b> · ${b.start.toFixed(1)} से. – ${(b.start+b.duration).toFixed(1)} से. (${b.duration.toFixed(1)} से.)${b.audio?' 🔊':''}</span><span>${STATUS[n.status]||'लंबित'}</span></div>
+   ${frameHTML(b)}
+   <div class="info"><div class="narr">🎙️ ${esc(b.text)}</div>
+    <div><span class="k">पात्र:</span> ${b.chars.map(c=>({ram:'राम',lakshman:'लक्ष्मण',ravana:'रावण',vibhishan:'विभीषण (परछाईं)'}[c.a])).join(', ')||'कोई नहीं'}</div>
+    <div><span class="k">एसेट:</span> ${esc(b.props.join(', '))}</div>
+    <div><span class="k">बी-रोल:</span> ${esc(b.broll||'कोई नहीं')}</div>
+    <div><span class="k">एनिमेशन:</span> <span class="m">${esc(b.motion)}</span></div>
+    <div><span class="k">ट्रांज़िशन:</span> <span class="m">${esc(b.transition)}</span></div>
+    ${b.note?`<div class="m">टिप्पणी: ${esc(b.note)}</div>`:''}</div>
+   <textarea placeholder="इस बीट के लिए सुझाव लिखें…" id="fb${b.id}">${esc(n.feedback||'')}</textarea>
+   <div class="act"><button class="a" onclick="save(${b.id},'approved')">✓ स्वीकार</button><button class="r" onclick="save(${b.id},'rejected')">✗ अस्वीकार</button><button class="f" onclick="save(${b.id},'feedback')">✎ सुझाव भेजें</button></div></section>`}).join('');
+  document.querySelectorAll('.card .frame').forEach(fr=>{const b=SB.beats.find(x=>x.id==fr.dataset.id);let stop;
+    fr.onclick=()=>{if(fr.classList.contains('playing')){stop();return}stop=animate(fr,b)}});
+  const c=s=>Object.values(notes).filter(n=>n.status===s).length;
+  document.getElementById('sum').textContent=`ड्राफ़्ट ${SB.draft} · ${SB.beats.length} बीट · लगभग ${Math.round(SB.totalSeconds)} सेकंड · ${c('approved')} स्वीकृत · ${c('rejected')} अस्वीकृत · ${c('feedback')} सुझाव`;
+  const v=SB.voice||{};
+  document.getElementById('voice').innerHTML=`<b>🎙️ वॉइस-ओवर (रेफ़रेंस से):</b> ${esc(v.summary||'विश्लेषण जारी है…')}<br><b>फ़्रेम पर क्लिक करें</b> तो उस बीट का एनिमेशन चलेगा; ऊपर "पूरी रील चलाएँ" से सब बीट क्रम से चलेंगी।`;
+}
+let playStop=null;
+function playAll(i=0){
+  const P=document.getElementById('player');P.classList.add('on');
+  if(i>=SB.beats.length){stopAll();return}
+  const b=SB.beats[i];document.getElementById('pslot').innerHTML=frameHTML(b,true);
+  document.getElementById('pinfo').textContent=`बीट ${b.id} / ${SB.beats.length} · ${b.text}`;
+  playStop=animate(document.querySelector('#pslot .frame'),b,()=>playAll(i+1));
+}
+function stopAll(){playStop&&playStop();document.getElementById('player').classList.remove('on')}
+async function save(id,status){
+  const feedback=document.getElementById('fb'+id).value;
+  const r=await fetch('/notes',{method:'POST',body:JSON.stringify({beat:id,status,feedback,draft:SB.draft})});
+  if(!r.ok){alert('सहेजा नहीं गया: सर्वर चालू है?');return}
+  notes[id]={status,feedback};render();
+}
+(async()=>{SB=await (await fetch('/storyboard.json')).json();notes=await (await fetch('/notes.json')).json();render();
+  const m=location.hash.match(/^#play(\d*)/); if(m) playAll(m[1]?+m[1]-1:0)})();
+</script></body></html>

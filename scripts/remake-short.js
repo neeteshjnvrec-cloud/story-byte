@@ -30,6 +30,7 @@ const { synthSarvam } = require('./lib/sarvam-tts');
 const { parseSrt, toCaptionLines } = require('./lib/subtitles');
 const { buildVideoScenes } = require('./lib/video-scenes');
 const { bakeInCaptions } = require('./lib/caption-frames');
+const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/caption-overlay');
 const { hookTextOf } = require('./lib/hooks');
 const { buildStoryVideo } = require('./lib/video');
 const { mixDevotionalMusic } = require('./lib/devotional-music');
@@ -113,9 +114,16 @@ async function main() {
   const frameDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-remake-frames-'));
   // Each picture as a wide shot, then a close-up of part of it.
   const shots = await withCloseUps(scenes, { outDir: frameDir });
-  const captioned = await bakeInCaptions(shots, toCaptionLines(cues), frameDir, total,
-    { format: 'short', look, hookText: hookTextOf(story) });
-  buildStoryVideo({ scenes: captioned, audioPath: mix, outPath: path.join(outDir, 'short.mp4'), format: 'short', look });
+  const shortMp4 = path.join(outDir, 'short.mp4');
+  const karaoke = karaokeEnabled() && await renderKaraokeShort({
+    scenes: shots, audioPath: mix, outPath: shortMp4, look, cues, totalSec: total,
+    hookText: hookTextOf(story), gold: emphasisWords(story.title, hookTextOf(story), deity?.hindi),
+  });
+  if (!karaoke) {
+    const captioned = await bakeInCaptions(shots, toCaptionLines(cues), frameDir, total,
+      { format: 'short', look, hookText: hookTextOf(story) });
+    buildStoryVideo({ scenes: captioned, audioPath: mix, outPath: shortMp4, format: 'short', look });
+  }
   buildStoryVideo({ scenes: shots, audioPath: mix, outPath: path.join(outDir, 'short-clean.mp4'), format: 'short', look });
   fs.rmSync(frameDir, { recursive: true, force: true });
 

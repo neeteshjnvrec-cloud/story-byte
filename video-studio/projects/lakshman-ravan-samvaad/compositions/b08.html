@@ -1,0 +1,69 @@
+<template>
+  <style>
+    @font-face { font-family: "Mukta XB"; src: url('assets/fonts/Mukta-ExtraBold.ttf'); font-weight: 800; }
+    @font-face { font-family: "Hind B"; src: url('assets/fonts/Hind-Bold.ttf'); font-weight: 700; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #140F3A; }
+    #b08-stage, #b08-zoom { position: absolute; inset: 0; }
+    #root .bg, #b08 .prop { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #b08-ttl { position: absolute; top: 540px; left: 120px; width: 768px; text-align: center; font: 800 128px/1.1 "Mukta XB", sans-serif;
+      color: #7A1F1F; text-shadow: 0 0 18px #fff8; z-index: 4; }
+    #root .chips { position: absolute; top: 720px; left: 150px; width: 708px; display: flex; flex-direction: column; gap: 18px; z-index: 4; }
+    #root .chip { background: #3B4FA3; border: 7px solid #F2C230; border-radius: 40px; font: 700 46px/1.25 "Hind B", sans-serif; color: #fff; text-align: center; padding: 8px 12px; position: relative; }
+    #root .chip:nth-child(2) { background: #A8366B; } #root .chip:nth-child(3) { background: #2F7A3A; }
+    #root .chip.x { background: #5a1c1c; }
+    #b08-x { position: absolute; left: 0; top: -20px; width: 100%; text-align: center; font: 800 110px/1 "Mukta XB", sans-serif; color: #D02828; }
+    #root .chr { position: absolute; bottom: 276px; width: 396px; height: 720px; z-index: 3; }
+    #root .chr.fallen { width: 605px; height: 260px; bottom: 262px; }
+    #root .cbody, #b08 .bob { position: absolute; inset: 0; }
+    #root .chr svg { width: 100%; height: 100%; overflow: visible; }
+    #root .chr.fallen svg { position: absolute; width: 260px; height: 605px; left: 172px; top: -172px; transform: rotate(-90deg); }
+    #b08-dim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, transparent 20%, #000 75%); z-index: 5; }
+    #root .stamp { position: absolute; font: 800 150px/1 "Mukta XB", sans-serif; color: #F5C542; text-shadow: 0 0 10px #000; z-index: 4; }
+    #b08-icon { position: absolute; top: 960px; left: 330px; width: 420px; height: 420px; border-radius: 96px; box-shadow: 0 0 120px #F5C54288; z-index: 4; }
+    #root .wm { position: absolute; bottom: 72px; left: 0; width: 100%; text-align: center; font: 800 45px "Mukta XB", sans-serif; letter-spacing: 3px; color: #fff; text-shadow: 0 0 12px #000; z-index: 6; }
+    #root .wm i { display: inline-block; width: 72px; height: 51px; border-radius: 12px; background: #D02828; vertical-align: -6px; margin-right: 20px; position: relative; }
+    #root .wm i:after { content: ""; position: absolute; left: 27px; top: 12px; border-left: 24px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; }
+  </style>
+  <div id="root" data-composition-id="b08" data-width="1080" data-height="1920">
+    <div id="b08-stage" data-layout-allow-overflow>
+      <div id="b08-zoom" data-layout-allow-overflow>
+        <svg class="bg" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" data-layout-ignore><defs><radialGradient id="b08gS" cx="50%" cy="60%" r="70%"><stop offset="0" stop-color="#FFF1CF"/><stop offset="1" stop-color="#E8964F"/></radialGradient></defs>
+   <rect width="180" height="320" fill="url(#b08gS)"/><g id="b08-rays"><polygon points="90,190 390.0,190.0 385.7,240.8" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 371.9,292.6 350.5,338.8" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 319.8,382.8 283.9,418.9" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 240.1,449.8 193.9,471.4" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 142.2,485.4 91.4,490.0" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 38.0,485.5 -11.2,472.4" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -59.9,449.9 -101.7,420.8" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -139.7,382.9 -169.1,341.3" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -191.9,292.8 -205.2,243.6" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -210.0,190.2 -205.7,139.4" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -192.0,87.6 -170.6,41.4" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -140.0,-2.7 -104.0,-38.8" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 -60.2,-69.7 -14.1,-91.4" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 37.7,-105.4 88.4,-110.0" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 141.8,-105.5 191.1,-92.5" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 239.7,-70.0 281.6,-40.9" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 319.6,-3.1 349.0,38.6" fill="#F7D9A0" opacity=".6"/><polygon points="90,190 371.8,87.1 385.1,136.2" fill="#F7D9A0" opacity=".6"/></g>
+   <rect y="262" width="180" height="58" fill="#C9783E" opacity=".5"/>
+   <defs><linearGradient id="b08gT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a1f0e" stop-opacity=".92"/><stop offset=".75" stop-color="#5a1f0e" stop-opacity=".75"/><stop offset="1" stop-color="#5a1f0e" stop-opacity="0"/></linearGradient></defs>
+   <rect width="180" height="95" fill="url(#b08gT)"/></svg>
+        
+        <div class="chr" style="left:342px"><div id="b08-c0-body" class="cbody"><div id="b08-c0-bob" class="bob"><svg viewBox="0 0 120 220">
+    <rect x="45" y="175" width="11" height="42" fill="#4A6FD6"/><rect x="64" y="175" width="11" height="42" fill="#4A6FD6"/>
+    <polygon points="38,120 82,120 88,185 32,185" fill="#F2C230"/><polygon points="56,120 64,120 66,185 54,185" fill="#0002"/>
+    <rect x="40" y="70" width="40" height="54" rx="6" fill="#4A6FD6"/>
+    <line x1="43" y1="72" x2="78" y2="118" stroke="#F2C230" stroke-width="5"/>
+    <path d="M48 72 q12 10 24 0" fill="none" stroke="#F2C230" stroke-width="2"/>
+    <rect x="32" y="74" width="9" height="50" rx="4" fill="#4A6FD6"/><rect x="78" y="74" width="40" height="9" rx="4" fill="#4A6FD6"/>
+    <path d="M30 60 q-14 50 0 100" fill="none" stroke="#6b3a1a" stroke-width="3"/><line x1="30" y1="60" x2="30" y2="160" stroke="#ddd" stroke-width=".8"/>
+    <circle cx="60" cy="50" r="17" fill="#4A6FD6"/>
+  <path d="M43 48 q0 -17 17 -17 q17 0 17 17" fill="#1a1230" opacity=".9"/>
+  <ellipse cx="54.05" cy="50" rx="3.74" ry="4.59" fill="#fff"/><ellipse cx="65.95" cy="50" rx="3.74" ry="4.59" fill="#fff"/>
+  <circle cx="54.9" cy="51" r="1.87" fill="#111"/><circle cx="66.8" cy="51" r="1.87" fill="#111"/>
+  <rect id="b08-c0-mouth" x="55.75" y="58.5" width="8.5" height="1.4" rx=".7" fill="#5a1a1a"/>
+  <polygon points="46.4,35.55 73.6,35.55 69.35,20.25 60,11.75 50.65,20.25" fill="#F2C230"/>
+  <circle cx="60" cy="27.049999999999997" r="3.06" fill="#C8402A"/></svg></div></div></div>
+      </div>
+      <div id="b08-ttl">चरणों में</div>
+      <div class="chips"><div id="b08-chip0" class="chip x">सिर के पास<div id="b08-x">✗</div></div></div>
+      
+      
+    </div>
+    <div class="wm" data-layout-allow-caption-zone><i></i>STORYBYTE</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#b08-stage",{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},0);
+    tl.fromTo("#b08-rays",{rotation:0},{rotation:25,svgOrigin:"90 190",duration:3.59,ease:"none"},0);
+    tl.fromTo("#b08-ttl",{scale:0.3,opacity:0},{scale:1,opacity:1,duration:0.32,ease:"back.out(2)"},0.3);
+    tl.fromTo("#b08-chip0",{y:40,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power2.out"},0.6);
+    tl.fromTo("#b08-x",{scale:2.5,opacity:0},{scale:1,opacity:1,duration:0.25,ease:"power3.in"},1.169);
+    tl.fromTo("#b08-c0-body",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power2.out"},0.05);
+    window.__timelines["b08"] = tl;
+  </script>
+</template>
