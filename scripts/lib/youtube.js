@@ -34,7 +34,7 @@ function client() {
 const { appLink } = require('./app-link');
 const APP_LINK = appLink('youtube', 'daily_short');
 const { teaserLines, followLines } = require('./social-extras');
-const { hashtagsFor } = require('./hashtags');
+const { hashtagsFor, titleWithHashtags } = require('./hashtags');
 
 function buildDescription(story) {
   const lines = [(story.description || '').trim(), '', ...teaserLines(story)];
@@ -62,10 +62,10 @@ function capTags(tags, limit = 450) {
 
 // A Short under a minute is classified as a Short by its length and aspect
 // ratio; #shorts in the title is the conventional extra signal.
+// The festival's and deity's hashtags in the title too (lib/hashtags.js), then #shorts.
 function shortTitle(story) {
   const title = String(story.title || 'A story on StoryByte');
-  if (!story.isShort) return title.slice(0, 100);
-  return `${title.slice(0, 100 - ' #shorts'.length)} #shorts`;
+  return titleWithHashtags(title, [story.occasionHashtag, ...(story.hashtags || [])], { end: story.isShort ? ['#shorts'] : [] });
 }
 
 /**

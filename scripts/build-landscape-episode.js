@@ -58,7 +58,7 @@ const { synthBackup } = require('./lib/backup-voice');
 const { slowOpening, sharpenOpening } = require('./lib/hooks');
 const { deityReference } = require('./lib/video-scenes');
 const { renderExplainerEpisode, longExplainerEnabled } = require('./lib/explainer');
-const { hashtagsFor } = require('./lib/hashtags');
+const { hashtagsFor, titleWithHashtags } = require('./lib/hashtags');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -998,7 +998,7 @@ function kathaMetadata({ plan, cues, parts }) {
     '',
     hashtagsFor('youtube-long', [...KATHA_HASHTAGS, '#katha', '#bhaktikatha', '#hindikahani'], { short: false }).join(' '),
   ].join('\n');
-  return { title: plan.title.slice(0, 100), description, tags: cappedTags, chapters };
+  return { title: titleWithHashtags(plan.title, KATHA_HASHTAGS), description, tags: cappedTags, chapters };
 }
 
 /** The previous episode's YouTube link, for "⏪ पिछला एपिसोड". */
@@ -1013,7 +1013,8 @@ function epicMetadata({ plan, cues, parts }) {
   const previousUrl = previous && previousEpisodeUrl();
   const chapters = chapterMarks(cues, parts, plan.chapters);
   const w = EPIC.words;
-  const videoTitle = EPIC.videoTitle(n, plan.title).slice(0, 100);
+  // The series' own hashtags in the title too (#Mahabharat #महाभारत), within 100 characters.
+  const videoTitle = titleWithHashtags(EPIC.videoTitle(n, plan.title), EPIC.hashtags);
   const tags = [`${EPIC.seriesName} ${w.episode} ${n}`, `${EPIC.name} episode ${n}`, plan.title, ...EPIC.tags,
     ...(EPIC.storybyte ? ['StoryByte'] : [])];
   const cappedTags = [];
