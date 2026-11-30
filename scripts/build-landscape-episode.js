@@ -50,6 +50,8 @@ const { renderEpisodeThumbnail, THUMB_WIDTH, THUMB_HEIGHT } = require('./lib/epi
 const { uploadEpisodeToYouTube, addToYouTubePlaylist } = require('./lib/youtube');
 const { uploadEpisodeToFacebook } = require('./lib/facebook');
 const { postEpisodeToTelegram } = require('./lib/telegram');
+const { qualityGate } = require('./lib/quality-check');
+const { queueDuePost } = require('./lib/due-posts');
 const { pause, RETRY_WAITS_SEC } = require('./lib/narrate');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synthBackup } = require('./lib/backup-voice');
@@ -1290,12 +1292,22 @@ async function main() {
   saveBible(bible, plan);
 
   const published = {};
-  if (publish) {
+  // Nothing is uploaded that fails the quality check (lib/quality-check.js);
+  // the episode stays on the run page to look at, and the run says why.
+  const passed = !publish || qualityGate(`${EPIC ? `${EPIC.name} episode ${episode}` : `${title} ${season}-${episode}`}`, videoPath,
+    { kind: 'long', title: metadata.title, description: metadata.description, language });
+  // Scheduled at the peak hour (lib/posting-plan.js) when there's still time;
+  // a render that ran late publishes right away.
+  const publishAt = PUBLISH_AT && Date.parse(PUBLISH_AT) - Date.now() >= 15 * 60e3 ? PUBLISH_AT : undefined;
+  if (PUBLISH_AT && !publishAt) console.log(`  ⏰ Past ${PUBLISH_AT} (or too close) — publishing now`);
+  if (publish && !passed) published.blocked = 'quality check';
+  if (publish && passed) {
     console.log('Publishing...');
     published.youtube = await uploadEpisodeToYouTube({
       videoPath, thumbnailPath, title: metadata.title, description: metadata.description,
-      tags: metadata.tags, language, privacy: 'public', publishAt: PUBLISH_AT,
+      tags: metadata.tags, language, privacy: 'public', publishAt,
     });
+    if (publishAt && published.youtube?.posted) published.youtube.publishAt = publishAt;
     // Every episode of an epic in one playlist, created with the first one;
     // its id is kept in the bible for the next. Earlier episodes missing from
     // it (a failed add, a remake) are put back in their place each time.
@@ -1309,11 +1321,18 @@ async function main() {
     published.facebook = await uploadEpisodeToFacebook({
       videoPath, thumbnailPath, title: metadata.title,
       description: metadata.description.split(APP_LINK).join(appLink('facebook', APP_CAMPAIGN)),
+      publishAt,
     });
-    published.telegram = await postEpisodeToTelegram({
-      title: metadata.title, description: plan.description, youtubeUrl: published.youtube?.url,
-      thumbnailPath, campaign: APP_CAMPAIGN,
-    });
+    // Telegram links to the YouTube video, which is private until publishAt:
+    // a scheduled episode's Telegram post is queued for the Scheduled Posts
+    // workflow (lib/due-posts.js) instead.
+    const telegramPost = {
+      title: metadata.title, description: plan.description, youtubeUrl: published.youtube?.url, campaign: APP_CAMPAIGN,
+    };
+    const queued = publishAt && published.youtube?.posted && (!EPIC || EPIC.storybyte !== false) &&
+      queueDuePost({ date: new Date(Date.parse(publishAt) + 5.5 * 3600e3).toISOString().slice(0, 10), // IST
+        kind: 'episode', post: { publishAt, telegram: telegramPost }, files: { 'thumbnail.jpg': thumbnailPath } });
+    published.telegram = queued ? { queued: true } : await postEpisodeToTelegram({ ...telegramPost, thumbnailPath });
   }
 
   fs.writeFileSync(
@@ -1381,6 +1400,7 @@ async function main() {
   // A platform left unconfigured on purpose (the Life of Jesus has no
   // Facebook page) isn't a failure; YouTube always has to work.
   const unposted = (p) => !p?.posted && p?.reason !== 'not_configured';
+  if (published.blocked) throw new Error('Episode rendered, but it failed the quality check and was not uploaded — see the run summary');
   if (publish && (!published.youtube?.posted || unposted(published.facebook))) {
     throw new Error('Episode rendered, but publishing failed — see the warnings above');
   }

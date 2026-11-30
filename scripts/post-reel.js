@@ -18,6 +18,14 @@
  *
  * post.json: { "title", "description", "hashtags": ["#..."], "tags": ["..."],
  *              "comment", "slug" }
+ *
+ *   node post-reel.js due <folder>
+ * posts what a scheduled video left for its time (lib/due-posts.js): for a
+ * Short the Instagram Reel, Telegram and the first comments; for an episode
+ * its Telegram post. Run by .github/workflows/scheduled-posts.yml after it
+ * has deployed Hosting with the folder in it.
+ *
+ * Every reel passes the quality check (lib/quality-check.js) before posting.
  * Each platform is skipped when its secrets aren't set, as in the daily run.
  */
 const { execFileSync } = require('child_process');
@@ -66,6 +74,10 @@ async function post(folder) {
   if (!fs.existsSync(videoPath)) throw new Error(`No video at public/instagram/${folder}/story.mp4`);
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'post.json'), 'utf8'));
   const sec = durationSec(videoPath);
+  const { qualityGate } = require('./lib/quality-check');
+  if (!qualityGate(`Reel ${folder}`, videoPath, { kind: 'reel', title: meta.title, description: meta.description, language: meta.language || 'hi' })) {
+    throw new Error('The reel failed the quality check — nothing was posted (see above)');
+  }
 
   // Instagram and Facebook fetch the video from a public URL, so it has to be live first.
   const { FIREBASE_TOOLS } = require('./lib/firebase-cli');
@@ -110,8 +122,60 @@ async function post(folder) {
   console.log(`Done: YouTube ${yt.posted ? yt.videoId : 'no'}, Instagram ${ig.posted ? 'yes' : 'no'}, Facebook ${fb.posted ? 'yes' : 'no'}`);
 }
 
+/** Saves the Short's YouTube id on its story, so the app plays it — once it's public. */
+async function saveYoutubeId(storyId, youtubeId) {
+  const sa = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!sa || !storyId || !youtubeId) return;
+  try {
+    const admin = require('firebase-admin');
+    if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(sa)) });
+    await admin.firestore().collection('stories').doc(storyId).update({ youtubeId, youtubeKind: 'short' });
+    console.log(`  ✓ YouTube id saved on ${storyId}`);
+  } catch (e) {
+    console.warn(`  ⚠️  Short id not saved on ${storyId}: ${e.message}`);
+  }
+}
+
+async function due(folder) {
+  if (!folder || /[/\\]|\.\./.test(folder)) throw new Error('Usage: node post-reel.js due <folder under public/instagram>');
+  const dir = path.join(PUB, 'instagram', folder);
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'post.json'), 'utf8'));
+  const file = (name) => (fs.existsSync(path.join(dir, name)) ? path.join(dir, name) : null);
+
+  // A manual run before the time waits for it (up to 30 minutes), so nothing
+  // points at a video that's still private.
+  const wait = Date.parse(meta.publishAt || '') - Date.now();
+  if (wait > 30 * 60e3) throw new Error(`${folder} is due at ${meta.publishAt}, not yet`);
+  if (wait > 0) {
+    console.log(`⏳ Waiting ${Math.ceil(wait / 60e3)} min for ${meta.publishAt}`);
+    await new Promise((r) => setTimeout(r, wait + 30e3));
+  }
+
+  if (meta.kind === 'episode') {
+    const { postEpisodeToTelegram } = require('./lib/telegram');
+    await postEpisodeToTelegram({ ...meta.telegram, thumbnailPath: file('thumbnail.jpg') });
+    return;
+  }
+
+  const { postStoryReel, commentOnInstagram } = require('./lib/instagram');
+  const { commentOnFacebook } = require('./lib/facebook');
+  const { commentOnYouTube } = require('./lib/youtube');
+  const { postStoryToTelegram } = require('./lib/telegram');
+  const story = meta.story;
+  const ig = file('story.mp4') ? await postStoryReel(story, `${SITE}/instagram/${folder}/story.mp4`) : { posted: false };
+  await postStoryToTelegram(story, { videoPath: file('full.mp4') || file('story.mp4'), coverPath: file('cover.jpg') });
+  await saveYoutubeId(meta.storyId, meta.youtubeId);
+  if (meta.comment) {
+    if (meta.youtubeId) await commentOnYouTube(meta.youtubeId, meta.comment);
+    if (meta.facebookVideoId) await commentOnFacebook(meta.facebookVideoId, meta.comment);
+    if (ig.posted && ig.mediaId) await commentOnInstagram(ig.mediaId, meta.comment);
+  }
+  console.log(`Done: Instagram ${ig.posted ? 'yes' : 'no'}; YouTube ${meta.youtubeId || 'no'} and Facebook ${meta.facebookVideoId || 'no'} were scheduled for ${meta.publishAt}`);
+}
+
 const [mode, ...args] = process.argv.slice(2);
-(mode === 'stage' ? Promise.resolve(stage(...args)) : mode === 'post' ? post(...args) : Promise.reject(new Error('Usage: post-reel.js stage <mp4> <post.json> | post <folder>')))
+const modes = { stage: async () => stage(...args), post: () => post(...args), due: () => due(...args) };
+(modes[mode] ? modes[mode]() : Promise.reject(new Error('Usage: post-reel.js stage <mp4> <post.json> | post <folder> | due <folder>')))
   .catch((e) => {
     console.error(e.message);
     process.exit(1);

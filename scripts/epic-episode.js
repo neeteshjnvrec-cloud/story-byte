@@ -7,12 +7,13 @@
  *
  * The next episode is the one after the highest already published (see
  * lastDone), so after a failed run the next run makes the same episode again. EPIC_EPISODE picks one by hand
- * (e.g. to remake it). With PUBLISH_HOUR_IST set (e.g. 10), the YouTube
+ * (e.g. to remake it). With PUBLISH_HOUR_IST set (e.g. 12:30), the YouTube
  * video goes public at that hour today, India time, however long the render
  * took; past that hour it goes public right away.
  *
  * Env: everything build-landscape-episode.js takes.
  */
+const { istAt } = require('./lib/posting-plan');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -42,12 +43,6 @@ function lastDone() {
     .reduce((a, b) => Math.max(a, b), 0);
 }
 
-/** Today at `hour`:00 India time, as an ISO string. */
-function todayAtIst(hour) {
-  const ist = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-  return new Date(`${ist}T${String(hour).padStart(2, '0')}:00:00+05:30`).toISOString();
-}
-
 function main() {
   const chosen = String(process.env.EPIC_EPISODE || '').trim();
   const n = chosen ? Number(chosen) : lastDone() + 1;
@@ -55,8 +50,9 @@ function main() {
     console.log(`📖 ${epic.name}: all ${epic.episodes.length} episodes are done.`);
     return;
   }
-  const hour = Number(process.env.PUBLISH_HOUR_IST);
-  const publishAt = Number.isFinite(hour) && hour > 0 ? todayAtIst(hour) : '';
+  // PUBLISH_HOUR_IST: '12:30' or '18' (India time, today).
+  const when = String(process.env.PUBLISH_HOUR_IST || '').trim();
+  const publishAt = /^\d{1,2}(:\d{2})?$/.test(when) ? istAt(new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), when) : '';
   console.log(`📖 ${epic.name} episode ${n}/${epic.episodes.length}: ${epic.episodes[n - 1].title}` +
     (publishAt ? ` (public on YouTube at ${publishAt})` : ''));
   // Anything the explainer can't draw in this episode (scripts/check-epics.js): reported, never blocking.

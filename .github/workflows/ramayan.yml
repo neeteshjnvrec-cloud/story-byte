@@ -7,7 +7,7 @@ name: Ramayan Episodes
 on:
   schedule:
     # Wednesdays 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
-    # the video is scheduled for 10:00.
+    # the video is scheduled for 12:30, the weekday lunch peak for long videos.
     - cron: '7 3 * * 3'
   workflow_dispatch:
     inputs:
@@ -82,8 +82,13 @@ jobs:
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
           EPIC: ramayan
           EPIC_EPISODE: ${{ inputs.episode }}
-          # Scheduled runs go public on YouTube at 10:00 IST; a manual run right away.
-          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '10' || '' }}
+          # Scheduled runs go public on YouTube and Facebook at 12:30 IST (Telegram then too,
+          # via scheduled-posts.yml); a manual run right away.
+          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '12:30' || '' }}
+          GH_TOKEN: ${{ github.token }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           # A scheduled run has no inputs — publish then too.
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           DEVOTIONAL_STYLE: ${{ vars.DEVOTIONAL_STYLE }}

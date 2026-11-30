@@ -12,6 +12,13 @@
  * notification); only its Short video and social posts wait for a Short day.
  * SHORT_DAYS (repo variable, IST weekdays 0=Sun … 6=Sat, e.g. "2,4,6") moves them.
  * The Life of Jesus is on its own channel and isn't counted here.
+ *
+ * Videos are made early and published at the hour people in India watch
+ * (IST): the Short at SHORT_TIME (default 18:30, ahead of the 7–10 PM Shorts
+ * peak), Mahabharat and Ramayan at 12:30 (the weekday lunch peak for long
+ * videos), the weekly katha Sunday at 09:00. YouTube and Facebook take the
+ * time at upload; Instagram and Telegram, which can't be scheduled, are posted
+ * by the Evening Short workflow (evening-short.yml) at the Short's time.
  */
 const SHORT_DAYS = String(process.env.SHORT_DAYS || '2,4,6').split(',').map((d) => Number(d.trim())).filter((d) => d >= 0 && d <= 6);
 
@@ -32,4 +39,23 @@ function shortIndex(date) {
   return n;
 }
 
-module.exports = { postsShort, shortIndex, SHORT_DAYS };
+const SHORT_TIME = String(process.env.SHORT_TIME || '18:30').trim();
+
+/** `date` (IST yyyy-mm-dd) at `hhmm` ('18:30' or '9') India time, as an ISO string. */
+function istAt(date, hhmm) {
+  const [h, m = '0'] = String(hhmm).split(':');
+  return new Date(`${date}T${String(Number(h)).padStart(2, '0')}:${String(Number(m)).padStart(2, '0')}:00+05:30`).toISOString();
+}
+
+/**
+ * The ISO time to schedule a post for, or null to post right away: when the
+ * time has passed, or is under `leadMin` minutes off (YouTube and Facebook
+ * want some lead; a late run just posts).
+ */
+function scheduleAt(date, hhmm, { leadMin = 20 } = {}) {
+  if (!hhmm) return null;
+  const at = istAt(date, hhmm);
+  return Date.parse(at) - Date.now() >= leadMin * 60e3 ? at : null;
+}
+
+module.exports = { postsShort, shortIndex, istAt, scheduleAt, SHORT_DAYS, SHORT_TIME };

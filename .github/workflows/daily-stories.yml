@@ -167,6 +167,14 @@ jobs:
           # One video a day on the social accounts: the Short posts on these IST
           # weekdays only (0=Sun…6=Sat; default 2,4,6 = Tue/Thu/Sat). Other days: app only.
           SHORT_DAYS: ${{ vars.SHORT_DAYS }}
+          # The Short is made at 5:17 and goes public at SHORT_TIME (IST, default 18:30, the
+          # evening Shorts peak): YouTube and Facebook scheduled at upload, Instagram and
+          # Telegram queued as a due-* release for scheduled-posts.yml (move its cron too).
+          SHORT_TIME: ${{ vars.SHORT_TIME }}
+          GH_TOKEN: ${{ github.token }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}

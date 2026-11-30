@@ -273,6 +273,9 @@ function readLongVideos(pubDir) {
         const yt = story.published?.youtube;
         const id = (String(yt?.url || '').match(/youtu\.be\/([\w-]{11})/) || [])[1] || yt?.videoId;
         if (!yt?.posted || !id) continue;
+        // Scheduled and still private on YouTube: in the app once it's public
+        // (the Scheduled Posts workflow redeploys then).
+        if (yt.publishAt && Date.parse(yt.publishAt) > Date.now()) continue;
         out.push({
           id,
           youtubeUrl: `https://youtu.be/${id}`,
@@ -285,7 +288,7 @@ function readLongVideos(pubDir) {
           description: story.description || '',
           language: story.language || '',
           durationSec: srtEnd(path.join(dir, 'captions.srt')),
-          publishedAt: story.renderedAt || null,
+          publishedAt: yt.publishAt || story.renderedAt || null,
         });
       }
     }

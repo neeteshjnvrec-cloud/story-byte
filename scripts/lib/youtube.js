@@ -89,7 +89,8 @@ async function setThumbnail(youtube, videoId, thumbnailPath) {
 /** `thumbnailPath`: the story's thumbnail — 9:16 for a Short (shown on the
  *  channel page, in search and the Shorts shelf; the Shorts feed itself
  *  plays the video), 16:9 for a long community story. */
-async function postStoryToYouTube(story, videoPath, { thumbnailPath } = {}) {
+// publishAt (ISO): upload now as private, YouTube makes it public then.
+async function postStoryToYouTube(story, videoPath, { thumbnailPath, publishAt } = {}) {
   const youtube = client();
 
   if (!youtube) {
@@ -110,12 +111,14 @@ async function postStoryToYouTube(story, videoPath, { thumbnailPath } = {}) {
           tags: capTags([...(story.tagWords || []), 'storybyte', 'audio story', story.genre].filter(Boolean)),
           categoryId: '24', // Entertainment
         },
-        status: { privacyStatus: 'public', selfDeclaredMadeForKids: false },
+        status: publishAt
+          ? { privacyStatus: 'private', publishAt, selfDeclaredMadeForKids: false }
+          : { privacyStatus: 'public', selfDeclaredMadeForKids: false },
       },
       media: { body: fs.createReadStream(videoPath) },
     });
 
-    console.log(`  ✅ YouTube video published (video id ${res.data.id})`);
+    console.log(`  ✅ YouTube video ${publishAt ? `scheduled for ${publishAt}` : 'published'} (video id ${res.data.id})`);
     const thumbnailSet = await setThumbnail(youtube, res.data.id, thumbnailPath);
     return { posted: true, videoId: res.data.id, thumbnailSet };
   } catch (e) {

@@ -19,6 +19,7 @@ const path = require('path');
 const { DEITIES, festivalOfWeek, istDate } = require('./lib/devotional-calendar');
 const { devotionalTrends } = require('./lib/trends');
 const { shortsStyleKey } = require('./lib/short-style');
+const { istAt } = require('./lib/posting-plan');
 
 function pick(now = new Date()) {
   const choosing = process.env.KATHA_DEITY || (process.env.KATHA_INDEX !== undefined && process.env.KATHA_INDEX !== '');
@@ -45,6 +46,10 @@ async function main() {
     env: {
       ...process.env,
       EPISODE_TITLE: 'Bhakti Katha',
+      // PUBLISH_HOUR_IST ('09:00' on the Sunday schedule): public on YouTube
+      // and Facebook then; past it, right away (lib/posting-plan.js).
+      EPISODE_PUBLISH_AT: /^\d{1,2}(:\d{2})?$/.test(String(process.env.PUBLISH_HOUR_IST || '').trim())
+        ? istAt(date, String(process.env.PUBLISH_HOUR_IST).trim()) : '',
       EPISODE_SEASON: date.slice(0, 4),
       EPISODE_NUMBER: date.replace(/-/g, '').slice(4),
       EPISODE_LANGUAGE: 'hi',

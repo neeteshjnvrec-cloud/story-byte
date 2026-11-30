@@ -46,7 +46,9 @@ const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
 const { slowOpening, sharpenOpening, hookTextOf } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
-const { postsShort } = require('./lib/posting-plan');
+const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
+const { qualityGate } = require('./lib/quality-check');
+const { queueDuePost } = require('./lib/due-posts');
 const { nicheHints } = require('./lib/strategy');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
@@ -924,6 +926,7 @@ async function run() {
       if (p.thumbPath && fs.existsSync(p.thumbPath)) fs.copyFileSync(p.thumbPath, path.join(testDir, 'thumbnail.jpg'));
       fs.writeFileSync(path.join(testDir, 'story.txt'), [p.content.socialTitle || p.content.title, '', p.content.text].join('\n'));
       console.log(`\n🧪 Test run: ${p.id} (${p.videoSec || 0}s) → test-output/ — nothing saved or posted.`);
+      qualityGate(`Test Short (${p.id})`, video, { kind: 'short', title: p.content.socialTitle || p.content.title, description: p.content.description, language: p.slot.language });
     }
     if (!pending.length) console.log('\n🧪 Test run: no story was made (see the errors above).');
     process.exit(pending.length ? 0 : 1);
@@ -1035,42 +1038,74 @@ async function run() {
           p.slot.deity?.name.split(' (')[0], 'bhakti', 'hindi story', 'katha', p.slot.occasion?.name].filter(Boolean))] : null,
       };
 
-      // Prefer the narrated video — it carries the audio, the carousel
-      // doesn't — and only fall back to the silent carousel/photo post if
-      // the video post itself fails, so a story never posts twice.
-      // Instagram gets reelVideoUrl: for devotional stories the complete
-      // katha video, otherwise the ~85s clip (falling back to the full video
-      // when no clipping was needed). Facebook and YouTube get the full video.
-      const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
-      if (!igReel.posted) await postStoryCarousel(socialStory, p.igSlideUrls);
-
-      const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl) : { posted: false };
-      if (!fbVideo.posted) await postStoryToFacebook(socialStory, p.igSlideUrls);
-
-      // Independent of whether IG/FB succeeded, so one platform's failure
-      // never costs another. Reads straight off local disk, so it doesn't
-      // need the Firebase Hosting deploy above to have happened first.
+      // The video files on disk: what YouTube and Telegram upload, and what
+      // Instagram's Reel URL serves (the ~85s clip for long non-devotional ones).
       const ytVideo = p.shortPath || (p.videoUrl && path.join(PUB, 'instagram', mediaKey(p.id), 'story.mp4'));
-      const ytPost = ytVideo ? await postStoryToYouTube(socialStory, ytVideo, { thumbnailPath: p.thumbPath }) : { posted: false };
-      // The story's page in the app plays its Short too (StoryDetailScreen).
-      if (ytPost.posted && ytPost.videoId) {
-        await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })
-          .catch((e) => console.warn(`  ⚠️  Short id not saved on ${p.id}: ${e.message}`));
-      }
-      // The Telegram channel (lib/telegram.js; skips until it's set up).
-      await postStoryToTelegram(socialStory, { videoPath: ytVideo, coverPath: path.join(PUB, 'covers', `${p.id}.jpg`) });
+      const localOf = (url) => (url && url.startsWith(`${SITE}/`) ? path.join(PUB, url.slice(SITE.length + 1)) : null);
+      const reelPath = localOf(p.reelVideoUrl);
 
       // A question as the first comment on each Short, to start the replies
       // Shorts/Reels ranking weighs heavily. Each needs its own permission
       // (see the setup docs) and just logs when it's missing. None of the
       // APIs can pin a comment — pin it by hand if wanted.
-      if (devotional) {
-        const deityName = p.slot.deity?.hindi || p.slot.occasion?.name || 'भगवान';
-        const question = [p.content.commentQuestion || `🙏 ${deityName} की कौन सी कथा आप अगली बार सुनना चाहेंगे? कमेंट में लिखिए 🙏`,
-          p.content.nextTeaser && `🔔 ${p.content.nextTeaser}`].filter(Boolean).join('\n\n');
-        if (ytPost.posted) await commentOnYouTube(ytPost.videoId, question);
-        if (fbVideo.posted && fbVideo.videoId) await commentOnFacebook(fbVideo.videoId, question);
-        if (igReel.posted && igReel.mediaId) await commentOnInstagram(igReel.mediaId, question);
+      const deityName = p.slot.deity?.hindi || p.slot.occasion?.name || 'भगवान';
+      const question = devotional ? [p.content.commentQuestion || `🙏 ${deityName} की कौन सी कथा आप अगली बार सुनना चाहेंगे? कमेंट में लिखिए 🙏`,
+        p.content.nextTeaser && `🔔 ${p.content.nextTeaser}`].filter(Boolean).join('\n\n') : '';
+
+      // Nothing goes out that fails the quality check (lib/quality-check.js):
+      // the story stays in the app, the run's summary says what was wrong.
+      const gate = { kind: 'short', title: socialStory.title, description: socialStory.description, language: p.slot.language };
+      let passed = Boolean(ytVideo) && qualityGate(`Short ${DATE} (${p.id})`, ytVideo, gate);
+      if (passed && reelPath && reelPath !== ytVideo) passed = qualityGate(`Reel clip ${DATE} (${p.id})`, reelPath, { ...gate, kind: 'reel' });
+      if (!passed) {
+        console.log(`  ⛔ ${p.id}: not posted to social media (quality check)`);
+      } else {
+        // Made in the morning, published at the evening peak (SHORT_TIME,
+        // lib/posting-plan.js): YouTube and Facebook take the time now;
+        // Instagram, Telegram and the comments are queued for the Scheduled
+        // Posts workflow. A run too late for that posts right away.
+        const publishAt = TEST_RUN ? null : scheduleAt(DATE, SHORT_TIME);
+
+        // Prefer the narrated video — it carries the audio, the carousel
+        // doesn't — and only fall back to the silent carousel/photo post if
+        // the video post itself fails, so a story never posts twice.
+        const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl, { publishAt }) : { posted: false };
+        if (!fbVideo.posted) await postStoryToFacebook(socialStory, p.igSlideUrls);
+
+        // Independent of whether Facebook succeeded, so one platform's failure
+        // never costs another. Reads straight off local disk.
+        const ytPost = await postStoryToYouTube(socialStory, ytVideo, { thumbnailPath: p.thumbPath, publishAt });
+
+        const coverPath = path.join(PUB, 'covers', `${p.id}.jpg`);
+        const queued = publishAt && queueDuePost({
+          date: DATE, kind: 'short',
+          post: {
+            publishAt, storyId: p.id, story: socialStory, comment: question,
+            youtubeId: ytPost.posted ? ytPost.videoId : null,
+            facebookVideoId: fbVideo.posted ? fbVideo.videoId : null,
+          },
+          files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath },
+        });
+
+        if (!queued) {
+          // Instagram gets reelVideoUrl: for devotional stories the complete
+          // katha video, otherwise the ~85s clip (falling back to the full
+          // video when no clipping was needed).
+          const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
+          if (!igReel.posted) await postStoryCarousel(socialStory, p.igSlideUrls);
+          // The story's page in the app plays its Short too (StoryDetailScreen).
+          if (ytPost.posted && ytPost.videoId) {
+            await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })
+              .catch((e) => console.warn(`  ⚠️  Short id not saved on ${p.id}: ${e.message}`));
+          }
+          // The Telegram channel (lib/telegram.js; skips until it's set up).
+          await postStoryToTelegram(socialStory, { videoPath: ytVideo, coverPath });
+          if (question) {
+            if (ytPost.posted) await commentOnYouTube(ytPost.videoId, question);
+            if (fbVideo.posted && fbVideo.videoId) await commentOnFacebook(fbVideo.videoId, question);
+            if (igReel.posted && igReel.mediaId) await commentOnInstagram(igReel.mediaId, question);
+          }
+        }
       }
     }
   }

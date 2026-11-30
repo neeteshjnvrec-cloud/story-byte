@@ -79,6 +79,9 @@ jobs:
           EPIC: life-of-jesus
           # explainer (default: code-drawn characters, English captions) or pictures.
           LONG_STYLE: ${{ vars.LONG_STYLE }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           EPIC_EPISODE: ${{ inputs.episode }}
           # Scheduled runs go public on YouTube at 18:00 IST; a manual run right away.
           PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '18' || '' }}
