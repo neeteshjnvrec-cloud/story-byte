@@ -14,11 +14,12 @@
  * Env: everything build-landscape-episode.js takes. KATHA_DEITY (a key such
  * as "hanuman") and KATHA_INDEX pick the katha by hand instead.
  */
-const { execFileSync } = require('child_process');
 const path = require('path');
 const { DEITIES, festivalOfWeek, istDate } = require('./lib/devotional-calendar');
 const { devotionalTrends } = require('./lib/trends');
 const { shortsStyleKey } = require('./lib/short-style');
+const { istAt, episodeMadeToday } = require('./lib/posting-plan');
+const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 
 function pick(now = new Date()) {
   const choosing = process.env.KATHA_DEITY || (process.env.KATHA_INDEX !== undefined && process.env.KATHA_INDEX !== '');
@@ -35,16 +36,27 @@ function pick(now = new Date()) {
 }
 
 async function main() {
+  // The backup cron (a second scheduled run hours later) stops when the first
+  // one already made today's episode; it only steps in when that one failed.
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && episodeMadeToday('Bhakti Katha')) {
+    console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
+    return;
+  }
   const { deity, katha } = pick();
   console.log(`📿 This week's long katha: ${deity.name} — ${katha}`);
   const trends = await devotionalTrends([`${deity.hindi} की कथा`, deity.hindi]);
   console.log(`📈 Searches: ${trends.searches.join(' | ') || 'none'}`);
   const date = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-  execFileSync('node', [path.join(__dirname, 'build-landscape-episode.js')], {
+  // Made again once if it fails the quality check (lib/quality-check.js).
+  buildEpisodeRemakingOnce({
     stdio: 'inherit',
     env: {
       ...process.env,
       EPISODE_TITLE: 'Bhakti Katha',
+      // PUBLISH_HOUR_IST ('09:00' on the Sunday schedule): public on YouTube
+      // and Facebook then; past it, right away (lib/posting-plan.js).
+      EPISODE_PUBLISH_AT: /^\d{1,2}(:\d{2})?$/.test(String(process.env.PUBLISH_HOUR_IST || '').trim())
+        ? istAt(date, String(process.env.PUBLISH_HOUR_IST).trim()) : '',
       EPISODE_SEASON: date.slice(0, 4),
       EPISODE_NUMBER: date.replace(/-/g, '').slice(4),
       EPISODE_LANGUAGE: 'hi',

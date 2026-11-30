@@ -77,4 +77,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
         run: node post-reel.js post "$FOLDER"

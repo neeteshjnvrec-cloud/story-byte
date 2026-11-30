@@ -103,7 +103,10 @@ async function postStoryToFacebook(story, slideUrls) {
  * Facebook Page video post with the story's real narration audio. No-ops
  * when Facebook isn't configured.
  */
-async function postStoryVideo(story, videoUrl) {
+// publishAt (ISO): Facebook publishes it then (10 minutes to 6 months ahead).
+const scheduled = (publishAt) => (publishAt ? { published: 'false', scheduled_publish_time: String(Math.floor(Date.parse(publishAt) / 1000)) } : {});
+
+async function postStoryVideo(story, videoUrl, { publishAt } = {}) {
   const pageId = process.env.FB_PAGE_ID;
   const token = process.env.FB_PAGE_ACCESS_TOKEN;
 
@@ -119,8 +122,9 @@ async function postStoryVideo(story, videoUrl) {
     const result = await fbCall('POST', `/${pageId}/videos`, {
       file_url: videoUrl,
       description: buildMessage(story),
+      ...scheduled(publishAt),
     });
-    console.log(`  ✅ Facebook video published (video id ${result.id})`);
+    console.log(`  ✅ Facebook video ${publishAt ? `scheduled for ${publishAt}` : 'published'} (video id ${result.id})`);
     return { posted: true, videoId: result.id };
   } catch (e) {
     console.warn(`  ⚠️  Facebook video failed for "${story.title}": ${e.message}`);
@@ -154,7 +158,7 @@ async function fbVideoPhase(pageId, form) {
  * episode was rejected with HTTP 413 in a real run. `thumb` sets the
  * video's cover image on the finish call.
  */
-async function uploadEpisodeToFacebook({ videoPath, thumbnailPath, title, description }) {
+async function uploadEpisodeToFacebook({ videoPath, thumbnailPath, title, description, publishAt }) {
   const pageId = process.env.FB_PAGE_ID;
   const token = process.env.FB_PAGE_ACCESS_TOKEN;
   if (!pageId || !token) {
@@ -199,6 +203,7 @@ async function uploadEpisodeToFacebook({ videoPath, thumbnailPath, title, descri
         title: String(title || '').slice(0, 255),
         description: String(description || ''),
         published: 'true',
+        ...scheduled(publishAt),
       });
       if (withThumb) form.append('thumb', await fs.openAsBlob(thumbnailPath, { type: 'image/jpeg' }), path.basename(thumbnailPath));
       return fbVideoPhase(pageId, form);

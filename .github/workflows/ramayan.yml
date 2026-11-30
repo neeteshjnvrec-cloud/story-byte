@@ -4,11 +4,16 @@ name: Ramayan Episodes
 # and Fri are the Mahabharat's, mahabharat.yml): public on YouTube at 10:00 IST (Facebook as soon as
 # it's rendered), each in the series playlist. The episode plan is
 # scripts/epics/ramayan.js; see scripts/epic-episode.js.
+#
+# PAUSED (Nov 2026): the Mahabharat on Mondays is the only long video while
+# the channel grows on Shorts (long videos drew a median of 11 views). To
+# resume, put back (Wednesday 01:37 IST, backup 05:07, public 12:30):
+#   schedule:
+#     - cron: '7 20 * * 2'
+#     - cron: '37 23 * * 2'
+# and take Wednesday out of SHORT_DAYS (scripts/lib/posting-plan.js). A
+# manual run still works.
 on:
-  schedule:
-    # Wednesdays 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
-    # the video is scheduled for 10:00.
-    - cron: '7 3 * * 3'
   workflow_dispatch:
     inputs:
       episode:
@@ -82,8 +87,13 @@ jobs:
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
           EPIC: ramayan
           EPIC_EPISODE: ${{ inputs.episode }}
-          # Scheduled runs go public on YouTube at 10:00 IST; a manual run right away.
-          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '10' || '' }}
+          # Scheduled runs go public on YouTube and Facebook at 12:30 IST (Telegram then too,
+          # via scheduled-posts.yml); a manual run right away.
+          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '12:30' || '' }}
+          GH_TOKEN: ${{ github.token }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           # A scheduled run has no inputs — publish then too.
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           DEVOTIONAL_STYLE: ${{ vars.DEVOTIONAL_STYLE }}
@@ -116,7 +126,7 @@ jobs:
           # A failed run leaves empty files (e.g. a 0-byte audio.mp3) — never commit those.
           find public/episodes -type f -size 0 -delete 2>/dev/null || true
           git add public/episodes/ramayan 2>/dev/null || true
-          git commit -m "chore: Ramayan episode $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "chore: Ramayan episode $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for delay in 2 4 8 16; do
             git pull --rebase --autostash || true
             git push && exit 0

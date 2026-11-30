@@ -50,13 +50,15 @@ const { renderEpisodeThumbnail, THUMB_WIDTH, THUMB_HEIGHT } = require('./lib/epi
 const { uploadEpisodeToYouTube, addToYouTubePlaylist } = require('./lib/youtube');
 const { uploadEpisodeToFacebook } = require('./lib/facebook');
 const { postEpisodeToTelegram } = require('./lib/telegram');
+const { qualityGate, QUALITY_EXIT } = require('./lib/quality-check');
+const { queueDuePost } = require('./lib/due-posts');
 const { pause, RETRY_WAITS_SEC } = require('./lib/narrate');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synthBackup } = require('./lib/backup-voice');
 const { slowOpening, sharpenOpening } = require('./lib/hooks');
 const { deityReference } = require('./lib/video-scenes');
 const { renderExplainerEpisode, longExplainerEnabled } = require('./lib/explainer');
-const { hashtagsFor } = require('./lib/hashtags');
+const { hashtagsFor, titleWithHashtags } = require('./lib/hashtags');
 
 const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
@@ -996,7 +998,7 @@ function kathaMetadata({ plan, cues, parts }) {
     '',
     hashtagsFor('youtube-long', [...KATHA_HASHTAGS, '#katha', '#bhaktikatha', '#hindikahani'], { short: false }).join(' '),
   ].join('\n');
-  return { title: plan.title.slice(0, 100), description, tags: cappedTags, chapters };
+  return { title: titleWithHashtags(plan.title, KATHA_HASHTAGS), description, tags: cappedTags, chapters };
 }
 
 /** The previous episode's YouTube link, for "⏪ पिछला एपिसोड". */
@@ -1011,7 +1013,8 @@ function epicMetadata({ plan, cues, parts }) {
   const previousUrl = previous && previousEpisodeUrl();
   const chapters = chapterMarks(cues, parts, plan.chapters);
   const w = EPIC.words;
-  const videoTitle = EPIC.videoTitle(n, plan.title).slice(0, 100);
+  // The series' own hashtags in the title too (#Mahabharat #महाभारत), within 100 characters.
+  const videoTitle = titleWithHashtags(EPIC.videoTitle(n, plan.title), EPIC.hashtags);
   const tags = [`${EPIC.seriesName} ${w.episode} ${n}`, `${EPIC.name} episode ${n}`, plan.title, ...EPIC.tags,
     ...(EPIC.storybyte ? ['StoryByte'] : [])];
   const cappedTags = [];
@@ -1290,12 +1293,22 @@ async function main() {
   saveBible(bible, plan);
 
   const published = {};
-  if (publish) {
+  // Nothing is uploaded that fails the quality check (lib/quality-check.js);
+  // the episode stays on the run page to look at, and the run says why.
+  const passed = !publish || qualityGate(`${EPIC ? `${EPIC.name} episode ${episode}` : `${title} ${season}-${episode}`}`, videoPath,
+    { kind: 'long', title: metadata.title, description: metadata.description, language });
+  // Scheduled at the peak hour (lib/posting-plan.js) when there's still time;
+  // a render that ran late publishes right away.
+  const publishAt = PUBLISH_AT && Date.parse(PUBLISH_AT) - Date.now() >= 15 * 60e3 ? PUBLISH_AT : undefined;
+  if (PUBLISH_AT && !publishAt) console.log(`  ⏰ Past ${PUBLISH_AT} (or too close) — publishing now`);
+  if (publish && !passed) published.blocked = 'quality check';
+  if (publish && passed) {
     console.log('Publishing...');
     published.youtube = await uploadEpisodeToYouTube({
       videoPath, thumbnailPath, title: metadata.title, description: metadata.description,
-      tags: metadata.tags, language, privacy: 'public', publishAt: PUBLISH_AT,
+      tags: metadata.tags, language, privacy: 'public', publishAt,
     });
+    if (publishAt && published.youtube?.posted) published.youtube.publishAt = publishAt;
     // Every episode of an epic in one playlist, created with the first one;
     // its id is kept in the bible for the next. Earlier episodes missing from
     // it (a failed add, a remake) are put back in their place each time.
@@ -1309,11 +1322,18 @@ async function main() {
     published.facebook = await uploadEpisodeToFacebook({
       videoPath, thumbnailPath, title: metadata.title,
       description: metadata.description.split(APP_LINK).join(appLink('facebook', APP_CAMPAIGN)),
+      publishAt,
     });
-    published.telegram = await postEpisodeToTelegram({
-      title: metadata.title, description: plan.description, youtubeUrl: published.youtube?.url,
-      thumbnailPath, campaign: APP_CAMPAIGN,
-    });
+    // Telegram links to the YouTube video, which is private until publishAt:
+    // a scheduled episode's Telegram post is queued for the Scheduled Posts
+    // workflow (lib/due-posts.js) instead.
+    const telegramPost = {
+      title: metadata.title, description: plan.description, youtubeUrl: published.youtube?.url, campaign: APP_CAMPAIGN,
+    };
+    const queued = publishAt && published.youtube?.posted && (!EPIC || EPIC.storybyte !== false) &&
+      queueDuePost({ date: new Date(Date.parse(publishAt) + 5.5 * 3600e3).toISOString().slice(0, 10), // IST
+        kind: 'episode', post: { publishAt, telegram: telegramPost }, files: { 'thumbnail.jpg': thumbnailPath } });
+    published.telegram = queued ? { queued: true } : await postEpisodeToTelegram({ ...telegramPost, thumbnailPath });
   }
 
   fs.writeFileSync(
@@ -1381,6 +1401,10 @@ async function main() {
   // A platform left unconfigured on purpose (the Life of Jesus has no
   // Facebook page) isn't a failure; YouTube always has to work.
   const unposted = (p) => !p?.posted && p?.reason !== 'not_configured';
+  if (published.blocked) {
+    // Exit code QUALITY_EXIT: the caller (epic-episode.js, weekly-katha.js) makes the episode again.
+    throw Object.assign(new Error('Episode rendered, but it failed the quality check and was not uploaded — see the run summary'), { qualityBlocked: true });
+  }
   if (publish && (!published.youtube?.posted || unposted(published.facebook))) {
     throw new Error('Episode rendered, but publishing failed — see the warnings above');
   }
@@ -1390,5 +1414,5 @@ main().catch((error) => {
   console.error('');
   console.error('Landscape episode generation failed:');
   console.error(error?.stack || error);
-  process.exit(1);
+  process.exit(error?.qualityBlocked ? QUALITY_EXIT : 1);
 });

@@ -38,8 +38,8 @@ const { parseSrt, toCaptionLines } = require('./lib/subtitles');
 const { bakeInCaptions } = require('./lib/caption-frames');
 const { REEL_MAX_SEC, clipScenes, clipAudio } = require('./lib/video-clip');
 const { mediaKey } = require('./lib/media-key');
-const { postStoryCarousel, postStoryReel } = require('./lib/instagram');
-const { postStoryToFacebook, postStoryVideo } = require('./lib/facebook');
+const { postStoryReel } = require('./lib/instagram');
+const { postStoryVideo } = require('./lib/facebook');
 const { postStoryToYouTube } = require('./lib/youtube');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { FIREBASE_TOOLS } = require('./lib/firebase-cli');
@@ -556,23 +556,22 @@ async function main() {
     // being published (see lib/instagram.js and lib/facebook.js for the
     // no-op-when-unconfigured behavior and INSTAGRAM-SETUP.md for setting up
     // the credentials).
-    if (item.igSlideUrls?.length) {
+    // Community stories stay in the app: StoryByte's accounts post one video a
+    // day at most (lib/posting-plan.js). COMMUNITY_SOCIAL=1 posts them again.
+    if (process.env.COMMUNITY_SOCIAL === '1' && item.igSlideUrls?.length) {
       const socialStory = {
         title: item.title, text: item.text, description: item.igHook || item.description,
         genre: item.genre, pageUrl: item.pageUrl,
       };
 
       // Prefer the narrated video — it carries the audio, the carousel
-      // doesn't — and only fall back to the silent carousel/photo post if
-      // the video post itself fails, so a story never posts twice.
+      // doesn't. No carousel/photo fallback: those got a median of 7 views.
       // Instagram gets the ~90s-or-under Reel clip (reelVideoUrl falls back
       // to the full video when no clipping was needed); Facebook keeps the
       // full-length narration, which has no such duration ceiling.
       const igReel = item.reelVideoUrl ? await postStoryReel(socialStory, item.reelVideoUrl) : { posted: false };
-      if (!igReel.posted) await postStoryCarousel(socialStory, item.igSlideUrls);
 
       const fbVideo = item.videoUrl ? await postStoryVideo(socialStory, item.videoUrl) : { posted: false };
-      if (!fbVideo.posted) await postStoryToFacebook(socialStory, item.igSlideUrls);
 
       // YouTube gets the same full-length video as Facebook (no duration
       // ceiling to clip for) — independent of whether IG/FB succeeded, so

@@ -1,0 +1,127 @@
+# Videos are made early and published at the hour people watch (lib/posting-plan.js).
+# YouTube and Facebook were given the time at upload; this posts what can't
+# be scheduled, a few minutes after each time (IST):
+#   Tue–Sun     18:30  the daily Short: Instagram Reel, Telegram, first comments
+#   Mon         12:30  the Mahabharat: Telegram
+#   every day    07:00  the app's push for the story made at 1 AM
+# What's due waits in GitHub pre-releases due-<IST date>-<kind>
+# (scripts/lib/due-posts.js); each is posted once and deleted. Then the site
+# and the app's video stories are refreshed, so a scheduled episode shows up
+# in the app once it's public. Moving SHORT_TIME? Move the cron below too.
+name: Scheduled Posts
+
+on:
+  schedule:
+    # (UTC; a few minutes after each time, never before it.)
+    - cron: '7 13 * * 0,2-6'    # 18:37 IST — the 18:30 Short
+    - cron: '7 7 * * 1'         # 12:37 IST — the 12:30 Mahabharat
+    - cron: '37 1 * * *'        # 07:07 IST — the 07:00 app notification
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'IST date whose due posts to send (blank = today)'
+        required: false
+        type: string
+
+concurrency:
+  group: scheduled-posts
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # to delete the due-* releases once posted
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # Always main: the Hosting deploy replaces the whole website with this
+      # checkout's public/.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Find what's due
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE_IN: ${{ inputs.date }}
+        run: |
+          date="${DATE_IN:-$(TZ=Asia/Kolkata date +%F)}"
+          tags=$(gh release list --limit 100 --json tagName -q '.[].tagName' | grep "^due-${date}-" || true)
+          # Anything older than two days was missed; too late to post now.
+          for t in $(gh release list --limit 100 --json tagName -q '.[].tagName' | grep '^due-' || true); do
+            d=$(echo "$t" | cut -d- -f2-4)
+            if [[ "$d" < "$(TZ=Asia/Kolkata date -d '2 days ago' +%F)" ]]; then
+              echo "::warning::$t was never posted; removing it"
+              gh release delete "$t" --yes --cleanup-tag || true
+            fi
+          done
+          if [ -z "$tags" ]; then echo "Nothing due on $date"; echo "tags=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          folders=""
+          for t in $tags; do
+            folder="${t//[^a-z0-9-]/-}"
+            mkdir -p "public/instagram/$folder"
+            gh release download "$t" --dir "public/instagram/$folder"
+            ls -la "public/instagram/$folder"
+            folders="$folders $folder"
+          done
+          echo "tags=$(echo $tags)" >> "$GITHUB_OUTPUT"
+          echo "folders=$folders" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.tags != ''
+        with:
+          node-version: '20'
+
+      - name: Install pipeline deps
+        if: steps.due.outputs.tags != ''
+        working-directory: scripts
+        run: npm install
+
+      # Instagram fetches the Reel from Hosting, and the site's long-video
+      # list now includes the episode that just went public.
+      - name: Deploy Hosting
+        if: steps.due.outputs.tags != ''
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx --yes firebase-tools@15.34.0 deploy --only hosting --project storybyte-76716 --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"
+
+      - name: Post
+        if: steps.due.outputs.tags != ''
+        working-directory: scripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FOLDERS: ${{ steps.due.outputs.folders }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: storybyte-76716
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL || secrets.TELEGRAM_CHANNEL }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
+        run: |
+          failed=0
+          for folder in $FOLDERS; do
+            echo "::group::$folder"
+            code=0; node post-reel.js due "$folder" || code=$?  # (the step shell stops on a bare failure)
+            if [ $code -eq 0 ]; then
+              gh release delete "$folder" --yes --cleanup-tag || true
+            elif [ $code -eq 4 ]; then
+              echo "Not its time yet; kept for its own run"
+            else
+              failed=1
+              echo "::error::$folder failed; its release is kept — re-run this workflow to retry"
+            fi
+            echo "::endgroup::"
+          done
+          node sync-video-stories.js || echo "::warning::video stories not synced"
+          exit $failed

@@ -1,6 +1,6 @@
 /**
  * The Mahabharat as a fixed series of ~15-minute episodes, told in order by
- * epic-episode.js (Mon/Fri, .github/workflows/mahabharat.yml), in the same
+ * epic-episode.js (Mondays, .github/workflows/mahabharat.yml), in the same
  * explainer style and voice as the Ramayan.
  *
  * Each episode lists exactly the events it tells, so the writer can't
@@ -22,9 +22,9 @@ module.exports = {
   genre: 'devotional mythology',
   source: 'Maharishi Vyasa\'s Mahabharata, as Hindi-speaking families know it from the popular retellings',
   closing: 'जय श्री कृष्ण',
-  schedule: 'हर सोमवार और शुक्रवार सुबह 10 बजे',
+  schedule: 'हर सोमवार दोपहर 12:30 बजे',
   playlistTitle: 'महाभारत — सम्पूर्ण कथा | Mahabharat All Episodes in Hindi',
-  playlistDescription: 'महाभारत की सम्पूर्ण कथा, क्रम से — हर सोमवार और शुक्रवार सुबह 10 बजे नया एपिसोड। StoryByte',
+  playlistDescription: 'महाभारत की सम्पूर्ण कथा, क्रम से — हर सोमवार दोपहर 12:30 बजे नया एपिसोड। StoryByte',
   storybyte: true,
   // The picture style if an episode ever falls back from the explainer: flat paper-cut,
   // so even a fallback looks like the series.

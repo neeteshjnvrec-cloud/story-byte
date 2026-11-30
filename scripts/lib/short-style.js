@@ -61,6 +61,10 @@ function styleOfDay(dateStr) {
 // by at most MAX_TEMPO, and the music tail after the last word shrinks
 // before the video is allowed past SHORTS_MAX_SEC.
 const SHORTS_MAX_SEC = 176;
+// What we aim for (build-stories.js): katha Shorts of 2-2.6 minutes held
+// viewers but got few views, the channel's short ones the most. Narration
+// longer than this (before the spoken ending) is rewritten shorter once.
+const SHORT_AIM_SEC = Number(process.env.SHORT_AIM_SEC) || 75;
 const MAX_TEMPO = 1.15;
 const END_TAIL_SEC = 2.5;
 const MIN_TAIL_SEC = 0.8;
@@ -172,11 +176,16 @@ function storyArtStyle(genre, opts = {}) {
 function shortFormat(dateStr) {
   const pinned = String(process.env.SHORT_FORMAT || '').trim().toLowerCase();
   if (pinned === 'katha' || pinned === 'fact') return pinned;
-  const day = Math.round(Date.parse(`${dateStr}T00:00:00Z`) / 86400000);
-  return day % 2 === 0 ? 'katha' : 'fact';
+  // The weekly strategy (lib/strategy.js, from our own Shorts' retention):
+  // the winning format two Shorts in three, the other one in three so it
+  // keeps being tested; until there's enough data they take turns.
+  const i = require('./posting-plan').shortIndex(dateStr);
+  const preferred = require('./strategy').preferredFormat();
+  if (preferred === 'katha' || preferred === 'fact') return i % 3 === 2 ? (preferred === 'katha' ? 'fact' : 'katha') : preferred;
+  return i % 2 === 0 ? 'katha' : 'fact';
 }
 
-module.exports = {
+module.exports = { SHORT_AIM_SEC,
   shortFormat,
   styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, artStyleFor, styleKey, STYLE_KEYS, SHORTS_MAX_SEC, MAX_TEMPO,
 };

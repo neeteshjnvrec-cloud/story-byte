@@ -2,11 +2,14 @@ name: Daily Stories
 
 on:
   schedule:
-    # 23:47 UTC = 5:17 AM IST. Deliberately NOT :00 or :30 — this repo's own
-    # run history shows delays growing to 5+ hours at those two (the most
-    # oversubscribed minutes on GitHub's shared scheduler, since most crons
-    # default to a round number); an off-peak minute gets queued far less.
-    - cron: '47 23 * * *'
+    # 19:37 UTC = 1:07 AM IST: made in the night, so GitHub's queueing delays
+    # (5+ hours seen here) and a retry still finish long before the Short's
+    # 18:30 publish time; the app's push waits for 7:00 (NOTIFY_TIME).
+    # 22:07 UTC = 3:37 AM IST: the backup run. If the first one made today's
+    # story it stops at once ("already exists"); if it failed, this makes it.
+    # Off :00 and :30, the most oversubscribed minutes on GitHub's scheduler.
+    - cron: '37 19 * * *'
+    - cron: '7 22 * * *'
     # 07:23 UTC = 12:53 PM IST: the festival-eve run. When tomorrow is a
     # festival (scripts/occasions.js), it posts that festival's best-known
     # katha this afternoon, a day ahead of the searches; GitHub's queueing
@@ -164,6 +167,18 @@ jobs:
           TEST_RUN: ${{ inputs.test_run && '1' || '' }}
           # katha / fact pins the daily Short's format; blank alternates (scripts/lib/short-style.js).
           SHORT_FORMAT: ${{ inputs.short_format || vars.SHORT_FORMAT }}
+          # One video a day on the social accounts: the Short posts on these IST
+          # weekdays only (0=Sun…6=Sat; default 0,2,3,4,5,6 = every day but Monday, the Mahabharat's). Other days: app only.
+          SHORT_DAYS: ${{ vars.SHORT_DAYS }}
+          # The Short is made at 1:07 AM and goes public at SHORT_TIME (IST, default 18:30, the
+          # evening Shorts peak): YouTube and Facebook scheduled at upload, Instagram and
+          # Telegram queued as a due-* release for scheduled-posts.yml (move its cron too).
+          SHORT_TIME: ${{ vars.SHORT_TIME }}
+          NOTIFY_TIME: ${{ vars.NOTIFY_TIME }}
+          GH_TOKEN: ${{ github.token }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
@@ -195,7 +210,7 @@ jobs:
           # after posting, and each one otherwise rides along in every deploy.
           node scripts/prune-old-videos.js || true
           git add public/audio public/covers public/s public/index.html public/sitemap.xml public/robots.txt public/long-videos.json public/video.html public/watch.html 2>/dev/null || true
-          git commit -m "chore: daily story audio + covers ($(date -u +%F))" || echo "nothing to commit"
+          git commit -m "chore: daily story audio + covers ($(TZ=Asia/Kolkata date +%F))" || echo "nothing to commit"
           # The community workflow pushes to main too; rebase so a stale branch
           # doesn't reject the push. A real push failure must stay loud — it
           # means generated audio never landed.

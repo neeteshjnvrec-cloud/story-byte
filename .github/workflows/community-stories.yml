@@ -77,6 +77,8 @@ jobs:
           # Art style for the covers and videos: realistic (default), epic,
           # cartoon3d, cartoon2d or stickman — the run's choice, else the repository variable.
           DEVOTIONAL_STYLE: ${{ inputs.style || vars.DEVOTIONAL_STYLE }}
+          # Community stories stay in the app; 1 posts them to the social accounts again.
+          COMMUNITY_SOCIAL: ${{ vars.COMMUNITY_SOCIAL }}
           # Optional — Instagram carousel auto-post. Left unset until
           # INSTAGRAM-SETUP.md's secrets are added; the pipeline just skips
           # the IG post until then.

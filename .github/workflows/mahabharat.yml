@@ -1,15 +1,19 @@
 name: Mahabharat Episodes
 
-# The Mahabharat in 61 episodes of ~15 minutes, in order, every Monday and
-# Friday (Wednesdays are the Ramayan's, ramayan.yml): public on YouTube at 10:00 IST (Facebook as soon as
-# it's rendered), each in the series playlist. The episode plan is
+# The Mahabharat in 61 episodes of ~15 minutes, in order, every Monday, the
+# week's only long video (the other days are Shorts: long videos drew a
+# median of 11 views, reports/social Nov 2026): public on YouTube and
+# Facebook at 12:30 IST, each in the series playlist. The episode plan is
 # scripts/epics/mahabharat.js; see scripts/epic-episode.js. It starts at
 # episode 1 (the next episode is the one after the highest published).
 on:
   schedule:
-    # Mon/Fri 08:37 IST (03:07 UTC): rendering takes 30-60 minutes, and
-    # the video is scheduled for 10:00.
-    - cron: '7 3 * * 1,5'
+    # Monday 01:37 IST (20:07 UTC Sunday), public at 12:30 (the weekday
+    # lunch peak for long videos): hours of room for GitHub's delays and for
+    # a remake after a failed quality check. 05:07 IST (23:37 UTC) is the
+    # backup run: it stops if today's episode is already made.
+    - cron: '7 20 * * 0'
+    - cron: '37 23 * * 0'
   workflow_dispatch:
     inputs:
       episode:
@@ -83,8 +87,13 @@ jobs:
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
           EPIC: mahabharat
           EPIC_EPISODE: ${{ inputs.episode }}
-          # Scheduled runs go public on YouTube at 10:00 IST; a manual run right away.
-          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '10' || '' }}
+          # Scheduled runs go public on YouTube and Facebook at 12:30 IST (Telegram then too,
+          # via scheduled-posts.yml); a manual run right away.
+          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '12:30' || '' }}
+          GH_TOKEN: ${{ github.token }}
+          # Every video passes the quality check before upload (scripts/lib/quality-check.js);
+          # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           # A scheduled run has no inputs — publish then too.
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           DEVOTIONAL_STYLE: ${{ vars.DEVOTIONAL_STYLE }}
@@ -117,7 +126,7 @@ jobs:
           # A failed run leaves empty files (e.g. a 0-byte audio.mp3) — never commit those.
           find public/episodes -type f -size 0 -delete 2>/dev/null || true
           git add public/episodes/mahabharat 2>/dev/null || true
-          git commit -m "chore: Mahabharat episode $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "chore: Mahabharat episode $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for delay in 2 4 8 16; do
             git pull --rebase --autostash || true
             git push && exit 0

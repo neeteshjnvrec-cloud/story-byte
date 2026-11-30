@@ -35,8 +35,8 @@ const { bakeInCaptions } = require('./lib/caption-frames');
 const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/caption-overlay');
 const { renderExplainerShort, explainerEnabled } = require('./lib/explainer');
 const { REEL_MAX_SEC, clipScenes, clipAudio } = require('./lib/video-clip');
-const { postStoryCarousel, postStoryReel, commentOnInstagram } = require('./lib/instagram');
-const { postStoryToFacebook, postStoryVideo, commentOnFacebook } = require('./lib/facebook');
+const { postStoryReel, commentOnInstagram } = require('./lib/instagram');
+const { postStoryVideo, commentOnFacebook } = require('./lib/facebook');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { postStoryToYouTube, commentOnYouTube } = require('./lib/youtube');
 const { occasionPhrase, getOccasion } = require('./occasions');
@@ -46,10 +46,14 @@ const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
 const { slowOpening, sharpenOpening, hookTextOf } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
+const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
+const { qualityGate, checkAndImprove } = require('./lib/quality-check');
+const { queueDuePost } = require('./lib/due-posts');
+const { nicheHints } = require('./lib/strategy');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
-const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat } = require('./lib/short-style');
+const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat, SHORT_AIM_SEC } = require('./lib/short-style');
 const { mixDevotionalMusic } = require('./lib/devotional-music');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synth } = require('./lib/narrate');
@@ -108,6 +112,12 @@ const DATE = process.env.STORY_DATE || istDate();
 // ahead of the people searching for it; on any other day it does nothing.
 const EVE = process.env.FESTIVAL_EVE === '1';
 const EVE_OF = EVE ? addDays(DATE, 1) : null;
+// At most one video a day on the social accounts (lib/posting-plan.js): the
+// Short goes out on Short days only (Tue/Thu/Sat); on other days, and in the
+// festival-eve run, the story is made for the app alone. FORCE_SOCIAL=1 overrides.
+const POST_SOCIAL = (!EVE && postsShort(DATE)) || process.env.FORCE_SOCIAL === '1';
+// A Short day before a festival: the Short is that festival's katha.
+let MORNING_EVE_OF = null;
 // failed_slots / generation_logs doc for this run, kept apart from the
 // morning run's so the two never read each other's retries.
 const RUN_KEY = EVE ? `${DATE}_eve` : DATE;
@@ -233,7 +243,7 @@ async function generateText(groq, slot) {
       'its last few sentences — never give the answer away early. Every 3-4 sentences, a turn: a new obstacle, a ' +
       'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
       'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
-      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks()
+      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
     ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: one fitting emoji, then the ' +
@@ -247,17 +257,20 @@ async function generateText(groq, slot) {
       (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
         `tomorrow for the next katha — ${describeKatha(slot.next).replace(/"/g, "'")} — a curiosity hook, no spoilers"` : '')
     : '';
-  // Devotional: the complete katha is the ~2.5-minute Short, so it's
-  // shorter than other stories — and must actually finish.
-  // 280-340 Hindi words narrates in ~2.2-2.6 minutes — inside the 3-minute
-  // Shorts limit with room to spare (see lib/short-style.js fitShort);
-  // slot.maxWords tightens it for the one retry when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '190-230' : '280-340';
+  // Devotional: the complete katha is the Short, so it must be short and
+  // still actually finish. Our Shorts of 2-2.6 minutes held viewers but got
+  // few views; the channel's best (9-16s clips, the 80s Lakshman-Ravan reel)
+  // were short. Madhur at +30% speaks ~2.9 words a second, so 170-200 words
+  // is a ~60-70s katha and 140-170 a ~50-60s fact, 45-75s with the ending
+  // (SHORT_AIM_SEC in lib/short-style.js). slot.maxWords tightens it for the
+  // one rewrite when a story runs long.
+  const words = slot.maxWords ? `${slot.maxWords - 30}-${slot.maxWords}` : slot.format === 'fact' ? '140-170' : '170-200';
   const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
-    ? `${words} words, spoken style, no markdown — the complete ~70-second explainer: the fact, the why, the answer, one line of its meaning`
+    ? `${words} words, spoken style, no markdown — the complete ~55-second explainer: the fact, the why, the answer, one line of its meaning. Every sentence earns its place`
     : slot.genre === 'devotional'
-    ? `${words} words, spoken style, no markdown — the COMPLETE katha with a clear beginning, middle and ending: tell ` +
-      'the resolution fully, then close with one line of blessing or its lesson. Never stop mid-story'
+    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about a minute, with a clear beginning, middle ` +
+      'and ending: only the moments that matter (no scene-setting, no repeating), tell the resolution fully, then close ' +
+      'with one line of its lesson for life today — the lesson is what viewers share. Never stop mid-story'
     : '450-800 words, spoken style, no markdown';
   // Viewers' own search words in the title/description/tags is how a new
   // Short gets found beyond the subscriber feed.
@@ -411,12 +424,13 @@ function durationSec(file) {
   catch (e) { return 0; }
 }
 
-async function createNotification(story) {
-  // One doc per user under users/{uid}/notifications — the only path the app
-  // reads. This previously wrote a single doc to a top-level `notifications`
-  // collection that nothing subscribed to.
-  await notifyAndPushAll(
-    db,
+// The daily run starts at 1 AM; nobody wants a push then. Before 6 AM IST the
+// notification waits for NOTIFY_TIME (default 07:00) in the due-posts queue
+// (lib/due-posts.js, posted by scheduled-posts.yml); later runs notify now.
+const NOTIFY_TIME = String(process.env.NOTIFY_TIME || '07:00').trim();
+
+function notificationOf(story) {
+  return [
     {
       type: 'new_story',
       title: `New ${story.genre} story`,
@@ -429,8 +443,22 @@ async function createNotification(story) {
       title: `New ${story.genre} story`,
       body: story.title,
       data: { storyId: story.storyId, type: 'new_story', navigateTo: 'StoryDetail' },
-    }
-  );
+    },
+  ];
+}
+
+async function createNotification(story) {
+  // One doc per user under users/{uid}/notifications — the only path the app
+  // reads. This previously wrote a single doc to a top-level `notifications`
+  // collection that nothing subscribed to.
+  const [inApp, push] = notificationOf(story);
+  const istHour = new Date(Date.now() + 5.5 * 3600e3).getUTCHours();
+  const at = !EVE && istHour < 6 ? scheduleAt(DATE, NOTIFY_TIME) : null;
+  if (at && queueDuePost({ date: DATE, kind: 'notify', post: { publishAt: at, inApp, push } })) {
+    console.log(`  🔔 Notification at ${NOTIFY_TIME} IST`);
+    return;
+  }
+  await notifyAndPushAll(db, inApp, push);
 }
 
 // --- utils ---
@@ -488,7 +516,14 @@ async function run() {
   // takes the day, or else it's the weekday's deity and this week's katha.
   // Non-devotional occasions (e.g. Gandhi Jayanti, Karva Chauth) no longer
   // replace the devotional story.
-  const slot = { ...DAILY_SLOT, ...(eve || kathaOfDay(DATE)) };
+  // A Short day before a festival: post the festival's katha today, a day
+  // ahead of the people searching for it (the afternoon eve run then finds
+  // it and only adds nothing). Otherwise the day's katha.
+  const morningEve = !EVE && POST_SOCIAL ? eveKathaOf(addDays(DATE, 1)) : null;
+  if (morningEve) MORNING_EVE_OF = addDays(DATE, 1);
+  const slot = { ...DAILY_SLOT, ...(eve || morningEve || kathaOfDay(DATE)) };
+  console.log(POST_SOCIAL ? `📣 A Short day: today's story is posted to YouTube, Instagram, Facebook and Telegram`
+    : '📵 Not a Short day (one video a day: long videos Mon/Wed/Fri/Sun): today\'s story is for the app only');
   const occasion = slot.occasion;
   // Tomorrow's katha, teased at the end of today's Short (lib/teaser.js).
   slot.next = nextKatha(DATE);
@@ -607,10 +642,10 @@ async function run() {
         // rewritten shorter once — a 3:01 upload is filed as a regular
         // video and gets a fraction of a Short's views. Same katha and
         // title; only the text changes.
-        if (slot.genre === 'devotional' && !fitShort(exactDuration(audio)).fits) {
-          console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is too long for a Short — rewriting it shorter`);
+        if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > SHORT_AIM_SEC)) {
+          console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than our Shorts (${SHORT_AIM_SEC}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: 260 }));
+            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 150 : 175 }));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {
@@ -630,8 +665,12 @@ async function run() {
         let igPlainSceneFiles = [];
         // ASCII-only folder: Instagram can't fetch media from a Devanagari path.
         const media = mediaKey(id);
+        // This story's Short will be posted (or looked at, in a test run).
+        const willPost = POST_SOCIAL || TEST_RUN;
         const outDir = path.join(PUB, 'instagram', media);
-        try {
+        // Slides and the Short only on a Short day (or a test run): with no
+        // slides, the video step below is skipped and nothing is posted.
+        if (POST_SOCIAL || TEST_RUN) try {
           const built = await buildCarouselSlides({
             storyId: id, title: content.title, text: content.text, genre: slot.genre, description: content.description,
             coverPath: cover, outDir, siteUrl: SITE,
@@ -713,7 +752,7 @@ async function run() {
               const explainerAudio = mixDevotionalMusic(narration, path.join(workDir, 'explainer-audio.mp3'),
                 { variant: slot.look.seed, tempo, tailSec });
               if (explainerAudio) {
-                explainerPath = await renderExplainerShort({
+                const renderIt = () => renderExplainerShort({
                   text: content.text, title: content.title,
                   context: [slot.deity?.katha, slot.occasion?.name].filter(Boolean).join(' '),
                   deityKey: slot.deity?.key, hookText: hookTextOf(content), cues,
@@ -722,6 +761,23 @@ async function run() {
                   ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 }),
                   goldWords: [slot.deity?.hindi, slot.occasion?.name],
                 });
+                explainerPath = await renderIt();
+                // A Short that's going out must pass the quality check
+                // (lib/quality-check.js, which repairs the sound first). If it
+                // doesn't, render it again (a new storyboard); if that fails
+                // too, the picture Short below is made instead.
+                if (explainerPath && willPost) {
+                  let q = checkAndImprove(explainerPath, { kind: 'short' });
+                  if (!q.ok) {
+                    console.warn(`  🔁 Explainer Short failed the quality check (${q.problems.join('; ')}) — rendering it again`);
+                    explainerPath = await renderIt();
+                    q = explainerPath ? checkAndImprove(explainerPath, { kind: 'short' }) : q;
+                  }
+                  if (!q.ok) {
+                    console.warn(`  🔁 Still failing (${q.problems.join('; ')}) — making the picture Short instead`);
+                    explainerPath = null;
+                  }
+                }
               }
             }
             if (explainerPath) {
@@ -866,6 +922,21 @@ async function run() {
           }
         }
 
+        // The last check before the story is kept: a Short that's going out
+        // and still fails the quality check (after the repairs and re-renders
+        // above) means the story is written again from scratch — new words,
+        // voice and video. On the last attempt the story is kept for the app
+        // and only its social posts are skipped (the gate at posting time).
+        if (willPost && attempts < maxAttempts) {
+          const finalVideo = shortPath || (videoUrl && path.join(outDir, 'story.mp4'));
+          const q = finalVideo && fs.existsSync(finalVideo) ? checkAndImprove(finalVideo, { kind: 'short' }) : { ok: false, problems: ['no video was made'] };
+          if (!q.ok) {
+            for (const f of [audio, cover, thumbPath]) if (f) fs.rmSync(f, { force: true });
+            fs.rmSync(outDir, { recursive: true, force: true });
+            throw new Error(`the Short failed the quality check (${q.problems.join('; ')}) — writing the story again`);
+          }
+        }
+
         generated = { id, slot, content, duration: dur, igSlideUrls, igHook, videoUrl, reelVideoUrl, shortPath, thumbPath, videoSec };
         if (!TEST_RUN) await markSlotSuccess(slot);
         usedSlots.add(slotKey);
@@ -907,6 +978,7 @@ async function run() {
       if (p.thumbPath && fs.existsSync(p.thumbPath)) fs.copyFileSync(p.thumbPath, path.join(testDir, 'thumbnail.jpg'));
       fs.writeFileSync(path.join(testDir, 'story.txt'), [p.content.socialTitle || p.content.title, '', p.content.text].join('\n'));
       console.log(`\n🧪 Test run: ${p.id} (${p.videoSec || 0}s) → test-output/ — nothing saved or posted.`);
+      qualityGate(`Test Short (${p.id})`, video, { kind: 'short', title: p.content.socialTitle || p.content.title, description: p.content.description, language: p.slot.language });
     }
     if (!pending.length) console.log('\n🧪 Test run: no story was made (see the errors above).');
     process.exit(pending.length ? 0 : 1);
@@ -975,7 +1047,7 @@ async function run() {
       tags: p.slot.occasion ? [...p.content.tags, p.slot.occasion.name] : p.content.tags,
       occasion: p.slot.occasion?.name || null,
       // The festival this afternoon post is the eve of (festival-eve run).
-      eveOf: EVE_OF,
+      eveOf: EVE_OF || MORNING_EVE_OF,
       // What the social posts were titled, so reports/social can tie each
       // YouTube/Instagram/Facebook post back to its story.
       socialTitle: p.content.socialTitle || null,
@@ -995,7 +1067,7 @@ async function run() {
     // Instagram + Facebook — best-effort, never blocks the daily batch (see
     // lib/instagram.js and lib/facebook.js: both no-op until their secrets
     // are configured; see INSTAGRAM-SETUP.md to set those up).
-    if (p.igSlideUrls?.length) {
+    if (POST_SOCIAL && p.igSlideUrls?.length) {
       // Devotional stories post their complete katha video everywhere, under
       // the Hindi hook title and deity hashtags the channel's best Shorts use
       // — tagged #shorts on YouTube when it's within the 3-minute limit.
@@ -1018,42 +1090,73 @@ async function run() {
           p.slot.deity?.name.split(' (')[0], 'bhakti', 'hindi story', 'katha', p.slot.occasion?.name].filter(Boolean))] : null,
       };
 
-      // Prefer the narrated video — it carries the audio, the carousel
-      // doesn't — and only fall back to the silent carousel/photo post if
-      // the video post itself fails, so a story never posts twice.
-      // Instagram gets reelVideoUrl: for devotional stories the complete
-      // katha video, otherwise the ~85s clip (falling back to the full video
-      // when no clipping was needed). Facebook and YouTube get the full video.
-      const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
-      if (!igReel.posted) await postStoryCarousel(socialStory, p.igSlideUrls);
-
-      const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl) : { posted: false };
-      if (!fbVideo.posted) await postStoryToFacebook(socialStory, p.igSlideUrls);
-
-      // Independent of whether IG/FB succeeded, so one platform's failure
-      // never costs another. Reads straight off local disk, so it doesn't
-      // need the Firebase Hosting deploy above to have happened first.
+      // The video files on disk: what YouTube and Telegram upload, and what
+      // Instagram's Reel URL serves (the ~85s clip for long non-devotional ones).
       const ytVideo = p.shortPath || (p.videoUrl && path.join(PUB, 'instagram', mediaKey(p.id), 'story.mp4'));
-      const ytPost = ytVideo ? await postStoryToYouTube(socialStory, ytVideo, { thumbnailPath: p.thumbPath }) : { posted: false };
-      // The story's page in the app plays its Short too (StoryDetailScreen).
-      if (ytPost.posted && ytPost.videoId) {
-        await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })
-          .catch((e) => console.warn(`  ⚠️  Short id not saved on ${p.id}: ${e.message}`));
-      }
-      // The Telegram channel (lib/telegram.js; skips until it's set up).
-      await postStoryToTelegram(socialStory, { videoPath: ytVideo, coverPath: path.join(PUB, 'covers', `${p.id}.jpg`) });
+      const localOf = (url) => (url && url.startsWith(`${SITE}/`) ? path.join(PUB, url.slice(SITE.length + 1)) : null);
+      const reelPath = localOf(p.reelVideoUrl);
 
       // A question as the first comment on each Short, to start the replies
       // Shorts/Reels ranking weighs heavily. Each needs its own permission
       // (see the setup docs) and just logs when it's missing. None of the
       // APIs can pin a comment — pin it by hand if wanted.
-      if (devotional) {
-        const deityName = p.slot.deity?.hindi || p.slot.occasion?.name || 'भगवान';
-        const question = [p.content.commentQuestion || `🙏 ${deityName} की कौन सी कथा आप अगली बार सुनना चाहेंगे? कमेंट में लिखिए 🙏`,
-          p.content.nextTeaser && `🔔 ${p.content.nextTeaser}`].filter(Boolean).join('\n\n');
-        if (ytPost.posted) await commentOnYouTube(ytPost.videoId, question);
-        if (fbVideo.posted && fbVideo.videoId) await commentOnFacebook(fbVideo.videoId, question);
-        if (igReel.posted && igReel.mediaId) await commentOnInstagram(igReel.mediaId, question);
+      const deityName = p.slot.deity?.hindi || p.slot.occasion?.name || 'भगवान';
+      const question = devotional ? [p.content.commentQuestion || `🙏 ${deityName} की कौन सी कथा आप अगली बार सुनना चाहेंगे? कमेंट में लिखिए 🙏`,
+        p.content.nextTeaser && `🔔 ${p.content.nextTeaser}`].filter(Boolean).join('\n\n') : '';
+
+      // Nothing goes out that fails the quality check (lib/quality-check.js):
+      // the story stays in the app, the run's summary says what was wrong.
+      const gate = { kind: 'short', title: socialStory.title, description: socialStory.description, language: p.slot.language };
+      let passed = Boolean(ytVideo) && qualityGate(`Short ${DATE} (${p.id})`, ytVideo, gate);
+      if (passed && reelPath && reelPath !== ytVideo) passed = qualityGate(`Reel clip ${DATE} (${p.id})`, reelPath, { ...gate, kind: 'reel' });
+      if (!passed) {
+        console.log(`  ⛔ ${p.id}: not posted to social media (quality check)`);
+      } else {
+        // Made in the morning, published at the evening peak (SHORT_TIME,
+        // lib/posting-plan.js): YouTube and Facebook take the time now;
+        // Instagram, Telegram and the comments are queued for the Scheduled
+        // Posts workflow. A run too late for that posts right away.
+        const publishAt = TEST_RUN ? null : scheduleAt(DATE, SHORT_TIME);
+
+        // Video only: the silent carousel and photo posts that used to stand in
+        // for a failed video got a median of 7 views on Instagram against 117
+        // for Reels (reports/social, Nov 2026), and a weak post costs the
+        // account reach. A failed video post just logs.
+        const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl, { publishAt }) : { posted: false };
+
+        // Independent of whether Facebook succeeded, so one platform's failure
+        // never costs another. Reads straight off local disk.
+        const ytPost = await postStoryToYouTube(socialStory, ytVideo, { thumbnailPath: p.thumbPath, publishAt });
+
+        const coverPath = path.join(PUB, 'covers', `${p.id}.jpg`);
+        const queued = publishAt && queueDuePost({
+          date: DATE, kind: 'short',
+          post: {
+            publishAt, storyId: p.id, story: socialStory, comment: question,
+            youtubeId: ytPost.posted ? ytPost.videoId : null,
+            facebookVideoId: fbVideo.posted ? fbVideo.videoId : null,
+          },
+          files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath },
+        });
+
+        if (!queued) {
+          // Instagram gets reelVideoUrl: for devotional stories the complete
+          // katha video, otherwise the ~85s clip (falling back to the full
+          // video when no clipping was needed).
+          const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
+          // The story's page in the app plays its Short too (StoryDetailScreen).
+          if (ytPost.posted && ytPost.videoId) {
+            await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })
+              .catch((e) => console.warn(`  ⚠️  Short id not saved on ${p.id}: ${e.message}`));
+          }
+          // The Telegram channel (lib/telegram.js; skips until it's set up).
+          await postStoryToTelegram(socialStory, { videoPath: ytVideo, coverPath });
+          if (question) {
+            if (ytPost.posted) await commentOnYouTube(ytPost.videoId, question);
+            if (fbVideo.posted && fbVideo.videoId) await commentOnFacebook(fbVideo.videoId, question);
+            if (igReel.posted && igReel.mediaId) await commentOnInstagram(igReel.mediaId, question);
+          }
+        }
       }
     }
   }

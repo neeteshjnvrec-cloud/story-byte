@@ -141,13 +141,30 @@ function addDays(dateStr, n) {
   return d.toISOString().slice(0, 10);
 }
 
+/**
+ * Weekdays whose deity is replaced, from what the Shorts' views say
+ * (reports/social, Nov 2026, average views per Short: Hanuman 201, Ganesh 157,
+ * Vishnu 116, Shiva 77, Durga 66, Shani 22, Krishna 16). Saturday is
+ * Hanuman's day by custom too; Sunday goes to Ganesh. Krishna still leads
+ * the Mahabharat every Monday. DEITY_DAYS (repo variable) overrides:
+ * "6:hanuman,0:ganesh"; "none" keeps every weekday's own deity.
+ */
+const DEITY_DAYS = String(process.env.DEITY_DAYS || '6:hanuman,0:ganesh').trim() === 'none' ? {}
+  : Object.fromEntries(String(process.env.DEITY_DAYS || '6:hanuman,0:ganesh').split(',')
+    .map((x) => x.trim().split(':')).filter(([d, k]) => /^[0-6]$/.test(d) && k).map(([d, k]) => [Number(d), k.trim()]));
+
 /** A date's deity and katha. Everything keys off the run's India date
  *  (YYYY-MM-DD), so the katha is stable across retries of the same day and
  *  tomorrow's is simply date + 1. */
 function deityOfDay(dateStr) {
-  const deity = DEITIES[new Date(`${dateStr}T00:00:00Z`).getUTCDay()];
+  const weekday = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
+  const swapped = DEITY_DAYS[weekday];
+  const deity = swapped ? Object.values(DEITIES).find((d) => d.key === swapped) || DEITIES[weekday] : DEITIES[weekday];
   const week = Math.floor(Date.parse(`${dateStr}T00:00:00Z`) / (7 * 86400000));
-  return { ...deity, katha: deity.kathas[week % deity.kathas.length] };
+  // A deity's second day in the week tells a katha from the other half of
+  // its list, so the two days never tell the same one.
+  const offset = swapped && deity !== DEITIES[weekday] ? Math.floor(deity.kathas.length / 2) : 0;
+  return { ...deity, katha: deity.kathas[(week + offset) % deity.kathas.length] };
 }
 
 /** Today's date in India (YYYY-MM-DD) — see istWeekday. */

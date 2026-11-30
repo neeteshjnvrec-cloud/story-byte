@@ -52,4 +52,31 @@ function hashtagsFor(platform, own = [], { searchTags = [], short = true } = {})
   return [...out.slice(0, cap - 1), '#storybyte'];
 }
 
-module.exports = { hashtagsFor, asHashtag };
+// Reach tags say nothing about the video; a title gets the story's own.
+const GENERIC = new Set([...Object.values(REACH).flat(), '#storybyte']);
+
+/**
+ * `title` with up to `count` of the story's own hashtags after it (the deity's,
+ * the festival's, the series'), then `end` (e.g. ['#shorts']), within `max`
+ * characters: hashtags are dropped before the title is ever cut. Tags whose
+ * word the title already shows as a hashtag are skipped.
+ */
+function titleWithHashtags(title, tags = [], { count = 2, end = [], max = 100 } = {}) {
+  const base = String(title || '').trim();
+  const has = new Set((base.match(/#[\p{L}\p{M}\p{N}_]+/gu) || []).map((t) => t.toLowerCase()));
+  const picks = [];
+  for (const tag of tags) {
+    const t = String(tag || '').trim();
+    if (!/^#[\p{L}\p{M}\p{N}_]{2,}$/u.test(t) || GENERIC.has(t.toLowerCase()) || has.has(t.toLowerCase())) continue;
+    has.add(t.toLowerCase());
+    picks.push(t);
+    if (picks.length >= count) break;
+  }
+  const tail = end.filter((t) => !has.has(t.toLowerCase()));
+  while (picks.length && `${base} ${[...picks, ...tail].join(' ')}`.length > max) picks.pop();
+  const suffix = [...picks, ...tail].join(' ');
+  if (!suffix) return base.slice(0, max);
+  return `${base.slice(0, max - suffix.length - 1).trim()} ${suffix}`;
+}
+
+module.exports = { hashtagsFor, asHashtag, titleWithHashtags };
