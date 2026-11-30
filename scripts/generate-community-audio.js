@@ -556,7 +556,9 @@ async function main() {
     // being published (see lib/instagram.js and lib/facebook.js for the
     // no-op-when-unconfigured behavior and INSTAGRAM-SETUP.md for setting up
     // the credentials).
-    if (item.igSlideUrls?.length) {
+    // Community stories stay in the app: StoryByte's accounts post one video a
+    // day at most (lib/posting-plan.js). COMMUNITY_SOCIAL=1 posts them again.
+    if (process.env.COMMUNITY_SOCIAL === '1' && item.igSlideUrls?.length) {
       const socialStory = {
         title: item.title, text: item.text, description: item.igHook || item.description,
         genre: item.genre, pageUrl: item.pageUrl,

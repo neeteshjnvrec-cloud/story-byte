@@ -164,6 +164,9 @@ jobs:
           TEST_RUN: ${{ inputs.test_run && '1' || '' }}
           # katha / fact pins the daily Short's format; blank alternates (scripts/lib/short-style.js).
           SHORT_FORMAT: ${{ inputs.short_format || vars.SHORT_FORMAT }}
+          # One video a day on the social accounts: the Short posts on these IST
+          # weekdays only (0=Sun…6=Sat; default 2,4,6 = Tue/Thu/Sat). Other days: app only.
+          SHORT_DAYS: ${{ vars.SHORT_DAYS }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}

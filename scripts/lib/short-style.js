@@ -172,8 +172,13 @@ function storyArtStyle(genre, opts = {}) {
 function shortFormat(dateStr) {
   const pinned = String(process.env.SHORT_FORMAT || '').trim().toLowerCase();
   if (pinned === 'katha' || pinned === 'fact') return pinned;
-  const day = Math.round(Date.parse(`${dateStr}T00:00:00Z`) / 86400000);
-  return day % 2 === 0 ? 'katha' : 'fact';
+  // The weekly strategy (lib/strategy.js, from our own Shorts' retention):
+  // the winning format two Shorts in three, the other one in three so it
+  // keeps being tested; until there's enough data they take turns.
+  const i = require('./posting-plan').shortIndex(dateStr);
+  const preferred = require('./strategy').preferredFormat();
+  if (preferred === 'katha' || preferred === 'fact') return i % 3 === 2 ? (preferred === 'katha' ? 'fact' : 'katha') : preferred;
+  return i % 2 === 0 ? 'katha' : 'fact';
 }
 
 module.exports = {

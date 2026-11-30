@@ -20,6 +20,8 @@ Audio short-stories app: Expo SDK 57 / React Native 0.86 / React 19, Firebase on
 - `firestore/tests/` — emulator tests for the rules. The **Deploy Firestore Rules** workflow runs them before deploying.
 
 ## Rules that aren't obvious from the code
+- One video a day at most on StoryByte's social accounts (`scripts/lib/posting-plan.js`): long videos Mon (Mahabharat), Wed (Ramayan), Fri (Mahabharat), Sun (weekly katha); the daily Short posts only Tue/Thu/Sat (`SHORT_DAYS`). The daily story is still written every day for the app. Community stories stay in the app (`COMMUNITY_SOCIAL=1` to post them). The festival-eve run is app-only; a Short day before a festival posts that festival's katha. Life of Jesus is its own channel.
+- What to post comes from what people watch: the weekly Social Analytics run writes `strategy` into `reports/social/latest.json` (`scripts/lib/strategy.js`: winning Short format, deities by views, the niche's top Shorts this week), and the daily writer follows it.
 - StoryByte's Hindi voice everywhere (daily Shorts, long videos, remakes — explainer too, Hindi community stories) is the Lakshman-Ravan reel's narrator: edge-tts `hi-IN-MadhurNeural` (male) at `+30%`. Sarvam is only a backup (`SARVAM_PRIMARY=1` puts it first again). English keeps its own voices.
 - No Cloud Functions: they need the paid Blaze plan. The app reads and writes Firestore directly, so **security rules are the only server-side check**. Any field a client can write must be validated in the rules, with a test in `firestore/tests/`.
 - Never put secrets in a Firestore doc the app can read, in an `EXPO_PUBLIC_*` variable, or in `app.json`/`eas.json`: all of them ship to every user. Secrets live in GitHub Actions secrets and are used only by `scripts/`.

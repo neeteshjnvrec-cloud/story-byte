@@ -314,6 +314,16 @@ function table(rows, cols) {
 
 function summary(report) {
   const out = [`# Social performance snapshot — ${report.generatedAt.slice(0, 10)}`, ''];
+  const st = report.strategy;
+  if (st) {
+    const f = st.formats || {};
+    out.push('## Strategy for the coming week (lib/strategy.js)',
+      `- **Short format:** ${st.format === 'alternate' ? 'taking turns (not enough data yet)' : `**${st.format}** two Shorts in three, the other one in three`} · ` +
+        `katha: ${f.katha?.count || 0} Shorts, ${f.katha?.watched || 0}% watched, ${f.katha?.views || 0} views each · ` +
+        `fact: ${f.fact?.count || 0} Shorts, ${f.fact?.watched || 0}% watched, ${f.fact?.views || 0} views each`,
+      `- **Deities by views:** ${(st.deities || []).map((d) => `${d.deity} ${d.avgViews} (${d.shorts})`).join(', ') || '—'}`,
+      `- **Top in the niche this week:** ${(st.niche || []).slice(0, 5).map((v) => `"${v.title}" ${v.views}`).join(' · ') || '—'}`, '');
+  }
   const yt = report.youtube;
   if (yt?.videos) {
     const all = [...yt.videos, ...yt.shorts];
@@ -409,6 +419,46 @@ function summary(report) {
   return out.join('\n') + '\n';
 }
 
+// What's pulling viewers in our niche this week: the most-viewed Hindi
+// devotional Shorts on YouTube (other channels'), from public search results
+// filtered to this week. Best-effort: YouTube's page shape can change.
+const NICHE_QUERIES = ['भक्ति कथा shorts', 'पौराणिक कथा', 'महादेव की कथा', 'हनुमान जी की कथा', 'श्री कृष्ण कथा shorts', 'रामायण कथा shorts'];
+
+async function niche() {
+  const seen = new Map();
+  for (const q of NICHE_QUERIES) {
+    try {
+      const res = await fetch(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=EgIIAw%253D%253D`,
+        { headers: { 'Accept-Language': 'hi,en' } });
+      if (!res.ok) continue;
+      const data = initialData(await res.text());
+      for (const v of collect(data, 'videoRenderer')) {
+        const s = JSON.stringify(v);
+        const id = v.videoId;
+        const length = s.match(/"lengthText":\{[^}]*"simpleText":"(\d+:\d\d)"/)?.[1] || null;
+        const [m, sec] = String(length || '9:99').split(':').map(Number);
+        if (!id || m * 60 + sec > 180) continue; // Shorts-length only
+        seen.set(id, {
+          id, title: v.title?.runs?.[0]?.text || null, channel: v.ownerText?.runs?.[0]?.text || null,
+          views: parseCount(v.viewCountText?.simpleText || ''), length, query: q,
+        });
+      }
+      for (const l of collect(data, 'shortsLockupViewModel')) {
+        const s = JSON.stringify(l);
+        const id = s.match(/"videoId":"([\w-]{11})"/)?.[1];
+        if (!id || seen.has(id)) continue;
+        seen.set(id, { id, title: s.match(/"primaryText":\{"content":"(.*?)"/)?.[1] || null, channel: null,
+          views: parseCount(s.match(/"secondaryText":\{"content":"(.*?)"/)?.[1]), length: null, query: q });
+      }
+    } catch (e) {
+      console.warn(`  niche search "${q}": ${e.message}`);
+    }
+  }
+  const videos = [...seen.values()].filter((v) => v.title && v.views && !/storybyte/i.test(`${v.channel} ${v.title}`))
+    .sort((a, b) => b.views - a.views).slice(0, 20);
+  return { queries: NICHE_QUERIES, videos };
+}
+
 async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
@@ -417,7 +467,10 @@ async function main() {
     instagram: await section('Instagram', instagram),
     facebook: await section('Facebook', facebook),
     app: await section('App', app),
+    niche: await section('Niche', niche),
   };
+  // What to post next (lib/strategy.js), from all of the above.
+  report.strategy = require('./lib/strategy').buildStrategy(report);
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'latest.json'), JSON.stringify(report, null, 2));
   fs.writeFileSync(path.join(OUT, 'summary.md'), summary(report));

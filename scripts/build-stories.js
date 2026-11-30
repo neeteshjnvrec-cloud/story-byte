@@ -46,6 +46,8 @@ const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
 const { slowOpening, sharpenOpening, hookTextOf } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
+const { postsShort } = require('./lib/posting-plan');
+const { nicheHints } = require('./lib/strategy');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
@@ -108,6 +110,12 @@ const DATE = process.env.STORY_DATE || istDate();
 // ahead of the people searching for it; on any other day it does nothing.
 const EVE = process.env.FESTIVAL_EVE === '1';
 const EVE_OF = EVE ? addDays(DATE, 1) : null;
+// At most one video a day on the social accounts (lib/posting-plan.js): the
+// Short goes out on Short days only (Tue/Thu/Sat); on other days, and in the
+// festival-eve run, the story is made for the app alone. FORCE_SOCIAL=1 overrides.
+const POST_SOCIAL = (!EVE && postsShort(DATE)) || process.env.FORCE_SOCIAL === '1';
+// A Short day before a festival: the Short is that festival's katha.
+let MORNING_EVE_OF = null;
 // failed_slots / generation_logs doc for this run, kept apart from the
 // morning run's so the two never read each other's retries.
 const RUN_KEY = EVE ? `${DATE}_eve` : DATE;
@@ -233,7 +241,7 @@ async function generateText(groq, slot) {
       'its last few sentences — never give the answer away early. Every 3-4 sentences, a turn: a new obstacle, a ' +
       'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
       'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
-      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks()
+      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
     ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: one fitting emoji, then the ' +
@@ -488,7 +496,14 @@ async function run() {
   // takes the day, or else it's the weekday's deity and this week's katha.
   // Non-devotional occasions (e.g. Gandhi Jayanti, Karva Chauth) no longer
   // replace the devotional story.
-  const slot = { ...DAILY_SLOT, ...(eve || kathaOfDay(DATE)) };
+  // A Short day before a festival: post the festival's katha today, a day
+  // ahead of the people searching for it (the afternoon eve run then finds
+  // it and only adds nothing). Otherwise the day's katha.
+  const morningEve = !EVE && POST_SOCIAL ? eveKathaOf(addDays(DATE, 1)) : null;
+  if (morningEve) MORNING_EVE_OF = addDays(DATE, 1);
+  const slot = { ...DAILY_SLOT, ...(eve || morningEve || kathaOfDay(DATE)) };
+  console.log(POST_SOCIAL ? `📣 A Short day: today's story is posted to YouTube, Instagram, Facebook and Telegram`
+    : '📵 Not a Short day (one video a day: long videos Mon/Wed/Fri/Sun): today\'s story is for the app only');
   const occasion = slot.occasion;
   // Tomorrow's katha, teased at the end of today's Short (lib/teaser.js).
   slot.next = nextKatha(DATE);
@@ -631,7 +646,9 @@ async function run() {
         // ASCII-only folder: Instagram can't fetch media from a Devanagari path.
         const media = mediaKey(id);
         const outDir = path.join(PUB, 'instagram', media);
-        try {
+        // Slides and the Short only on a Short day (or a test run): with no
+        // slides, the video step below is skipped and nothing is posted.
+        if (POST_SOCIAL || TEST_RUN) try {
           const built = await buildCarouselSlides({
             storyId: id, title: content.title, text: content.text, genre: slot.genre, description: content.description,
             coverPath: cover, outDir, siteUrl: SITE,
@@ -975,7 +992,7 @@ async function run() {
       tags: p.slot.occasion ? [...p.content.tags, p.slot.occasion.name] : p.content.tags,
       occasion: p.slot.occasion?.name || null,
       // The festival this afternoon post is the eve of (festival-eve run).
-      eveOf: EVE_OF,
+      eveOf: EVE_OF || MORNING_EVE_OF,
       // What the social posts were titled, so reports/social can tie each
       // YouTube/Instagram/Facebook post back to its story.
       socialTitle: p.content.socialTitle || null,
@@ -995,7 +1012,7 @@ async function run() {
     // Instagram + Facebook — best-effort, never blocks the daily batch (see
     // lib/instagram.js and lib/facebook.js: both no-op until their secrets
     // are configured; see INSTAGRAM-SETUP.md to set those up).
-    if (p.igSlideUrls?.length) {
+    if (POST_SOCIAL && p.igSlideUrls?.length) {
       // Devotional stories post their complete katha video everywhere, under
       // the Hindi hook title and deity hashtags the channel's best Shorts use
       // — tagged #shorts on YouTube when it's within the 3-minute limit.
