@@ -1,15 +1,18 @@
 name: Life of Jesus Episodes
 
 # The life of Jesus in 39 English episodes of ~15 minutes, in order from the
-# Gospels, every Tuesday, Thursday and Saturday, public at 18:00 IST on its
+# Gospels, every Tuesday, Thursday and Saturday, public at 17:00 UTC on its
 # own YouTube channel (not StoryByte's: no Facebook, Telegram, app or
 # website). The episode plan is scripts/epics/life-of-jesus.js; see
 # scripts/epic-episode.js and YOUTUBE-SETUP.md → "A second channel".
 on:
   schedule:
-    # Tue/Thu/Sat 03:07 IST (21:37 UTC Mon/Wed/Fri), public at 18:00 (07:30
-    # in New York, 12:30 in London): a run GitHub starts hours late (it has:
-    # 7h) or a remake still makes it. After the 01:07 daily run, so the two
+    # Tue/Thu/Sat 03:07 IST (21:37 UTC Mon/Wed/Fri), public at 17:00 UTC
+    # (12 PM New York, 9 AM Los Angeles, 5 PM London, 6 PM Lagos, 10:30 PM
+    # India): an English audience is mostly US, UK and Africa, and a video
+    # out a few hours before their 6-9 PM peak has been indexed and tested by
+    # then (18:00 IST was 7:30 AM in New York). A run GitHub starts hours
+    # late (it has: 7h) or a remake still makes it. After the 01:07 daily run, so the two
     # don't share Cloudflare quota. 07:07 IST (01:37 UTC) is the backup run:
     # it stops if today's episode is already made.
     - cron: '37 21 * * 1,3,5'
@@ -86,7 +89,8 @@ jobs:
           QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           EPIC_EPISODE: ${{ inputs.episode }}
           # Scheduled runs go public on YouTube at 18:00 IST; a manual run right away.
-          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '18' || '' }}
+          # 22:30 IST = 17:00 UTC (see the schedule above).
+          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '22:30' || '' }}
           # A scheduled run has no inputs — publish then too.
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           # The Life of Jesus channel's own login (YOUTUBE-SETUP.md → "A second
@@ -118,7 +122,7 @@ jobs:
           # A failed run leaves empty files (e.g. a 0-byte audio.mp3) — never commit those.
           find public/episodes -type f -size 0 -delete 2>/dev/null || true
           git add public/episodes/life-of-jesus 2>/dev/null || true
-          git commit -m "chore: Life of Jesus episode $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
+          git commit -m "chore: Life of Jesus episode $(date -u +%F)" || echo "nothing to commit"
           for delay in 2 4 8 16; do
             git pull --rebase --autostash || true
             git push && exit 0
