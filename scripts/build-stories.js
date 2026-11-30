@@ -421,12 +421,13 @@ function durationSec(file) {
   catch (e) { return 0; }
 }
 
-async function createNotification(story) {
-  // One doc per user under users/{uid}/notifications — the only path the app
-  // reads. This previously wrote a single doc to a top-level `notifications`
-  // collection that nothing subscribed to.
-  await notifyAndPushAll(
-    db,
+// The daily run starts at 1 AM; nobody wants a push then. Before 6 AM IST the
+// notification waits for NOTIFY_TIME (default 07:00) in the due-posts queue
+// (lib/due-posts.js, posted by scheduled-posts.yml); later runs notify now.
+const NOTIFY_TIME = String(process.env.NOTIFY_TIME || '07:00').trim();
+
+function notificationOf(story) {
+  return [
     {
       type: 'new_story',
       title: `New ${story.genre} story`,
@@ -439,8 +440,22 @@ async function createNotification(story) {
       title: `New ${story.genre} story`,
       body: story.title,
       data: { storyId: story.storyId, type: 'new_story', navigateTo: 'StoryDetail' },
-    }
-  );
+    },
+  ];
+}
+
+async function createNotification(story) {
+  // One doc per user under users/{uid}/notifications — the only path the app
+  // reads. This previously wrote a single doc to a top-level `notifications`
+  // collection that nothing subscribed to.
+  const [inApp, push] = notificationOf(story);
+  const istHour = new Date(Date.now() + 5.5 * 3600e3).getUTCHours();
+  const at = !EVE && istHour < 6 ? scheduleAt(DATE, NOTIFY_TIME) : null;
+  if (at && queueDuePost({ date: DATE, kind: 'notify', post: { publishAt: at, inApp, push } })) {
+    console.log(`  🔔 Notification at ${NOTIFY_TIME} IST`);
+    return;
+  }
+  await notifyAndPushAll(db, inApp, push);
 }
 
 // --- utils ---

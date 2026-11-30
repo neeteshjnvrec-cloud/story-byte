@@ -18,7 +18,7 @@ const path = require('path');
 const { DEITIES, festivalOfWeek, istDate } = require('./lib/devotional-calendar');
 const { devotionalTrends } = require('./lib/trends');
 const { shortsStyleKey } = require('./lib/short-style');
-const { istAt } = require('./lib/posting-plan');
+const { istAt, episodeMadeToday } = require('./lib/posting-plan');
 const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 
 function pick(now = new Date()) {
@@ -36,6 +36,12 @@ function pick(now = new Date()) {
 }
 
 async function main() {
+  // The backup cron (a second scheduled run hours later) stops when the first
+  // one already made today's episode; it only steps in when that one failed.
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && episodeMadeToday('Bhakti Katha')) {
+    console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
+    return;
+  }
   const { deity, katha } = pick();
   console.log(`📿 This week's long katha: ${deity.name} — ${katha}`);
   const trends = await devotionalTrends([`${deity.hindi} की कथा`, deity.hindi]);

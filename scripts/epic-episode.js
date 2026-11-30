@@ -13,7 +13,7 @@
  *
  * Env: everything build-landscape-episode.js takes.
  */
-const { istAt } = require('./lib/posting-plan');
+const { istAt, episodeMadeToday } = require('./lib/posting-plan');
 const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -45,6 +45,12 @@ function lastDone() {
 }
 
 function main() {
+  // The backup cron (a second scheduled run hours later) stops when the first
+  // one already made today's episode; it only steps in when that one failed.
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && episodeMadeToday(epic.title)) {
+    console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
+    return;
+  }
   const chosen = String(process.env.EPIC_EPISODE || '').trim();
   const n = chosen ? Number(chosen) : lastDone() + 1;
   if (n > epic.episodes.length) {

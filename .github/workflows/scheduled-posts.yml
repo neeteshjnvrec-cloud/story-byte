@@ -4,6 +4,7 @@
 #   Tue/Thu/Sat 18:30  the daily Short: Instagram Reel, Telegram, first comments
 #   Mon/Wed/Fri 12:30  Mahabharat / Ramayan: Telegram
 #   Sun          09:00  the weekly katha: Telegram
+#   every day    07:00  the app's push for the story made at 1 AM
 # What's due waits in GitHub pre-releases due-<IST date>-<kind>
 # (scripts/lib/due-posts.js); each is posted once and deleted. Then the site
 # and the app's video stories are refreshed, so a scheduled episode shows up
@@ -16,6 +17,7 @@ on:
     - cron: '7 13 * * 2,4,6'    # 18:37 IST — the 18:30 Short
     - cron: '7 7 * * 1,3,5'     # 12:37 IST — the 12:30 episodes
     - cron: '37 3 * * 0'        # 09:07 IST — the 09:00 weekly katha
+    - cron: '37 1 * * *'        # 07:07 IST — the 07:00 app notification
   workflow_dispatch:
     inputs:
       date:
@@ -112,8 +114,11 @@ jobs:
           failed=0
           for folder in $FOLDERS; do
             echo "::group::$folder"
-            if node post-reel.js due "$folder"; then
+            code=0; node post-reel.js due "$folder" || code=$?  # (the step shell stops on a bare failure)
+            if [ $code -eq 0 ]; then
               gh release delete "$folder" --yes --cleanup-tag || true
+            elif [ $code -eq 4 ]; then
+              echo "Not its time yet; kept for its own run"
             else
               failed=1
               echo "::error::$folder failed; its release is kept — re-run this workflow to retry"

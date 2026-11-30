@@ -7,11 +7,13 @@ name: Life of Jesus Episodes
 # scripts/epic-episode.js and YOUTUBE-SETUP.md → "A second channel".
 on:
   schedule:
-    # Tue/Thu/Sat 11:07 IST (05:37 UTC). Rendering takes 30-60 minutes and
-    # the video is scheduled for 18:00 (07:30 in New York, 12:30 in London),
-    # so a run GitHub's scheduler starts hours late (it has: 7h) still makes
-    # it. After the 05:17 daily run, so the two don't share Cloudflare quota.
-    - cron: '37 5 * * 2,4,6'
+    # Tue/Thu/Sat 03:07 IST (21:37 UTC Mon/Wed/Fri), public at 18:00 (07:30
+    # in New York, 12:30 in London): a run GitHub starts hours late (it has:
+    # 7h) or a remake still makes it. After the 01:07 daily run, so the two
+    # don't share Cloudflare quota. 07:07 IST (01:37 UTC) is the backup run:
+    # it stops if today's episode is already made.
+    - cron: '37 21 * * 1,3,5'
+    - cron: '37 1 * * 2,4,6'
   workflow_dispatch:
     inputs:
       episode:
@@ -116,7 +118,7 @@ jobs:
           # A failed run leaves empty files (e.g. a 0-byte audio.mp3) — never commit those.
           find public/episodes -type f -size 0 -delete 2>/dev/null || true
           git add public/episodes/life-of-jesus 2>/dev/null || true
-          git commit -m "chore: Life of Jesus episode $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "chore: Life of Jesus episode $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for delay in 2 4 8 16; do
             git pull --rebase --autostash || true
             git push && exit 0

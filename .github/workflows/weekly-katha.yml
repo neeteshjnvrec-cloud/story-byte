@@ -6,10 +6,12 @@ name: Weekly Long Katha
 # hours; the daily Shorts bring the views. See scripts/weekly-katha.js.
 on:
   schedule:
-    # Sunday 06:01 IST (00:31 UTC): made early, public at 09:00 IST (the
-    # weekend-morning peak for long videos) on YouTube and Facebook, Telegram
-    # then via scheduled-posts.yml.
-    - cron: '31 0 * * 0'
+    # Sunday 01:37 IST (20:07 UTC Sat): made in the night, public at 09:00
+    # IST (the weekend-morning peak for long videos) on YouTube and Facebook,
+    # Telegram then via scheduled-posts.yml. 04:37 IST (23:07 UTC) is the
+    # backup run: it stops if today's katha is already made.
+    - cron: '7 20 * * 6'
+    - cron: '7 23 * * 6'
   workflow_dispatch:
     inputs:
       deity:
@@ -133,7 +135,7 @@ jobs:
           # A failed run leaves empty files (e.g. a 0-byte audio.mp3) — never commit those.
           find public/episodes -type f -size 0 -delete 2>/dev/null || true
           git add public/episodes/bhakti-katha 2>/dev/null || true
-          git commit -m "chore: weekly long katha $(date -u +%F)" || echo "nothing to commit"
+          git commit -m "chore: weekly long katha $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for delay in 2 4 8 16; do
             git pull --rebase --autostash || true
             git push && exit 0

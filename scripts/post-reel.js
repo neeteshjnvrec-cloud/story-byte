@@ -136,6 +136,9 @@ async function saveYoutubeId(storyId, youtubeId) {
   }
 }
 
+// `due` exit code for a post whose time hasn't come: scheduled-posts.yml keeps it.
+const NOT_YET = 4;
+
 async function due(folder) {
   if (!folder || /[/\\]|\.\./.test(folder)) throw new Error('Usage: node post-reel.js due <folder under public/instagram>');
   const dir = path.join(PUB, 'instagram', folder);
@@ -145,10 +148,24 @@ async function due(folder) {
   // A manual run before the time waits for it (up to 30 minutes), so nothing
   // points at a video that's still private.
   const wait = Date.parse(meta.publishAt || '') - Date.now();
-  if (wait > 30 * 60e3) throw new Error(`${folder} is due at ${meta.publishAt}, not yet`);
+  if (wait > 30 * 60e3) {
+    // Another post's run (the 7 AM notification on a Short day): this one waits for its own.
+    console.log(`${folder} is due at ${meta.publishAt}, not yet`);
+    process.exit(NOT_YET);
+  }
   if (wait > 0) {
     console.log(`⏳ Waiting ${Math.ceil(wait / 60e3)} min for ${meta.publishAt}`);
     await new Promise((r) => setTimeout(r, wait + 30e3));
+  }
+
+  if (meta.kind === 'notify') {
+    const sa = process.env.FIREBASE_SERVICE_ACCOUNT;
+    if (!sa) throw new Error('No FIREBASE_SERVICE_ACCOUNT for the notification');
+    const admin = require('firebase-admin');
+    if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(sa)) });
+    await require('./lib/notify').notifyAndPushAll(admin.firestore(), meta.inApp, meta.push);
+    console.log(`🔔 Notified: ${meta.push?.body || ''}`);
+    return;
   }
 
   if (meta.kind === 'episode') {
