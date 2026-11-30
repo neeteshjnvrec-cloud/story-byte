@@ -1,46 +1,46 @@
-# Social performance snapshot — 2026-11-23
+# Social performance snapshot — 2026-11-30
 
 ## YouTube
-30 videos (487 views), 48 Shorts (4736 views)
+30 videos (483 views), 48 Shorts (4974 views)
 
 | Views | Format | Title |
 | --- | --- | --- |
-| 540 | short | ईमानदार लकड़हारा 🪓 / Stickman Moral Story in Hindi |
-| 419 | short | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
-| 408 | short | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
-| 396 | short | Ram ayenge #Ramenge #ram #depawali #dipawali #shorts |
+| 541 | short | ईमानदार लकड़हारा 🪓 / Stickman Moral Story in Hindi |
+| 420 | short | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
+| 409 | short | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
+| 397 | short | Ram ayenge #Ramenge #ram #depawali #dipawali #shorts |
 | 356 | short | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
-| 354 | short | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
+| 355 | short | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
 | 303 | short | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
-| 211 | short | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
-| 163 | short | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
+| 239 | short | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद #shorts #ram |
+| 212 | short | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
+| 164 | short | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
 | 157 | short | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
 | 141 | short | 😇 महादेव: नंदी की अद्भुत भक्ति, कैसे बना वह वाहन? #shorts |
 | 139 | short | 🔥 हनुमान जी: लंका की अग्नि ज्वाला का रहस्य #shorts |
-| 107 | short | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
-| 101 | short | ⚔️ विष्णु का कैल्कि अवतार: अंत समय में आया श्वेत घोड़े पर #shorts |
-| 95 | short | 😱 महादेव ने पी लिया विष, बना नीलकंठ! #shorts |
+| 108 | short | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
+| 104 | short | 🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे? #shorts |
 
 ## Daily Shorts ranked
 Re-cut a winner: Actions → Remake Short, with its story id.
 
 | Views | Likes | Deity | Plays in app | Story id | Title |
 | --- | --- | --- | --- | --- | --- |
-| 419 |  | vishnu | 0 | 2026-11-05_hi_devotional_eve_धनतेरस-की-कथा-यमराज-रुक-गया-क्यों | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
-| 408 |  | ganesh | 0 | 2026-10-28_hi_devotional_गणपति-बप्पा-की-कथा-कुबेर-की-दावत-में-सब- | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
-| 356 | 15 | hanuman | 0 | 2026-11-17_hi_devotional_हनुमान-जी-की-कथा-किष्किंधा-में-प्रथम-मिल | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
-| 354 | 4 | surya | 0 | 2026-11-14_hi_devotional_eve_छठ-पूजा-की-कथा-प्रीयव्रत-राजा-की-चमत्कार | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
-| 303 | 5 | vishnu | 0 | 2026-11-19_hi_devotional_भगवान-विष्णु-का-मत्स्य-अवतार-महा-बाढ़-से | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
-| 211 | 5 | ganesh | 0 | 2026-11-18_hi_devotional_गणपति-बप्पा-की-कथा-कावेरी-को-झुका-कर-सबक | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
-| 163 |  | shiva | 0 | 2026-11-09_hi_devotional_महादेव-की-कथा-रावण-ने-उठाई-किलास-शंभु-ने | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
-| 157 | 4 | vishnu | 0 | 2026-11-19_hi_devotional_eve_देवउठनी-एकादशी-की-अद्भुत-तुलसी-विवाह-कथा | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
-| 141 | 7 | shiva | 0 | 2026-11-16_hi_devotional_नंदी-की-अटूट-भक्ति-महादेव-का-वाहन-कैसे-ब | 😇 महादेव: नंदी की अद्भुत भक्ति, कैसे बना वह वाहन? #shorts |
+| 420 |  | vishnu | 0 | 2026-11-05_hi_devotional_eve_धनतेरस-की-कथा-यमराज-रुक-गया-क्यों | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
+| 409 |  | ganesh | 0 | 2026-10-28_hi_devotional_गणपति-बप्पा-की-कथा-कुबेर-की-दावत-में-सब- | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
+| 356 |  | hanuman | 0 | 2026-11-17_hi_devotional_हनुमान-जी-की-कथा-किष्किंधा-में-प्रथम-मिल | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
+| 355 |  | surya | 0 | 2026-11-14_hi_devotional_eve_छठ-पूजा-की-कथा-प्रीयव्रत-राजा-की-चमत्कार | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
+| 303 |  | vishnu | 0 | 2026-11-19_hi_devotional_भगवान-विष्णु-का-मत्स्य-अवतार-महा-बाढ़-से | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
+| 212 |  | ganesh | 0 | 2026-11-18_hi_devotional_गणपति-बप्पा-की-कथा-कावेरी-को-झुका-कर-सबक | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
+| 164 |  | shiva | 0 | 2026-11-09_hi_devotional_महादेव-की-कथा-रावण-ने-उठाई-किलास-शंभु-ने | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
+| 157 |  | vishnu | 0 | 2026-11-19_hi_devotional_eve_देवउठनी-एकादशी-की-अद्भुत-तुलसी-विवाह-कथा | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
+| 141 |  | shiva | 0 | 2026-11-16_hi_devotional_नंदी-की-अटूट-भक्ति-महादेव-का-वाहन-कैसे-ब | 😇 महादेव: नंदी की अद्भुत भक्ति, कैसे बना वह वाहन? #shorts |
 | 139 |  | hanuman | 0 | 2026-10-27_hi_devotional_हनुमान-जी-की-लंका-जलाने-की-अद्भुत-कथा | 🔥 हनुमान जी: लंका की अग्नि ज्वाला का रहस्य #shorts |
-| 107 |  | hanuman | 0 | 2026-11-03_hi_devotional_हनुमान-जी-की-कथा-जम्बवन-ने-याद-दिलाई-शक् | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
-| 101 |  | vishnu | 0 | 2026-11-12_hi_devotional_भगवान-विष्णु-की-काली-युग-की-अंतिम-कथा-कै | ⚔️ विष्णु का कैल्कि अवतार: अंत समय में आया श्वेत घोड़े पर #shorts |
-| 95 | 3 | shiva | 0 | 2026-11-23_hi_devotional_महादेव-की-कथा-नीलकंठ-बनते-हुए-शंकर | 😱 महादेव ने पी लिया विष, बना नीलकंठ! #shorts |
-| 92 |  | devi | 0 | 2026-11-13_hi_devotional_माँ-दुर्गा-कथा-समुद्र-मंथन-में-लक्ष्मी-न | 😱 माँ दुर्गा क्यों देखी विष्णु को समुद्र मंथन में? #shorts |
-| 81 |  | shani | 0 | 2026-10-24_hi_devotional_शनि-देव-की-कथा-ईमानदार-लकड़हारे-की-परीक् | 😲 शनि देव की कथा: लकड़हारा को मिला कौन सा रहस्य? #shorts |
+| 108 |  | hanuman | 0 | 2026-11-03_hi_devotional_हनुमान-जी-की-कथा-जम्बवन-ने-याद-दिलाई-शक् | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
+| 104 | 2 | vishnu | 0 | 2026-11-26_hi_devotional_भगवान-विष्णु-की-कथा-कछुआ-अवतार-kurma | 🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे? #shorts |
+| 102 |  | vishnu | 0 | 2026-11-12_hi_devotional_भगवान-विष्णु-की-काली-युग-की-अंतिम-कथा-कै | ⚔️ विष्णु का कैल्कि अवतार: अंत समय में आया श्वेत घोड़े पर #shorts |
+| 101 |  | shiva | 0 | 2026-11-23_hi_devotional_महादेव-की-कथा-नीलकंठ-बनते-हुए-शंकर | 😱 महादेव ने पी लिया विष, बना नीलकंठ! #shorts |
+| 94 |  | devi | 0 | 2026-11-13_hi_devotional_माँ-दुर्गा-कथा-समुद्र-मंथन-में-लक्ष्मी-न | 😱 माँ दुर्गा क्यों देखी विष्णु को समुद्र मंथन में? #shorts |
 
 ## YouTube retention — where viewers leave
 Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 seconds: the hook. 100%+ means viewers replayed it. "New hook" marks Shorts made with the on-screen hook and the checked opening.
@@ -57,36 +57,37 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 1216 | 100%+ | 100%+ | 100%+ | 7s |  | Use this audio #trending #millionviews #shorts |
 | 1195 | 100%+ | 100%+ | 100%+ | 11s |  | Maine Tere Hi Bharose Hanuman Sagar M Nya Daal dyi # #hanuman #bhakti  |
 | 1151 | 100%+ | 100%+ | 100%+ | 15s |  | Long drive #comedy #shorts |
-| 540 | 100%+ | 28% | 41% | 43s |  | ईमानदार लकड़हारा 🪓 / Stickman Moral Story in Hindi |
-| 518 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए शेषनाग पर विराजमान भगवान विष्णु 🐚🌊 / Vishnu Murt |
+| 553 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए शेषनाग पर विराजमान भगवान विष्णु 🐚🌊 / Vishnu Murt |
+| 541 | 100%+ | 28% | 41% | 43s |  | ईमानदार लकड़हारा 🪓 / Stickman Moral Story in Hindi |
+| 465 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 / Narasimha Murti Making / Clay  |
 | 437 | 100%+ | 100% | 91% | 16s |  | Bala NeemKaraoli Darshan #trending #shorts #neemkarolibaba |
-| 419 | 100%+ | 100%+ | 100%+ | 142s | ✓ | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
-| 414 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 / Narasimha Murti Making / Clay  |
-| 408 | 100%+ | 74% | 74% | 146s | ✓ | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
-| 396 | 100%+ | 48% | 56% | 21s |  | Ram ayenge #Ramenge #ram #depawali #dipawali #shorts |
+| 420 | 100%+ | 100%+ | 100%+ | 142s | ✓ | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
+| 409 | 100%+ | 74% | 74% | 146s | ✓ | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
+| 397 | 100%+ | 47% | 56% | 21s |  | Ram ayenge #Ramenge #ram #depawali #dipawali #shorts |
 | 356 | 100%+ | 76% | 75% | 133s | ✓ | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
-| 354 | 100%+ | 80% | 83% | 157s | ✓ | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
+| 355 | 100%+ | 80% | 83% | 157s | ✓ | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
 | 343 | 100%+ | 67% | 70% | 21s |  | Navaratri Day one #navratri #bhakti #trending #shorts |
 | 326 | 100%+ | 76% | 76% | 152s |  | 😲 जब शिव ने जटाओं में थामा गंगा का जल, बची पृथ्वी #shorts |
 | 303 | 100%+ | 57% | 62% | 132s | ✓ | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
 | 285 | 100%+ | 100%+ | 100%+ | 16s |  | Jake sees pr Ganga aur gle me saap #mahadev #trending #shorts |
-| 211 | 100%+ | 85% | 80% | 147s | ✓ | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
+| 212 | 100%+ | 85% | 80% | 147s | ✓ | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
 | 200 | 100%+ | 91% | 88% | 13s |  | Do you support me #trending #shorts |
-| 171 | 100%+ | 100%+ | 100%+ | 10s |  | #youtubeshorts #aiart #art |
-| 163 | 100%+ | 54% | 50% | 133s | ✓ | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
-| 156 | 100%+ | 84% | 85% | 155s | ✓ | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
+| 172 | 100%+ | 100%+ | 100%+ | 10s |  | #youtubeshorts #aiart #art |
+| 164 | 100%+ | 54% | 49% | 133s | ✓ | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
+| 157 | 100%+ | 83% | 84% | 155s | ✓ | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
 | 141 | 100%+ | 63% | 63% | 147s | ✓ | 😇 महादेव: नंदी की अद्भुत भक्ति, कैसे बना वह वाहन? #shorts |
 | 139 | 100%+ | 61% | 61% | 124s | ✓ | 🔥 हनुमान जी: लंका की अग्नि ज्वाला का रहस्य #shorts |
-| 126 | 100%+ | 100% | 84% | 11s |  | लकड़ी से प्रकट हुए गणपति बप्पा 😍 / Giant Lord Ganesha Murti Making #b |
-| 107 | 100%+ | 58% | 60% | 141s | ✓ | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
-| 103 | 100%+ | 98% | 98% | 11s |  | 🕉️ अर्धनारीश्वर मिट्टी से प्रकट हुए 🔱🌺 / Ardhanarishvara Murti Maki |
+| 125 | 100%+ | 100% | 85% | 11s |  | लकड़ी से प्रकट हुए गणपति बप्पा 😍 / Giant Lord Ganesha Murti Making #b |
+| 121 | 100%+ | 90% | 91% | 11s |  | मिट्टी से प्रकट हुए श्री हरि विष्णु 🙏 / Divine Vishnu Murti Making /  |
+| 108 | 100%+ | 57% | 59% | 141s | ✓ | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
 
 ## Instagram
-@cute_krishna.ai: 16 followers, 111 posts
+@cute_krishna.ai: 16 followers, 121 posts
 
 | Likes | Comments | Views | Type | Date | Caption |
 | --- | --- | --- | --- | --- | --- |
 | 53 | 1 | 331 | REELS | 2026-05-17 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
+| 36 | 1 | 866 | REELS | 2026-11-29 | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद रावण अंतिम स |
 | 32 | 2 | 518 | REELS | 2026-05-22 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 | 29 | 0 | 272 | REELS | 2026-05-17 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic AI Animatio |
 | 24 | 0 | 214 | REELS | 2026-05-24 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
@@ -100,10 +101,9 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 20 | 0 | 320 | REELS | 2026-05-28 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 | 19 | 0 | 290 | REELS | 2026-05-25 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 | 19 | 0 | 233 | REELS | 2026-05-18 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
-| 18 | 0 | 198 | REELS | 2026-05-26 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 
 ## Facebook
-Littlekrishna.ai: 4191 followers, 160 posts
+Littlekrishna.ai: 4188 followers, 174 posts
 
 | Reactions | Comments | Shares | Date | Message |
 | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Littlekrishna.ai: 4191 followers, 160 posts
 | 18 | 0 | 0 | 2026-05-30 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 
 ## App (Firestore)
-236 stories, 1102 plays
+248 stories, 1103 plays
 
 | Group | Stories | Plays | Plays/story | Likes |
 | --- | --- | --- | --- | --- |
@@ -142,11 +142,11 @@ Littlekrishna.ai: 4191 followers, 160 posts
 | community / romance / gu | 1 | 3 | 3.0 | 2 |
 | community / devotional / en | 2 | 5 | 2.5 | 4 |
 | community / mystery / en | 1 | 2 | 2.0 | 2 |
-| community / devotional / hi | 5 | 7 | 1.4 | 5 |
+| community / devotional / hi | 6 | 7 | 1.2 | 6 |
 | community / motivation / te | 1 | 1 | 1.0 | 0 |
 | daily / devotional / en | 11 | 9 | 0.8 | 5 |
-| daily / devotional / hi | 102 | 70 | 0.7 | 42 |
 | daily / motivation / hi | 3 | 2 | 0.7 | 1 |
+| daily / devotional / hi | 113 | 71 | 0.6 | 43 |
 | daily / motivation / en | 5 | 3 | 0.6 | 0 |
 | daily / science / hi | 2 | 1 | 0.5 | 0 |
 | daily / adventure / hi | 3 | 1 | 0.3 | 0 |

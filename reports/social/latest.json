@@ -1,55 +1,117 @@
 {
-  "generatedAt": "2026-11-23T12:19:08.776Z",
+  "generatedAt": "2026-11-30T13:24:38.413Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
     "videos": [
       {
+        "id": "4YDV6ckFpqY",
+        "format": "video",
+        "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
+        "views": 8,
+        "age": "22 hours ago",
+        "length": "16:45",
+        "published": "2026-11-29T14:32:22+00:00",
+        "likes": 1
+      },
+      {
+        "id": "A2Veaxa6H0A",
+        "format": "video",
+        "title": "Couple Spark: Your Daily Astrology Reading, Free + Play Together #couple #love  #astrology",
+        "views": 4,
+        "age": "1 day ago",
+        "length": "0:36",
+        "published": "2026-11-28T14:30:36+00:00",
+        "likes": 0
+      },
+      {
+        "id": "V4iiqZlI878",
+        "format": "video",
+        "title": "रामायण एपिसोड 14: अयोध्या से विदाई | Ramayan Episode 14",
+        "views": 19,
+        "age": "3 days ago",
+        "length": "15:05",
+        "published": "2026-11-27T12:42:50+00:00",
+        "likes": 0
+      },
+      {
+        "id": "Wspycf8NMVQ",
+        "format": "video",
+        "title": "वाराणसी में देव दिवाली की दिव्य कथा",
+        "views": 3,
+        "age": "4 days ago",
+        "length": "4:16",
+        "published": "2026-11-25T15:58:58+00:00",
+        "likes": 1
+      },
+      {
+        "id": "nOpiOpZg974",
+        "format": "video",
+        "title": "रामायण एपिसोड 13: राम का वनवास | Ramayan Episode 13",
+        "views": 27,
+        "age": "4 days ago",
+        "length": "15:46",
+        "published": "2026-11-25T13:32:39+00:00",
+        "likes": 1
+      },
+      {
+        "id": "Dug5YHRtt3k",
+        "format": "video",
+        "title": "Couple Spark: games, daily questions and chat for two",
+        "views": 11,
+        "age": "5 days ago",
+        "length": "0:47",
+        "published": "2026-11-25T08:53:24+00:00",
+        "likes": 0
+      },
+      {
+        "id": "A0o7nEOaJrA",
+        "format": "video",
+        "title": "रामायण एपिसोड 12: कैकेयी के दो वरदान | Ramayan Episode 12",
+        "views": 54,
+        "age": "7 days ago",
+        "length": "15:49",
+        "published": "2026-11-23T12:58:21+00:00",
+        "likes": 0
+      },
+      {
         "id": "5jM8CYeUOdo",
         "format": "video",
         "title": "रामायण एपिसोड 11: मंथरा और कैकेयी | Ramayan Episode 11",
-        "views": 56,
-        "age": "2 days ago",
-        "length": "15:50",
-        "published": "2026-11-20T12:19:11+00:00",
-        "likes": 0
+        "views": 59,
+        "age": "10 days ago",
+        "length": "15:50"
       },
       {
         "id": "JFw2qdA9md0",
         "format": "video",
         "title": "रामायण एपिसोड 10: राम राज्याभिषेक की घोषणा | Ramayan Episode 10",
         "views": 56,
-        "age": "5 days ago",
-        "length": "15:04",
-        "published": "2026-11-18T12:12:15+00:00",
-        "likes": 0
+        "age": "12 days ago",
+        "length": "15:04"
       },
       {
         "id": "u6qMDedpRA0",
         "format": "video",
         "title": "रामायण एपिसोड 9: सीता-राम विवाह | Ramayan Episode 9",
-        "views": 2,
-        "age": "7 days ago",
-        "length": "16:10",
-        "published": "2026-11-16T12:17:24+00:00",
-        "likes": 0
+        "views": 3,
+        "age": "2 weeks ago",
+        "length": "16:10"
       },
       {
         "id": "xO5iD0v3axU",
         "format": "video",
         "title": "छठ माँ की कथा: राजा प्रियव्रत के शिशु को जीवन मिला",
-        "views": 0,
-        "age": "7 days ago",
-        "length": "15:28",
-        "published": "2026-11-15T13:24:06+00:00",
-        "likes": 0
+        "views": null,
+        "age": "2 weeks ago",
+        "length": "15:28"
       },
       {
         "id": "djFNMnfhDxM",
         "format": "video",
         "title": "रामायण एपिसोड 8: परशुराम-लक्ष्मण संवाद | Ramayan Episode 8",
         "views": 15,
-        "age": "10 days ago",
+        "age": "2 weeks ago",
         "length": "15:26"
       },
       {
@@ -57,7 +119,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 7: शिव धनुष भंग | Ramayan Episode 7",
         "views": 7,
-        "age": "12 days ago",
+        "age": "2 weeks ago",
         "length": "15:20"
       },
       {
@@ -65,7 +127,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 6: पुष्प वाटिका: राम-सीता का प्रथम दर्शन | Ramayan Episode 6",
         "views": 5,
-        "age": "13 days ago",
+        "age": "3 weeks ago",
         "length": "15:43"
       },
       {
@@ -73,7 +135,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 5: अहल्या उद्धार | Ramayan Episode 5",
         "views": 14,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "16:01"
       },
       {
@@ -81,7 +143,7 @@
         "format": "video",
         "title": "दीपावली की कहानी: रोशनी और विश्वास",
         "views": 4,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "5:01"
       },
       {
@@ -89,15 +151,15 @@
         "format": "video",
         "title": "रामायण एपिसोड 5: अहल्या उद्धार | Ramayan Episode 5",
         "views": 2,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "15:32"
       },
       {
         "id": "GvCdWVB8mpU",
         "format": "video",
         "title": "रामायण एपिसोड 4: दिव्यास्त्र और यज्ञ की रक्षा | Ramayan Episode 4",
-        "views": 5,
-        "age": "3 weeks ago",
+        "views": 7,
+        "age": "4 weeks ago",
         "length": "15:48"
       },
       {
@@ -105,15 +167,15 @@
         "format": "video",
         "title": "रामायण एपिसोड 3: विश्वामित्र और ताड़का वध | Ramayan Episode 3",
         "views": 10,
-        "age": "3 weeks ago",
+        "age": "1 month ago",
         "length": "15:31"
       },
       {
         "id": "OmK3Afji290",
         "format": "video",
         "title": "The Friendship Files: Modi, Adani and the Rise of an Empire | Viral Documentary | Must Watch",
-        "views": 90,
-        "age": "3 weeks ago",
+        "views": 91,
+        "age": "1 month ago",
         "length": "36:10"
       },
       {
@@ -121,7 +183,7 @@
         "format": "video",
         "title": "The Key to Every Door",
         "views": 4,
-        "age": "3 weeks ago",
+        "age": "1 month ago",
         "length": "4:46"
       },
       {
@@ -129,7 +191,7 @@
         "format": "video",
         "title": "पार्वती जी की कथा: करवा चौथ में वीरावती की परीक्षा",
         "views": 2,
-        "age": "4 weeks ago",
+        "age": "1 month ago",
         "length": "16:50"
       },
       {
@@ -137,7 +199,7 @@
         "format": "video",
         "title": "Ramayan | Season 1 Episode 2: Tataka's Fall",
         "views": 9,
-        "age": "4 weeks ago",
+        "age": "1 month ago",
         "length": "16:14"
       },
       {
@@ -145,7 +207,7 @@
         "format": "video",
         "title": "Ramayan | Season 1 Episode 1: Divine Call: Rama's Forest Journey",
         "views": 11,
-        "age": "4 weeks ago",
+        "age": "1 month ago",
         "length": "16:46"
       },
       {
@@ -195,314 +257,300 @@
         "views": 5,
         "age": "1 month ago",
         "length": "16:48"
-      },
-      {
-        "id": "Vb6sy4wZApY",
-        "format": "video",
-        "title": "Navratri | Season 1 Episode Day 5: रात्रि की परीक्षा",
-        "views": 3,
-        "age": "1 month ago",
-        "length": "16:51"
-      },
-      {
-        "id": "xSH8eCTuWNc",
-        "format": "video",
-        "title": "The Rainy Day Coffee",
-        "views": null,
-        "age": "1 month ago",
-        "length": "3:29"
-      },
-      {
-        "id": "6LjTcmue9xU",
-        "format": "video",
-        "title": "Navratri | Season 1 Episode Day 4: अग्नि की प्रतिध्वनि",
-        "views": 33,
-        "age": "1 month ago",
-        "length": "17:00"
-      },
-      {
-        "id": "yjLCo8CVWSE",
-        "format": "video",
-        "title": "Navratri | Season 1 Episode Day 3: विचार की ज्वाला",
-        "views": 4,
-        "age": "1 month ago",
-        "length": "12:40"
-      },
-      {
-        "id": "QtDia_x3sE0",
-        "format": "video",
-        "title": "Navratri | Season 1 Episode Day 2: Whispers of the Sacred Flame",
-        "views": 6,
-        "age": "1 month ago",
-        "length": "13:50"
-      },
-      {
-        "id": "OlmARSUrvMU",
-        "format": "video",
-        "title": "Navratri | Season 1 Episode Day 1: The First Dawn of Navratri",
-        "views": 20,
-        "age": "1 month ago",
-        "length": "16:01"
-      },
-      {
-        "id": "zaQkTMPQEi8",
-        "format": "video",
-        "title": "Mahabharata  | Season 1 Episode 5: Echoes of the Forgotten Verse",
-        "views": 71,
-        "age": "1 month ago",
-        "length": "16:12"
       }
     ],
     "shorts": [
       {
+        "id": "sT49_tVqFec",
+        "format": "short",
+        "title": "😱 महादेव: गंगा जल को सीधे क्यों नहीं चढ़ाते? #shorts",
+        "views": 2,
+        "published": "2026-11-30T04:37:29+00:00",
+        "likes": 0
+      },
+      {
+        "id": "GtxQIu_025w",
+        "format": "short",
+        "title": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद #shorts #ramayan",
+        "views": 239,
+        "published": "2026-11-29T07:55:48+00:00",
+        "likes": 4
+      },
+      {
+        "id": "cXdmtrPWoL0",
+        "format": "short",
+        "title": "😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड #shorts",
+        "views": 17,
+        "published": "2026-11-29T04:25:03+00:00",
+        "likes": 2
+      },
+      {
+        "id": "M50icM0zhDY",
+        "format": "short",
+        "title": "😱 शनि देव की कथा: राजा को मिला अजीब परीक्षण #shorts",
+        "views": 3,
+        "published": "2026-11-28T05:22:59+00:00",
+        "likes": 0
+      },
+      {
+        "id": "IdE1Z1lAIHo",
+        "format": "short",
+        "title": "😱 माँ दुर्गा की कथा: समुद्र मन्थन में कौन निकला? #shorts",
+        "views": 24,
+        "published": "2026-11-27T05:43:37+00:00",
+        "likes": 1
+      },
+      {
+        "id": "MRC5mscKU6Y",
+        "format": "short",
+        "title": "🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे? #shorts",
+        "views": 104,
+        "published": "2026-11-26T05:50:46+00:00",
+        "likes": 2
+      },
+      {
+        "id": "RnsYw1We0-U",
+        "format": "short",
+        "title": "🐘 गणपति बप्पा का रहस्य: क्यों काटा शिव ने सिर? #shorts",
+        "views": 3,
+        "published": "2026-11-25T06:07:03+00:00",
+        "likes": 0
+      },
+      {
+        "id": "dhLsgjHiQLg",
+        "format": "short",
+        "title": "😱 शिव की त्रिपुरारी तीर, कार्तिक पूर्णिमा की कथा #shorts",
+        "views": 43,
+        "published": "2026-11-24T07:22:06+00:00",
+        "likes": 2
+      },
+      {
         "id": "mPH73Gi3-y0",
         "format": "short",
         "title": "😱 महादेव ने पी लिया विष, बना नीलकंठ! #shorts",
-        "views": 95,
-        "published": "2026-11-23T04:16:23+00:00",
-        "likes": 3
+        "views": 101
       },
       {
         "id": "7d-FmxxWATc",
         "format": "short",
         "title": "😲 कृष्णा की बाल लीला: मक्खन चुराते हुए यशोदा ने पकड़ा! #shorts",
-        "views": 5,
-        "published": "2026-11-22T04:01:05+00:00",
-        "likes": 0
+        "views": 5
       },
       {
         "id": "VXJ_HomcR_s",
         "format": "short",
         "title": "😱 शनि देव की कथा: हनुमान ने कैसे बचाई शनि? #shorts",
-        "views": 26,
-        "published": "2026-11-21T04:39:50+00:00",
-        "likes": 2
+        "views": 26
       },
       {
         "id": "xR7G1t87fPw",
         "format": "short",
         "title": "😱 विष्णु जी का जागरण: कैसे शुरू होते हैं शुभ कार्य? #shorts",
-        "views": 7,
-        "published": "2026-11-20T04:39:03+00:00",
-        "likes": 2
+        "views": 8
       },
       {
         "id": "y1P23HMKlHw",
         "format": "short",
         "title": "😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts",
-        "views": 157,
-        "published": "2026-11-19T17:29:30+00:00",
-        "likes": 4
+        "views": 157
       },
       {
         "id": "DZIMeITJme4",
         "format": "short",
         "title": "😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts",
-        "views": 303,
-        "published": "2026-11-19T04:56:38+00:00",
-        "likes": 5
+        "views": 303
       },
       {
         "id": "zmEHMFw6WV4",
         "format": "short",
         "title": "😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts",
-        "views": 211,
-        "published": "2026-11-18T05:08:37+00:00",
-        "likes": 5
+        "views": 212
       },
       {
         "id": "7RV7WdzdRis",
         "format": "short",
         "title": "😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts",
-        "views": 356,
-        "published": "2026-11-17T05:46:49+00:00",
-        "likes": 15
+        "views": 356
       },
       {
         "id": "Nulpu6jLv_4",
         "format": "short",
         "title": "😇 महादेव: नंदी की अद्भुत भक्ति, कैसे बना वह वाहन? #shorts",
-        "views": 141,
-        "published": "2026-11-16T03:40:05+00:00",
-        "likes": 7
+        "views": 141
       },
       {
         "id": "U_kbGLGwX5M",
         "format": "short",
         "title": "🌅 सूर्य की कथा: द्रौपदी ने चढ़ाया अर्घ्य, राज वापसी? #shorts",
-        "views": 46,
-        "published": "2026-11-15T03:26:22+00:00",
-        "likes": 2
+        "views": 47
       },
       {
         "id": "pLrrBeztSPY",
         "format": "short",
         "title": "🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts",
-        "views": 354,
-        "published": "2026-11-14T14:40:30+00:00",
-        "likes": 4
+        "views": 355
       },
       {
         "id": "2UUbWGY1LbA",
         "format": "short",
         "title": "😲 शनि देव की कथा – पिप्पलादा ने पूछा ग्रहों की सच्चाई? #shorts",
-        "views": 42
+        "views": 43
       },
       {
         "id": "W6clZohvJFY",
         "format": "short",
         "title": "😱 माँ दुर्गा क्यों देखी विष्णु को समुद्र मंथन में? #shorts",
-        "views": 92
+        "views": 94
       },
       {
         "id": "kwSqjAFy-_8",
         "format": "short",
         "title": "⚔️ विष्णु का कैल्कि अवतार: अंत समय में आया श्वेत घोड़े पर #shorts",
-        "views": 101
+        "views": 102
       },
       {
         "id": "6R06U0bzZdk",
         "format": "short",
         "title": "😊 कृष्ण: भाई दूज पर अनकही तिलक की कहानी #shorts",
-        "views": 6
+        "views": 7
       },
       {
         "id": "HNyN4Lf1W3I",
         "format": "short",
         "title": "😇 यमराज की भाई दूज कथा: टिलक से बंधी सुरक्षा #shorts",
-        "views": 19
+        "views": 20
       },
       {
         "id": "SECq53JKRyA",
         "format": "short",
         "title": "😲 गोवर्धन पूजा: बाल कृष्ण ने उठाया पहाड़, अन्नकूट का चमत्कार #shorts",
-        "views": 27
+        "views": 28
       },
       {
         "id": "UdtSL48R7Xc",
         "format": "short",
         "title": "😲 कृष्ण की गोवर्धन लीला, इंद्र को कैसे झुका दिया? #shorts",
-        "views": 1
+        "views": 2
       },
       {
         "id": "51U6w2y8jtU",
         "format": "short",
         "title": "😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts",
-        "views": 163
+        "views": 164
       },
       {
         "id": "vvQuAxMUkd4",
         "format": "short",
         "title": "Ram ayenge #Ramenge #ram #depawali #dipawali #shorts",
-        "views": 396
+        "views": 397
       },
       {
         "id": "qeSweFa3Wps",
         "format": "short",
         "title": "😱 लक्ष्मी की दिवाली कथा: कैसे बनी धन की मित्र? #shorts",
-        "views": 30
+        "views": 31
       },
       {
         "id": "0beoH2Cm698",
         "format": "short",
         "title": "🪔 राम की दिवाली की कथा: अंधेरे में जगी आशा की रोशनी #shorts",
-        "views": null
+        "views": 1
       },
       {
         "id": "gjCU4EBnVuo",
         "format": "short",
         "title": "😲 नरक चतुर्दशी: रान्टिदेव को बचाने वाला व्रत #shorts",
-        "views": 28
+        "views": 29
       },
       {
         "id": "-XZYU4EYH40",
         "format": "short",
         "title": "🔥 कृष्ण ने गरुड़ पर नरकासुर को मार गिराया! #shorts",
-        "views": 35
+        "views": 36
       },
       {
         "id": "KT9uBwoMO7I",
         "format": "short",
         "title": "🪔 धन्वन्तरि की अमृत कथा: समुद्र से उभरा देव दाता #shorts",
-        "views": 16
+        "views": 17
       },
       {
         "id": "PkckhriLzjE",
         "format": "short",
         "title": "😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts",
-        "views": 419
+        "views": 420
       },
       {
         "id": "EORB7KIqja0",
         "format": "short",
         "title": "😱 विष्णु की शक्ति: गजेंद्र को कैसे बचाया? #shorts",
-        "views": 23
+        "views": 24
       },
       {
         "id": "0F6pjyEIsU4",
         "format": "short",
         "title": "🐭 गणपति बप्पा: मोशक ने कैसे बनाया अपना वहना #shorts",
-        "views": 4
+        "views": 5
       },
       {
         "id": "BM_Tn5hagdo",
         "format": "short",
         "title": "😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts",
-        "views": 107
+        "views": 108
       },
       {
         "id": "ryCnQ2N1j80",
         "format": "short",
         "title": "😱 महादेव की कथा सुनाइए: अनंत प्रकाश की चुनौती! #shorts",
-        "views": 17
+        "views": 18
       },
       {
         "id": "bDDhGihkN9E",
         "format": "short",
         "title": "😲 अहोई माता: दही में छुपा रहस्य कौन सुलझाएगा? #shorts",
-        "views": 7
+        "views": 8
       },
       {
         "id": "cGBNPNs5YnA",
         "format": "short",
         "title": "😱 अहोई अष्टमी: बिच्छू का बच्चा मारते ही दो बेटे मर गए! #shorts",
-        "views": 22
+        "views": 23
       },
       {
         "id": "Q80BAPuDO7g",
         "format": "short",
         "title": "😱 शनि देव की कथा: अंधेरे बालक का जन्म #shorts",
-        "views": 13
+        "views": 14
       },
       {
         "id": "xwE_g2FTepM",
         "format": "short",
         "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
-        "views": 540
+        "views": 541
       },
       {
         "id": "NRP8dSHPAJo",
         "format": "short",
         "title": "😲 माँ दुर्गा: शैलपुत्री का अद्भुत जन्म रहस्य #shorts",
-        "views": 78
+        "views": 79
       },
       {
         "id": "_JZZf24-icQ",
         "format": "short",
         "title": "😱 करवा चौथ की कथा: धागे से कछुए को बंधन #shorts",
-        "views": 7
+        "views": 8
       },
       {
         "id": "vVkbzAWeEnU",
         "format": "short",
         "title": "😱 करवा चौथ की कथा: झूठे चाँद से टूटा व्रत #shorts",
-        "views": 26
+        "views": 27
       },
       {
         "id": "p4URdGTbTBo",
         "format": "short",
         "title": "😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts",
-        "views": 408
+        "views": 409
       },
       {
         "id": "RL1QHRxugAw",
@@ -515,62 +563,14 @@
         "format": "short",
         "title": "🙏 महादेव की कथा: रात भर अनजाने में शिवरात्रि का रहस्य! #shorts",
         "views": 34
-      },
-      {
-        "id": "dgLrx0pgU0g",
-        "format": "short",
-        "title": "🌕 शरद पूर्णिमा की कथा: माँ का स्पर्श जीवन दोबारा #shorts",
-        "views": 4
-      },
-      {
-        "id": "wmJFs1y0eVI",
-        "format": "short",
-        "title": "🌕 कृष्ण की शरद पूर्णिमा की कथा: चाँदनी में अद्भुत रास? #shorts",
-        "views": 7
-      },
-      {
-        "id": "G7y0Nlnu_78",
-        "format": "short",
-        "title": "😲 शनि देव की कथा: लकड़हारा को मिला कौन सा रहस्य? #shorts",
-        "views": 81
-      },
-      {
-        "id": "rib-8gULExE",
-        "format": "short",
-        "title": "😲 माँ दुर्गा: दिवाली रात माँ लक्ष्मी ने किया चमत्कार #shorts",
-        "views": 19
-      },
-      {
-        "id": "nhz_XpIQHcY",
-        "format": "short",
-        "title": "🌕 गणपति बप्पा की कड़ी कथा: चाँद ने क्यों हँसा? #shorts",
-        "views": 22
-      },
-      {
-        "id": "IvT8P9uZD1M",
-        "format": "short",
-        "title": "😱 राम की दुर्गा पूजा में खोया कमल, विजय की कहानी #shorts",
-        "views": 16
-      },
-      {
-        "id": "qzCQsVneRTk",
-        "format": "short",
-        "title": "😲 राम की विजय: रावण के नाभि में छुपा अमृत क्या था? #shorts",
-        "views": 48
-      },
-      {
-        "id": "XgXNSq8PoAY",
-        "format": "short",
-        "title": "😲 माँ सिद्धिदात्री ने कैसे दी शिव को आठ सिद्धियाँ? #shorts",
-        "views": 38
       }
     ]
   },
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-08-25",
-      "endDate": "2026-11-23"
+      "startDate": "2026-09-01",
+      "endDate": "2026-11-30"
     },
     "videos": [
       {
@@ -658,28 +658,40 @@
         "keptAtHalf": 293
       },
       {
+        "id": "pKthTxOPgak",
+        "title": "मिट्टी से प्रकट हुए शेषनाग पर विराजमान भगवान विष्णु 🐚🌊 | Vishnu Murti Making #bhakti #trending",
+        "published": "2026-06-23T11:30:23Z",
+        "format": "short",
+        "length": 11,
+        "views": 553,
+        "avgViewSec": 13,
+        "avgViewPercent": 125,
+        "keptAt3s": 150,
+        "keptAtHalf": 132
+      },
+      {
         "id": "xwE_g2FTepM",
         "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
         "published": "2026-10-30T08:00:07Z",
         "format": "short",
         "length": 43,
-        "views": 540,
+        "views": 541,
         "avgViewSec": 17,
         "avgViewPercent": 41,
         "keptAt3s": 103,
         "keptAtHalf": 28
       },
       {
-        "id": "pKthTxOPgak",
-        "title": "मिट्टी से प्रकट हुए शेषनाग पर विराजमान भगवान विष्णु 🐚🌊 | Vishnu Murti Making #bhakti #trending",
-        "published": "2026-06-23T11:30:23Z",
+        "id": "DlkSf1QC2H0",
+        "title": "मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 | Narasimha Murti Making | Clay Sculpture #bhakti #shorts",
+        "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 518,
-        "avgViewSec": 13,
-        "avgViewPercent": 125,
-        "keptAt3s": 151,
-        "keptAtHalf": 132
+        "views": 465,
+        "avgViewSec": 12,
+        "avgViewPercent": 110,
+        "keptAt3s": 132,
+        "keptAtHalf": 119
       },
       {
         "id": "VJDbmoCxtA4",
@@ -699,23 +711,11 @@
         "published": "2026-11-05T16:01:26Z",
         "format": "short",
         "length": 142,
-        "views": 419,
+        "views": 420,
         "avgViewSec": 146,
         "avgViewPercent": 103,
         "keptAt3s": 156,
         "keptAtHalf": 105
-      },
-      {
-        "id": "DlkSf1QC2H0",
-        "title": "मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 | Narasimha Murti Making | Clay Sculpture #bhakti #shorts",
-        "published": "2026-06-20T07:30:24Z",
-        "format": "short",
-        "length": 11,
-        "views": 414,
-        "avgViewSec": 11,
-        "avgViewPercent": 103,
-        "keptAt3s": 124,
-        "keptAtHalf": 111
       },
       {
         "id": "p4URdGTbTBo",
@@ -723,7 +723,7 @@
         "published": "2026-10-28T02:52:32Z",
         "format": "short",
         "length": 146,
-        "views": 408,
+        "views": 409,
         "avgViewSec": 108,
         "avgViewPercent": 74,
         "keptAt3s": 123,
@@ -735,11 +735,11 @@
         "published": "2026-11-08T10:21:59Z",
         "format": "short",
         "length": 21,
-        "views": 396,
+        "views": 397,
         "avgViewSec": 11,
         "avgViewPercent": 56,
         "keptAt3s": 112,
-        "keptAtHalf": 48
+        "keptAtHalf": 47
       },
       {
         "id": "7RV7WdzdRis",
@@ -759,8 +759,8 @@
         "published": "2026-11-14T14:40:30Z",
         "format": "short",
         "length": 157,
-        "views": 354,
-        "avgViewSec": 130,
+        "views": 355,
+        "avgViewSec": 129,
         "avgViewPercent": 83,
         "keptAt3s": 147,
         "keptAtHalf": 80
@@ -819,7 +819,7 @@
         "published": "2026-11-18T05:08:37Z",
         "format": "short",
         "length": 147,
-        "views": 211,
+        "views": 212,
         "avgViewSec": 117,
         "avgViewPercent": 80,
         "keptAt3s": 124,
@@ -843,7 +843,7 @@
         "published": "2026-08-19T16:32:47Z",
         "format": "short",
         "length": 10,
-        "views": 171,
+        "views": 172,
         "avgViewSec": 66,
         "avgViewPercent": 660,
         "keptAt3s": 1303,
@@ -855,9 +855,9 @@
         "published": "2026-11-09T03:38:59Z",
         "format": "short",
         "length": 133,
-        "views": 163,
-        "avgViewSec": 66,
-        "avgViewPercent": 50,
+        "views": 164,
+        "avgViewSec": 65,
+        "avgViewPercent": 49,
         "keptAt3s": 110,
         "keptAtHalf": 54
       },
@@ -867,11 +867,11 @@
         "published": "2026-11-19T17:29:30Z",
         "format": "short",
         "length": 155,
-        "views": 156,
-        "avgViewSec": 131,
-        "avgViewPercent": 85,
+        "views": 157,
+        "avgViewSec": 130,
+        "avgViewPercent": 84,
         "keptAt3s": 129,
-        "keptAtHalf": 84
+        "keptAtHalf": 83
       },
       {
         "id": "Nulpu6jLv_4",
@@ -903,11 +903,23 @@
         "published": "2026-06-11T14:36:51Z",
         "format": "short",
         "length": 11,
-        "views": 126,
+        "views": 125,
         "avgViewSec": 9,
-        "avgViewPercent": 84,
+        "avgViewPercent": 85,
         "keptAt3s": 107,
         "keptAtHalf": 100
+      },
+      {
+        "id": "meS7peM0JNA",
+        "title": "मिट्टी से प्रकट हुए श्री हरि विष्णु 🙏 | Divine Vishnu Murti Making | Clay Sculpture Art #bhakti",
+        "published": "2026-06-15T11:45:33Z",
+        "format": "short",
+        "length": 11,
+        "views": 121,
+        "avgViewSec": 10,
+        "avgViewPercent": 91,
+        "keptAt3s": 114,
+        "keptAtHalf": 90
       },
       {
         "id": "BM_Tn5hagdo",
@@ -915,23 +927,11 @@
         "published": "2026-11-03T04:34:19Z",
         "format": "short",
         "length": 141,
-        "views": 107,
-        "avgViewSec": 84,
-        "avgViewPercent": 60,
+        "views": 108,
+        "avgViewSec": 83,
+        "avgViewPercent": 59,
         "keptAt3s": 122,
-        "keptAtHalf": 58
-      },
-      {
-        "id": "JLqloDXoVoU",
-        "title": "🕉️ अर्धनारीश्वर मिट्टी से प्रकट हुए 🔱🌺 | Ardhanarishvara Murti Making  #bhakti #trending #mahadev",
-        "published": "2026-06-21T12:30:28Z",
-        "format": "short",
-        "length": 11,
-        "views": 103,
-        "avgViewSec": 10,
-        "avgViewPercent": 98,
-        "keptAt3s": 133,
-        "keptAtHalf": 98
+        "keptAtHalf": 57
       }
     ]
   },
@@ -939,25 +939,175 @@
     "account": {
       "id": "17841411923308355",
       "followers_count": 16,
-      "follows_count": 0,
-      "media_count": 115,
+      "follows_count": 1,
+      "media_count": 127,
       "username": "cute_krishna.ai"
     },
     "media": [
       {
+        "id": "18117189445870146",
+        "caption": "😱 महादेव: गंगा जल को सीधे क्यों नहीं चढ़ाते?\n\nक्या हुआ जब शिव ने गंगा को अपनी जटा में थाम लिया?\n\n🔔 कल सुनिए, हनुमान जी की समुद्र पार यात्रा!\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-ebf57b\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #reelsindia #viral #trending #explorepage #महादेवकथा #गंगाकथा #storybyte",
+        "comments_count": 1,
+        "like_count": 4,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgWj4nlhFT5/",
+        "timestamp": "2026-11-30T04:36:50+0000",
+        "reach": 19,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 5,
+        "views": 25
+      },
+      {
+        "id": "18117052265333948",
+        "caption": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद\n\nरावण अंतिम साँसें ले रहा था, और राम ने लक्ष्मण से कहा: \"जाओ, उससे सीखो।\" पर पहली बार रावण चुप क्यों रहा? और फिर उसने कौन सी तीन सीख दीं? पूरी कथा सुनिए।\n\n▶️ Play the full story — free, fully narrated. Link in bio.\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ramayan #ravan #lakshman #shriram #hindikatha #bhakti #sanatandharma #hindu #storybyte",
+        "comments_count": 1,
+        "like_count": 36,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgUVx7NIxfa/",
+        "timestamp": "2026-11-29T07:55:05+0000",
+        "reach": 783,
+        "saved": 6,
+        "shares": 1,
+        "total_interactions": 45,
+        "views": 866
+      },
+      {
+        "id": "18019585397974603",
+        "caption": "😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड\n\nक्या आपने कभी बाल कृष्ण के मुँह में ब्रह्मांड देखा है?\n\n🔔 कल सुनिए, महादेव कैसे गिरती गंगा को बचाते हैं\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-30fcc4\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#krishna #radhekrishna #jaishreekrishna #balkrishna #bhakti #sanatandharma #hindu #storybyte",
+        "comments_count": 0,
+        "like_count": 3,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DgT9uwPGrik/",
+        "timestamp": "2026-11-29T04:24:24+0000",
+        "reach": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 3,
+        "views": 10
+      },
+      {
+        "id": "18120435374096879",
+        "caption": "😱 शनि देव की कथा: राजा को मिला अजीब परीक्षण\n\nक्या शनि की परीक्षा में राजा ने चुना अमरता या मृत्यु?\n\n🔔 कल सुनिए, कैसे भगवान कृष्ण ने यशोदा को दिखाया ब्रह्मांड का रहस्य\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-3247f1\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#shanidev #jaishanidev #hanuman #bhakti #sanatandharma #hindu #storybyte",
+        "comments_count": 1,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgRfaZOzpUY/",
+        "timestamp": "2026-11-28T05:21:54+0000",
+        "reach": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2,
+        "views": 3
+      },
+      {
+        "id": "18110239955324779",
+        "caption": "😱 माँ दुर्गा की कथा: समुद्र मन्थन में कौन निकला?\n\nविष के समुद्र में चमकते धन की देवी कौन उभरी?\n\n🔔 कल सुनिए, शनि देव ने कैसे किया विक्रमादित्य को परखा, अचरज भरी परीक्षा!\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-5ba1ba\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#maadurga #jaimatadi #maalakshmi #navratri #bhakti #sanatandharma #hindu #storybyte",
+        "comments_count": 1,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgO9EweT_N4/",
+        "timestamp": "2026-11-27T05:43:02+0000",
+        "reach": 104,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2,
+        "views": 108
+      },
+      {
+        "id": "17898999201614516",
+        "caption": "Kanha \n.\n.\n.\n#storybyte #bhakti #hindu #harekrishna #trendingpost",
+        "comments_count": 0,
+        "like_count": 15,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgM77OSgNfz/",
+        "timestamp": "2026-11-26T10:54:36+0000",
+        "reach": 155,
+        "saved": 2,
+        "shares": 0,
+        "total_interactions": 18,
+        "views": 191
+      },
+      {
+        "id": "18132306217890363",
+        "caption": "🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे?\n\nजब विष्णु ने कछुए की पीठ पर समुद्र थाम लिया, तब क्या हुआ?\n\n🔔 कल सुनिए, कैसे माँ दुर्गा और माँ लक्ष्मी समुद्र के मंथन से उभरीं\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/kurma-d9c1c3\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vishnu #narayan #harinarayan #dashavatar #bhakti #sanatandharma #hindu #storybyte",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "FEED",
+        "media_type": "CAROUSEL_ALBUM",
+        "permalink": "https://www.instagram.com/p/DgMZHp2oF47/",
+        "timestamp": "2026-11-26T05:49:49+0000",
+        "reach": 2,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1,
+        "views": 7
+      },
+      {
+        "id": "18080506286742608",
+        "caption": "🎧 वाराणसी में देव दिवाली की दिव्य कथा\n\nक्या आप जानते हैं वाराणसी की अनदेखी देव दिवाली में प्रकाश कैसे आत्मा को बदलता है?\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-223f78\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#StoryByte #AudioStories #devotional #ShortStory #StoryTime",
+        "comments_count": 0,
+        "like_count": 4,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgK51O3hPsK/",
+        "timestamp": "2026-11-25T15:58:07+0000",
+        "reach": 126,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 4,
+        "views": 136
+      },
+      {
+        "id": "18105564410354350",
+        "caption": "🐘 गणपति बप्पा का रहस्य: क्यों काटा शिव ने सिर?\n\nक्या शिव की क्रोध ने गणेश को हाथी सिर दिलवाया?\n\n🔔 कल सुनिए, कैसे विष्णु ने कछुए रूप में समुद्र को थामा\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-24a28b\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ganpatibappamorya #ganesha #ganpati #vighnaharta #bhakti #sanatandharma #hindu #storybyte",
+        "comments_count": 1,
+        "like_count": 11,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgJ2EyWtDzJ/",
+        "timestamp": "2026-11-25T06:06:00+0000",
+        "reach": 117,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 12,
+        "views": 135
+      },
+      {
+        "id": "18355580206248198",
+        "caption": "😱 शिव की त्रिपुरारी तीर, कार्तिक पूर्णिमा की कथा\n\nक्या एक राजा की तपस्या ने गंगा को पृथ्वी तक लाया?\n\n🔔 कल सुनिए, कैसे बनी गणेश की कथा, जब माँ पार्वती ने बनायीं उसे!\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-3423cb\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#kartikpurnima #devdeepawali #harharmahadev #kashi #bhakti #sanatandharma #hindu #storybyte #DevDeepawali",
+        "comments_count": 1,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DgHZ5SygJPJ/",
+        "timestamp": "2026-11-24T07:21:18+0000",
+        "reach": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1,
+        "views": 4
+      },
+      {
         "id": "17936717730410427",
         "caption": "😱 महादेव ने पी लिया विष, बना नीलकंठ!\n\nक्या आप जानते हैं कैसे विष ने बना दिया शंकर को नीलकंठ?\n\n🔔 कल सुनिए, कैसे भरतगिरि की तपस्या ने लायी माँ गंगा पृथ्वी पर।\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-d0578e\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #storybyte",
         "comments_count": 1,
-        "like_count": 3,
+        "like_count": 4,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DgEf3fmjcWk/",
         "timestamp": "2026-11-23T04:15:30+0000",
-        "reach": 111,
+        "reach": 113,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 6,
-        "views": 117
+        "total_interactions": 7,
+        "views": 119
       },
       {
         "id": "18131249593852146",
@@ -968,11 +1118,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DgB5QsVAsQo/",
         "timestamp": "2026-11-22T04:00:01+0000",
-        "reach": 111,
+        "reach": 112,
         "saved": 0,
         "shares": 0,
         "total_interactions": 4,
-        "views": 124
+        "views": 125
       },
       {
         "id": "18176371258454385",
@@ -983,11 +1133,11 @@
         "media_type": "CAROUSEL_ALBUM",
         "permalink": "https://www.instagram.com/p/Df_ZC1bGgoy/",
         "timestamp": "2026-11-21T04:38:59+0000",
-        "reach": 2,
+        "reach": 3,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "views": 7
+        "views": 11
       },
       {
         "id": "18036479372895716",
@@ -998,11 +1148,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Df8z_wNle6y/",
         "timestamp": "2026-11-20T04:38:06+0000",
-        "reach": 120,
+        "reach": 121,
         "saved": 1,
         "shares": 0,
         "total_interactions": 6,
-        "views": 128
+        "views": 129
       },
       {
         "id": "18120129772820386",
@@ -1013,11 +1163,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Df7nafFkTld/",
         "timestamp": "2026-11-19T17:28:34+0000",
-        "reach": 129,
+        "reach": 130,
         "saved": 0,
         "shares": 2,
         "total_interactions": 9,
-        "views": 145
+        "views": 146
       },
       {
         "id": "18486961465119869",
@@ -1028,41 +1178,41 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Df6RQKBAvBh/",
         "timestamp": "2026-11-19T04:55:42+0000",
-        "reach": 131,
+        "reach": 132,
         "saved": 0,
         "shares": 0,
         "total_interactions": 5,
-        "views": 137
+        "views": 138
       },
       {
         "id": "18139118974655136",
         "caption": "😲 गणपति बप्पा की कथा: कावेरी को झुका दिया!\n\nक्या गणपति ने गर्वीली कावेरी को झुका दिया?\n\n🔔 कल सुनिए, विष्णु के मत्स्य अवतार की अद्भुत कहानी।\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-503f09\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ganpatibappamorya #ganesha #ganpati #vighnaharta #bhakti #sanatandharma #hindu #storybyte",
         "comments_count": 1,
-        "like_count": 1,
+        "like_count": 2,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Df3t01JiYr7/",
         "timestamp": "2026-11-18T05:07:35+0000",
-        "reach": 66,
+        "reach": 67,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 2,
-        "views": 73
+        "total_interactions": 3,
+        "views": 75
       },
       {
         "id": "18132760630693653",
         "caption": "😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे?\n\nक्या किष्किंधा के जंगल में राम और हनुमान की पहली मुलाकात होगी?\n\n🔔 कल सुनिए, गणपति बप्पा कैसे कावेरी को झुकाए\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-fa3ad6\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #storybyte",
         "comments_count": 1,
-        "like_count": 9,
+        "like_count": 10,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Df1NblgkUka/",
         "timestamp": "2026-11-17T05:46:03+0000",
-        "reach": 123,
+        "reach": 124,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 10,
-        "views": 133
+        "total_interactions": 11,
+        "views": 138
       },
       {
         "id": "18092129528697749",
@@ -1073,26 +1223,26 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DfyaFEREfm1/",
         "timestamp": "2026-11-16T03:39:29+0000",
-        "reach": 124,
+        "reach": 125,
         "saved": 0,
         "shares": 0,
         "total_interactions": 6,
-        "views": 130
+        "views": 131
       },
       {
         "id": "18121192087979147",
         "caption": "🌅 सूर्य की कथा: द्रौपदी ने चढ़ाया अर्घ्य, राज वापसी?\n\nक्या द्रौपदी का सूर्य अर्घ्य व्रत पांडवों को बचा पाएगा?\n\n🔔 कल सुनिए, महादेव का वचन—नंदी कैसे बना शिव का वाहन?\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-464781\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#chhathpuja #chhathimaiya #suryadev #chhath #bhakti #sanatandharma #hindu #storybyte #ChhathPuja",
         "comments_count": 1,
-        "like_count": 2,
+        "like_count": 3,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Dfvzu8_ETiY/",
         "timestamp": "2026-11-15T03:25:37+0000",
-        "reach": 147,
+        "reach": 148,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 5,
-        "views": 162
+        "total_interactions": 6,
+        "views": 163
       },
       {
         "id": "18084248825391981",
@@ -1103,11 +1253,11 @@
         "media_type": "CAROUSEL_ALBUM",
         "permalink": "https://www.instagram.com/p/DfucNvLk-yb/",
         "timestamp": "2026-11-14T14:39:36+0000",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "views": 3
+        "views": 7
       },
       {
         "id": "18131394845506574",
@@ -1118,11 +1268,11 @@
         "media_type": "CAROUSEL_ALBUM",
         "permalink": "https://www.instagram.com/p/DftUJC_k05k/",
         "timestamp": "2026-11-14T04:09:49+0000",
-        "reach": 1,
+        "reach": 2,
         "saved": 0,
         "shares": 0,
         "total_interactions": 1,
-        "views": 2
+        "views": 5
       },
       {
         "id": "18093525728694235",
@@ -1133,11 +1283,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DfqugzmEs4u/",
         "timestamp": "2026-11-13T04:04:06+0000",
-        "reach": 152,
+        "reach": 153,
         "saved": 1,
         "shares": 1,
         "total_interactions": 11,
-        "views": 163
+        "views": 165
       },
       {
         "id": "18082043681394226",
@@ -2289,9 +2439,9 @@
         "permalink": "https://www.instagram.com/reel/DY7il7DoqVf/",
         "timestamp": "2026-05-29T19:18:27+0000",
         "reach": 258,
-        "saved": 3,
+        "saved": 2,
         "shares": 2,
-        "total_interactions": 26,
+        "total_interactions": 25,
         "views": 341
       },
       {
@@ -2615,18 +2765,158 @@
   "facebook": {
     "page": {
       "name": "Littlekrishna.ai",
-      "followers_count": 4191,
-      "fan_count": 4191,
+      "followers_count": 4188,
+      "fan_count": 4188,
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122120134359332133",
+        "message": "😱 महादेव: गंगा जल को सीधे क्यों नहीं चढ़ाते?\n\nक्या हुआ जब शिव ने गंगा को अपनी जटा में थाम लिया?\n\n🔔 कल सुनिए, हनुमान जी की समुद्र पार यात्रा!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-ebf57b\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-11-30T04:37:37+0000",
+        "permalink_url": "https://www.facebook.com/reel/4914117978869642/",
+        "status_type": "added_video",
+        "reactions": 1,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122120091099332133",
+        "message": "शिव जी ने ब्रह्मा और विष्णु को दिखाया अपने असीम प्रकाश का अद्भुत रूप। इस कथा में मिलती है आध्यात्मिक शक्ति और विनम्रता का सन्देश।\n\n⏱️ अध्याय\n0:00 ब्रह्मा और विष्णु की खोज\n5:58 शिव का अद्भुत प्रकाश स्तम्भ\n11:41 धर्म का संदेश और आशीर्वाद\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
+        "created_time": "2026-11-29T14:37:33+0000",
+        "permalink_url": "https://www.facebook.com/reel/1139475982268611/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122120069781332133",
+        "message": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद\n\nरावण अंतिम साँसें ले रहा था, और राम ने लक्ष्मण से कहा: \"जाओ, उससे सीखो।\" पर पहली बार रावण चुप क्यों रहा? और फिर उसने कौन सी तीन सीख दीं? पूरी कथा सुनिए।\n\n▶️ Listen free — full story, fully narrated, on StoryByte.\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ramayan #ravan #lakshman #shriram #hindikatha #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-29T07:55:50+0000",
+        "permalink_url": "https://www.facebook.com/reel/1152260747351469/",
+        "status_type": "added_video",
+        "reactions": 2,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122120058657332133",
+        "message": "😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड\n\nक्या आपने कभी बाल कृष्ण के मुँह में ब्रह्मांड देखा है?\n\n🔔 कल सुनिए, महादेव कैसे गिरती गंगा को बचाते हैं\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-30fcc4\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#krishna #radhekrishna #jaishreekrishna #balkrishna #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-29T04:25:39+0000",
+        "permalink_url": "https://www.facebook.com/reel/1210477497971587/",
+        "status_type": "added_video",
+        "reactions": 4,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119996329332133",
+        "message": "😱 शनि देव की कथा: राजा को मिला अजीब परीक्षण\n\nक्या शनि की परीक्षा में राजा ने चुना अमरता या मृत्यु?\n\n🔔 कल सुनिए, कैसे भगवान कृष्ण ने यशोदा को दिखाया ब्रह्मांड का रहस्य\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-3247f1\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#shanidev #jaishanidev #hanuman #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-28T05:23:02+0000",
+        "permalink_url": "https://www.facebook.com/reel/1614289493714338/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119946235332133",
+        "message": "अयोध्या की शोकभरी विदाई, शृंगवेरपुर में निशादराज की मेहमाननवाज़ी, और गंगा किनारे केवट की प्रतीक्षा—एक भावनात्मक यात्रा का आरम्भ।\n\n📖 रामायण — एपिसोड 14 / 55 (अयोध्याकाण्ड)\n⏪ पिछला एपिसोड: राम का वनवास https://youtu.be/nOpiOpZg974\n⏩ अगला एपिसोड: केवट प्रसंग — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे\n\n⏱️ अध्याय\n0:00 अयोध्या की विदाई\n3:24 श्रृंगवेरपुर में स्वागत\n8:59 गंगा किनारे केवट का इंतजार\n\n🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dramayan_series\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#Ramayan #रामायण #JaiShriRam #RamKatha #SanatanDharma #RamayanEpisode14 #StoryByte",
+        "created_time": "2026-11-27T12:46:29+0000",
+        "permalink_url": "https://www.facebook.com/reel/3203257643213936/",
+        "status_type": "added_video",
+        "reactions": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119920105332133",
+        "message": "😱 माँ दुर्गा की कथा: समुद्र मन्थन में कौन निकला?\n\nविष के समुद्र में चमकते धन की देवी कौन उभरी?\n\n🔔 कल सुनिए, शनि देव ने कैसे किया विक्रमादित्य को परखा, अचरज भरी परीक्षा!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-5ba1ba\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#maadurga #jaimatadi #maalakshmi #navratri #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-27T05:43:57+0000",
+        "permalink_url": "https://www.facebook.com/reel/2429648081139396/",
+        "status_type": "added_video",
+        "reactions": 11,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119857585332133",
+        "message": "Kanha \n.\n.\n.\n#storybyte #bhakti #hindu #harekrishna #trendingpost",
+        "created_time": "2026-11-26T10:54:46+0000",
+        "permalink_url": "https://www.facebook.com/reel/2621848275002138/",
+        "status_type": "added_video",
+        "shares": 1,
+        "reactions": 10,
+        "comments": 0
+      },
+      {
+        "id": "1036212629585326_122119838277332133",
+        "message": "🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे?\n\nजब विष्णु ने कछुए की पीठ पर समुद्र थाम लिया, तब क्या हुआ?\n\n🔔 कल सुनिए, कैसे माँ दुर्गा और माँ लक्ष्मी समुद्र के मंथन से उभरीं\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/kurma-d9c1c3\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vishnu #narayan #harinarayan #dashavatar #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-26T05:51:11+0000",
+        "permalink_url": "https://www.facebook.com/reel/1693774269012124/",
+        "status_type": "added_video",
+        "reactions": 4,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119788285332133",
+        "message": "वाराणसी में देव दिवाली की दिव्य कथा\n\nक्या आप जानते हैं वाराणसी की अनदेखी देव दिवाली में प्रकाश कैसे आत्मा को बदलता है?\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-223f78\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#StoryByte #AudioStories #devotional",
+        "created_time": "2026-11-25T15:59:54+0000",
+        "permalink_url": "https://www.facebook.com/reel/1686119233020995/",
+        "status_type": "added_video",
+        "reactions": 1,
+        "comments": 0,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119780143332133",
+        "message": "राम का धैर्य और कर्तव्य पर बलिदान, जब वह अपने पिता की वचनबद्धता को स्वीकार करता है। सिता और लक्ष्मण के साथ बंधन और परिवार की आँसू इस क्षण को और भावनात्मक बनाते हैं।\n\n📖 रामायण — एपिसोड 13 / 55 (अयोध्याकाण्ड)\n⏪ पिछला एपिसोड: कैकेयी के दो वरदान https://youtu.be/A0o7nEOaJrA\n⏩ अगला एपिसोड: अयोध्या से विदाई — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे\n\n⏱️ अध्याय\n0:00 कर्म का बोध\n4:15 परिवार की पीड़ा\n10:53 वनवास की तैयारी\n\n🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dramayan_series\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#Ramayan #रामायण #JaiShriRam #RamKatha #SanatanDharma #RamayanEpisode13 #StoryByte",
+        "created_time": "2026-11-25T13:38:47+0000",
+        "permalink_url": "https://www.facebook.com/reel/1681592306648643/",
+        "status_type": "added_video",
+        "shares": 1,
+        "reactions": 3,
+        "comments": 0
+      },
+      {
+        "id": "1036212629585326_122119754259332133",
+        "message": "🐘 गणपति बप्पा का रहस्य: क्यों काटा शिव ने सिर?\n\nक्या शिव की क्रोध ने गणेश को हाथी सिर दिलवाया?\n\n🔔 कल सुनिए, कैसे विष्णु ने कछुए रूप में समुद्र को थामा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-24a28b\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ganpatibappamorya #ganesha #ganpati #vighnaharta #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-25T06:07:08+0000",
+        "permalink_url": "https://www.facebook.com/reel/2042555859767718/",
+        "status_type": "added_video",
+        "reactions": 8,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119658781332133",
+        "message": "😱 शिव की त्रिपुरारी तीर, कार्तिक पूर्णिमा की कथा\n\nक्या एक राजा की तपस्या ने गंगा को पृथ्वी तक लाया?\n\n🔔 कल सुनिए, कैसे बनी गणेश की कथा, जब माँ पार्वती ने बनायीं उसे!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-3423cb\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#kartikpurnima #devdeepawali #harharmahadev #kashi #bhakti #sanatandharma #hindu #storybyte #DevDeepawali",
+        "created_time": "2026-11-24T07:22:22+0000",
+        "permalink_url": "https://www.facebook.com/reel/1704292121088306/",
+        "status_type": "added_video",
+        "reactions": 2,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122119597323332133",
+        "message": "कैकेयी के दो वरदान की घातक प्रतिज्ञा, राजपरिवार के भाग्य को बदल देती है। राजा दशरथ की हृदय‑विदारक दुविधा और सुबह की नयी आशा को देखें।\n\n📖 रामायण — एपिसोड 12 / 55 (अयोध्याकाण्ड)\n⏪ पिछला एपिसोड: मंथरा और कैकेयी https://youtu.be/5jM8CYeUOdo\n⏩ अगला एपिसोड: राम का वनवास — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे\n\n⏱️ अध्याय\n0:00 राजा दशरथ की चौंकाने वाली खोज\n5:47 कैकेयी के दो वरदान की माँग\n11:33 सुमंत्र का कठिन आदेश\n\n🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dramayan_series\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#Ramayan #रामायण #JaiShriRam #RamKatha #SanatanDharma #RamayanEpisode12 #StoryByte",
+        "created_time": "2026-11-23T13:06:09+0000",
+        "permalink_url": "https://www.facebook.com/reel/3362976630558831/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122119564911332133",
         "message": "😱 महादेव ने पी लिया विष, बना नीलकंठ!\n\nक्या आप जानते हैं कैसे विष ने बना दिया शंकर को नीलकंठ?\n\n🔔 कल सुनिए, कैसे भरतगिरि की तपस्या ने लायी माँ गंगा पृथ्वी पर।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-d0578e\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #storybyte",
         "created_time": "2026-11-23T04:16:37+0000",
         "permalink_url": "https://www.facebook.com/reel/1740478134166357/",
         "status_type": "added_video",
-        "reactions": 6,
+        "reactions": 7,
         "comments": 1,
         "shares": 0
       },
@@ -4220,6 +4510,108 @@
     ],
     "videos": [
       {
+        "id": "4914117978869642",
+        "description": "😱 महादेव: गंगा जल को सीधे क्यों नहीं चढ़ाते?\n\nक्या हुआ जब शिव ने गंगा को अपनी जटा में थाम लिया?\n\n🔔 कल सुनिए, हनुमान जी की समुद्र पार यात्रा!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-ebf57b\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-11-30T04:36:56+0000",
+        "length": 77.266,
+        "permalink_url": "/reel/4914117978869642/"
+      },
+      {
+        "id": "1139475982268611",
+        "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
+        "description": "शिव जी ने ब्रह्मा और विष्णु को दिखाया अपने असीम प्रकाश का अद्भुत रूप। इस कथा में मिलती है आध्यात्मिक शक्ति और विनम्रता का सन्देश।\n\n⏱️ अध्याय\n0:00 ब्रह्मा और विष्णु की खोज\n5:58 शिव का अद्भुत प्रकाश स्तम्भ\n11:41 धर्म का संदेश और आशीर्वाद\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
+        "created_time": "2026-11-29T14:31:28+0000",
+        "length": 1004,
+        "permalink_url": "/reel/1139475982268611/"
+      },
+      {
+        "id": "1152260747351469",
+        "description": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद\n\nरावण अंतिम साँसें ले रहा था, और राम ने लक्ष्मण से कहा: \"जाओ, उससे सीखो।\" पर पहली बार रावण चुप क्यों रहा? और फिर उसने कौन सी तीन सीख दीं? पूरी कथा सुनिए।\n\n▶️ Listen free — full story, fully narrated, on StoryByte.\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ramayan #ravan #lakshman #shriram #hindikatha #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-29T07:55:11+0000",
+        "length": 79.509,
+        "permalink_url": "/reel/1152260747351469/"
+      },
+      {
+        "id": "1210477497971587",
+        "description": "😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड\n\nक्या आपने कभी बाल कृष्ण के मुँह में ब्रह्मांड देखा है?\n\n🔔 कल सुनिए, महादेव कैसे गिरती गंगा को बचाते हैं\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-30fcc4\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#krishna #radhekrishna #jaishreekrishna #balkrishna #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-29T04:24:29+0000",
+        "length": 148.591,
+        "permalink_url": "/reel/1210477497971587/"
+      },
+      {
+        "id": "1614289493714338",
+        "description": "😱 शनि देव की कथा: राजा को मिला अजीब परीक्षण\n\nक्या शनि की परीक्षा में राजा ने चुना अमरता या मृत्यु?\n\n🔔 कल सुनिए, कैसे भगवान कृष्ण ने यशोदा को दिखाया ब्रह्मांड का रहस्य\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-3247f1\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#shanidev #jaishanidev #hanuman #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-28T05:22:01+0000",
+        "length": 143.066,
+        "permalink_url": "/reel/1614289493714338/"
+      },
+      {
+        "id": "3203257643213936",
+        "title": "रामायण एपिसोड 14: अयोध्या से विदाई | Ramayan Episode 14",
+        "description": "अयोध्या की शोकभरी विदाई, शृंगवेरपुर में निशादराज की मेहमाननवाज़ी, और गंगा किनारे केवट की प्रतीक्षा—एक भावनात्मक यात्रा का आरम्भ।\n\n📖 रामायण — एपिसोड 14 / 55 (अयोध्याकाण्ड)\n⏪ पिछला एपिसोड: राम का वनवास https://youtu.be/nOpiOpZg974\n⏩ अगला एपिसोड: केवट प्रसंग — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे\n\n⏱️ अध्याय\n0:00 अयोध्या की विदाई\n3:24 श्रृंगवेरपुर में स्वागत\n8:59 गंगा किनारे केवट का इंतजार\n\n🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dramayan_series\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#Ramayan #रामायण #JaiShriRam #RamKatha #SanatanDharma #RamayanEpisode14 #StoryByte",
+        "created_time": "2026-11-27T12:42:07+0000",
+        "length": 904.697,
+        "permalink_url": "/reel/3203257643213936/"
+      },
+      {
+        "id": "2429648081139396",
+        "description": "😱 माँ दुर्गा की कथा: समुद्र मन्थन में कौन निकला?\n\nविष के समुद्र में चमकते धन की देवी कौन उभरी?\n\n🔔 कल सुनिए, शनि देव ने कैसे किया विक्रमादित्य को परखा, अचरज भरी परीक्षा!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-5ba1ba\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#maadurga #jaimatadi #maalakshmi #navratri #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-27T05:43:08+0000",
+        "length": 108.9,
+        "permalink_url": "/reel/2429648081139396/"
+      },
+      {
+        "id": "2621848275002138",
+        "description": "Kanha \n.\n.\n.\n#storybyte #bhakti #hindu #harekrishna #trendingpost",
+        "created_time": "2026-11-26T10:54:39+0000",
+        "length": 8.033,
+        "permalink_url": "/reel/2621848275002138/"
+      },
+      {
+        "id": "1693774269012124",
+        "description": "🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे?\n\nजब विष्णु ने कछुए की पीठ पर समुद्र थाम लिया, तब क्या हुआ?\n\n🔔 कल सुनिए, कैसे माँ दुर्गा और माँ लक्ष्मी समुद्र के मंथन से उभरीं\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/kurma-d9c1c3\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vishnu #narayan #harinarayan #dashavatar #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-26T05:49:53+0000",
+        "length": 134.047,
+        "permalink_url": "/reel/1693774269012124/"
+      },
+      {
+        "id": "1686119233020995",
+        "description": "वाराणसी में देव दिवाली की दिव्य कथा\n\nक्या आप जानते हैं वाराणसी की अनदेखी देव दिवाली में प्रकाश कैसे आत्मा को बदलता है?\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-223f78\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#StoryByte #AudioStories #devotional",
+        "created_time": "2026-11-25T15:58:13+0000",
+        "length": 255,
+        "permalink_url": "/reel/1686119233020995/"
+      },
+      {
+        "id": "1681592306648643",
+        "title": "रामायण एपिसोड 13: राम का वनवास | Ramayan Episode 13",
+        "description": "राम का धैर्य और कर्तव्य पर बलिदान, जब वह अपने पिता की वचनबद्धता को स्वीकार करता है। सिता और लक्ष्मण के साथ बंधन और परिवार की आँसू इस क्षण को और भावनात्मक बनाते हैं।\n\n📖 रामायण — एपिसोड 13 / 55 (अयोध्याकाण्ड)\n⏪ पिछला एपिसोड: कैकेयी के दो वरदान https://youtu.be/A0o7nEOaJrA\n⏩ अगला एपिसोड: अयोध्या से विदाई — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे\n\n⏱️ अध्याय\n0:00 कर्म का बोध\n4:15 परिवार की पीड़ा\n10:53 वनवास की तैयारी\n\n🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dramayan_series\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#Ramayan #रामायण #JaiShriRam #RamKatha #SanatanDharma #RamayanEpisode13 #StoryByte",
+        "created_time": "2026-11-25T13:32:01+0000",
+        "length": 945.766,
+        "permalink_url": "/reel/1681592306648643/"
+      },
+      {
+        "id": "2042555859767718",
+        "description": "🐘 गणपति बप्पा का रहस्य: क्यों काटा शिव ने सिर?\n\nक्या शिव की क्रोध ने गणेश को हाथी सिर दिलवाया?\n\n🔔 कल सुनिए, कैसे विष्णु ने कछुए रूप में समुद्र को थामा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-24a28b\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ganpatibappamorya #ganesha #ganpati #vighnaharta #bhakti #sanatandharma #hindu #storybyte",
+        "created_time": "2026-11-25T06:06:09+0000",
+        "length": 150.007,
+        "permalink_url": "/reel/2042555859767718/"
+      },
+      {
+        "id": "1704292121088306",
+        "description": "😱 शिव की त्रिपुरारी तीर, कार्तिक पूर्णिमा की कथा\n\nक्या एक राजा की तपस्या ने गंगा को पृथ्वी तक लाया?\n\n🔔 कल सुनिए, कैसे बनी गणेश की कथा, जब माँ पार्वती ने बनायीं उसे!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-3423cb\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#kartikpurnima #devdeepawali #harharmahadev #kashi #bhakti #sanatandharma #hindu #storybyte #DevDeepawali",
+        "created_time": "2026-11-24T07:21:27+0000",
+        "length": 139.3,
+        "permalink_url": "/reel/1704292121088306/"
+      },
+      {
+        "id": "3362976630558831",
+        "title": "रामायण एपिसोड 12: कैकेयी के दो वरदान | Ramayan Episode 12",
+        "description": "कैकेयी के दो वरदान की घातक प्रतिज्ञा, राजपरिवार के भाग्य को बदल देती है। राजा दशरथ की हृदय‑विदारक दुविधा और सुबह की नयी आशा को देखें।\n\n📖 रामायण — एपिसोड 12 / 55 (अयोध्याकाण्ड)\n⏪ पिछला एपिसोड: मंथरा और कैकेयी https://youtu.be/5jM8CYeUOdo\n⏩ अगला एपिसोड: राम का वनवास — हर सोमवार, बुधवार और शुक्रवार सुबह 10 बजे\n\n⏱️ अध्याय\n0:00 राजा दशरथ की चौंकाने वाली खोज\n5:47 कैकेयी के दो वरदान की माँग\n11:33 सुमंत्र का कठिन आदेश\n\n🙏 पूरी रामायण क्रम से देखने के लिए चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dramayan_series\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#Ramayan #रामायण #JaiShriRam #RamKatha #SanatanDharma #RamayanEpisode12 #StoryByte",
+        "created_time": "2026-11-23T12:57:47+0000",
+        "length": 948,
+        "permalink_url": "/reel/3362976630558831/"
+      },
+      {
         "id": "1740478134166357",
         "description": "😱 महादेव ने पी लिया विष, बना नीलकंठ!\n\nक्या आप जानते हैं कैसे विष ने बना दिया शंकर को नीलकंठ?\n\n🔔 कल सुनिए, कैसे भरतगिरि की तपस्या ने लायी माँ गंगा पृथ्वी पर।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-d0578e\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #storybyte",
         "created_time": "2026-11-23T04:15:36+0000",
@@ -5364,7 +5756,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-15_en_romance_a-love-rekindled",
@@ -5384,7 +5777,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_adventure_benny-s-forest-quest",
@@ -5404,7 +5798,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_adventure_lily-s-forest-adventure",
@@ -5424,7 +5819,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_adventure_lily-s-forest-quest",
@@ -5444,7 +5840,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_adventure_luna-s-forest",
@@ -5464,7 +5861,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_mystery_the-missing-heirloom",
@@ -5484,7 +5882,8 @@
         "shares": 3,
         "rating": 3.5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_mystery_the-mysterious-disappearance",
@@ -5504,7 +5903,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_mystery_the-mysterious-heir",
@@ -5524,7 +5924,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_romance_love-unfolds",
@@ -5544,7 +5945,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_romance_love-unraveled",
@@ -5564,7 +5966,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_romance_love-unwritten",
@@ -5584,7 +5987,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_sleep_dreamy-night",
@@ -5604,7 +6008,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_sleep_moonlit-dreams",
@@ -5624,7 +6029,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_sleep_moonlit-serenade",
@@ -5644,7 +6050,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_en_sleep_moonlit-slumber",
@@ -5664,7 +6071,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_hi_drama_परिवार-का-प्यार",
@@ -5684,7 +6092,8 @@
         "shares": 1,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_hi_drama_परिवार-की-डोर",
@@ -5704,7 +6113,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_hi_drama_परिवार-की-मूल्य",
@@ -5724,7 +6134,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_hi_drama_परिवार-की-मोहब्बत",
@@ -5744,7 +6155,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_hi_romance_प्यार-की-कहानी",
@@ -5764,7 +6176,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-16_hi_romance_प्यार-की-पहली-बारिश",
@@ -5784,7 +6197,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-17_en_adventure_lily-s-forest-adventure",
@@ -5804,7 +6218,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-17_en_mystery_the-mysterious-inheritance",
@@ -5824,7 +6239,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-17_en_romance_love-unfolds",
@@ -5844,7 +6260,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-17_en_sleep_dreamy-night",
@@ -5864,7 +6281,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-17_hi_drama_परिवार-की-डोर",
@@ -5884,7 +6302,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-17_hi_romance_प्रेम-की-कहानी",
@@ -5904,7 +6323,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_adventure_rosie-and-the-giving-tree",
@@ -5924,7 +6344,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_devotional_the-gift-of-forgiveness",
@@ -5944,7 +6365,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_motivation_rise-above-adversity",
@@ -5964,7 +6386,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_mystery_the-whispering-clock",
@@ -5984,7 +6407,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_romance_love-in-full-bloom",
@@ -6004,7 +6428,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_sleep_moonlit-meadow-lullaby",
@@ -6024,7 +6449,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_en_sleep_whispers-of-the-magical-forest",
@@ -6044,7 +6470,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_hi_drama_वापसी-की-राह",
@@ -6064,7 +6491,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-18_hi_romance_बारिश-की-बूंदों-में-बंधा-प्यार",
@@ -6084,7 +6512,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-19_en_adventure_maya-and-the-whispering-map",
@@ -6104,7 +6533,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-19_hi_sleep_चंदा-की-रोशनी-में-सुकून-भरी-रात",
@@ -6124,7 +6554,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-20_en_adventure_the-rainbow-treasure-hunt",
@@ -6144,7 +6575,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-20_hi_motivation_सफलता-की-राह-में-चुनौतियों-का-सामना",
@@ -6164,7 +6596,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-20_hi_mystery_रहस्यमयी-सर्दी-की-शाम",
@@ -6184,7 +6617,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-20_hi_sleep_सुकून-भरी-रात-का-सफ़र",
@@ -6204,7 +6638,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-21_hi_adventure_जादुई-जंगल-की-यात्रा",
@@ -6224,7 +6659,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-21_hi_motivation_सपनों-की-उड़ान",
@@ -6244,7 +6680,8 @@
         "shares": 0,
         "rating": 3,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-22_en_romance_brewed-beginnings",
@@ -6264,7 +6701,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-22_hi_mystery_सुरंग-के-भीतर-का-रहस्य",
@@ -6284,7 +6722,8 @@
         "shares": 4,
         "rating": 3,
         "ratingCount": 3,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-23_en_adventure_the-lost-treasure-of-whispering-woods",
@@ -6304,7 +6743,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-23_en_romance_midnight-in-the-library",
@@ -6324,7 +6764,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-24_en_adventure_the-forest-treasure-quest",
@@ -6344,7 +6785,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-24_en_devotional_the-lantern-on-the-hill",
@@ -6364,7 +6806,8 @@
         "shares": 6,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-25_en_sleep_starlight-river",
@@ -6384,7 +6827,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-25_hi_drama_विरासत-की-धुन",
@@ -6404,7 +6848,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-26_en_mystery_the-whispering-walls-of-hawthorn-house",
@@ -6424,7 +6869,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-26_en_romance_when-the-library-lights-dim",
@@ -6444,7 +6890,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-27_en_adventure_the-giggling-gnome-and-the-lost-treasure",
@@ -6464,7 +6911,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-27_en_mystery_the-clockmaker-who-never-left",
@@ -6484,7 +6932,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-28_en_mystery_the-clockmaker-s-secret",
@@ -6504,7 +6953,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-28_hi_drama_सफर-ए-इक़रार",
@@ -6524,7 +6974,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-29_en_adventure_the-cloud-catcher-quest",
@@ -6544,7 +6995,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-29_hi_sleep_चाँदनी-बगीचा-की-नींद-कहानी",
@@ -6564,7 +7016,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-30_en_motivation_rise-beyond-the-horizon",
@@ -6584,7 +7037,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-30_hi_drama_सुनहरी-यादों-के-पथ-पर",
@@ -6604,7 +7058,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-31_en_adventure_the-magical-garden-of-sharing",
@@ -6624,7 +7079,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-08-31_en_mystery_the-midnight-ledger",
@@ -6644,7 +7100,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-01_en_adventure_the-cloud-catcher-s-quest",
@@ -6664,7 +7121,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-01_hi_sleep_सपनों-की-सुकून-भरी-यात्रा",
@@ -6684,7 +7142,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-02_en_romance_rainy-bus-encounter",
@@ -6704,7 +7163,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-02_hi_sleep_रात-की-नरम-हवा",
@@ -6724,7 +7184,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-03_en_romance_love-in-the-moment",
@@ -6744,7 +7205,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-03_hi_adventure_जंगल-की-प्यारी-खोज",
@@ -6764,7 +7226,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-04_en_mystery_the-eyes-of-ravenswood",
@@ -6784,7 +7247,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-04_hi_drama_सफर-की-पगडंडी",
@@ -6804,7 +7268,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-05_en_mystery_the-clockmaker-s-riddle",
@@ -6824,7 +7289,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-05_hi_adventure_खोया-हुआ-इंद्रधनुष",
@@ -6844,7 +7310,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-06_en_sleep_moonlit-meadow-of-whispering-pines",
@@ -6864,7 +7331,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-06_hi_devotional_भक्ति-का-दीपक",
@@ -6884,7 +7352,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-07_en_devotional_when-the-light-touches-the-shadow",
@@ -6904,7 +7373,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-07_hi_sleep_शांत-रात-की-कहानी",
@@ -6924,7 +7394,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-08_en_adventure_the-lost-lantern-of-lila-lake",
@@ -6944,7 +7415,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-08_en_motivation_rising-from-the-ashes-a-journey-of-resil",
@@ -6964,7 +7436,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-09_en_sleep_whispers-of-the-moonlit-meadow",
@@ -6984,7 +7457,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-09_hi_motivation_अडिग-इरादा-अजेय-सफलता",
@@ -7004,7 +7478,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-10_en_devotional_the-lamp-in-the-garden",
@@ -7024,7 +7499,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-10_en_motivation_rising-from-the-ashes",
@@ -7044,7 +7520,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-11_en_devotional_the-quiet-light-in-the-willow-tree",
@@ -7064,7 +7541,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-11_hi_drama_परिवार-की-धड़कन",
@@ -7084,7 +7562,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-12_en_adventure_the-quest-for-the-golden-acorn",
@@ -7104,7 +7583,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-12_hi_drama_वो-शाम-जो-बदल-गई-सबकुछ",
@@ -7124,7 +7604,8 @@
         "shares": 0,
         "rating": 3,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-13_en_devotional_a-journey-of-forgiveness",
@@ -7144,7 +7625,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-13_en_romance_a-chance-meeting-at-willow-bookshop",
@@ -7164,7 +7646,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_en_devotional_modak-dreams-and-the-river-ganesha",
@@ -7184,7 +7667,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_en_devotional_the-first-light-of-ganesh-chaturthi",
@@ -7204,7 +7688,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_en_devotional_the-sweet-offering-of-little-maya",
@@ -7224,7 +7709,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_hi_devotional_गणपति-की-दिव्य-प्रक्रिया",
@@ -7244,7 +7730,8 @@
         "shares": 6,
         "rating": 3,
         "ratingCount": 3,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_hi_devotional_गणेश-चतुर्थी-का-त्योहार-एक-परिवार-की-कहा",
@@ -7264,7 +7751,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_hi_devotional_गणेश-चतुर्थी-की-पवित्र-यात्रा",
@@ -7284,7 +7772,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_hi_devotional_गणेश-चतुर्थी-की-मधुर-यात्रा",
@@ -7304,7 +7793,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-14_hi_devotional_गणेश-चतुर्थी-की-मोदक-यात्रा",
@@ -7324,7 +7814,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-15_hi_devotional_गणेश-चतुर्थी-के-बाद-का-सवेरा",
@@ -7344,7 +7835,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-16_hi_devotional_गणेश-जी-के-दो-दिन-बाद-का-सन्देश",
@@ -7364,7 +7856,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-17_hi_devotional_किसान-रामू-की-आस्था-और-सरलता",
@@ -7384,7 +7877,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-18_en_devotional_the-shepherd-s-quiet-trust",
@@ -7404,7 +7898,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-19_hi_mystery_कुंजी-के-बिना-रहस्य",
@@ -7424,7 +7919,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-20_en_motivation_the-bridge-of-perseverance",
@@ -7444,7 +7940,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-21_hi_devotional_छोटा-दीपक-बड़ी-रौशनी",
@@ -7464,7 +7961,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-21_hi_mystery_अदृश्य-पेंच",
@@ -7484,7 +7982,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-22_hi_sleep_चांदनी-की-कहानी",
@@ -7504,7 +8003,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-23_en_mystery_the-clockmaker-s-secret",
@@ -7524,7 +8024,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-23_hi_mystery_छाया-वाले-कमरे-की-सच्चाई",
@@ -7544,7 +8045,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-24_en_devotional_the-lantern-in-the-storm",
@@ -7564,7 +8066,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-24_en_mystery_the-clockmaker-s-secret",
@@ -7584,7 +8087,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-24_hi_motivation_सफलता-की-सीढ़ी-संघर्ष-से-सफलता-तक",
@@ -7604,7 +8108,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-25_hi_drama_परिवार-की-परछाइयाँ",
@@ -7624,7 +8129,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-26_en_sleep_moonlit-meadow-whisper",
@@ -7644,7 +8150,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-27_en_devotional_the-quiet-light-in-the-storm",
@@ -7664,7 +8171,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-28_hi_mystery_भूलभुलैया-का-रहस्य",
@@ -7684,7 +8192,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-29_hi_drama_विरह-की-धुन",
@@ -7704,7 +8213,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-30_en_adventure_the-rainbow-river-quest",
@@ -7724,7 +8234,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-09-30_hi_devotional_गणेश-की-उत्पत्ति-माँ-पार्वती-की-अद्भुत-र",
@@ -7744,7 +8255,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-02_hi_devotional_समुद्र-मंथन-से-उभरी-माँ-लक्ष्मी-की-कथा",
@@ -7764,7 +8276,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-03_hi_devotional_शनि-देव-का-विक्रमादित्य-पर-परीक्षण",
@@ -7784,7 +8297,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-04_hi_devotional_यशोदा-ने-बाल-कृष्ण-के-मुँह-में-देखा-ब्रह",
@@ -7804,7 +8318,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-05_hi_devotional_शिव-ने-जटाओं-में-थामा-गंगा-का-जल",
@@ -7824,7 +8339,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-06_hi_devotional_हनुमान-की-लंका-यात्रा-समुद्र-पार-करने-की",
@@ -7844,7 +8360,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-07_hi_devotional_गणपति-बप्पा-की-कथा-माता-पिता-को-घुमा-कर-",
@@ -7864,7 +8381,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-08_hi_devotional_नरसिंह-अवतार-प्रह्लाद-की-रक्षा-की-अद्भुत",
@@ -7884,7 +8402,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-09_hi_devotional_नवरात्रि-के-9-दिल-छू-लेने-वाले-किस्से",
@@ -7904,7 +8423,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-10_hi_devotional_नवरात्रि-की-9-कहानियाँ-दुर्गा-के-साथ-जीव",
@@ -7924,7 +8444,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-11_hi_devotional_मां-शैलपुत्री-की-कथा-प्रथम-नववर्ष-का-रहस",
@@ -7944,7 +8465,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-12_hi_devotional_माँ-ब्रह्मचारिणी-की-कथा-द्वितीय-नवरात्रि",
@@ -7964,7 +8486,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-13_hi_devotional_माँ-चंद्रघंटा-की-कथा-दानवों-को-भयभित-करन",
@@ -7984,7 +8507,8 @@
         "shares": 1,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-14_hi_devotional_माँ-कूष्मांडा-की-कथा-अंधकार-से-प्रकाश-तक",
@@ -8004,7 +8528,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-15_hi_devotional_माँ-स्कंदमाता-की-कथा-शरद-ने-टारकासुर-को-",
@@ -8024,7 +8549,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-16_hi_devotional_माँ-कात्यायनी-की-अद्भुत-कथा-नवरात्रि-का-",
@@ -8044,7 +8570,8 @@
         "shares": 0,
         "rating": 3,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-17_hi_devotional_माँ-कालरात्रि-की-कथा-रक्तबीज-का-अंत",
@@ -8064,7 +8591,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-18_hi_devotional_माँ-महागौरी-की-कथा-अंधकार-से-प्रकाश-तक",
@@ -8084,7 +8612,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-19_hi_devotional_eve_दशहरा-की-कथा-राम-ने-कैसे-मारा-रावण",
@@ -8104,7 +8633,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-19_hi_devotional_माँ-सिद्धिदात्री-की-कथा-शिव-को-आठ-सिद्धि",
@@ -8124,7 +8654,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-20_hi_devotional_दशहरा-की-कथा-राम-ने-अपनी-आँख-का-कमल-दिया",
@@ -8144,7 +8675,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-21_hi_devotional_गणपति-बप्पा-की-कथा-चाँद-क्यों-नहीं-दिखता",
@@ -8164,7 +8696,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-23_hi_devotional_माँ-दुर्गा-की-कथा-दिवाली-रात-माँ-लक्ष्मी",
@@ -8184,7 +8717,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-24_hi_devotional_eve_शरद-पूर्णिमा-की-कथा-कृष्ण-का-महा-रास",
@@ -8204,7 +8738,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-24_hi_devotional_शनि-देव-की-कथा-ईमानदार-लकड़हारे-की-परीक्",
@@ -8224,7 +8759,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-25_hi_devotional_शरद-पूर्णिमा-की-कथा-दो-बहनों-की-अद्भुत-क",
@@ -8244,7 +8780,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "2026-10-26_hi_devotional_महादेव-की-कथा-शिकारियों-ने-अनजाने-में-शि",
@@ -8264,7 +8801,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": "शिकारी ने अनजाने शिवरात्रि पूजा!"
+        "hookText": "शिकारी ने अनजाने शिवरात्रि पूजा!",
+        "shortFormat": null
       },
       {
         "id": "2026-10-27_hi_devotional_हनुमान-जी-की-लंका-जलाने-की-अद्भुत-कथा",
@@ -8284,7 +8822,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": "क्या हनुमान ने लंका को जला दिया?"
+        "hookText": "क्या हनुमान ने लंका को जला दिया?",
+        "shortFormat": null
       },
       {
         "id": "2026-10-28_hi_devotional_eve_करवा-चौथ-की-कथा-झूठे-चाँद-से-जीवन-का-परी",
@@ -8304,7 +8843,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": "झूठे चाँद से पति क्यों मरे?"
+        "hookText": "झूठे चाँद से पति क्यों मरे?",
+        "shortFormat": null
       },
       {
         "id": "2026-10-28_hi_devotional_गणपति-बप्पा-की-कथा-कुबेर-की-दावत-में-सब-",
@@ -8324,7 +8864,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "कुबेर की दावत में सब कुछ निगल गया!"
+        "hookText": "कुबेर की दावत में सब कुछ निगल गया!",
+        "shortFormat": null
       },
       {
         "id": "2026-10-29_hi_devotional_करवा-चौथ-की-कथा-पत्नी-ने-कछुए-को-धागे-से",
@@ -8344,7 +8885,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": "कछुए को धागे से बाँधना?"
+        "hookText": "कछुए को धागे से बाँधना?",
+        "shortFormat": null
       },
       {
         "id": "2026-10-30_hi_devotional_माँ-दुर्गा-की-कथा-शैलपुत्री-का-जन्म-और-श",
@@ -8364,7 +8906,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "क्या शैलपुत्री ने पिता को चुनौती दी?"
+        "hookText": "क्या शैलपुत्री ने पिता को चुनौती दी?",
+        "shortFormat": null
       },
       {
         "id": "2026-10-31_hi_devotional_eve_अहोई-अष्टमी-की-कथा-बिच्छू-का-बच्चा-दो-बे",
@@ -8384,7 +8927,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "बिच्छू मारते ही दो बेटे मर गए?"
+        "hookText": "बिच्छू मारते ही दो बेटे मर गए?",
+        "shortFormat": null
       },
       {
         "id": "2026-10-31_hi_devotional_शनि-देव-की-कथा-अंधेरे-बालक-का-जन्म-और-न्",
@@ -8404,7 +8948,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "अंधेरे को देख सूर्य थरथराया!"
+        "hookText": "अंधेरे को देख सूर्य थरथराया!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-01_hi_devotional_अहोई-अष्टमी-की-कथा-दही-में-छिपा-रहस्य",
@@ -8424,7 +8969,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "दही में छुपा है भाग्य का रहस्य?"
+        "hookText": "दही में छुपा है भाग्य का रहस्य?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-02_hi_devotional_महादेव-की-कथा-अनंत-प्रकाश-में-ब्रह्मा-वि",
@@ -8444,7 +8990,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "अनंत प्रकाश में ब्रह्मा‑विष्णु का सामना!"
+        "hookText": "अनंत प्रकाश में ब्रह्मा‑विष्णु का सामना!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-03_hi_devotional_हनुमान-जी-की-कथा-जम्बवन-ने-याद-दिलाई-शक्",
@@ -8464,7 +9011,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "जम्बवन ने हनुमान को शक्ति याद दिलाई?"
+        "hookText": "जम्बवन ने हनुमान को शक्ति याद दिलाई?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-04_hi_devotional_गणपति-बप्पा-की-कथा-मोशक-कैसे-बना-उनका-वा",
@@ -8484,7 +9032,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "मोशक बना गणपति का वाहन?"
+        "hookText": "मोशक बना गणपति का वाहन?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-05_hi_devotional_eve_धनतेरस-की-कथा-यमराज-रुक-गया-क्यों",
@@ -8504,7 +9053,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "यमराज की रौशनी से बचाव!"
+        "hookText": "यमराज की रौशनी से बचाव!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-05_hi_devotional_भगवान-विष्णु-की-गजेंद्र-मोक्ष-कथा",
@@ -8524,7 +9074,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": "हाथी की पुकार पर विष्णु आया?"
+        "hookText": "हाथी की पुकार पर विष्णु आया?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-06_hi_devotional_eve_नरक-चतुर्दशी-कृष्ण-सत्यभामा-की-जीत",
@@ -8544,7 +9095,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "गरुड़ पर कृष्ण ने नरकासुर को मारा?"
+        "hookText": "गरुड़ पर कृष्ण ने नरकासुर को मारा?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-06_hi_devotional_धनतेरस-की-कथा-धन्वन्तरि-का-अमृत-उदय",
@@ -8564,7 +9116,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "धन्वन्तरि समुद्र से अमृत लेकर आए!"
+        "hookText": "धन्वन्तरि समुद्र से अमृत लेकर आए!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-07_hi_devotional_eve_दिवाली-की-कथा-राम-सीता-लक्ष्मण-का-आयोध्य",
@@ -8584,7 +9137,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "अंधेरे में राम का विमान क्यों रुका?"
+        "hookText": "अंधेरे में राम का विमान क्यों रुका?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-07_hi_devotional_नरक-चतुर्दशी-की-कथा-रान्टिदेव-की-एक-व्रत",
@@ -8604,7 +9158,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "एक व्रत ने बचाया राजा को?"
+        "hookText": "एक व्रत ने बचाया राजा को?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-08_hi_devotional_दिवाली-की-कथा-धन-की-देवी-से-मुलाकात",
@@ -8624,7 +9179,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "लक्ष्मी ने दी अनंत धन की बूँद!"
+        "hookText": "लक्ष्मी ने दी अनंत धन की बूँद!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-09_hi_devotional_eve_गोवर्धन-पूजा-की-कथा-छोटा-कृष्ण-ने-उठाया-",
@@ -8644,7 +9200,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "कृष्ण ने उँगली से पहाड़ उठाया!"
+        "hookText": "कृष्ण ने उँगली से पहाड़ उठाया!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-09_hi_devotional_महादेव-की-कथा-रावण-ने-उठाई-किलास-शंभु-ने",
@@ -8664,7 +9221,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "रावण ने किलास उठाया?"
+        "hookText": "रावण ने किलास उठाया?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-10_hi_devotional_eve_भाई-दूज-की-कथा-यमराज-की-यमुना-को-टिलक",
@@ -8684,7 +9242,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "भाई का टिलक, बंधन का रहस्य!"
+        "hookText": "भाई का टिलक, बंधन का रहस्य!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-10_hi_devotional_govardhan-पूजा-की-कथा-पहला-अन्नकूट",
@@ -8704,7 +9263,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "कृष्णा ने उठाया पहाड़?"
+        "hookText": "कृष्णा ने उठाया पहाड़?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-11_hi_devotional_भाई-दूज-की-कथा-कृष्ण-सब्धा-का-प्रेमपूर्ण",
@@ -8724,7 +9284,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "क्या कृष्ण ने तिलक से बदला पाया?"
+        "hookText": "क्या कृष्ण ने तिलक से बदला पाया?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-12_hi_devotional_भगवान-विष्णु-की-काली-युग-की-अंतिम-कथा-कै",
@@ -8744,7 +9305,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "अंत में श्वेत घोड़े पर उद्धार आएगा?"
+        "hookText": "अंत में श्वेत घोड़े पर उद्धार आएगा?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-13_hi_devotional_माँ-दुर्गा-कथा-समुद्र-मंथन-में-लक्ष्मी-न",
@@ -8764,7 +9326,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "लक्ष्मी ने क्यों चुना विष्णु?"
+        "hookText": "लक्ष्मी ने क्यों चुना विष्णु?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-14_hi_devotional_eve_छठ-पूजा-की-कथा-प्रीयव्रत-राजा-की-चमत्कार",
@@ -8784,7 +9347,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "सूरज को फल समझकर अर्पित!"
+        "hookText": "सूरज को फल समझकर अर्पित!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-14_hi_devotional_शनि-देव-की-कथा-पिप्पलादा-ने-किया-प्रश्न",
@@ -8804,7 +9368,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "शनि को भी हुआ सवाल!"
+        "hookText": "शनि को भी हुआ सवाल!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-15_hi_devotional_छठ-पूजा-की-कथा-द्रौपदी-का-सूर्य-व्रत",
@@ -8824,7 +9389,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "सूर्य को अर्पित अज्ञात रहस्य?"
+        "hookText": "सूर्य को अर्पित अज्ञात रहस्य?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-16_hi_devotional_नंदी-की-अटूट-भक्ति-महादेव-का-वाहन-कैसे-ब",
@@ -8844,7 +9410,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "नंदी ने शूल उठाया, शिव बचाए!"
+        "hookText": "नंदी ने शूल उठाया, शिव बचाए!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-17_hi_devotional_हनुमान-जी-की-कथा-किष्किंधा-में-प्रथम-मिल",
@@ -8864,7 +9431,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "क्या हनुमान ने राम को पहचाना?"
+        "hookText": "क्या हनुमान ने राम को पहचाना?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-18_hi_devotional_गणपति-बप्पा-की-कथा-कावेरी-को-झुका-कर-सबक",
@@ -8884,7 +9452,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "गणपति ने कावेरी को झुका दिया!"
+        "hookText": "गणपति ने कावेरी को झुका दिया!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-19_hi_devotional_eve_देवउठनी-एकादशी-की-अद्भुत-तुलसी-विवाह-कथा",
@@ -8904,7 +9473,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "विष्णु शालिग्राम में बदलते ही?"
+        "hookText": "विष्णु शालिग्राम में बदलते ही?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-19_hi_devotional_भगवान-विष्णु-का-मत्स्य-अवतार-महा-बाढ़-से",
@@ -8924,7 +9494,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "बाढ़ में विशाल मछली ने मनु को उठाया!"
+        "hookText": "बाढ़ में विशाल मछली ने मनु को उठाया!",
+        "shortFormat": null
       },
       {
         "id": "2026-11-20_hi_devotional_देवउठनी-एकादशी-विष्णु-जी-का-जागरण-और-शुभ",
@@ -8944,7 +9515,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "विष्णु जी चार महीने बाद कैसे जागे?"
+        "hookText": "विष्णु जी चार महीने बाद कैसे जागे?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-21_hi_devotional_शनि-देव-की-कथा-हनुमान-ने-बचाई-शनि-की-मुक",
@@ -8964,7 +9536,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "शनि को रावण की जेल से कौन बचाएगा?"
+        "hookText": "शनि को रावण की जेल से कौन बचाएगा?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-22_hi_devotional_बाल-कृष्ण-की-मक्खन-चोरी-की-क़था-यशोदा-की",
@@ -8984,7 +9557,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "कृष्ण ने क्यों छुपाया मक्खन?"
+        "hookText": "कृष्ण ने क्यों छुपाया मक्खन?",
+        "shortFormat": null
       },
       {
         "id": "2026-11-23_hi_devotional_महादेव-की-कथा-नीलकंठ-बनते-हुए-शंकर",
@@ -9004,7 +9578,155 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": "शिव ने विष पीकर नीलकंठ बना?"
+        "hookText": "शिव ने विष पीकर नीलकंठ बना?",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-24_hi_devotional_कार्तिक-पूर्णिमा-की-कथा-भागीरथ-की-तपस्या",
+        "title": "कार्तिक पूर्णिमा की कथा: भागीरथ की तपस्या",
+        "socialTitle": "😱 शिव की त्रिपुरारी तीर, कार्तिक पूर्णिमा की कथा",
+        "deity": "shiva",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": "Kartik Purnima",
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-24",
+        "duration": 124,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "शिव ने तीर से तीन नगरी क्यों ध्वस्त की?",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-25_hi_devotional_गणपति-बप्पा-की-कथा-हाथी-सिर-का-रहस्य",
+        "title": "गणपति बप्पा की कथा: हाथी सिर का रहस्य",
+        "socialTitle": "🐘 गणपति बप्पा का रहस्य: क्यों काटा शिव ने सिर?",
+        "deity": "ganesh",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-25",
+        "duration": 136,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "क्यों काटा शिव ने अपने बेटे का सिर?",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-26_hi_devotional_भगवान-विष्णु-की-कथा-कछुआ-अवतार-kurma",
+        "title": "भगवान विष्णु की कथा: कछुआ अवतार (Kurma)",
+        "socialTitle": "🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे?",
+        "deity": "vishnu",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-26",
+        "duration": 119,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "समुद्र को थामने वाला कछुआ कौन?",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-27_hi_devotional_माँ-दुर्गा-कथा-समुद्र-मन्थन-में-माँ-लक्ष",
+        "title": "माँ दुर्गा कथा: समुद्र मन्थन में माँ लक्ष्मी का उदय",
+        "socialTitle": "😱 माँ दुर्गा की कथा: समुद्र मन्थन में कौन निकला?",
+        "deity": "devi",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-27",
+        "duration": 93,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "समुद्र मन्थन में धन की रानी कौन?",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-28_hi_devotional_शनि-देव-की-कथा-राजा-विक्रमादित्य-की-परीक",
+        "title": "शनि देव की कथा: राजा विक्रमादित्य की परीक्षा",
+        "socialTitle": "😱 शनि देव की कथा: राजा को मिला अजीब परीक्षण",
+        "deity": "shani",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-28",
+        "duration": 128,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "क्या शनि ने दिया राजा को मौत का वरदान?",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-29_hi_devotional_यशोदा-ने-देखा-कृष्ण-के-मुँह-में-ब्रह्मां",
+        "title": "यशोदा ने देखा कृष्ण के मुँह में ब्रह्मांड",
+        "socialTitle": "😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड",
+        "deity": "krishna",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-29",
+        "duration": 134,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "कृष्णा के मुँह में ब्रह्मांड!",
+        "shortFormat": null
+      },
+      {
+        "id": "2026-11-30_hi_devotional_महादेव-की-गंगा-कथा-क्यों-नहीं-चढ़ाते-सीध",
+        "title": "महादेव की गंगा कथा: क्यों नहीं चढ़ाते सीधे जल?",
+        "socialTitle": "😱 महादेव: गंगा जल को सीधे क्यों नहीं चढ़ाते?",
+        "deity": "shiva",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-11-30",
+        "duration": 67,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "गंगा को गिरने मत दो!",
+        "shortFormat": "fact"
       },
       {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
@@ -9024,7 +9746,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787249902306_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
@@ -9044,7 +9767,8 @@
         "shares": 1,
         "rating": 4.5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787340603682_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9064,7 +9788,8 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787342661122_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
@@ -9084,7 +9809,8 @@
         "shares": 1,
         "rating": 4,
         "ratingCount": 3,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787343267341_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9104,7 +9830,8 @@
         "shares": 3,
         "rating": 4.5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787408417034_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
@@ -9124,7 +9851,8 @@
         "shares": 1,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787414190646_mRFBebXezchQ4EbYh9PzmjNUOv83",
@@ -9144,7 +9872,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787414542434_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9164,7 +9893,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787415216160_mRFBebXezchQ4EbYh9PzmjNUOv83",
@@ -9184,7 +9914,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787416076240_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9204,7 +9935,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787416966174_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9224,7 +9956,8 @@
         "shares": 1,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787418330619_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9244,7 +9977,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1787465260720_FwJFdXofL5bmfdmdfpg4wn27oBk2",
@@ -9264,7 +9998,8 @@
         "shares": 4,
         "rating": 5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1789282740955_KhEwjgfXnIe4kS8BBzWQtq02teh1",
@@ -9284,7 +10019,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1789284141640_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
@@ -9304,7 +10040,8 @@
         "shares": 1,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1789298076805_nMfZCz7XnqhFUC8e7TV3HuW3V2t2",
@@ -9324,7 +10061,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1789299055672_nMfZCz7XnqhFUC8e7TV3HuW3V2t2",
@@ -9344,7 +10082,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1789300220906_nMfZCz7XnqhFUC8e7TV3HuW3V2t2",
@@ -9364,7 +10103,8 @@
         "shares": 1,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1790873853159_LkXbJnufi4eUN1zEnehCKhc3Rj22",
@@ -9384,7 +10124,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1792059494687_eD2elqa40vfAKo8qRhfyn8WhjKB2",
@@ -9404,7 +10145,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1792258316039_pgIy1f6sTfRKBJXG8mC4JB0TVZB3",
@@ -9424,7 +10166,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1793008682684_Dna2Eqnj6wSEeLb5gmFzokxJpFL2",
@@ -9444,7 +10187,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "community_1793947212494_LkXbJnufi4eUN1zEnehCKhc3Rj22",
@@ -9464,7 +10208,50 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
+      },
+      {
+        "id": "community_1795588360214_FwJFdXofL5bmfdmdfpg4wn27oBk2",
+        "title": "वाराणसी में देव दिवाली की दिव्य कथा",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": true,
+        "status": "published",
+        "generatedDate": null,
+        "duration": 255,
+        "plays": 0,
+        "likes": 1,
+        "shares": 0,
+        "rating": 5,
+        "ratingCount": 1,
+        "hookText": null,
+        "shortFormat": null
+      },
+      {
+        "id": "yt_4YDV6ckFpqY",
+        "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": false,
+        "status": "video",
+        "generatedDate": null,
+        "duration": 1003,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_5jM8CYeUOdo",
@@ -9484,7 +10271,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_6LjTcmue9xU",
@@ -9504,7 +10292,8 @@
         "shares": 2,
         "rating": 4,
         "ratingCount": 3,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_74YMcueDFNE",
@@ -9524,7 +10313,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_75Jws17zXWo",
@@ -9544,7 +10334,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_8o0wnI2w7FI",
@@ -9564,7 +10355,29 @@
         "shares": 2,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
+      },
+      {
+        "id": "yt_A0o7nEOaJrA",
+        "title": "रामायण एपिसोड 12: कैकेयी के दो वरदान | Ramayan Episode 12",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": false,
+        "status": "video",
+        "generatedDate": null,
+        "duration": 947,
+        "plays": 1,
+        "likes": 1,
+        "shares": 1,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_GvCdWVB8mpU",
@@ -9584,7 +10397,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_Iip0Dtqfm2c",
@@ -9604,7 +10418,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_JFw2qdA9md0",
@@ -9624,7 +10439,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_M3zXaIIcAZw",
@@ -9644,7 +10460,8 @@
         "shares": 2,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_O1EPVVB8ypo",
@@ -9664,7 +10481,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_OlmARSUrvMU",
@@ -9684,7 +10502,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_QtDia_x3sE0",
@@ -9704,7 +10523,29 @@
         "shares": 0,
         "rating": 4,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
+      },
+      {
+        "id": "yt_V4iiqZlI878",
+        "title": "रामायण एपिसोड 14: अयोध्या से विदाई | Ramayan Episode 14",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": false,
+        "status": "video",
+        "generatedDate": null,
+        "duration": 904,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_Vb6sy4wZApY",
@@ -9724,7 +10565,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_XfGf4sKSxIw",
@@ -9744,7 +10586,8 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt__-MZHiQTMyY",
@@ -9764,7 +10607,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_assQz_svY8M",
@@ -9784,7 +10628,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_dap9qNOiUEI",
@@ -9804,7 +10649,8 @@
         "shares": 1,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_djFNMnfhDxM",
@@ -9824,7 +10670,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_ef35oT5oZoE",
@@ -9844,7 +10691,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_f1fMZy6_1es",
@@ -9864,7 +10712,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_jmtN4kVPgH4",
@@ -9884,7 +10733,29 @@
         "shares": 0,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
+      },
+      {
+        "id": "yt_nOpiOpZg974",
+        "title": "रामायण एपिसोड 13: राम का वनवास | Ramayan Episode 13",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": false,
+        "status": "video",
+        "generatedDate": null,
+        "duration": 945,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_rU2Wq7xHCKs",
@@ -9904,7 +10775,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_tbd9mVDBdnM",
@@ -9924,7 +10796,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_tnBOmGbNyxw",
@@ -9944,7 +10817,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_u6qMDedpRA0",
@@ -9964,7 +10838,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_vWpk7MHETHo",
@@ -9984,7 +10859,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_xI1UzE3uzIM",
@@ -10004,7 +10880,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_xO5iD0v3axU",
@@ -10024,7 +10901,8 @@
         "shares": 0,
         "rating": 0,
         "ratingCount": 0,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_yjLCo8CVWSE",
@@ -10044,7 +10922,8 @@
         "shares": 1,
         "rating": 5,
         "ratingCount": 2,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       },
       {
         "id": "yt_zaQkTMPQEi8",
@@ -10064,7 +10943,8 @@
         "shares": 4,
         "rating": 5,
         "ratingCount": 1,
-        "hookText": null
+        "hookText": null,
+        "shortFormat": null
       }
     ]
   }
