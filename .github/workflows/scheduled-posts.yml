@@ -1,9 +1,8 @@
 # Videos are made early and published at the hour people watch (lib/posting-plan.js).
 # YouTube and Facebook were given the time at upload; this posts what can't
 # be scheduled, a few minutes after each time (IST):
-#   Tue/Thu/Sat 18:30  the daily Short: Instagram Reel, Telegram, first comments
-#   Mon/Wed/Fri 12:30  Mahabharat / Ramayan: Telegram
-#   Sun          09:00  the weekly katha: Telegram
+#   Tue–Sun     18:30  the daily Short: Instagram Reel, Telegram, first comments
+#   Mon         12:30  the Mahabharat: Telegram
 #   every day    07:00  the app's push for the story made at 1 AM
 # What's due waits in GitHub pre-releases due-<IST date>-<kind>
 # (scripts/lib/due-posts.js); each is posted once and deleted. Then the site
@@ -14,9 +13,8 @@ name: Scheduled Posts
 on:
   schedule:
     # (UTC; a few minutes after each time, never before it.)
-    - cron: '7 13 * * 2,4,6'    # 18:37 IST — the 18:30 Short
-    - cron: '7 7 * * 1,3,5'     # 12:37 IST — the 12:30 episodes
-    - cron: '37 3 * * 0'        # 09:07 IST — the 09:00 weekly katha
+    - cron: '7 13 * * 0,2-6'    # 18:37 IST — the 18:30 Short
+    - cron: '7 7 * * 1'         # 12:37 IST — the 12:30 Mahabharat
     - cron: '37 1 * * *'        # 07:07 IST — the 07:00 app notification
   workflow_dispatch:
     inputs:

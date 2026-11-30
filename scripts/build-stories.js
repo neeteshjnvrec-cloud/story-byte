@@ -35,8 +35,8 @@ const { bakeInCaptions } = require('./lib/caption-frames');
 const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/caption-overlay');
 const { renderExplainerShort, explainerEnabled } = require('./lib/explainer');
 const { REEL_MAX_SEC, clipScenes, clipAudio } = require('./lib/video-clip');
-const { postStoryCarousel, postStoryReel, commentOnInstagram } = require('./lib/instagram');
-const { postStoryToFacebook, postStoryVideo, commentOnFacebook } = require('./lib/facebook');
+const { postStoryReel, commentOnInstagram } = require('./lib/instagram');
+const { postStoryVideo, commentOnFacebook } = require('./lib/facebook');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { postStoryToYouTube, commentOnYouTube } = require('./lib/youtube');
 const { occasionPhrase, getOccasion } = require('./occasions');
@@ -53,7 +53,7 @@ const { nicheHints } = require('./lib/strategy');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
-const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat } = require('./lib/short-style');
+const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat, SHORT_AIM_SEC } = require('./lib/short-style');
 const { mixDevotionalMusic } = require('./lib/devotional-music');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synth } = require('./lib/narrate');
@@ -257,17 +257,20 @@ async function generateText(groq, slot) {
       (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
         `tomorrow for the next katha — ${describeKatha(slot.next).replace(/"/g, "'")} — a curiosity hook, no spoilers"` : '')
     : '';
-  // Devotional: the complete katha is the ~2.5-minute Short, so it's
-  // shorter than other stories — and must actually finish.
-  // 280-340 Hindi words narrates in ~2.2-2.6 minutes — inside the 3-minute
-  // Shorts limit with room to spare (see lib/short-style.js fitShort);
-  // slot.maxWords tightens it for the one retry when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '190-230' : '280-340';
+  // Devotional: the complete katha is the Short, so it must be short and
+  // still actually finish. Our Shorts of 2-2.6 minutes held viewers but got
+  // few views; the channel's best (9-16s clips, the 80s Lakshman-Ravan reel)
+  // were short. Madhur at +30% speaks ~2.9 words a second, so 170-200 words
+  // is a ~60-70s katha and 140-170 a ~50-60s fact, 45-75s with the ending
+  // (SHORT_AIM_SEC in lib/short-style.js). slot.maxWords tightens it for the
+  // one rewrite when a story runs long.
+  const words = slot.maxWords ? `${slot.maxWords - 30}-${slot.maxWords}` : slot.format === 'fact' ? '140-170' : '170-200';
   const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
-    ? `${words} words, spoken style, no markdown — the complete ~70-second explainer: the fact, the why, the answer, one line of its meaning`
+    ? `${words} words, spoken style, no markdown — the complete ~55-second explainer: the fact, the why, the answer, one line of its meaning. Every sentence earns its place`
     : slot.genre === 'devotional'
-    ? `${words} words, spoken style, no markdown — the COMPLETE katha with a clear beginning, middle and ending: tell ` +
-      'the resolution fully, then close with one line of blessing or its lesson. Never stop mid-story'
+    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about a minute, with a clear beginning, middle ` +
+      'and ending: only the moments that matter (no scene-setting, no repeating), tell the resolution fully, then close ' +
+      'with one line of its lesson for life today — the lesson is what viewers share. Never stop mid-story'
     : '450-800 words, spoken style, no markdown';
   // Viewers' own search words in the title/description/tags is how a new
   // Short gets found beyond the subscriber feed.
@@ -639,10 +642,10 @@ async function run() {
         // rewritten shorter once — a 3:01 upload is filed as a regular
         // video and gets a fraction of a Short's views. Same katha and
         // title; only the text changes.
-        if (slot.genre === 'devotional' && !fitShort(exactDuration(audio)).fits) {
-          console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is too long for a Short — rewriting it shorter`);
+        if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > SHORT_AIM_SEC)) {
+          console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than our Shorts (${SHORT_AIM_SEC}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: 260 }));
+            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 150 : 175 }));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {
@@ -1115,11 +1118,11 @@ async function run() {
         // Posts workflow. A run too late for that posts right away.
         const publishAt = TEST_RUN ? null : scheduleAt(DATE, SHORT_TIME);
 
-        // Prefer the narrated video — it carries the audio, the carousel
-        // doesn't — and only fall back to the silent carousel/photo post if
-        // the video post itself fails, so a story never posts twice.
+        // Video only: the silent carousel and photo posts that used to stand in
+        // for a failed video got a median of 7 views on Instagram against 117
+        // for Reels (reports/social, Nov 2026), and a weak post costs the
+        // account reach. A failed video post just logs.
         const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl, { publishAt }) : { posted: false };
-        if (!fbVideo.posted) await postStoryToFacebook(socialStory, p.igSlideUrls);
 
         // Independent of whether Facebook succeeded, so one platform's failure
         // never costs another. Reads straight off local disk.
@@ -1141,7 +1144,6 @@ async function run() {
           // katha video, otherwise the ~85s clip (falling back to the full
           // video when no clipping was needed).
           const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
-          if (!igReel.posted) await postStoryCarousel(socialStory, p.igSlideUrls);
           // The story's page in the app plays its Short too (StoryDetailScreen).
           if (ytPost.posted && ytPost.videoId) {
             await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })

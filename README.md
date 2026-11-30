@@ -30,7 +30,7 @@ There are no Cloud Functions (they need the paid Blaze plan). The app talks to F
 | `App.js`, `src/` | The app: screens, contexts (auth, audio, video, wallet, notifications), `services/api.js` (Firestore) |
 | `scripts/` | The content pipeline (own `package.json`); `scripts/lib/` holds TTS, art, video and social-posting helpers |
 | `scripts/occasions.js`, `scripts/lib/devotional-calendar.js` | What each day's katha is: weekday deity, Navratri, festival days |
-| `.github/workflows/` | Daily stories (1:07 AM IST with a 3:37 backup and the push at 7:00, plus a 12:53 PM festival-eve run), community stories (hourly), weekly long katha (Sunday), rules deploy, social analytics |
+| `.github/workflows/` | Daily stories (1:07 AM IST with a 3:37 backup and the push at 7:00, plus a 12:53 PM festival-eve run), community stories (hourly), Mahabharat (Monday, the only long video; Ramayan and the weekly katha paused), rules deploy, social analytics |
 | `public/` | Firebase Hosting: website, story pages, audio and covers (committed so each deploy keeps them) |
 | `firestore/` | Security rules, indexes and their emulator tests (`firestore/tests/`) |
 | `docs/play-store/` | Play Store listing text and screenshots |

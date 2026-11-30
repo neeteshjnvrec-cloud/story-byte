@@ -3,24 +3,27 @@
  * accounts (YouTube, Instagram, Facebook, Telegram), so each post gets its
  * audience instead of the accounts flooding:
  *
- *   Mon  Mahabharat (long)      Tue  Short
- *   Wed  Ramayan (long)         Thu  Short
- *   Fri  Mahabharat (long)      Sat  Short
- *   Sun  weekly katha (long)
+ *   Mon  Mahabharat (long, the week's only one)
+ *   Tue–Sun  the daily Short
+ *
+ * Shorts most days because that's where a small channel's viewers come from:
+ * our katha Shorts' top ones drew 300-420 views, the 15-minute episodes a
+ * median of 11 (reports/social, Nov 2026). The Ramayan and the weekly katha
+ * are paused (their workflows say how to resume).
  *
  * The daily story is still written every day for the app (audio, page,
  * notification); only its Short video and social posts wait for a Short day.
- * SHORT_DAYS (repo variable, IST weekdays 0=Sun … 6=Sat, e.g. "2,4,6") moves them.
+ * SHORT_DAYS (repo variable, IST weekdays 0=Sun … 6=Sat, e.g. "0,2,3,4,5,6") moves them.
  * The Life of Jesus is on its own channel and isn't counted here.
  *
  * Videos are made early and published at the hour people in India watch
  * (IST): the Short at SHORT_TIME (default 18:30, ahead of the 7–10 PM Shorts
- * peak), Mahabharat and Ramayan at 12:30 (the weekday lunch peak for long
- * videos), the weekly katha Sunday at 09:00. YouTube and Facebook take the
- * time at upload; Instagram and Telegram, which can't be scheduled, are posted
- * by the Evening Short workflow (evening-short.yml) at the Short's time.
+ * peak), the Mahabharat at 12:30 (the weekday lunch peak for long videos).
+ * YouTube and Facebook take the time at upload; Instagram and Telegram, which
+ * can't be scheduled, are posted by the Scheduled Posts workflow
+ * (scheduled-posts.yml) at that time.
  */
-const SHORT_DAYS = String(process.env.SHORT_DAYS || '2,4,6').split(',').map((d) => Number(d.trim())).filter((d) => d >= 0 && d <= 6);
+const SHORT_DAYS = String(process.env.SHORT_DAYS || '0,2,3,4,5,6').split(',').map((d) => Number(d.trim())).filter((d) => d >= 0 && d <= 6);
 
 const weekdayOf = (date) => new Date(`${date}T00:00:00Z`).getUTCDay();
 

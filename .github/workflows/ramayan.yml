@@ -4,13 +4,16 @@ name: Ramayan Episodes
 # and Fri are the Mahabharat's, mahabharat.yml): public on YouTube at 10:00 IST (Facebook as soon as
 # it's rendered), each in the series playlist. The episode plan is
 # scripts/epics/ramayan.js; see scripts/epic-episode.js.
+#
+# PAUSED (Nov 2026): the Mahabharat on Mondays is the only long video while
+# the channel grows on Shorts (long videos drew a median of 11 views). To
+# resume, put back (Wednesday 01:37 IST, backup 05:07, public 12:30):
+#   schedule:
+#     - cron: '7 20 * * 2'
+#     - cron: '37 23 * * 2'
+# and take Wednesday out of SHORT_DAYS (scripts/lib/posting-plan.js). A
+# manual run still works.
 on:
-  schedule:
-    # Wednesday 01:37 IST (20:07 UTC Tue), public at 12:30 (the weekday
-    # lunch peak for long videos). 05:07 IST (23:37 UTC) is the backup run:
-    # it stops if today's episode is already made.
-    - cron: '7 20 * * 2'
-    - cron: '37 23 * * 2'
   workflow_dispatch:
     inputs:
       episode:

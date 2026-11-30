@@ -168,7 +168,7 @@ jobs:
           # katha / fact pins the daily Short's format; blank alternates (scripts/lib/short-style.js).
           SHORT_FORMAT: ${{ inputs.short_format || vars.SHORT_FORMAT }}
           # One video a day on the social accounts: the Short posts on these IST
-          # weekdays only (0=Sun…6=Sat; default 2,4,6 = Tue/Thu/Sat). Other days: app only.
+          # weekdays only (0=Sun…6=Sat; default 0,2,3,4,5,6 = every day but Monday, the Mahabharat's). Other days: app only.
           SHORT_DAYS: ${{ vars.SHORT_DAYS }}
           # The Short is made at 1:07 AM and goes public at SHORT_TIME (IST, default 18:30, the
           # evening Shorts peak): YouTube and Facebook scheduled at upload, Instagram and

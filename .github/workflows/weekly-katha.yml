@@ -4,14 +4,16 @@ name: Weekly Long Katha
 # way people search ("शिव जी की कथा: …") and published to YouTube and
 # Facebook. Long videos are what YouTube search ranks and what earns watch
 # hours; the daily Shorts bring the views. See scripts/weekly-katha.js.
+#
+# PAUSED (Nov 2026): the Mahabharat on Mondays is the only long video while
+# the channel grows on Shorts. To resume, put back (Sunday 01:37 IST,
+# backup 04:37, public 09:00 with PUBLISH_HOUR_IST below):
+#   schedule:
+#     - cron: '7 20 * * 6'
+#     - cron: '7 23 * * 6'
+# with a '37 3 * * 0' run in scheduled-posts.yml, and take Sunday out of
+# SHORT_DAYS. A manual run still works.
 on:
-  schedule:
-    # Sunday 01:37 IST (20:07 UTC Sat): made in the night, public at 09:00
-    # IST (the weekend-morning peak for long videos) on YouTube and Facebook,
-    # Telegram then via scheduled-posts.yml. 04:37 IST (23:07 UTC) is the
-    # backup run: it stops if today's katha is already made.
-    - cron: '7 20 * * 6'
-    - cron: '7 23 * * 6'
   workflow_dispatch:
     inputs:
       deity:
