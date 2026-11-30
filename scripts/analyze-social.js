@@ -17,6 +17,11 @@
  *              yt-analytics.readonly scope (scripts/youtube-auth.js) — per
  *              video, how many viewers are still there at 3 seconds and at
  *              the halfway mark: whether the hook works.
+ *   Jesus      JESUS_YOUTUBE_REFRESH_TOKEN (+ JESUS_YOUTUBE_CLIENT_ID/_SECRET,
+ *              else StoryByte's client) — the Life of Jesus channel on its
+ *              own: subscribers, countries, weekdays, traffic sources, ages,
+ *              each video's retention, and a publish time suggested from
+ *              where its viewers are (compare life-of-jesus.yml's 17:00 UTC).
  *   App        FIREBASE_SERVICE_ACCOUNT — per-story plays, likes, ratings,
  *              shares from Firestore, with genre/language/occasion.
  *
@@ -264,6 +269,123 @@ async function retention() {
   return { range, videos };
 }
 
+// The Life of Jesus channel (TheMysteryJesus): its own token, its own section.
+// An English series for an international audience, so besides its videos'
+// retention this reads where the viewers are (countries), which weekdays
+// they watch, how they find it, and their ages, and turns the countries
+// into a suggested publish time. Not part of `strategy` (StoryByte's).
+const JESUS_CHANNEL_ID = process.env.JESUS_YOUTUBE_CHANNEL_ID || 'UCVAOB3qVcF_xeW0yuPEr5Pg';
+const JESUS_PUBLISH_UTC = '17:00'; // .github/workflows/life-of-jesus.yml
+
+// UTC offsets (standard time) of the countries an English Bible series is
+// most watched in; others are left out of the suggestion.
+const TZ = {
+  US: -5, CA: -5, JM: -5, TT: -4, MX: -6, BR: -3, GB: 0, IE: 0, GH: 0, NG: 1, CM: 1, DE: 1, FR: 1, NL: 1, IT: 1, ES: 1,
+  ZA: 2, ZM: 2, ZW: 2, MW: 2, KE: 3, UG: 3, TZ: 3, ET: 3, AE: 4, PK: 5, IN: 5.5, LK: 5.5, BD: 6, ID: 7, PH: 8, SG: 8,
+  MY: 8, AU: 10, PG: 10, NZ: 12,
+};
+// Publish this long before a country's 7 PM evening peak: time to be indexed and tested.
+const PEAK_LOCAL = 19;
+const LEAD_HOURS = 4;
+
+/**
+ * The UTC half-hour to publish at for these countries, or null: each
+ * candidate is scored by how close it is to every country's ideal time
+ * (LEAD_HOURS before its 7 PM peak), weighted by its views, and the best
+ * wins. (An average of the ideal times fails a split audience: half
+ * Philippines and half US would average to 01:30 UTC, bad for both.)
+ */
+function suggestedUtc(countries) {
+  const known = countries.filter((c) => c.country in TZ && c.views > 0);
+  const total = countries.reduce((t, c) => t + c.views, 0);
+  if (!known.length) return null;
+  const ideal = (c) => (((PEAK_LOCAL - LEAD_HOURS - TZ[c.country]) % 24) + 24) % 24;
+  let best = null;
+  for (let h = 0; h < 24; h += 0.5) {
+    const score = known.reduce((t, c) => {
+      const d = Math.min(Math.abs(h - ideal(c)), 24 - Math.abs(h - ideal(c)));
+      return t + c.views * Math.exp(-(d * d) / (2 * 2 * 2)); // within ~2h counts most
+    }, 0);
+    if (!best || score > best.score) best = { h, score };
+  }
+  const hh = String(Math.floor(best.h)).padStart(2, '0');
+  return { utc: `${hh}:${best.h % 1 ? '30' : '00'}`, coveredShare: Math.round((known.reduce((t, c) => t + c.views, 0) / total) * 100) };
+}
+
+async function jesusChannel() {
+  const id = process.env.JESUS_YOUTUBE_CLIENT_ID || process.env.YOUTUBE_CLIENT_ID;
+  const secret = process.env.JESUS_YOUTUBE_CLIENT_SECRET || process.env.YOUTUBE_CLIENT_SECRET;
+  const token = process.env.JESUS_YOUTUBE_REFRESH_TOKEN;
+  if (!id || !secret || !token) return { skipped: 'JESUS_YOUTUBE_REFRESH_TOKEN (and a client) not set' };
+  const { google } = require('googleapis');
+  const auth = new google.auth.OAuth2(id, secret);
+  auth.setCredentials({ refresh_token: token });
+  const data = google.youtube({ version: 'v3', auth });
+  const analytics = google.youtubeAnalytics({ version: 'v2', auth });
+
+  const me = ((await data.channels.list({ part: ['snippet', 'statistics'], mine: true })).data.items || [])[0];
+  if (!me) return { skipped: 'the Jesus token has no channel' };
+  if (me.id !== JESUS_CHANNEL_ID) return { skipped: `the Jesus token is for "${me.snippet?.title}" (${me.id}), not ${JESUS_CHANNEL_ID}` };
+  const channel = {
+    id: me.id, title: me.snippet?.title, subscribers: Number(me.statistics?.subscriberCount || 0),
+    views: Number(me.statistics?.viewCount || 0), videos: Number(me.statistics?.videoCount || 0),
+  };
+
+  const day = (d) => d.toISOString().slice(0, 10);
+  const range = { ids: 'channel==MINE', startDate: day(new Date(Date.now() - RETENTION_DAYS * 864e5)), endDate: day(new Date()) };
+  const query = async (params) => {
+    try {
+      return (await analytics.reports.query({ ...range, ...params })).data.rows || [];
+    } catch (e) {
+      if (/insufficient|scope|permission|403/i.test(e.message)) throw new Error('the Jesus token has no Analytics access — re-mint it with scripts/youtube-auth.js');
+      throw e;
+    }
+  };
+
+  const countries = (await query({ dimensions: 'country', metrics: 'views,estimatedMinutesWatched', sort: '-views', maxResults: 25 }))
+    .map(([country, views, minutes]) => ({ country, views, minutes }));
+  const totalViews = countries.reduce((t, c) => t + c.views, 0);
+  countries.forEach((c) => { c.share = totalViews ? Math.round((c.views / totalViews) * 100) : 0; });
+
+  // Views per weekday (UTC dates), averaged over the weeks in the range.
+  const days = await query({ dimensions: 'day', metrics: 'views', sort: 'day' });
+  const NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const weekdays = NAMES.map((name) => ({ name, views: 0, days: 0 }));
+  for (const [d, views] of days) {
+    const w = weekdays[new Date(`${d}T00:00:00Z`).getUTCDay()];
+    w.views += views;
+    w.days += 1;
+  }
+  weekdays.forEach((w) => { w.avg = w.days ? Math.round(w.views / w.days) : 0; });
+
+  const sources = (await query({ dimensions: 'insightTrafficSourceType', metrics: 'views', sort: '-views' }))
+    .map(([source, views]) => ({ source, views }));
+  const ages = (await query({ dimensions: 'ageGroup', metrics: 'viewerPercentage', sort: '-viewerPercentage' }))
+    .map(([age, percent]) => ({ age: age.replace('age', ''), percent: Math.round(percent) }));
+
+  const top = await query({ dimensions: 'video', metrics: 'views,averageViewDuration,averageViewPercentage,subscribersGained', sort: '-views', maxResults: 40 });
+  const details = top.length ? await data.videos.list({ part: ['snippet', 'contentDetails'], id: top.map((r) => r[0]).join(','), maxResults: 50 }) : { data: {} };
+  const byId = new Map((details.data.items || []).map((v) => [v.id, v]));
+  const videos = [];
+  for (const [videoId, views, avgDuration, avgPercent, subs] of top) {
+    const v = byId.get(videoId);
+    const length = isoSeconds(v?.contentDetails?.duration);
+    let curve = [];
+    try {
+      curve = await query({ dimensions: 'elapsedVideoTimeRatio', metrics: 'audienceWatchRatio', filters: `video==${videoId}` });
+    } catch {
+      /* too few views for a curve */
+    }
+    videos.push({
+      id: videoId, title: v?.snippet?.title || null, published: v?.snippet?.publishedAt || null, length, views,
+      avgViewSec: avgDuration, avgViewPercent: Math.round(avgPercent), subscribersGained: subs,
+      keptAt30s: length ? keptAt(curve, Math.min(1, 30 / length)) : null, keptAtHalf: keptAt(curve, 0.5),
+    });
+  }
+
+  return { channel, range, countries, weekdays, sources, ages, videos, publishUtc: JESUS_PUBLISH_UTC, suggested: suggestedUtc(countries) };
+}
+
 // ---------------------------------------------------------------------------
 
 async function app() {
@@ -413,7 +535,24 @@ function summary(report) {
       .sort((a, b) => b.plays / b.n - a.plays / a.n),
     [['Group', (r) => r.k], ['Stories', (r) => r.n], ['Plays', (r) => r.plays], ['Plays/story', (r) => (r.plays / r.n).toFixed(1)], ['Likes', (r) => r.likes]]), '');
   }
-  for (const [name, s] of Object.entries({ youtube: yt, retention: rt, instagram: ig, facebook: fb, app: report.app })) {
+  const j = report.jesus;
+  if (j?.channel) {
+    const sg = j.suggested;
+    out.push(`## Life of Jesus channel (${j.channel.title})`,
+      `${j.channel.subscribers} subscribers · ${j.channel.views} views · ${j.channel.videos} videos · last ${RETENTION_DAYS} days below`, '',
+      `- **Publish time:** now ${j.publishUtc} UTC` + (sg ? ` · suggested from where viewers are: **${sg.utc} UTC** ` +
+        `(${LEAD_HOURS}h before a 7 PM local peak, weighted by views; covers ${sg.coveredShare}% of views)` : ' · not enough country data for a suggestion'),
+      `- **Countries:** ${j.countries.slice(0, 8).map((c) => `${c.country} ${c.share}%`).join(', ') || '—'}`,
+      `- **Views by weekday (UTC, a day's average):** ${j.weekdays.map((w) => `${w.name} ${w.avg}`).join(', ')}`,
+      `- **How they find it:** ${j.sources.slice(0, 6).map((x) => `${x.source} ${x.views}`).join(', ') || '—'}`,
+      `- **Ages:** ${j.ages.slice(0, 4).map((x) => `${x.age} ${x.percent}%`).join(', ') || '—'}`, '');
+    if (j.videos.length) {
+      out.push(table(j.videos.slice(0, 15), [['Views', (v) => v.views], ['Watched', (v) => `${v.avgViewPercent}%`],
+        ['At 30s', (v) => (v.keptAt30s == null ? '' : `${v.keptAt30s}%`)], ['At half', (v) => (v.keptAtHalf == null ? '' : `${v.keptAtHalf}%`)],
+        ['Subs', (v) => v.subscribersGained], ['Length', (v) => `${Math.round(v.length / 60)} min`], ['Title', (v) => v.title]]), '');
+    }
+  }
+  for (const [name, s] of Object.entries({ youtube: yt, retention: rt, instagram: ig, facebook: fb, app: report.app, jesus: report.jesus })) {
     if (s?.error || s?.skipped) out.push(`- ${name}: ${s.error || s.skipped}`);
   }
   return out.join('\n') + '\n';
@@ -468,6 +607,7 @@ async function main() {
     facebook: await section('Facebook', facebook),
     app: await section('App', app),
     niche: await section('Niche', niche),
+    jesus: await section('Life of Jesus channel', jesusChannel),
   };
   // What to post next (lib/strategy.js), from all of the above.
   report.strategy = require('./lib/strategy').buildStrategy(report);

@@ -47,6 +47,10 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          # The Life of Jesus channel (its own section): its own token, as in life-of-jesus.yml.
+          JESUS_YOUTUBE_CLIENT_ID: ${{ secrets.JESUS_YOUTUBE_CLIENT_ID }}
+          JESUS_YOUTUBE_CLIENT_SECRET: ${{ secrets.JESUS_YOUTUBE_CLIENT_SECRET }}
+          JESUS_YOUTUBE_REFRESH_TOKEN: ${{ secrets.JESUS_YOUTUBE_REFRESH_TOKEN }}
         run: node analyze-social.js
       - name: Commit the snapshot
         run: |
