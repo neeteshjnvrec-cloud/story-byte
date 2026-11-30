@@ -74,7 +74,7 @@ function storyboardModel() {
   const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
   const named = String(process.env.GROQ_MODEL || '').split(',').map((m) => m.trim().replace(/^[[('"]+|[\])'"]+$/g, '')).filter(Boolean);
   const models = named.length ? named : ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile'];
-  return (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 4000 });
+  return (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.4, maxTokens: 8000 });
 }
 
 async function main() {

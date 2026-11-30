@@ -156,9 +156,11 @@ function prompt(sentences, { title, context, first = true, last = true, cast: ca
  * Plans the beats for `text`. `ask(sys, user)` returns the model's JSON text
  * (or throws); pass null to skip the model. Returns { sentences, beats, source }.
  */
-// A long episode is storyboarded ~30 sentences at a time: one reply for 300
-// sentences runs past what the models return in one go.
-const CHUNK = 30;
+// A long episode is storyboarded ~20 sentences at a time: one reply for 300
+// sentences runs past what the models return in one go, and in Mahabharat
+// episode 1's first full run 2 of 5 thirty-sentence pieces came back cut off
+// or invalid. A piece that still fails is split in half and tried again.
+const CHUNK = 20;
 
 async function planChunk(sentences, ask, opts) {
   const { sys, user } = prompt(sentences, opts);
@@ -205,14 +207,24 @@ async function planBeats(text, { ask, title = '', context = '', deityKey, cast, 
     const beats = [];
     let fromModel = 0;
     for (const [k, [offset, part]] of chunks.entries()) {
-      let planned = null;
-      try {
-        planned = await planChunk(part, ask, { title, context, first: k === 0, last: k === chunks.length - 1, cast, language });
-        if (!planned) console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1} did not validate; using the text-only plan there`);
-      } catch (e) {
-        console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1} failed (${e.message}); using the text-only plan there`);
+      const opts = { title, context, first: k === 0, last: k === chunks.length - 1, cast, language };
+      const attempt = async (sents) => {
+        try {
+          return await planChunk(sents, ask, opts);
+        } catch (e) {
+          console.warn(`  ⚠️  Explainer plan for ${sents.length} sentences failed (${e.message.slice(0, 80)})`);
+          return null;
+        }
+      };
+      let planned = await attempt(part);
+      if (!planned && part.length > 4) {
+        // Half the size, each half on its own.
+        const mid = Math.ceil(part.length / 2);
+        const [a, b] = [await attempt(part.slice(0, mid)), await attempt(part.slice(mid))];
+        if (a && b) planned = [...a, ...b.map((x) => ({ ...x, from: x.from + mid, to: x.to + mid }))];
       }
       if (planned) fromModel++;
+      else console.warn(`  ⚠️  Explainer plan for sentences ${offset}-${offset + part.length - 1}: using the text-only plan there`);
       const local = planned || fallbackPlan(part, { deityKey, title });
       beats.push(...local.map((b) => ({ ...b, from: b.from + offset, to: b.to + offset })));
     }
