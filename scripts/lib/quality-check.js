@@ -12,6 +12,12 @@
  *               template leftovers, Hindi posts written in Hindi, within
  *               YouTube's limits
  *
+ * What a re-encode of the sound can fix (level, length) is fixed first
+ * (improveVideo). What it can't means the video is made again: the daily
+ * run renders the Short again, then as pictures, then writes a new story
+ * (build-stories.js); an episode run makes the episode again once
+ * (epic-episode.js, weekly-katha.js). Only then is a post blocked.
+ *
  * A "problem" blocks the upload; a "warning" is only reported. Both go to the
  * run's summary page (GITHUB_STEP_SUMMARY) and as an annotation on the run.
  * QUALITY_GATE (repo variable): 'warn' reports without blocking, 'off' skips.
@@ -138,6 +144,51 @@ function checkVideo(file, { kind = 'short' } = {}) {
   return { ok: problems.length === 0, problems, warnings: warnings.slice(0, 8), stats };
 }
 
+/**
+ * Fixes what can be fixed without a new render: the sound level (too quiet,
+ * clipping) by loudness normalising, and picture and sound of different
+ * lengths by trimming to the shorter. The picture is copied, never re-encoded.
+ * Returns true when it changed the file.
+ */
+function improveVideo(file, result) {
+  const all = [...result.problems, ...result.warnings].join(' | ');
+  const loudness = /nearly silent|clips/.test(all) && !(result.stats.meanVolumeDb < -70); // -70: no voice at all, nothing to raise
+  const mismatch = /don't match/.test(all);
+  if (!loudness && !mismatch) return false;
+  const tmp = file.replace(/\.mp4$/, '') + '.fixing.mp4';
+  try {
+    let trim = [];
+    if (mismatch) {
+      const info = probe(file);
+      const lens = info.streams.filter((x) => /video|audio/.test(x.codec_type)).map((x) => parseFloat(x.duration)).filter((x) => x > 0);
+      if (lens.length === 2) trim = ['-t', String(Math.min(...lens))];
+    }
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', file, ...trim, '-map', '0:v:0', '-map', '0:a:0', '-c:v', 'copy',
+      ...(loudness ? ['-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100'] : []), '-c:a', 'aac', '-b:a', '160k',
+      '-movflags', '+faststart', tmp], { stdio: 'pipe' });
+    fs.renameSync(tmp, file);
+    console.log(`   🔧 repaired: ${[loudness && 'sound level', mismatch && 'picture/sound length'].filter(Boolean).join(', ')}`);
+    return true;
+  } catch (e) {
+    fs.rmSync(tmp, { force: true });
+    console.warn(`   ⚠️  repair failed: ${e.message.split('\n')[0]}`);
+    return false;
+  }
+}
+
+/** Checks `file`, repairs what it can and checks again. Quiet (no report):
+ *  for deciding whether to make the video again. */
+function checkAndImprove(file, { kind = 'short' } = {}) {
+  if (MODE === 'off') return { ok: true, problems: [], warnings: [], stats: {} };
+  try {
+    let r = checkVideo(file, { kind });
+    if (!r.ok && improveVideo(file, r)) r = checkVideo(file, { kind });
+    return r;
+  } catch (e) {
+    return { ok: true, problems: [], warnings: [`the video check couldn't run (${e.message})`], stats: {} };
+  }
+}
+
 const LEFTOVER = /\bundefined\b|\bnull\b|\bNaN\b|\[object |\{\{|\}\}|\$\{|TODO|lorem ipsum/i;
 const DEVANAGARI = /[ऀ-ॿ]/;
 
@@ -167,12 +218,7 @@ function checkText({ title, description, language = 'hi' } = {}) {
 function qualityGate(label, file, { kind = 'short', title, description, language } = {}) {
   if (MODE === 'off') return true;
   console.log(`🔎 Quality check: ${label}`);
-  let video;
-  try {
-    video = checkVideo(file, { kind });
-  } catch (e) {
-    video = { problems: [], warnings: [`the video check couldn't run (${e.message})`], stats: {} };
-  }
+  const video = checkAndImprove(file, { kind });
   const text = checkText({ title, description, language });
   const problems = [...video.problems, ...text.problems];
   const warnings = [...video.warnings, ...text.warnings];
@@ -204,4 +250,23 @@ function qualityGate(label, file, { kind = 'short', title, description, language
   return pass || MODE === 'warn';
 }
 
-module.exports = { qualityGate, checkVideo, checkText };
+// build-landscape-episode.js exits with this when the episode failed the check.
+const QUALITY_EXIT = 3;
+
+/**
+ * Runs build-landscape-episode.js (`opts` for execFileSync); when the episode
+ * fails the quality check, makes it once more from scratch (new script, voice
+ * and video). Throws like execFileSync when that fails too.
+ */
+function buildEpisodeRemakingOnce(opts) {
+  const script = require('path').join(__dirname, '..', 'build-landscape-episode.js');
+  try {
+    execFileSync('node', [script], opts);
+  } catch (e) {
+    if (e.status !== QUALITY_EXIT) throw e;
+    console.log('\n🔁 The episode failed the quality check — making it again from scratch\n');
+    execFileSync('node', [script], { ...opts, env: { ...(opts.env || process.env), QUALITY_REMAKE: '1' } });
+  }
+}
+
+module.exports = { QUALITY_EXIT, buildEpisodeRemakingOnce, qualityGate, checkVideo, checkText, checkAndImprove, improveVideo };

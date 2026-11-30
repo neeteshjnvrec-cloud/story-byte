@@ -47,7 +47,7 @@ const { devotionalTrends } = require('./lib/trends');
 const { slowOpening, sharpenOpening, hookTextOf } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
 const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
-const { qualityGate } = require('./lib/quality-check');
+const { qualityGate, checkAndImprove } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
 const { nicheHints } = require('./lib/strategy');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
@@ -647,6 +647,8 @@ async function run() {
         let igPlainSceneFiles = [];
         // ASCII-only folder: Instagram can't fetch media from a Devanagari path.
         const media = mediaKey(id);
+        // This story's Short will be posted (or looked at, in a test run).
+        const willPost = POST_SOCIAL || TEST_RUN;
         const outDir = path.join(PUB, 'instagram', media);
         // Slides and the Short only on a Short day (or a test run): with no
         // slides, the video step below is skipped and nothing is posted.
@@ -732,7 +734,7 @@ async function run() {
               const explainerAudio = mixDevotionalMusic(narration, path.join(workDir, 'explainer-audio.mp3'),
                 { variant: slot.look.seed, tempo, tailSec });
               if (explainerAudio) {
-                explainerPath = await renderExplainerShort({
+                const renderIt = () => renderExplainerShort({
                   text: content.text, title: content.title,
                   context: [slot.deity?.katha, slot.occasion?.name].filter(Boolean).join(' '),
                   deityKey: slot.deity?.key, hookText: hookTextOf(content), cues,
@@ -741,6 +743,23 @@ async function run() {
                   ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 }),
                   goldWords: [slot.deity?.hindi, slot.occasion?.name],
                 });
+                explainerPath = await renderIt();
+                // A Short that's going out must pass the quality check
+                // (lib/quality-check.js, which repairs the sound first). If it
+                // doesn't, render it again (a new storyboard); if that fails
+                // too, the picture Short below is made instead.
+                if (explainerPath && willPost) {
+                  let q = checkAndImprove(explainerPath, { kind: 'short' });
+                  if (!q.ok) {
+                    console.warn(`  🔁 Explainer Short failed the quality check (${q.problems.join('; ')}) — rendering it again`);
+                    explainerPath = await renderIt();
+                    q = explainerPath ? checkAndImprove(explainerPath, { kind: 'short' }) : q;
+                  }
+                  if (!q.ok) {
+                    console.warn(`  🔁 Still failing (${q.problems.join('; ')}) — making the picture Short instead`);
+                    explainerPath = null;
+                  }
+                }
               }
             }
             if (explainerPath) {
@@ -882,6 +901,21 @@ async function run() {
             }
           } catch (e) {
             console.warn(`  ⚠️  Video render failed for ${id}: ${e.message}`);
+          }
+        }
+
+        // The last check before the story is kept: a Short that's going out
+        // and still fails the quality check (after the repairs and re-renders
+        // above) means the story is written again from scratch — new words,
+        // voice and video. On the last attempt the story is kept for the app
+        // and only its social posts are skipped (the gate at posting time).
+        if (willPost && attempts < maxAttempts) {
+          const finalVideo = shortPath || (videoUrl && path.join(outDir, 'story.mp4'));
+          const q = finalVideo && fs.existsSync(finalVideo) ? checkAndImprove(finalVideo, { kind: 'short' }) : { ok: false, problems: ['no video was made'] };
+          if (!q.ok) {
+            for (const f of [audio, cover, thumbPath]) if (f) fs.rmSync(f, { force: true });
+            fs.rmSync(outDir, { recursive: true, force: true });
+            throw new Error(`the Short failed the quality check (${q.problems.join('; ')}) — writing the story again`);
           }
         }
 

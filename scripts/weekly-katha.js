@@ -14,12 +14,12 @@
  * Env: everything build-landscape-episode.js takes. KATHA_DEITY (a key such
  * as "hanuman") and KATHA_INDEX pick the katha by hand instead.
  */
-const { execFileSync } = require('child_process');
 const path = require('path');
 const { DEITIES, festivalOfWeek, istDate } = require('./lib/devotional-calendar');
 const { devotionalTrends } = require('./lib/trends');
 const { shortsStyleKey } = require('./lib/short-style');
 const { istAt } = require('./lib/posting-plan');
+const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 
 function pick(now = new Date()) {
   const choosing = process.env.KATHA_DEITY || (process.env.KATHA_INDEX !== undefined && process.env.KATHA_INDEX !== '');
@@ -41,7 +41,8 @@ async function main() {
   const trends = await devotionalTrends([`${deity.hindi} की कथा`, deity.hindi]);
   console.log(`📈 Searches: ${trends.searches.join(' | ') || 'none'}`);
   const date = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
-  execFileSync('node', [path.join(__dirname, 'build-landscape-episode.js')], {
+  // Made again once if it fails the quality check (lib/quality-check.js).
+  buildEpisodeRemakingOnce({
     stdio: 'inherit',
     env: {
       ...process.env,

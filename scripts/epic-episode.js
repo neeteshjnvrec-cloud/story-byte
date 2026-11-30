@@ -14,6 +14,7 @@
  * Env: everything build-landscape-episode.js takes.
  */
 const { istAt } = require('./lib/posting-plan');
+const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -61,7 +62,8 @@ function main() {
   } catch {
     /* a report only */
   }
-  execFileSync('node', [path.join(__dirname, 'build-landscape-episode.js')], {
+  // Made again once if it fails the quality check (lib/quality-check.js).
+  buildEpisodeRemakingOnce({
     stdio: 'inherit',
     env: {
       ...process.env,

@@ -50,7 +50,7 @@ const { renderEpisodeThumbnail, THUMB_WIDTH, THUMB_HEIGHT } = require('./lib/epi
 const { uploadEpisodeToYouTube, addToYouTubePlaylist } = require('./lib/youtube');
 const { uploadEpisodeToFacebook } = require('./lib/facebook');
 const { postEpisodeToTelegram } = require('./lib/telegram');
-const { qualityGate } = require('./lib/quality-check');
+const { qualityGate, QUALITY_EXIT } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
 const { pause, RETRY_WAITS_SEC } = require('./lib/narrate');
 const { synthSarvam } = require('./lib/sarvam-tts');
@@ -1401,7 +1401,10 @@ async function main() {
   // A platform left unconfigured on purpose (the Life of Jesus has no
   // Facebook page) isn't a failure; YouTube always has to work.
   const unposted = (p) => !p?.posted && p?.reason !== 'not_configured';
-  if (published.blocked) throw new Error('Episode rendered, but it failed the quality check and was not uploaded — see the run summary');
+  if (published.blocked) {
+    // Exit code QUALITY_EXIT: the caller (epic-episode.js, weekly-katha.js) makes the episode again.
+    throw Object.assign(new Error('Episode rendered, but it failed the quality check and was not uploaded — see the run summary'), { qualityBlocked: true });
+  }
   if (publish && (!published.youtube?.posted || unposted(published.facebook))) {
     throw new Error('Episode rendered, but publishing failed — see the warnings above');
   }
@@ -1411,5 +1414,5 @@ main().catch((error) => {
   console.error('');
   console.error('Landscape episode generation failed:');
   console.error(error?.stack || error);
-  process.exit(1);
+  process.exit(error?.qualityBlocked ? QUALITY_EXIT : 1);
 });
