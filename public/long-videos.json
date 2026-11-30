@@ -1,6 +1,20 @@
 {
- "updatedAt": "2026-11-29T06:44:30.326Z",
+ "updatedAt": "2026-11-30T04:37:18.272Z",
  "videos": [
+  {
+   "id": "4YDV6ckFpqY",
+   "youtubeUrl": "https://youtu.be/4YDV6ckFpqY",
+   "thumbnail": "https://i.ytimg.com/vi/4YDV6ckFpqY/mqdefault.jpg",
+   "thumbnailHd": "https://i.ytimg.com/vi/4YDV6ckFpqY/maxresdefault.jpg",
+   "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
+   "seriesTitle": "Bhakti Katha",
+   "season": "2026",
+   "episode": "1129",
+   "description": "शिव जी ने ब्रह्मा और विष्णु को दिखाया अपने असीम प्रकाश का अद्भुत रूप। इस कथा में मिलती है आध्यात्मिक शक्ति और विनम्रता का सन्देश।",
+   "language": "hi",
+   "durationSec": 1003,
+   "publishedAt": "2026-11-29T14:32:30.379Z"
+  },
   {
    "id": "V4iiqZlI878",
    "youtubeUrl": "https://youtu.be/V4iiqZlI878",
