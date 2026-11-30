@@ -1,7 +1,12 @@
 # Social performance snapshot — 2026-11-30
 
+## Strategy for the coming week (lib/strategy.js)
+- **Short format:** taking turns (not enough data yet) · katha: 0 Shorts, 0% watched, 0 views each · fact: 0 Shorts, 0% watched, 0 views each
+- **Deities by views:** hanuman 201 (3), surya 201 (2), ganesh 157 (4), vishnu 142 (8), shiva 72 (7), devi 46 (5), shani 22 (4), krishna 20 (6), parvati 18 (2), lakshmi 16 (2), yama 14 (2)
+- **Top in the niche this week:** "हनुमान जी ने पंचमुखी रूप सिर्फ 1 बार क्यों लिया? 🚩🔥 | अहिरावण का रहस्य Part 1" 945 · "#aniruddhacharyaji #youtubeshorts #shorts #viralvideo #viral #trending #motivation #shortsfeed#video" 842 · "हनुमान जी ने सूर्य को फल क्यों समझा? 😱 | इंद्र के वज्र से कैसे पड़ा 'हनुमान' नाम? | Hanuman Katha" 796 · "शिव-पार्वती का ऐसा दिव्य प्रेम ❤️ जिसे देखकर मन शांत हो जाए 🙏 | Har Har Mahadev #adiyogishiva" 784 · "जिसने राम को कंधे पर उठाया, वो हनुमान | Hanuman Meets Shri Ram Katha" 664
+
 ## YouTube
-30 videos (483 views), 48 Shorts (4974 views)
+30 videos (483 views), 48 Shorts (4976 views)
 
 | Views | Format | Title |
 | --- | --- | --- |
@@ -12,7 +17,7 @@
 | 356 | short | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
 | 355 | short | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
 | 303 | short | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
-| 239 | short | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद #shorts #ram |
+| 241 | short | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद #shorts #ram |
 | 212 | short | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
 | 164 | short | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
 | 157 | short | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
@@ -82,12 +87,12 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 108 | 100%+ | 57% | 59% | 141s | ✓ | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
 
 ## Instagram
-@cute_krishna.ai: 16 followers, 121 posts
+@cute_krishna.ai: 16 followers, 67 posts
 
 | Likes | Comments | Views | Type | Date | Caption |
 | --- | --- | --- | --- | --- | --- |
 | 53 | 1 | 331 | REELS | 2026-05-17 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
-| 36 | 1 | 866 | REELS | 2026-11-29 | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद रावण अंतिम स |
+| 36 | 1 | 867 | REELS | 2026-11-29 | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद रावण अंतिम स |
 | 32 | 2 | 518 | REELS | 2026-05-22 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 | 29 | 0 | 272 | REELS | 2026-05-17 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic AI Animatio |
 | 24 | 0 | 214 | REELS | 2026-05-24 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
@@ -103,7 +108,7 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 19 | 0 | 233 | REELS | 2026-05-18 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 
 ## Facebook
-Littlekrishna.ai: 4188 followers, 174 posts
+Littlekrishna.ai: 4188 followers, 175 posts
 
 | Reactions | Comments | Shares | Date | Message |
 | --- | --- | --- | --- | --- |
@@ -124,7 +129,7 @@ Littlekrishna.ai: 4188 followers, 174 posts
 | 18 | 0 | 0 | 2026-05-30 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 
 ## App (Firestore)
-248 stories, 1103 plays
+249 stories, 1103 plays
 
 | Group | Stories | Plays | Plays/story | Likes |
 | --- | --- | --- | --- | --- |
@@ -146,7 +151,7 @@ Littlekrishna.ai: 4188 followers, 174 posts
 | community / motivation / te | 1 | 1 | 1.0 | 0 |
 | daily / devotional / en | 11 | 9 | 0.8 | 5 |
 | daily / motivation / hi | 3 | 2 | 0.7 | 1 |
-| daily / devotional / hi | 113 | 71 | 0.6 | 43 |
+| daily / devotional / hi | 114 | 71 | 0.6 | 43 |
 | daily / motivation / en | 5 | 3 | 0.6 | 0 |
 | daily / science / hi | 2 | 1 | 0.5 | 0 |
 | daily / adventure / hi | 3 | 1 | 0.3 | 0 |
@@ -154,4 +159,31 @@ Littlekrishna.ai: 4188 followers, 174 posts
 | community / drama / hi | 1 | 0 | 0.0 | 0 |
 | community / adventure / mr | 1 | 0 | 0.0 | 1 |
 | community / mystery / hi | 1 | 0 | 0.0 | 1 |
+
+## Life of Jesus channel (TheMysteryJesus)
+840 subscribers · 639088 views · 28 videos · last 90 days below
+
+- **Publish time:** now 17:00 UTC · not enough country data for a suggestion
+- **Countries:** —
+- **Views by weekday (UTC, a day's average):** Sun 5, Mon 4, Tue 6, Wed 4, Thu 10, Fri 4, Sat 9
+- **How they find it:** SUBSCRIBER 187, RELATED_VIDEO 135, YT_SEARCH 109, SHORTS 38, YT_CHANNEL 27, PLAYLIST 17
+- **Ages:** —
+
+| Views | Watched | At 30s | At half | Subs | Length | Title |
+| --- | --- | --- | --- | --- | --- | --- |
+| 69 | 8% | 54% | 4% | 0 | 11 min | The Angel's Message to Mary / The Life of Jesus, Episode 1 |
+| 64 | 4% | 44% | 6% | 0 | 16 min | The Shepherds and the Wise Men / The Life of Jesus, Episode 3 |
+| 59 | 80% | 60% | 76% | 0 | 0 min | ✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #tr |
+| 46 | 10% | 50% | 9% | 0 | 15 min | John the Baptist and the Baptism of Jesus / The Life of Jesus, Episode |
+| 43 | 5% | 38% | 8% | 0 | 14 min | Matthew Called and the Twelve Chosen / The Life of Jesus, Episode 12 |
+| 31 | 4% | 50% | 5% | 0 | 14 min | The Sermon on the Mount / The Life of Jesus, Episode 13 |
+| 30 | 45% |  |  | 0 | 0 min | travel in the bhimashankar #art #nature #trending |
+| 26 | 10% | 67% | 8% | 0 | 15 min | Jesus Tempted in the Wilderness / The Life of Jesus, Episode 6 |
+| 21 | 10% |  |  | 0 | 15 min | The Birth of Jesus in Bethlehem / The Life of Jesus, Episode 2 |
+| 20 | 10% | 27% | 9% | 0 | 16 min | The First Disciples / The Life of Jesus, Episode 7 |
+| 19 | 57% | 33% | 58% | 0 | 0 min | tere jaisa koi nahi #jesus #amen #faith |
+| 18 | 12% | 41% | 12% | 0 | 14 min | The Lord's Prayer and the House on the Rock / The Life of Jesus, Episo |
+| 16 | 90% |  |  | 1 | 0 min | सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ / Amazing J |
+| 15 | 21% | 46% | 23% | 0 | 15 min | Nicodemus and the Woman at the Well / The Life of Jesus, Episode 9 |
+| 12 | 16% |  |  | 0 | 15 min | The Escape to Egypt and the Boy in the Temple / The Life of Jesus, Epi |
 
