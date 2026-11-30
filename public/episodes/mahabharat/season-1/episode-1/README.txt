@@ -3,27 +3,27 @@ Season: 1
 Episode: 1 — शांतनु और गंगा
 Language: hi
 Genre: devotional mythology
-Words: 2991
-Duration: 918 seconds
+Words: 2984
+Duration: 916 seconds
 Resolution: 1920x1080
 Frame rate: 30 FPS
 Style: explainer (code-drawn characters, karaoke captions)
 Captions: karaoke, word by word
-Chapters: 0:00 शांतनु का मिलन | 3:57 गंगा की शर्त | 10:06 सात बच्चे और एक वचन
-YouTube: not published
-Facebook: not published
+Chapters: 0:00 गंगा से मुलाकात | 3:58 सात पुत्रों का दुःख | 10:23 अष्टम पुत्र और गंगा का प्रकट होना
+YouTube: https://youtu.be/r82OIsO0ueA
+Facebook: https://www.facebook.com/1036212629585326/videos/1835706035228487
 
 Title: महाभारत एपिसोड 1: शांतनु और गंगा | Mahabharat Episode 1
 
-प्राचीन नदियों की धारा में बसी शांति और प्रेम की कहानी, जहाँ शान्तनु की इच्छा और गंगा की शर्त मिलती है। देखिए कैसे सात जन्मों का रहस्य और एक वचन बनता है महाभारत की पहली धड़कन।
+राजा शांतनु की मुलाकात नदी की देवी गंगा से, और एक रहस्यमयी शर्त के साथ उनका वैवाहिक बंधन। सात जन्मों की त्रासदी और अष्टम पुत्र के साथ गंगा का सत्य उद्घाटन।
 
 📖 महाभारत — एपिसोड 1 / 61 (undefined)
 ⏩ अगला एपिसोड: भीष्म प्रतिज्ञा — हर सोमवार और शुक्रवार सुबह 10 बजे
 
 ⏱️ अध्याय
-0:00 शांतनु का मिलन
-3:57 गंगा की शर्त
-10:06 सात बच्चे और एक वचन
+0:00 गंगा से मुलाकात
+3:58 सात पुत्रों का दुःख
+10:23 अष्टम पुत्र और गंगा का प्रकट होना
 
 🙏 पूरी महाभारत क्रम से देखने के लिए चैनल सब्सक्राइब करें
 📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dmahabharat_series
