@@ -1,6 +1,20 @@
 {
- "updatedAt": "2026-11-30T04:37:18.272Z",
+ "updatedAt": "2026-12-01T09:10:59.859Z",
  "videos": [
+  {
+   "id": "r82OIsO0ueA",
+   "youtubeUrl": "https://youtu.be/r82OIsO0ueA",
+   "thumbnail": "https://i.ytimg.com/vi/r82OIsO0ueA/mqdefault.jpg",
+   "thumbnailHd": "https://i.ytimg.com/vi/r82OIsO0ueA/maxresdefault.jpg",
+   "title": "महाभारत एपिसोड 1: शांतनु और गंगा | Mahabharat Episode 1",
+   "seriesTitle": "Mahabharat",
+   "season": "1",
+   "episode": "1",
+   "description": "राजा शांतनु की मुलाकात नदी की देवी गंगा से, और एक रहस्यमयी शर्त के साथ उनका वैवाहिक बंधन। सात जन्मों की त्रासदी और अष्टम पुत्र के साथ गंगा का सत्य उद्घाटन।",
+   "language": "hi",
+   "durationSec": 916,
+   "publishedAt": "2026-11-30T14:16:58.212Z"
+  },
   {
    "id": "4YDV6ckFpqY",
    "youtubeUrl": "https://youtu.be/4YDV6ckFpqY",
