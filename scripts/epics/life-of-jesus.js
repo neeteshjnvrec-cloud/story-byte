@@ -38,6 +38,14 @@ module.exports = {
   explainer: true,
   lead: 'jesus',
   mark: 'TheMysteryJesus',
+  // A ~55s Short from each episode (scripts/epic-short.js), public the day after
+  // it (Wed/Fri/Sun 17:00 UTC): the episodes are watched ~1 minute of 15, the
+  // channel's Shorts to the end, so each Short leads viewers to its episode.
+  shorts: {
+    publishUtc: '17:00',
+    ending: (n) => `The full story is episode ${n} of The Life of Jesus, on this channel.`,
+    endText: (n) => `▶ Full story: Episode ${n}`,
+  },
   words: {
     episode: 'Episode', previous: '⏪ Previous episode', next: '⏩ Next episode', chapters: '⏱️ Chapters',
     subscribe: '🙏 Subscribe to follow the whole life of Jesus, episode by episode',

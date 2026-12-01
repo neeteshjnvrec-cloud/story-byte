@@ -71,6 +71,32 @@ async function sharpenOpening(askJson, { title, text, hookStyle, what = 'Hindi d
   return `${rewritten}${text.slice(restAt)}`;
 }
 
+/**
+ * `text` without a sentence it has already said: the models sometimes write
+ * the same sentence twice in a row (Life of Jesus episodes 4, 7 and 15 did,
+ * word for word), which a listener hears at once. Sentences of 5+ words
+ * only, compared without case or punctuation; paragraphs are kept. `before`:
+ * text already said (a sentence repeating it is dropped too).
+ */
+function withoutRepeats(text, { before = '' } = {}) {
+  const keyOf = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+  const long = (k) => k.split(' ').length >= 5;
+  // Sentences already said earlier (the episode's earlier parts) count too.
+  const seen = new Set(sentences(String(before).replace(/\s+/g, ' ')).map(keyOf).filter(long));
+  const dropped = [];
+  const out = String(text || '').split(/\n\s*\n/).map((para) => sentences(para).filter((s) => {
+    const key = keyOf(s);
+    if (!long(key)) return true;
+    if (seen.has(key)) {
+      dropped.push(s);
+      return false;
+    }
+    seen.add(key);
+    return true;
+  }).join(' ')).filter(Boolean).join('\n\n');
+  return { text: out, dropped };
+}
+
 // The on-screen hook must read in a glance: about two short lines.
 const MAX_HOOK_TEXT = 34;
 
@@ -84,4 +110,4 @@ function hookTextOf(content) {
   return `${cut.slice(0, cut.lastIndexOf(' ') > 12 ? cut.lastIndexOf(' ') : MAX_HOOK_TEXT).trim()}…`;
 }
 
-module.exports = { slowOpening, sharpenOpening, hookTextOf, sentences };
+module.exports = { slowOpening, sharpenOpening, hookTextOf, sentences, withoutRepeats };

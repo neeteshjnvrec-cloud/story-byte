@@ -102,6 +102,26 @@ jobs:
           # @TheMysteryJesus: uploads stop if the token is for any other channel.
           YOUTUBE_CHANNEL_ID: UCVAOB3qVcF_xeW0yuPEr5Pg
         run: node epic-episode.js
+      # A ~55s Short from the episode's most gripping moment, on the same
+      # channel, public the next day at 17:00 UTC (Wed/Fri/Sun), pointing to the
+      # episode (scripts/epic-short.js). Never fails the episode; a backup run
+      # makes it if this one didn't.
+      - name: Make the episode's Short
+        continue-on-error: true
+        working-directory: scripts
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          EPIC: life-of-jesus
+          EPIC_EPISODE: ${{ inputs.episode }}
+          QUALITY_GATE: ${{ vars.QUALITY_GATE }}
+          EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.JESUS_YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.JESUS_YOUTUBE_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.JESUS_YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: UCVAOB3qVcF_xeW0yuPEr5Pg
+        run: node epic-short.js
       # The mp4 is over GitHub's file limit and YouTube/Facebook keep their
       # own copies; it's downloadable from the run page for a day.
       - name: Keep the rendered video for a day
