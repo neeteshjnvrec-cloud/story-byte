@@ -55,7 +55,7 @@ const { queueDuePost } = require('./lib/due-posts');
 const { pause, RETRY_WAITS_SEC } = require('./lib/narrate');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synthBackup } = require('./lib/backup-voice');
-const { slowOpening, sharpenOpening } = require('./lib/hooks');
+const { slowOpening, sharpenOpening, withoutRepeats } = require('./lib/hooks');
 const { deityReference } = require('./lib/video-scenes');
 const { renderExplainerEpisode, longExplainerEnabled } = require('./lib/explainer');
 const { hashtagsFor, titleWithHashtags } = require('./lib/hashtags');
@@ -538,10 +538,21 @@ function trimToWords(text, maxWords, { keepEnding = false } = {}) {
 // of the way on average). So it opens cold on its most dramatic moment,
 // plants an open question every minute and a half, ends each part on a
 // turn, and ends the episode on a cliffhanger with a teaser of the next.
+// The Life of Jesus's first 15 episodes did open on a moment, and still lost
+// half their viewers by 30 seconds: the openings were ornate ("The desert
+// wind tore at his robes as hunger gnawed…") and fell straight back into
+// scenery ("Earlier that day, the sun had climbed…"). So an epic's opening
+// is plain and concrete, promises the viewer what the episode will show,
+// and goes back with a person acting, not the weather.
 const COLD_OPEN = EPIC
   ? `Open cold — no greeting, no recap, no "${language === 'hi' ? 'एक समय की बात है' : 'Once upon a time'}", no scene-setting: the first 3-4 sentences (about 30 ` +
-    'seconds) drop the listener into the most dramatic moment of this episode\'s events and end on the question it ' +
-    'raises; then go back and tell how it came to this. The very first sentence has at most 12 words. '
+    'seconds) drop the listener into the most dramatic moment of this episode\'s events — who, what is at stake, ' +
+    'in plain, concrete words a listener follows at once (short sentences; no poetic description, no weather, light, ' +
+    'wind or landscape) — and end on the question it raises. The very first sentence has at most 12 words. Then, in ' +
+    'one or two sentences spoken straight to the viewer, promise what this episode will show them (' +
+    (language === 'hi' ? '"आज देखिए…"' : '"Today you will see…"') + ') — real events from this episode, so they know ' +
+    'why to stay. Then go back and tell how it came to this, starting with a person doing or saying something — ' +
+    'never with the time of day, the sun, the sky, the wind or the scenery. '
   : KATHA
   ? 'Open cold — no greeting, no "एक समय की बात है", no scene-setting: the first 3-4 sentences (about 30 seconds) drop ' +
     'the listener into the most astonishing moment of this katha and end on the question it raises; then go back and ' +
@@ -660,6 +671,12 @@ async function generateStory(groq) {
     const budget = Math.round(Math.max(WORDS_PER_PART * 0.6, Math.min(WORDS_PER_PART * 1.2, (TARGET_WORDS - written) / (PARTS - index))));
     let text = await withRetries(`Part ${index + 1}`, () => writePart(groq, plan, bible, index, parts.join('\n\n'), budget));
     if (index === 0) text = await withSharpOpening(groq, plan, text);
+    // A sentence said twice (here, or already in an earlier part) is dropped.
+    const { text: once, dropped } = withoutRepeats(text, { before: parts.join('\n\n') });
+    if (dropped.length) {
+      console.warn(`Part ${index + 1}: dropped ${dropped.length} repeated sentence(s): ${dropped[0].slice(0, 80)}`);
+      text = once;
+    }
     console.log(`Part ${index + 1}/${PARTS}: ${countWords(text)} words`);
     parts.push(text);
   }

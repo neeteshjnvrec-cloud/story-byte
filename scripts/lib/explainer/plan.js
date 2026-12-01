@@ -80,6 +80,9 @@ const PLACE_BG = [
 // details (flags, bunting, a Hindu temple, Kailash, Lanka). Any other pick is
 // swapped for the nearest fitting one.
 const EN_BGS = ['night', 'glow', 'sunburst', 'forest', 'river', 'heaven', 'village', 'sea', 'jerusalem', 'desert'];
+// An English (Gospel) story never shows the Hindu generic figures (tilak,
+// saree, mukut): the Life of Jesus Short's first test drew Nain's widow as one.
+const EN_PEOPLE = { devotee: 'bible_man', devotee_woman: 'bible_woman', sage: 'pharisee', king: 'bible_man', queen: 'bible_woman', demon: 'satan' };
 const EN_SWAP = { palace: 'jerusalem', temple: 'jerusalem', lanka: 'jerusalem', dusk: 'desert', kailash: 'desert', battlefield: 'desert', ocean: 'sea', yamlok: 'night' };
 const placeBg = (text) => (PLACE_BG.find(([re]) => re.test(text)) || [])[1] || null;
 
@@ -142,7 +145,9 @@ function prompt(sentences, { title, context, first = true, last = true, cast: ca
       '- "gold": 1-3 key words exactly as they appear in the beat\'s sentences (names, numbers, places);',
       `- "props": 0-2 story objects on screen when the beat is about them, from: ${PROP_KEYS.join(', ')} (govardhan = the hill Krishna lifts, ganga = only the river Ganga descending from the sky to earth (Bhagiratha, Shiva's hair) — never when Ganga appears as a woman, fire = yagna/havan/pyre, amrit = the pot of nectar, brahmand = the whole universe shown, e.g. inside Krishna's mouth or in a vishwaroop), else [].`,
       `Character keys (use only these): ${cast}.`,
-      'Use the generic keys (sage, king, queen, devotee, devotee_woman, child, demon) only for people without their own key — a named character always keeps their own key in every beat, so they look the same throughout.',
+      language === 'en'
+        ? 'Use the generic keys (bible_man, bible_woman, child, shepherd, roman_soldier, pharisee) only for people without their own key — a named character always keeps their own key in every beat, so they look the same throughout. Never the Indian figures (sage, king, queen, devotee, devotee_woman, demon).'
+        : 'Use the generic keys (sage, king, queen, devotee, devotee_woman, child, demon) only for people without their own key — a named character always keeps their own key in every beat, so they look the same throughout.',
       ...(first ? ['The first beat is the hook: a dramatic backdrop (glow or night).'] : ['These sentences continue a longer story; keep its setting and characters consistent.']),
       'The story is told as a mystery: the beat where its opening question is finally answered gets a gold title naming the answer, and a turn in the story (लेकिन तभी…) gets a new backdrop or pose, so the picture changes with the story.',
       ...(last ? ['The last beat ends warm (sunburst or heaven).'] : []),
@@ -176,6 +181,7 @@ async function planBeats(text, { ask, title = '', context = '', deityKey, cast, 
   const finish = (beats) => {
     beats.forEach((b) => {
       if (language === 'en' && b.bg && !EN_BGS.includes(b.bg)) b.bg = EN_SWAP[b.bg] || 'desert';
+      if (language === 'en') b.chars.forEach((c) => { c.key = EN_PEOPLE[c.key] || c.key; });
       const said = sentences.slice(b.from, b.to + 1).join(' ');
       // A named character drawn as a generic one (Shantanu as "king") would
       // look like two different people: swap in the character the beat names.
