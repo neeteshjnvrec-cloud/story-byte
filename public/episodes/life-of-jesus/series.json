@@ -107,6 +107,13 @@
       "title": "The Centurion's Faith and the Widow's Son",
       "description": "Jesus heals a Roman officer’s servant, raises a widow’s only son, and answers John the Baptist’s probing question before sharing a meal at Simon the Pharisee’s home.",
       "summary": "A Roman centurion approaches Jesus, pleading, “Lord, just say the word and my servant will be healed.” Jesus marvels, saying, “Truly I tell you, I have not found anyone in Israel with such great faith,” and then commands, “Go; let it be done for you as you have believed.” The servant is instantly restored, and the crowd is amazed at the centurion’s faith and Jesus’ power. Jesus arrives at the town of Nain and encounters a funeral procession for a widow’s only son. He gently tells the grieving mother, “Do not weep,” and touches the bier. The dead young man sits up and begins to speak, causing great wonder among the onlookers as the widow is restored to joy. While John the Baptist is imprisoned, his disciples go to Jesus and ask, “Are you the one who is to come?” Jesus answers, “Go and tell John what you have seen and heard: the blind receive sight, the lame walk, lepers are cleansed, the deaf hear, the dead are raised, and the good news is proclaimed to the poor.” After this, Jesus is invited to the house of Simon the Pharisee, where he dines with Simon and his guests, concluding the episode."
+    },
+    {
+      "season": "1",
+      "episode": "16",
+      "title": "The Woman Who Anointed His Feet",
+      "description": "Jesus welcomes a grieving sinner who anoints his feet, declares her forgiveness, and then teaches the crowds the parables of the sower and the mustard seed, while women disciples support his ministry, ending with a peaceful evening crossing the Sea of Galilee.",
+      "summary": "At Simon the Pharisee’s house a woman known for many sins weeps at Jesus’ feet, wipes them with her hair, and pours costly perfume on them; Simon inwardly judges her, but Jesus tells the parable of the two debtors and says, “Her many sins are forgiven, for she loved much.” The crowd is moved by the woman’s humility and Jesus’ teaching on forgiveness. The next day women follow and support Jesus, among them Mary Magdalene, a former demon‑possessed woman healed of seven demons; from a boat on the lake Jesus teaches the multitudes, sharing the parable of the sower—seed falling on the path, rocky ground, thorns, and good soil—and declares, “The kingdom of God is like a mustard seed, which is the smallest of all seeds but grows into a great tree.” The listeners hear the promise of growth from tiny beginnings. As evening falls the disciples ready a boat on the shore; together they set out across the Sea of Galilee, the sun dipping behind the hills, leaving the crowd behind while the disciples carry the day’s teachings into the night."
     }
   ],
   "characters": [
@@ -116,20 +123,9 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "John the Baptist",
-      "role": "the prophet who prepares the way",
-      "look": "John the Baptist: a lean, intense prophet with long wild dark hair and a beard, a rough camel-hair garment and a leather belt"
-    },
-    {
-      "name": "Herod Antipas",
-      "role": "ruler of Galilee, son of Herod the Great",
-      "look": "Herod Antipas: a middle-aged ruler with a trimmed beard, a gold circlet and luxurious robes"
-    },
-    {
-      "name": "Simon",
-      "nativeName": "Σίμων",
-      "role": "Pharisee who hosts Jesus for a meal",
-      "look": "a middle‑aged Jewish man in a fine tunic and cloak, with a neatly trimmed beard"
+      "name": "Mary Magdalene",
+      "role": "a devoted follower of Jesus",
+      "look": "Mary Magdalene: a woman in her late twenties with long dark hair under a deep red head covering"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
