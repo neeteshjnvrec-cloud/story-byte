@@ -114,6 +114,13 @@
       "title": "The Woman Who Anointed His Feet",
       "description": "Jesus welcomes a grieving sinner who anoints his feet, declares her forgiveness, and then teaches the crowds the parables of the sower and the mustard seed, while women disciples support his ministry, ending with a peaceful evening crossing the Sea of Galilee.",
       "summary": "At Simon the Pharisee’s house a woman known for many sins weeps at Jesus’ feet, wipes them with her hair, and pours costly perfume on them; Simon inwardly judges her, but Jesus tells the parable of the two debtors and says, “Her many sins are forgiven, for she loved much.” The crowd is moved by the woman’s humility and Jesus’ teaching on forgiveness. The next day women follow and support Jesus, among them Mary Magdalene, a former demon‑possessed woman healed of seven demons; from a boat on the lake Jesus teaches the multitudes, sharing the parable of the sower—seed falling on the path, rocky ground, thorns, and good soil—and declares, “The kingdom of God is like a mustard seed, which is the smallest of all seeds but grows into a great tree.” The listeners hear the promise of growth from tiny beginnings. As evening falls the disciples ready a boat on the shore; together they set out across the Sea of Galilee, the sun dipping behind the hills, leaving the crowd behind while the disciples carry the day’s teachings into the night."
+    },
+    {
+      "season": "1",
+      "episode": "17",
+      "title": "Jesus Calms the Storm",
+      "description": "Jesus tames a raging storm and frees a tormented soul, leaving the amazed crowd to witness his authority, while a desperate synagogue leader bows before him.",
+      "summary": "As night falls, Jesus and his disciples cross the Sea of Galilee in a small boat. A furious storm rises, battering the vessel while Jesus sleeps on the deck. The terrified disciples wake him, pleading, “Teacher, do you not care that we are perishing?” He rises, rebukes the wind, “Peace, be still,” and the sea grows calm. The disciples, astonished, ask, “Who is this? Even the wind and the waves obey him.” Reaching the other shore, they encounter a man among the tombs tormented by many demons, who cries out, “Legion, for we are many!” Jesus commands the unclean spirits, “Come out of this man,” and the demons beg to be sent into a nearby herd of swine. He permits them, and the pigs rush down the steep bank into the lake and drown. The man, now clothed and in his right mind, sits calmly, while the crowd is filled with fear and amazement. He begs to follow Jesus, but He tells him, “Go home to your friends and tell them how much the Lord has done for you.” Word of these miracles spreads quickly, and Jairus, a respected synagogue leader, arrives on the shore, having heard of the power displayed. Overcome with reverence, he falls at Jesus’s feet, pleading for help for his own suffering. The episode ends with Jairus’s humbled plea, setting the stage for the next great work of the Messiah."
     }
   ],
   "characters": [
@@ -123,9 +130,15 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Mary Magdalene",
-      "role": "a devoted follower of Jesus",
-      "look": "Mary Magdalene: a woman in her late twenties with long dark hair under a deep red head covering"
+      "name": "Jairus",
+      "role": "a synagogue leader",
+      "look": "Jairus: a respectable middle-aged man with a beard in a dark robe and prayer shawl"
+    },
+    {
+      "name": "The possessed man",
+      "nativeName": "Gadarene",
+      "role": "Man possessed by many demons (Legion)",
+      "look": "A gaunt, wild‑looking man covered in sores, wearing tattered clothing"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
