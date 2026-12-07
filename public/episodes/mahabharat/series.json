@@ -9,6 +9,13 @@
       "title": "शांतनु और गंगा",
       "description": "राजा शांतनु की मुलाकात नदी की देवी गंगा से, और एक रहस्यमयी शर्त के साथ उनका वैवाहिक बंधन। सात जन्मों की त्रासदी और अष्टम पुत्र के साथ गंगा का सत्य उद्घाटन।",
       "summary": "Shantanu, the king of Hastinapur, encounters the beautiful river goddess Ganga on the banks of the sacred river and asks her to become his wife. Ganga agrees, but imposes a single condition: he must never question any of her actions, however they may appear. One after another, seven sons are born to the royal couple. Each time, Ganga calmly places the infant in the flowing water and the child disappears. Bound by his promise, Shantanu endures the anguish in silence, unable to intervene. When the eighth child is born, Shantanu finally breaks his silence and stops Ganga from drowning the baby. Ganga reveals herself as the goddess of the river and explains that the previous children were the cursed Vasus she was freeing. She takes the eighth son, Devavrata, away, and years later returns the grown, radiant Devavrata to his father, concluding the tale."
+    },
+    {
+      "season": "1",
+      "episode": "2",
+      "title": "भीष्म प्रतिज्ञा",
+      "description": "भाइयों के बीच उठते संघर्ष और एक शापित प्रतिज्ञा, जहाँ देवव्रत अपना सिंहासन त्याग कर भीष्म बनते हैं।",
+      "summary": "Devavrata, the radiant crown prince, learns of King Shantanu’s love for Satyavati and the fisherman’s condition that any son of Satyavati must inherit the throne; Shantanu is torn between love and duty. Devavrata confronts the fisherman, voluntarily relinquishing his claim to the throne, and then takes the terrible vow of celibacy, refusing to marry, which the gods honor with a shower of fragrant flowers and the name Bhishma. Shantanu blesses Bhishma with iccha‑mrityu, granting him the power to choose his own death, and the episode closes as Satyavati arrives in Hastinapur, crowned queen beside the grieving king."
     }
   ],
   "characters": [
@@ -19,10 +26,28 @@
       "look": "Devavrata: a radiant young prince with a tall gold crown, a blue and white dhoti and a great bow"
     },
     {
+      "name": "Bhishma",
+      "nativeName": "भीष्म",
+      "role": "the grand-uncle of the Kurus, bound by his vow",
+      "look": "Bhishma Pitamah: a tall, very old warrior with a long white beard and hair, white robes, a silver crown and a bow"
+    },
+    {
       "name": "Shantanu",
       "nativeName": "शांतनु",
       "role": "king of Hastinapur, Bhishma's father",
       "look": "King Shantanu: a handsome king with a dark beard, a gold crown and royal robes"
+    },
+    {
+      "name": "Satyavati",
+      "nativeName": "सत्यवती",
+      "role": "the fisherman's daughter who marries Shantanu",
+      "look": "Satyavati: a beautiful young woman in a simple blue saree on a river boat, later a queen"
+    },
+    {
+      "name": "Satyavati's Father",
+      "nativeName": "सत्यवती के पिता",
+      "role": "Fisherman, father of Satyavati",
+      "look": "A weathered middle‑aged fisherman wearing simple dhoti, with a net over his shoulder and salt‑streaked skin"
     }
   ],
   "setting": "Ancient India at the end of the Dvapara Yuga: the royal city of Hastinapur on the Ganga, the forests of exile, Indraprastha, Dwarka by the sea and the battlefield of Kurukshetra.",
