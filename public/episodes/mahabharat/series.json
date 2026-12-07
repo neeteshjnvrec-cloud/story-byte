@@ -14,8 +14,8 @@
       "season": "1",
       "episode": "2",
       "title": "भीष्म प्रतिज्ञा",
-      "description": "भाइयों के बीच उठते संघर्ष और एक शापित प्रतिज्ञा, जहाँ देवव्रत अपना सिंहासन त्याग कर भीष्म बनते हैं।",
-      "summary": "Devavrata, the radiant crown prince, learns of King Shantanu’s love for Satyavati and the fisherman’s condition that any son of Satyavati must inherit the throne; Shantanu is torn between love and duty. Devavrata confronts the fisherman, voluntarily relinquishing his claim to the throne, and then takes the terrible vow of celibacy, refusing to marry, which the gods honor with a shower of fragrant flowers and the name Bhishma. Shantanu blesses Bhishma with iccha‑mrityu, granting him the power to choose his own death, and the episode closes as Satyavati arrives in Hastinapur, crowned queen beside the grieving king."
+      "description": "भीष्म प्रतिज्ञा की गाथा में देवव्रत का राजपुत्र बनना, शान्तनु का सत्यवती से प्रेम, और अटूट शपथ से जन्मी भिष्म की महिमा को देखें!",
+      "summary": "Devavrata is honored as the crown prince of Hastinapur, while King Shantanu falls deeply in love with the beautiful fisherwoman Satyavati. Her father, a humble fisherman, declares that he will give his daughter’s hand only if her future son becomes king. Shantanu is torn between his duty and his heart, and the kingdom feels the weight of this dilemma. Learning his father’s sorrow, Devavrata rushes to the fisherman’s boat and renounces his claim to the throne, vowing never to marry so that Satyavati’s lineage can rule. Moved by Devavrata’s sacrifice, the fisherman, fearing that Devavrata’s descendants might threaten his own line, takes a terrible vow to remain celibate forever. The gods, impressed by Devavrata’s self‑lessness, shower him with fragrant flowers and proclaim him Bhishma, the great oath‑keeper. Shantanu, overwhelmed with gratitude, blesses Bhishma with iccha‑mrityu – the power to choose the time of his own death. The celestial celebration fades as Satyavati arrives in Hastinapur, escorted as the new queen of the kingdom. The episode ends with Bhishma standing solemnly, his destiny now bound by the vow he has taken."
     }
   ],
   "characters": [
@@ -44,10 +44,10 @@
       "look": "Satyavati: a beautiful young woman in a simple blue saree on a river boat, later a queen"
     },
     {
-      "name": "Satyavati's Father",
+      "name": "Satyavati के पिता",
       "nativeName": "सत्यवती के पिता",
-      "role": "Fisherman, father of Satyavati",
-      "look": "A weathered middle‑aged fisherman wearing simple dhoti, with a net over his shoulder and salt‑streaked skin"
+      "role": "fisherman, father of Satyavati",
+      "look": "an elderly fisherman wearing simple woven clothes, holding a net"
     }
   ],
   "setting": "Ancient India at the end of the Dvapara Yuga: the royal city of Hastinapur on the Ganga, the forests of exile, Indraprastha, Dwarka by the sea and the battlefield of Kurukshetra.",
