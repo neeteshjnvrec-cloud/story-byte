@@ -128,6 +128,13 @@
       "title": "Jairus's Daughter",
       "description": "Jesus heals a bleeding woman and raises Jairus’s dying daughter, showing the power of faith and compassion.",
       "summary": "Jairus, a respected synagogue leader, falls at Jesus' feet and begs, \"Lord, come to my house; my twelve‑year‑old daughter is dying.\" As they walk, a woman who has suffered twelve years of bleeding touches the edge of Jesus' cloak, and He turns and says, \"Daughter, your faith has made you well,\" and she is healed instantly. Soon after, messengers arrive saying the girl has died. Jesus tells the mourners, \"Do not be afraid; only believe,\" and He goes into the house, takes the girl’s hand and says, \"Little girl, arise.\" The child immediately gets up and walks about, astonishing all who see her. The crowd erupts in awe at the miracle, and Jesus, seeing the disciples ready, commissions them, sending out the twelve two by two to preach and heal, just as He has demonstrated in Galilee."
+    },
+    {
+      "season": "1",
+      "episode": "19",
+      "title": "The Death of John the Baptist",
+      "description": "The disciples spread the Gospel across Galilee as Herod’s banquet leads to the tragic beheading of John the Baptist, prompting Jesus to seek solitude while crowds still pursue Him.",
+      "summary": "The twelve disciples go out two by two, preaching the kingdom of God and healing the sick. They walk through villages, restoring sight to the blind and curing lepers, and multitudes gather, praising the works of the Messiah. Their ministry draws hope and wonder throughout Galilee, and the news of their deeds spreads quickly. By evening the disciples return to Jesus, eager to report the great harvest of faith. Herod Antipas, ruler of Galilee, had imprisoned John the Baptist for condemning his marriage to Herodias, saying, “It is not lawful for you to have her.” At Herod’s birthday feast, his daughter dances before the guests, and the king, delighted, promises, “Ask for anything you wish, and I will give it to you.” Prompted by Herodias, the daughter requests, “Give me on a platter the head of John the Baptist.” Reluctantly, bound by his oath, Herod orders John beheaded, and the prophet’s head is brought on a platter to the banquet hall. John’s devoted disciples take his body, wrap it in linen, and lay him in a tomb. They rush to Jesus to report the martyrdom, and He withdraws by boat to a solitary place on the shore. Though He seeks quiet, a great crowd of thousands follows Him on foot, pressing forward to hear and see the Messiah. The episode ends with the multitude’s faithful pursuit as Jesus remains in the remote haven."
     }
   ],
   "characters": [
@@ -137,9 +144,19 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Jairus",
-      "role": "a synagogue leader",
-      "look": "Jairus: a respectable middle-aged man with a beard in a dark robe and prayer shawl"
+      "name": "John the Baptist",
+      "role": "the prophet who prepares the way",
+      "look": "John the Baptist: a lean, intense prophet with long wild dark hair and a beard, a rough camel-hair garment and a leather belt"
+    },
+    {
+      "name": "Herod Antipas",
+      "role": "ruler of Galilee, son of Herod the Great",
+      "look": "Herod Antipas: a middle-aged ruler with a trimmed beard, a gold circlet and luxurious robes"
+    },
+    {
+      "name": "Herodias",
+      "role": "wife of Herod Antipas",
+      "look": "Herodias: a proud royal woman in rich crimson robes and gold jewellery"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
