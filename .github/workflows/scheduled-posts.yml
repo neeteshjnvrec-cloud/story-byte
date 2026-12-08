@@ -12,10 +12,21 @@ name: Scheduled Posts
 
 on:
   schedule:
-    # (UTC; a few minutes after each time, never before it.)
+    # (UTC.) GitHub starts scheduled runs late — hours late — or not at all:
+    # in the first week of December no 18:37 run posted a Short. So each time
+    # has several tries; a run with nothing due ends in seconds, one that's
+    # early waits up to 90 minutes, and a late one still posts (up to 8h late,
+    # post-reel.js MAX_LATE_H).
     - cron: '7 13 * * 0,2-6'    # 18:37 IST — the 18:30 Short
+    - cron: '47 13 * * 0,2-6'   # 19:17 IST
+    - cron: '37 14 * * 0,2-6'   # 20:07 IST
+    - cron: '17 16 * * 0,2-6'   # 21:47 IST
     - cron: '7 7 * * 1'         # 12:37 IST — the 12:30 Mahabharat
+    - cron: '47 7 * * 1'        # 13:17 IST
+    - cron: '37 8 * * 1'        # 14:07 IST
     - cron: '37 1 * * *'        # 07:07 IST — the 07:00 app notification
+    - cron: '17 2 * * *'        # 07:47 IST
+    - cron: '7 3 * * *'         # 08:37 IST
   workflow_dispatch:
     inputs:
       date:
@@ -33,7 +44,7 @@ permissions:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150  # an early run waits up to 90 minutes
     steps:
       # Always main: the Hosting deploy replaces the whole website with this
       # checkout's public/.
@@ -48,7 +59,10 @@ jobs:
           DATE_IN: ${{ inputs.date }}
         run: |
           date="${DATE_IN:-$(TZ=Asia/Kolkata date +%F)}"
-          tags=$(gh release list --limit 100 --json tagName -q '.[].tagName' | grep "^due-${date}-" || true)
+          # Yesterday's too: a run GitHub started after midnight IST still
+          # posts last evening's Short (post-reel.js decides if it's too late).
+          yday=$(TZ=Asia/Kolkata date -d "$date -1 day" +%F)
+          tags=$(gh release list --limit 100 --json tagName -q '.[].tagName' | grep -E "^due-(${yday}|${date})-" | sort || true)
           # Anything older than two days was missed; too late to post now.
           for t in $(gh release list --limit 100 --json tagName -q '.[].tagName' | grep '^due-' || true); do
             d=$(echo "$t" | cut -d- -f2-4)
@@ -57,7 +71,7 @@ jobs:
               gh release delete "$t" --yes --cleanup-tag || true
             fi
           done
-          if [ -z "$tags" ]; then echo "Nothing due on $date"; echo "tags=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$tags" ]; then echo "Nothing due on $yday or $date"; echo "tags=" >> "$GITHUB_OUTPUT"; exit 0; fi
           folders=""
           for t in $tags; do
             folder="${t//[^a-z0-9-]/-}"
@@ -117,6 +131,9 @@ jobs:
               gh release delete "$folder" --yes --cleanup-tag || true
             elif [ $code -eq 4 ]; then
               echo "Not its time yet; kept for its own run"
+            elif [ $code -eq 5 ]; then
+              echo "::warning::$folder is too late to post; removing it"
+              gh release delete "$folder" --yes --cleanup-tag || true
             else
               failed=1
               echo "::error::$folder failed; its release is kept — re-run this workflow to retry"

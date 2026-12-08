@@ -136,8 +136,17 @@ async function saveYoutubeId(storyId, youtubeId) {
   }
 }
 
-// `due` exit code for a post whose time hasn't come: scheduled-posts.yml keeps it.
+// `due` exit codes: 4 = its time hasn't come (scheduled-posts.yml keeps it);
+// 5 = too late to post (the workflow removes it).
 const NOT_YET = 4;
+const TOO_LATE = 5;
+// GitHub starts scheduled runs late, or skips them (the first week of
+// December no 18:37 run posted a Short), so a post is still sent this
+// long after its time. Past it, the next day's post would follow too close:
+// two Reels the same day.
+const MAX_LATE_H = { short: 8, episode: 8, notify: 6 };
+// A run that starts early waits this long for the time.
+const MAX_EARLY_MIN = 90;
 
 async function due(folder) {
   if (!folder || /[/\\]|\.\./.test(folder)) throw new Error('Usage: node post-reel.js due <folder under public/instagram>');
@@ -145,10 +154,15 @@ async function due(folder) {
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'post.json'), 'utf8'));
   const file = (name) => (fs.existsSync(path.join(dir, name)) ? path.join(dir, name) : null);
 
-  // A manual run before the time waits for it (up to 30 minutes), so nothing
+  // A run before the time waits for it (up to MAX_EARLY_MIN), so nothing
   // points at a video that's still private.
   const wait = Date.parse(meta.publishAt || '') - Date.now();
-  if (wait > 30 * 60e3) {
+  if (-wait > (MAX_LATE_H[meta.kind] || 8) * 3600e3) {
+    console.log(`${folder} was due at ${meta.publishAt}: over ${MAX_LATE_H[meta.kind] || 8}h ago, too late to post`);
+    process.exit(TOO_LATE);
+  }
+  if (-wait > 10 * 60e3) console.log(`⚠️  ${folder} is ${Math.round(-wait / 60e3)} min late (GitHub started this run late) — posting now`);
+  if (wait > MAX_EARLY_MIN * 60e3) {
     // Another post's run (the 7 AM notification on a Short day): this one waits for its own.
     console.log(`${folder} is due at ${meta.publishAt}, not yet`);
     process.exit(NOT_YET);
