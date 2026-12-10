@@ -135,6 +135,13 @@
       "title": "The Death of John the Baptist",
       "description": "The disciples spread the Gospel across Galilee as Herod’s banquet leads to the tragic beheading of John the Baptist, prompting Jesus to seek solitude while crowds still pursue Him.",
       "summary": "The twelve disciples go out two by two, preaching the kingdom of God and healing the sick. They walk through villages, restoring sight to the blind and curing lepers, and multitudes gather, praising the works of the Messiah. Their ministry draws hope and wonder throughout Galilee, and the news of their deeds spreads quickly. By evening the disciples return to Jesus, eager to report the great harvest of faith. Herod Antipas, ruler of Galilee, had imprisoned John the Baptist for condemning his marriage to Herodias, saying, “It is not lawful for you to have her.” At Herod’s birthday feast, his daughter dances before the guests, and the king, delighted, promises, “Ask for anything you wish, and I will give it to you.” Prompted by Herodias, the daughter requests, “Give me on a platter the head of John the Baptist.” Reluctantly, bound by his oath, Herod orders John beheaded, and the prophet’s head is brought on a platter to the banquet hall. John’s devoted disciples take his body, wrap it in linen, and lay him in a tomb. They rush to Jesus to report the martyrdom, and He withdraws by boat to a solitary place on the shore. Though He seeks quiet, a great crowd of thousands follows Him on foot, pressing forward to hear and see the Messiah. The episode ends with the multitude’s faithful pursuit as Jesus remains in the remote haven."
+    },
+    {
+      "season": "1",
+      "episode": "20",
+      "title": "Feeding the Five Thousand",
+      "description": "Jesus feeds five thousand with five loaves and two fish, showing boundless compassion, while a restless crowd seeks to crown Him king, prompting His solitary retreat.",
+      "summary": "Jesus sees a great multitude gathered on the hill and, moved with compassion, teaches them about the Kingdom and heals many who are sick, saying, “Your faith has healed you.” The people listen intently, and the day is filled with his words and miraculous cures, leaving the crowd refreshed in spirit but still hungry for more. As evening draws near, the disciples urge Jesus to send the crowd away, but Andrew points out a young boy with five barley loaves and two small fish. Jesus takes the loaves, looks up to heaven and says, “Give thanks,” then breaks the bread and distributes it. All five thousand men, plus women and children, eat their fill, and the disciples collect twelve full baskets of leftovers. Seeing the sign, the crowd cries out, “Make Him king for us!” but Jesus, aware of their intent, withdraws to a solitary mountain alone. The disciples, still on the lake, set out in the boat, rowing against a night wind as the stars rise above the water, their hearts heavy with the day’s events."
     }
   ],
   "characters": [
@@ -144,19 +151,15 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "John the Baptist",
-      "role": "the prophet who prepares the way",
-      "look": "John the Baptist: a lean, intense prophet with long wild dark hair and a beard, a rough camel-hair garment and a leather belt"
+      "name": "Andrew",
+      "role": "Peter's brother, a fisherman and disciple",
+      "look": "Andrew: a lean fisherman with dark hair and a short beard in a grey tunic"
     },
     {
-      "name": "Herod Antipas",
-      "role": "ruler of Galilee, son of Herod the Great",
-      "look": "Herod Antipas: a middle-aged ruler with a trimmed beard, a gold circlet and luxurious robes"
-    },
-    {
-      "name": "Herodias",
-      "role": "wife of Herod Antipas",
-      "look": "Herodias: a proud royal woman in rich crimson robes and gold jewellery"
+      "name": "Boy with loaves",
+      "nativeName": "Boy with loaves",
+      "role": "Provides the five loaves and two fish for the miracle",
+      "look": "a small child in a simple tunic, barefoot, holding a basket filled with bread and fish"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
