@@ -450,11 +450,10 @@ function festivalOfWeek(sundayDate) {
 }
 
 /** One line describing a katha slot, for prompts. `chosenLater`: the trend
- *  scout picks the katha on the day, so only the deity (or the vrat) is named. */
-function describeKatha({ deity, occasion, vrat, lead }, { chosenLater = false } = {}) {
-  if (deity && chosenLater && !lead && !occasion) {
-    return vrat ? `${vrat.hindi} की कथा (${deity.hindi})` : `${deity.name} (${deity.hindi}): a seldom-told katha`;
-  }
+ *  scout picks the deity and katha on the day, so nothing is named. */
+function describeKatha({ deity, occasion }, { chosenLater = false } = {}) {
+  // The trend scout picks tomorrow's deity and katha tomorrow: nothing to name.
+  if (chosenLater) return 'a katha chosen tomorrow from what is trending';
   if (deity) return `${deity.name} (${deity.hindi}): ${deity.katha}`;
   return occasion ? `the festival ${occasion.name}` : '';
 }

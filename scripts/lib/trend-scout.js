@@ -163,7 +163,7 @@ const GENERIC = new Set(('कथा कहानी की का के को 
   'हिंदी hindi सच्ची अद्भुत रहस्य पौराणिक पूरी सम्पूर्ण सुनिए सुनाइए सुनो बताइए मोरया morya bappa बप्पा god lord').split(/\s+/));
 // Searches about things that aren't a story at all: decorations, drawings,
 // idols, songs, aarti, dates (a test matched "गणपति बप्पा डेकोरेशन" to a katha).
-const NOT_A_STORY = /डेकोरेशन|सजावट|decoration|drawing|ड्राइंग|चित्र|मूर्ति|murti|idol|photo|फोटो|wallpaper|वॉलपेपर|rangoli|रंगोली|image|painting|पेंटिंग|गाना|गाने|song|भजन|bhajan|आरती|aarti|चालीसा|chalisa|मंत्र|mantra|lyrics|ringtone|status|स्टेटस|कब है|kab hai|तारीख|date|मुहूर्त|muhurat|शुभ समय|timing|live|लाइव/i;
+const NOT_A_STORY = /डेकोरेशन|सजावट|decoration|drawing|ड्राइंग|चित्र|मूर्ति|murti|idol|photo|फोटो|wallpaper|वॉलपेपर|rangoli|रंगोली|image|painting|पेंटिंग|गाना|गाने|गीत|geet|song|भजन|bhajan|आरती|aarti|चालीसा|chalisa|मंत्र|mantra|lyrics|ringtone|status|स्टेटस|कब है|kab hai|तारीख|date|मुहूर्त|muhurat|शुभ समय|timing|live|लाइव/i;
 
 function isSpecific(text, deity) {
   if (NOT_A_STORY.test(text)) return false;
@@ -260,48 +260,113 @@ const errorCatcher = (errors) => async (name, fn, fallback) => {
   }
 };
 
+// Words that tie a signal to a deity, to see which deities are trending.
+const DEITY_WORDS = {
+  krishna: ['कृष्ण', 'कान्हा', 'श्याम', 'गोविंद', 'राधा', 'जगन्नाथ', 'krishna', 'kanha', 'shyam', 'radha', 'jagannath', 'गोवर्धन'],
+  shiva: ['शिव', 'महादेव', 'भोले', 'शंकर', 'नीलकंठ', 'भोलेनाथ', 'shiv', 'mahadev', 'bholenath', 'shankar'],
+  hanuman: ['हनुमान', 'बजरंग', 'मारुति', 'पवनपुत्र', 'hanuman', 'bajrang', 'राम', 'ram'],
+  ganesh: ['गणेश', 'गणपति', 'बप्पा', 'विनायक', 'ganesh', 'ganpati', 'bappa'],
+  vishnu: ['विष्णु', 'नारायण', 'अवतार', 'vishnu', 'narayan', 'avatar', 'नरसिंह', 'वामन', 'वराह'],
+  devi: ['दुर्गा', 'देवी', 'माता', 'काली', 'लक्ष्मी', 'पार्वती', 'durga', 'devi', 'kali', 'lakshmi', 'parvati'],
+  shani: ['शनि', 'shani'],
+};
+const CALENDAR_BONUS = { festival: 4, why: 3, navratri: 4, vrat: 2.5, weekday: 0.5, festivalDeity: 1, ourBest: 0.5 };
+
 /**
- * Picks today's katha. `slot`: the day's slot (deity from the calendar);
- * `recent`: kathas told in the last weeks (strings); `ask(sys, user)`: the
- * story model (JSON text). Returns the brief or null.
+ * Picks today's topic: the deity AND the katha. Every candidate competes on
+ * one score: what is rising (signals the story model matched to it) plus
+ * bonuses. The calendar is a bonus, not a rule: a festival two days away
+ * (its best-known katha) +4, its week-ahead "why" +3, Navratri's form of
+ * the day +4, a vrat tomorrow (its kathas) +2.5, the festival day's own
+ * deity +1, the weekday's deity +0.5, a deity our Shorts do well with +0.5,
+ * a seldom-told katha +1.5. Candidates come from the calendar and from the
+ * deities the signals talk about most (and the weekday's).
+ *
+ * `calendar`: the calendar's slot for the day (kathaOfDay), told when this
+ * can't choose. `isShortDay`: lib/posting-plan.js postsShort. Returns
+ * { brief, slot } — slot holds deity (with katha) and, when a calendar
+ * candidate won, its occasion / vrat / lead — or null.
  */
-async function scoutTopic({ date, slot, recent = [], ask }) {
-  if (!scoutEnabled() || !slot?.deity || slot.lead || (slot.occasion && !slot.festivalToday)) return null;
-  const deity = slot.deity;
+async function scoutDay({ date, calendar, isShortDay, recent = [], trends = {}, ask }) {
+  if (!scoutEnabled()) return null;
+  const cal = require('./devotional-calendar');
+  const { getOccasion } = require('../occasions');
   const errors = [];
   const tryIt = errorCatcher(errors);
 
-  // The candidates: the vrat's kathas on a vrat eve, else the deity's
-  // well-known and seldom-told ones; minus what we told lately.
-  const told = new Set(recent.map(normal));
-  const pool = (slot.vrat ? (deity.kathas || []).map((k) => ({ katha: k, lesser: false }))
-    : [...(deity.kathas || []).map((k) => ({ katha: k, lesser: false })), ...(deity.lesserKnown || []).map((k) => ({ katha: k, lesser: true }))])
-    .filter((c) => !told.has(normal(c.katha)));
-  if (!pool.length) return null;
-
-  const seed = slot.vrat ? `${slot.vrat.hindi} की कथा` : `${deity.hindi} की कथा`;
-  const rising = await tryIt('YouTube rising', () => risingShorts([seed, `${deity.hindi} shorts`, slot.vrat ? `${slot.vrat.hindi} व्रत` : `${deity.hindi} रहस्य`]), []);
+  // Signals: broad devotional queries, not one deity's.
+  const rising = await tryIt('YouTube rising', () => risingShorts(['भक्ति कथा shorts', 'पौराणिक कथा', 'हनुमान जी कथा', 'महादेव कथा', 'श्री कृष्ण कथा', 'माँ दुर्गा कथा']), []);
   const outliers = await tryIt('competitor outliers', () => competitorOutliers(rising), []);
-  const tag = String(deity.hashtags?.[0] || '').replace(/^#/, '');
-  const insta = await tryIt('Instagram', () => instagramTop(tag), []);
+  const insta = (await Promise.all(['bhakti', 'sanatandharma'].map((t) => tryIt(`Instagram #${t}`, () => instagramTop(t), []))))
+    .flat().sort((a, b) => (b.likes + 3 * b.comments) - (a.likes + 3 * a.comments)).slice(0, 8);
   const strategy = weeklyStrategy();
-  const signals = signalList({ rising, outliers, insta, trending: slot.trends?.trending || [], searches: slot.trends?.searches || [], strategy });
+  const signals = signalList({ rising, outliers, insta, trending: trends.trending || [], searches: trends.searches || [], strategy });
 
-  const context = `Deity of the day: ${deity.name} (${deity.hindi}).${slot.vrat ? ` Tomorrow is ${slot.vrat.name} (${slot.vrat.hindi}).` : ''}${slot.festivalToday ? ` Today is ${slot.festivalToday.name}.` : ''} Every signal is about this deity: match the story, not the name.`;
-  const { chosen, scored, why, dropped } = await matchAndScore({ date, pool, signals, deity, context, ask, tryIt });
+  // Which deities the signals talk about. Not the search suggestions: they
+  // were fetched for the calendar's deity, so they'd only echo it back.
+  const relevance = Object.fromEntries(Object.keys(DEITY_WORDS).map((k) => [k, 0]));
+  for (const sig of signals.filter((x) => x.kind !== 'search')) {
+    const t = normal(sig.text);
+    for (const [k, words] of Object.entries(DEITY_WORDS)) if (words.some((w) => t.includes(normal(w)))) relevance[k] += signalWeight(sig);
+  }
+  const weekday = cal.deityOfDay(date);
+  const festivalToday = calendar?.festivalToday;
+  const trendingDeities = Object.entries(relevance).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const strong = new Set((strategy.deities || []).slice(0, 3).map((d) => d.deity));
 
+  // The candidates.
+  const told = new Set(recent.map(normal));
+  const cands = [];
+  const add = (c) => { if (!told.has(normal(c.katha)) && !cands.some((x) => x.katha === c.katha)) cands.push(c); };
+  const lead = cal.festivalPlan(date, { isShortDay }).get(date);
+  if (lead) {
+    add({ katha: lead.deity.katha, deityKey: lead.deity.key, slot: lead, bonus: lead.lead === 'why' ? CALENDAR_BONUS.why : CALENDAR_BONUS.festival,
+      tag: `${lead.occasion.name} on ${lead.festivalOn}${lead.lead === 'why' ? ' (why Short)' : ''}` });
+  }
+  const navratri = cal.navratriDeity(date);
+  if (navratri) add({ katha: navratri.katha, deityKey: 'devi', slot: { deity: navratri, occasion: getOccasion(date) }, bonus: CALENDAR_BONUS.navratri, tag: navratri.name });
+  if (calendar?.occasion && calendar.deity && !calendar.lead && !navratri) {
+    add({ katha: calendar.deity.katha, deityKey: calendar.deity.key, slot: calendar, bonus: CALENDAR_BONUS.festival, tag: `${calendar.occasion.name} today` });
+  }
+  const vrat = cal.monthlyEve(date);
+  if (vrat) {
+    for (const k of vrat.deity.kathas) add({ katha: k, deityKey: vrat.deity.key, slot: { ...vrat, deity: { ...vrat.deity, katha: k } }, bonus: CALENDAR_BONUS.vrat, tag: `${vrat.vrat.name} tomorrow` });
+  }
+  const pick = [...new Set([...trendingDeities.slice(0, 2), weekday.key, festivalToday && cal.deityByKey(festivalToday.deity)?.key].filter(Boolean))].slice(0, 3);
+  for (const key of pick) {
+    const d = cal.deityByKey(key);
+    if (!d) continue;
+    const extra = (key === weekday.key ? CALENDAR_BONUS.weekday : 0) + (strong.has(key) ? CALENDAR_BONUS.ourBest : 0) +
+      (festivalToday && cal.deityByKey(festivalToday.deity)?.key === key ? CALENDAR_BONUS.festivalDeity : 0);
+    for (const k of d.kathas) add({ katha: k, deityKey: key, slot: { deity: { ...d, katha: k }, ...(festivalToday && { festivalToday }) }, bonus: extra });
+    for (const k of d.lesserKnown || []) add({ katha: k, deityKey: key, lesser: true, slot: { deity: { ...d, katha: k }, ...(festivalToday && { festivalToday }) }, bonus: extra + LESSER_BONUS });
+  }
+  if (!cands.length) return null;
+
+  const context = `Today is ${date}. Candidates come from the calendar (festivals, vrats) and from the deities that are trending ` +
+    `(${trendingDeities.slice(0, 3).join(', ') || 'none clearly'}). Match each signal to the story it is about.`;
+  const pool = cands.map((c) => ({ ...c, katha: c.tag ? `${c.katha} [${c.tag}]` : c.katha }));
+  const { chosen, scored, why, dropped } = await matchAndScore({
+    // Every deity's names count as generic here: "हनुमान जी की कथा" says which
+    // deity is wanted (counted in `relevance` above), not which story.
+    date, pool, signals, deity: { name: Object.values(DEITY_WORDS).flat().join(' '), hindi: '', key: '', hashtags: [] }, context, ask, tryIt, bonus: (c) => c.bonus,
+  });
+  const winner = cands[pool.findIndex((c) => c.katha === chosen.katha)] || cands[0];
+  const deityObj = winner.slot.deity;
   const brief = {
-    date, deity: deity.key, deityName: deity.hindi, katha: chosen.katha, lesserKnown: chosen.lesser,
-    source: (chosen.katha.match(/\(([^)]+)\)\s*$/) || [])[1] || null,
-    folk: /folk/i.test(chosen.katha), angle: chosen.angle, titleWords: chosen.titleWords, score: chosen.score, why,
-    vrat: slot.vrat || null, festivalToday: slot.festivalToday?.name || null,
+    date, deity: deityObj.key, deityName: deityObj.hindi, katha: winner.katha, lesserKnown: Boolean(winner.lesser),
+    calendar: winner.tag || null, source: (winner.katha.match(/\(([^)]+)\)\s*$/) || [])[1] || null,
+    folk: /folk/i.test(winner.katha), angle: chosen.angle, titleWords: chosen.titleWords, score: chosen.score,
+    why: [...why, `bonus ${winner.bonus}${winner.tag ? ` (${winner.tag})` : ''}`],
+    trendingDeities: trendingDeities.slice(0, 4).map((k) => `${k} ${Math.round(relevance[k] * 10) / 10}`),
+    calendarDefault: calendar?.deity ? `${calendar.deity.key}: ${calendar.deity.katha}` : null,
     genericSignals: dropped,
-    candidates: scored.slice(0, 6).map((c) => ({ katha: c.katha, score: c.score, lesser: c.lesser, signals: c.evidence.map((x) => x.id) })),
-    signals: { youtube: rising.slice(0, 12), outliers, instagram: insta, searches: slot.trends?.searches || [], ours: (strategy.searchTerms || []).slice(0, 10) },
+    candidates: scored.slice(0, 8).map((c) => ({ katha: c.katha, score: c.score, lesser: Boolean(c.lesser), signals: c.evidence.map((x) => x.id) })),
+    signals: { youtube: rising.slice(0, 12), outliers, instagram: insta, searches: trends.searches || [], ours: (strategy.searchTerms || []).slice(0, 10) },
     errors,
   };
   saveBrief(brief);
-  return brief;
+  return { brief, slot: winner.slot };
 }
 
 /**
@@ -352,8 +417,9 @@ function saveBrief(brief, name = brief.date) {
     if (process.env.GITHUB_STEP_SUMMARY) {
       const lines = [
         `### 🔭 Trend scout — ${brief.date}${brief.long ? ' (weekly long video)' : ''}`,
-        `**Today's katha:** ${brief.katha}${brief.lesserKnown ? ' _(seldom told)_' : ''}`,
+        `**Today's topic:** ${brief.deityName || ''} — ${brief.katha}${brief.calendar ? ` _[${brief.calendar}]_` : ''}${brief.lesserKnown ? ' _(seldom told)_' : ''}`,
         `**Why:** ${brief.why.join(' ')}`,
+        brief.trendingDeities ? `**Trending deities:** ${brief.trendingDeities.join(', ') || '—'} · calendar's choice: ${brief.calendarDefault || '—'}` : '',
         brief.angle ? `**Angle:** ${brief.angle} · **Title words:** ${brief.titleWords.join(', ')}` : '',
         '', '| Score | Signals | Katha |', '| --- | --- | --- |',
         ...brief.candidates.map((c) => `| ${c.score} | ${c.signals.join(' ') || '—'} | ${c.katha}${c.lesser ? ' (seldom told)' : ''} |`),
@@ -367,4 +433,4 @@ function saveBrief(brief, name = brief.date) {
   }
 }
 
-module.exports = { scoutTopic, scoutLongTopic, scoutEnabled, risingShorts, competitorOutliers, instagramTop, isSpecific, NOT_A_STORY };
+module.exports = { scoutDay, scoutLongTopic, scoutEnabled, risingShorts, competitorOutliers, instagramTop, isSpecific, NOT_A_STORY };
