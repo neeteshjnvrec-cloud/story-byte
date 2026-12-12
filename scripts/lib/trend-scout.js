@@ -14,6 +14,8 @@
  *    one hashtag a day: the limit is 30 a week);
  *  - Google: today's devotional trending searches and YouTube's search
  *    suggestions (lib/trends.js, already fetched for the writer);
+ *  - viewers' questions and requests in the comments of those Shorts
+ *    (competitorComments: what the audience wants next, in its own words);
  *  - our own: the words people searched to find our channel (weekly report,
  *    lib/strategy.js `searchTerms`) and the kathas we told recently.
  *
@@ -124,6 +126,34 @@ async function competitorOutliers(rising, { channels = 6, days = 14 } = {}) {
   return out.sort((a, b) => b.ratio - a.ratio).slice(0, 10);
 }
 
+// A viewer's question or request ("और कथा बताओ", "ये क्यों हुआ?"): what the
+// audience wants next, in its own words.
+const ASKING = /क्यों|कैसे|क्या|कौन|बताइ|बताओ|बताएं|सुनाइ|सुनाओ|अगली|अगला|next|please|plz|pls|kyu|kaise|batao|sunao|\?/i;
+
+/**
+ * Viewers' questions and requests from the comments on `videos` (the
+ * competitors' top rising Shorts and outliers): the most-liked first, at
+ * most two per video, ten in all (~1 quota unit per video).
+ */
+async function competitorComments(videos, { perVideo = 2, total = 10 } = {}) {
+  const yt = youtubeClient();
+  if (!yt || !videos.length) return [];
+  const out = [];
+  for (const v of videos) {
+    try {
+      const res = await yt.commentThreads.list({ part: ['snippet'], videoId: v.id, maxResults: 40, order: 'relevance', textFormat: 'plainText' });
+      const asks = (res.data.items || []).map((t) => t.snippet?.topLevelComment?.snippet).filter(Boolean)
+        .map((c) => ({ text: String(c.textDisplay || '').replace(/\s+/g, ' ').trim(), likes: c.likeCount || 0 }))
+        .filter((c) => c.text.length >= 8 && c.text.length <= 220 && ASKING.test(c.text) && !/https?:|www\.|@\w/i.test(c.text))
+        .sort((a, b) => b.likes - a.likes).slice(0, perVideo);
+      out.push(...asks.map((c) => ({ ...c, video: v.title, channel: v.channel })));
+    } catch {
+      /* comments off on that video */
+    }
+  }
+  return out.sort((a, b) => b.likes - a.likes).slice(0, total);
+}
+
 /** Top Instagram posts for `hashtag` (no #), via the business account's hashtag search. */
 async function instagramTop(hashtag) {
   const { IG_BUSINESS_ACCOUNT_ID: user, IG_ACCESS_TOKEN: token } = process.env;
@@ -181,6 +211,7 @@ function signalWeight(sig) {
   if (sig.kind === 'search') return 1;
   if (sig.kind === 'trending') return 2;
   if (sig.kind === 'ours') return 2;
+  if (sig.kind === 'comment') return sig.likes >= 20 ? 2 : 1.5;
   return 1;
 }
 const LESSER_BONUS = 1.5;
@@ -202,7 +233,7 @@ async function matchAndScore({ date, pool, signals, deity, context, ask, tryIt, 
       'Kathas we may tell (only these):',
       ...pool.map((c, i) => `K${i + 1}. ${c.katha}`),
       '',
-      'What is rising or searched right now (ids: Y = Shorts gaining views fastest recently, O = a channel\'s outlier hit, I = top Instagram posts, T = trending on Google today, G = YouTube search suggestions, S = what people searched to find our channel):',
+      'What is rising or searched right now (ids: Y = Shorts gaining views fastest recently, O = a channel\'s outlier hit, V = a viewer\'s question or request in the comments of those Shorts, I = top Instagram posts, T = trending on Google today, G = YouTube search suggestions, S = what people searched to find our channel):',
       ...usable.map((s) => `${s.id}. ${s.text} (${s.detail})`),
       '',
       'For up to 4 kathas that these signals point to, give the signal ids that are genuinely about the same story, event, ' +
@@ -240,8 +271,9 @@ async function matchAndScore({ date, pool, signals, deity, context, ask, tryIt, 
   return { chosen, scored, why, dropped };
 }
 
-function signalList({ rising = [], outliers = [], insta = [], trending = [], searches = [], strategy = {} }) {
+function signalList({ rising = [], outliers = [], insta = [], trending = [], searches = [], strategy = {}, comments = [] }) {
   return [
+    ...comments.map((c, rank) => ({ id: `V${rank + 1}`, kind: 'comment', rank, likes: c.likes, text: c.text, detail: `a viewer's comment on ${c.channel}'s "${String(c.video).slice(0, 50)}", ${c.likes} likes` })),
     ...rising.slice(0, 12).map((v, rank) => ({ id: `Y${rank + 1}`, kind: 'youtube', rank, text: v.title, detail: `${v.perHour}/hour, ${v.views} views, ${v.channel}` })),
     ...outliers.map((v, rank) => ({ id: `O${rank + 1}`, kind: 'outlier', rank, ratio: v.ratio, text: v.title, detail: `${v.ratio}x ${v.channel}'s usual` })),
     ...insta.map((m, rank) => ({ id: `I${rank + 1}`, kind: 'instagram', rank, text: m.caption, detail: `${m.likes} likes, ${m.comments} comments` })),
@@ -249,6 +281,12 @@ function signalList({ rising = [], outliers = [], insta = [], trending = [], sea
     ...searches.slice(0, 10).map((q, rank) => ({ id: `G${rank + 1}`, kind: 'search', rank, text: q, detail: 'a YouTube search suggestion' })),
     ...(strategy.searchTerms || []).slice(0, 10).map((t, rank) => ({ id: `S${rank + 1}`, kind: 'ours', rank, text: t.term, detail: `${t.views} views came to us searching this` })),
   ];
+}
+
+/** The videos whose comments are worth reading: the outliers, then the fastest risers (6 in all). */
+function topVideos(rising, outliers, n = 6) {
+  const seen = new Set();
+  return [...outliers, ...rising].filter((v) => v.id && !seen.has(v.id) && seen.add(v.id)).slice(0, n);
 }
 
 const errorCatcher = (errors) => async (name, fn, fallback) => {
@@ -299,8 +337,9 @@ async function scoutDay({ date, calendar, isShortDay, recent = [], trends = {}, 
   const outliers = await tryIt('competitor outliers', () => competitorOutliers(rising), []);
   const insta = (await Promise.all(['bhakti', 'sanatandharma'].map((t) => tryIt(`Instagram #${t}`, () => instagramTop(t), []))))
     .flat().sort((a, b) => (b.likes + 3 * b.comments) - (a.likes + 3 * a.comments)).slice(0, 8);
+  const comments = await tryIt('competitor comments', () => competitorComments(topVideos(rising, outliers)), []);
   const strategy = weeklyStrategy();
-  const signals = signalList({ rising, outliers, insta, trending: trends.trending || [], searches: trends.searches || [], strategy });
+  const signals = signalList({ rising, outliers, insta, trending: trends.trending || [], searches: trends.searches || [], strategy, comments });
 
   // Which deities the signals talk about. Not the search suggestions: they
   // were fetched for the calendar's deity, so they'd only echo it back.
@@ -362,7 +401,7 @@ async function scoutDay({ date, calendar, isShortDay, recent = [], trends = {}, 
     calendarDefault: calendar?.deity ? `${calendar.deity.key}: ${calendar.deity.katha}` : null,
     genericSignals: dropped,
     candidates: scored.slice(0, 8).map((c) => ({ katha: c.katha, score: c.score, lesser: Boolean(c.lesser), signals: c.evidence.map((x) => x.id) })),
-    signals: { youtube: rising.slice(0, 12), outliers, instagram: insta, searches: trends.searches || [], ours: (strategy.searchTerms || []).slice(0, 10) },
+    signals: { youtube: rising.slice(0, 12), outliers, comments, instagram: insta, searches: trends.searches || [], ours: (strategy.searchTerms || []).slice(0, 10) },
     errors,
   };
   saveBrief(brief);
@@ -388,8 +427,9 @@ async function scoutLongTopic({ date, deities, recent = [], trending = [], ask }
   if (!pool.length) return null;
   const rising = await tryIt('YouTube rising', () => risingShorts(['पौराणिक कथा', 'भक्ति कथा shorts', 'सनातन धर्म रहस्य', 'हिंदू धर्म कथा'], { hours: 7 * 24, perQuery: 20 }), []);
   const outliers = await tryIt('competitor outliers', () => competitorOutliers(rising), []);
+  const comments = await tryIt('competitor comments', () => competitorComments(topVideos(rising, outliers)), []);
   const strategy = weeklyStrategy();
-  const signals = signalList({ rising, outliers, trending, strategy });
+  const signals = signalList({ rising, outliers, trending, strategy, comments });
   const strong = new Set((strategy.deities || []).slice(0, 3).map((d) => d.deity));
   const none = { name: '', hindi: '', key: '', hashtags: [] };
   const context = 'A ~10-minute YouTube video for this week: one seldom-told katha of any deity. Match the story, not just the deity.';
@@ -403,7 +443,7 @@ async function scoutLongTopic({ date, deities, recent = [], trending = [], ask }
     folk: /folk/i.test(chosen.katha), angle: chosen.angle, titleWords: chosen.titleWords, score: chosen.score, why,
     genericSignals: dropped,
     candidates: scored.slice(0, 8).map((c) => ({ katha: c.katha, deity: c.deity, score: c.score, lesser: true, signals: c.evidence.map((x) => x.id) })),
-    signals: { youtube: rising.slice(0, 12), outliers, ours: (strategy.searchTerms || []).slice(0, 10) },
+    signals: { youtube: rising.slice(0, 12), outliers, comments, ours: (strategy.searchTerms || []).slice(0, 10) },
     errors,
   };
   saveBrief(brief, `${date}-long`);
@@ -424,6 +464,7 @@ function saveBrief(brief, name = brief.date) {
         '', '| Score | Signals | Katha |', '| --- | --- | --- |',
         ...brief.candidates.map((c) => `| ${c.score} | ${c.signals.join(' ') || '—'} | ${c.katha}${c.lesser ? ' (seldom told)' : ''} |`),
         '', `Rising on YouTube: ${brief.signals.youtube.slice(0, 5).map((v) => `"${v.title}" ${v.perHour}/h`).join(' · ') || '—'}`,
+        `Viewers are asking: ${(brief.signals.comments || []).slice(0, 5).map((c) => `"${c.text.slice(0, 80)}" (${c.likes}👍)`).join(' · ') || '—'}`,
         brief.errors.length ? `⚠️ ${brief.errors.join(' · ')}` : '', '',
       ];
       fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.filter((l) => l !== null).join('\n')}\n`);
@@ -433,4 +474,4 @@ function saveBrief(brief, name = brief.date) {
   }
 }
 
-module.exports = { scoutDay, scoutLongTopic, scoutEnabled, risingShorts, competitorOutliers, instagramTop, isSpecific, NOT_A_STORY };
+module.exports = { scoutDay, scoutLongTopic, scoutEnabled, risingShorts, competitorOutliers, competitorComments, instagramTop, isSpecific, NOT_A_STORY };
