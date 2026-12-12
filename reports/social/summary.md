@@ -2,50 +2,50 @@
 
 ## Strategy for the coming week (lib/strategy.js)
 - **Short format:** taking turns (not enough data yet) · katha: 1 Shorts, 32% watched, 797 views each · fact: 2 Shorts, 31% watched, 496 views each
-- **Deities by views:** devi 0 (4), vishnu 0 (9), ganesh 0 (6), hanuman 0 (5), shiva 0 (6), krishna 0 (6), shani 0 (3), surya 0 (2), yama 0 (2), lakshmi 0 (2)
+- **Deities by views:** hanuman 226 (7), surya 201 (2), ganesh 171 (10), vishnu 116 (10), shiva 104 (8), shani 33 (5), ram 32 (2), devi 27 (18), krishna 20 (9), parvati 18 (2), lakshmi 16 (2), yama 14 (2)
 - **Top in the niche this week:** —
 
 ## YouTube
-30 videos (496 views), 48 Shorts (0 views)
+71 videos (899 views), 129 Shorts (117811 views)
 
 | Views | Format | Title |
 | --- | --- | --- |
-| 91 | video | The Friendship Files: Modi, Adani and the Rise of an Empire / Viral Do |
-| 59 | video | रामायण एपिसोड 11: मंथरा और कैकेयी / Ramayan Episode 11 |
-| 58 | video | रामायण एपिसोड 10: राम राज्याभिषेक की घोषणा / Ramayan Episode 10 |
-| 54 | video | रामायण एपिसोड 12: कैकेयी के दो वरदान / Ramayan Episode 12 |
-| 27 | video | रामायण एपिसोड 13: राम का वनवास / Ramayan Episode 13 |
-| 27 | video | राम जी की कथा: विजय दशहरा — रावण का विनाश ब्रह्मा बाण से |
-| 23 | video | रामायण एपिसोड 14: अयोध्या से विदाई / Ramayan Episode 14 |
-| 17 | video | Navratri / Season 1 Episode Day 8: Echoes of the First Sacred Fire |
-| 15 | video | रामायण एपिसोड 8: परशुराम-लक्ष्मण संवाद / Ramayan Episode 8 |
-| 14 | video | रामायण एपिसोड 5: अहल्या उद्धार / Ramayan Episode 5 |
-| 12 | video | महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए |
-| 11 | video | Couple Spark: games, daily questions and chat for two |
-| 11 | video | Ramayan / Season 1 Episode 1: Divine Call: Rama's Forest Journey |
-| 10 | video | रामायण एपिसोड 3: विश्वामित्र और ताड़का वध / Ramayan Episode 3 |
-| 9 | video | Ramayan / Season 1 Episode 2: Tataka's Fall |
+| 29380 | short | पेड़ की टहनियों से बने गणपति बप्पा 😱🙏 / Ganesh Ji Natural Art / Amaz |
+| 17241 | short | 🌿 पेड़ की लकड़ियों से बने महादेव 😱🙏 / Nature Creates Lord Shiva / # |
+| 10730 | short | 🌿 पेड़ की लकड़ियों से बने हनुमान जी 😱🚩 / Nature Creates Bajrangbali |
+| 8524 | short | 🌿 पेड़ की टहनियों से बनी माँ सरस्वती 😱🙏 / Nature Creates Goddess Sa |
+| 7707 | short | 🌿 पेड़ की टहनियों से बने भगवान जगन्नाथ 😱🙏 / Nature Creates Jagannat |
+| 5541 | short | 💙 Sacred Marble Orb → Shri Khatu Shyam Ji Mandir / Magical Transforma |
+| 3432 | short | जब सब हँस रहे थे... तब प्रकट हुए माखन चोर बाल कृष्ण 😱🧈 #bhakti #tren |
+| 2143 | short | 🛕 दुनिया की सबसे सुंदर संगमरमर महादेव मूर्ति / Murti Making Process # |
+| 1856 | short | 🏹 मिट्टी से प्रकट हुए प्रभु श्रीराम 🚩 / Shri Ram Murti Making / Real |
+| 1758 | short | 🔱 Divine Trishul to Kedarnath Temple / Hyper Realistic 8K Transformat |
+| 1381 | short | 💙 World's Cutest Miniature Bal Kanha Murti / 8K Cinematic #trending # |
+| 1355 | short | Maine tere hi bharo se #trending #hanuman #bhakti |
+| 1337 | short | Ho Maine tere hi bharose Hanuman #Hanuman #bhakti #bajrangbali |
+| 1308 | short | 🔥 भगवान शिव का डमरू बना विशाल आदियोगी प्रतिमा! #trending #adiyogi #ma |
+| 1299 | short | Narayan Narayan hare hare #shorts #viral |
 
 ## Daily Shorts ranked
 Re-cut a winner: Actions → Remake Short, with its story id.
 
 | Views | Likes | Deity | Plays in app | Story id | Title |
 | --- | --- | --- | --- | --- | --- |
-|  |  | devi | 0 | 2026-12-11_hi_devotional_माँ-दुर्गा-शक्तिपीठ-का-रहस्य-विवाह-पंचमी | 😱 माँ दुर्गा: विवाह पंचमी को क्यों माँ लक्ष्मी का पूजन? #maadurga #ja |
-|  |  | vishnu | 0 | 2026-12-10_hi_devotional_भगवान-विष्णु-की-कथा-बौना-वामन-ने-तीन-पग- | 😱 विष्णु: बौना ने तीन पग में तीन लोक क्यों मापे? #vishnu #narayan #sh |
-|  |  | ganesh | 0 | 2026-12-09_hi_devotional_गणेश-बप्पा-की-टूटी-दाँत-की-असली-वजह | 😱 गणेश बप्पा की टूटी दाँत: क्यों नहीं लगाते शंख? #ganpatibappamorya # |
-|  |  | hanuman | 0 | 2026-12-08_hi_devotional_hanuman-जी-संजीवनी-पहाड़-उठाने-की-रहस्य | 😱 हनुमान जी: संजीवनी पहाड़ उठाना क्यों? #hanuman #jaishreeram #shorts |
-|  |  | ganesh | 1 | 2026-12-06_hi_devotional_एक-दाने-की-चावल-से-गणेश-बप्पा-की-प्रसन्न | 😱 गणपति बप्पा: सिर्फ एक दाने की चावल क्यों? #ganpatibappamorya #ganes |
-|  |  | hanuman | 0 | 2026-12-05_hi_devotional_हनुमान-जी-की-कथा-भीमा-को-वानर-ने-कैसे-नी | 😱 हनुमान जी: भीमा की पूँछ उठाने की कोशिश क्यों फेल? #hanuman #jaishre |
-|  |  | devi | 0 | 2026-12-04_hi_devotional_माँ-दुर्गा-की-अस्-ठमी-पर-लाल-फूल-का-रहस् | 😱 माँ दुर्गा: अस्‍ठमी को लाल फूल क्यों नहीं? #maadurga #jaimatadi #sh |
-|  |  | ganesh | 0 | 2026-12-02_hi_devotional_गणपति-बप्पा-की-जीत-का-रहस्य-क्यों-नहीं-ख | 😱 गणपति बप्पा: क्यों नहीं खाते प्याज़? #ganpatibappamorya #ganesha #s |
-|  |  | hanuman | 1 | 2026-12-01_hi_devotional_हनुमान-जी-की-लंका-यात्रा-एक-छलांग-की-रहस | 😱 हनुमान जी: क्यों उन्होंने समुद्र को एक कदम में पार किया? #hanuman # |
-|  |  | shiva | 0 | 2026-11-30_hi_devotional_महादेव-की-गंगा-कथा-क्यों-नहीं-चढ़ाते-सीध | 😱 महादेव: गंगा जल को सीधे क्यों नहीं चढ़ाते? #shorts |
-|  |  | krishna | 0 | 2026-11-29_hi_devotional_यशोदा-ने-देखा-कृष्ण-के-मुँह-में-ब्रह्मां | 😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड #shorts |
-|  |  | shani | 0 | 2026-11-28_hi_devotional_शनि-देव-की-कथा-राजा-विक्रमादित्य-की-परीक | 😱 शनि देव की कथा: राजा को मिला अजीब परीक्षण #shorts |
-|  |  | devi | 0 | 2026-11-27_hi_devotional_माँ-दुर्गा-कथा-समुद्र-मन्थन-में-माँ-लक्ष | 😱 माँ दुर्गा की कथा: समुद्र मन्थन में कौन निकला? #shorts |
-|  |  | vishnu | 0 | 2026-11-26_hi_devotional_भगवान-विष्णु-की-कथा-कछुआ-अवतार-kurma | 🐢 भगवान विष्णु का कछुआ अवतार, समुद्र को कैसे थामे? #shorts |
-|  |  | ganesh | 0 | 2026-11-25_hi_devotional_गणपति-बप्पा-की-कथा-हाथी-सिर-का-रहस्य | 🐘 गणपति बप्पा का रहस्य: क्यों काटा शिव ने सिर? #shorts |
+| 859 | 24 | ganesh | 0 | 2026-12-09_hi_devotional_गणेश-बप्पा-की-टूटी-दाँत-की-असली-वजह | 😱 गणेश बप्पा की टूटी दाँत: क्यों नहीं लगाते शंख? #ganpatibappamorya # |
+| 812 | 29 | hanuman | 0 | 2026-12-08_hi_devotional_hanuman-जी-संजीवनी-पहाड़-उठाने-की-रहस्य | 😱 हनुमान जी: संजीवनी पहाड़ उठाना क्यों? #hanuman #jaishreeram #shorts |
+| 420 | 4 | vishnu | 0 | 2026-11-05_hi_devotional_eve_धनतेरस-की-कथा-यमराज-रुक-गया-क्यों | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
+| 418 | 15 | hanuman | 0 | 2026-11-17_hi_devotional_हनुमान-जी-की-कथा-किष्किंधा-में-प्रथम-मिल | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
+| 410 | 16 | ganesh | 0 | 2026-10-28_hi_devotional_गणपति-बप्पा-की-कथा-कुबेर-की-दावत-में-सब- | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
+| 355 | 4 | surya | 0 | 2026-11-14_hi_devotional_eve_छठ-पूजा-की-कथा-प्रीयव्रत-राजा-की-चमत्कार | 🌅 छठ माँ: क्या थी बचपन की मौत की कहानी? #shorts |
+| 326 | 12 | shiva | 1 | 2026-10-05_hi_devotional_शिव-ने-जटाओं-में-थामा-गंगा-का-जल | 😲 जब शिव ने जटाओं में थामा गंगा का जल, बची पृथ्वी #shorts |
+| 305 | 5 | vishnu | 0 | 2026-11-19_hi_devotional_भगवान-विष्णु-का-मत्स्य-अवतार-महा-बाढ़-से | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
+| 212 | 5 | ganesh | 0 | 2026-11-18_hi_devotional_गणपति-बप्पा-की-कथा-कावेरी-को-झुका-कर-सबक | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
+| 164 | 2 | shiva | 0 | 2026-11-09_hi_devotional_महादेव-की-कथा-रावण-ने-उठाई-किलास-शंभु-ने | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
+| 157 | 4 | vishnu | 0 | 2026-11-19_hi_devotional_eve_देवउठनी-एकादशी-की-अद्भुत-तुलसी-विवाह-कथा | 😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts |
+| 143 | 4 | ganesh | 0 | 2026-12-02_hi_devotional_गणपति-बप्पा-की-जीत-का-रहस्य-क्यों-नहीं-ख | 😱 गणपति बप्पा: क्यों नहीं खाते प्याज़? #ganpatibappamorya #ganesha #s |
+| 141 | 7 | shiva | 0 | 2026-11-16_hi_devotional_नंदी-की-अटूट-भक्ति-महादेव-का-वाहन-कैसे-ब | 😇 महादेव: नंदी की अद्भुत भक्ति, कैसे बना वह वाहन? #shorts |
+| 139 | 6 | hanuman | 0 | 2026-10-27_hi_devotional_हनुमान-जी-की-लंका-जलाने-की-अद्भुत-कथा | 🔥 हनुमान जी: लंका की अग्नि ज्वाला का रहस्य #shorts |
+| 108 | 5 | hanuman | 0 | 2026-11-03_hi_devotional_हनुमान-जी-की-कथा-जम्बवन-ने-याद-दिलाई-शक् | 😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts |
 
 ## YouTube retention — where viewers leave
 Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 seconds: the hook. 100%+ means viewers replayed it. "New hook" marks Shorts made with the on-screen hook and the checked opening.
