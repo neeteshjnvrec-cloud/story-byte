@@ -561,7 +561,10 @@ function trimToWords(text, maxWords, { keepEnding = false } = {}) {
 // is plain and concrete, promises the viewer what the episode will show,
 // and goes back with a person acting, not the weather.
 const COLD_OPEN = EPIC
-  ? `Open cold — no greeting, no recap, no "${language === 'hi' ? 'एक समय की बात है' : 'Once upon a time'}", no scene-setting: the first 3-4 sentences (about 30 ` +
+  ? `Open cold on a WHY — no greeting, no recap, no "${language === 'hi' ? 'एक समय की बात है' : 'Once upon a time'}", no scene-setting: the very first ` +
+    `sentence asks the ${language === 'hi' ? 'क्यों / कैसे' : 'why / how'} question this episode's events answer (e.g. ` +
+    `"${language === 'hi' ? 'भीष्म ने कभी विवाह न करने की प्रतिज्ञा क्यों ली?' : 'Why did Jesus weep at a tomb he was about to open?'}"), and the episode ` +
+    'answers it clearly in its last part, returning to it. Then the next 2-3 sentences (about 30 ' +
     'seconds) drop the listener into the most dramatic moment of this episode\'s events — who, what is at stake, ' +
     'in plain, concrete words a listener follows at once (short sentences; no poetic description, no weather, light, ' +
     'wind or landscape) — and end on the question it raises. The very first sentence has at most 12 words. Then, in ' +

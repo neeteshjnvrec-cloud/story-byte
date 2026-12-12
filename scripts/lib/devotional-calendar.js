@@ -319,17 +319,18 @@ function festivalDeity(occasion, eve = false) {
   };
 }
 
-// A festival's kathas go out BEFORE it: a new Short takes a day or three to
+// A festival's katha goes out BEFORE it: a new Short takes a day or three to
 // be picked up, so a katha posted the evening before was still warming up
-// when people searched on the day. The best-known katha (eveKatha) two days
-// before, the other (katha) the day before, each on the first free Short day
-// in its order of preference (days before the festival). The year's biggest
+// when people searched on the day. One katha Short per festival: the
+// best-known (eveKatha, else katha) two days before, on the first free Short
+// day in its order of preference (days before the festival). The day before
+// is an ordinary day (Dec 2026: one festival Short is enough). The year's biggest
 // festivals (`top`) claim their days first; a cluster (Dhanteras, Diwali,
 // Govardhan, Bhai Dooj) then spreads back over the days before it.
 // The year's biggest festivals (`top`) also get a "why" Short about a week
 // ahead (the niche's top channel posted Dhanteras 8 days early: 8M views),
 // once every festival's two kathas have their days.
-const FESTIVAL_LEAD = { eve: [2, 3, 1], katha: [1, 2, 0], why: [7, 6, 8, 5] };
+const FESTIVAL_LEAD = { eve: [2, 3, 1], why: [7, 6, 8, 5] };
 
 const DEITY_ALIASES = { ganesha: 'ganesh', lakshmi: 'devi', parvati: 'devi', saraswati: 'devi', durga: 'devi' };
 /** A deity of DEITIES by key (or a festival's alias: ganesha, lakshmi…), or null. */
@@ -353,23 +354,20 @@ function festivalPlan(date, { isShortDay = () => true } = {}) {
   const claim = (o, lead) => {
     const day = FESTIVAL_LEAD[lead].map((n) => addDays(o.date, -n))
       .find((d) => !plan.has(d) && isShortDay(d) && !navratriDeity(d));
-    if (day) plan.set(day, { deity: festivalDeity(o, lead !== 'katha'), occasion: o, festivalOn: o.date, lead, ...(lead === 'why' && { format: 'fact' }) });
+    if (day) plan.set(day, { deity: festivalDeity(o, Boolean(o.eveKatha)), occasion: o, festivalOn: o.date, lead, ...(lead === 'why' && { format: 'fact' }) });
   };
-  for (const o of festivals) {
-    if (o.eveKatha) claim(o, 'eve');
-    if (o.katha) claim(o, 'katha');
-  }
+  for (const o of festivals) claim(o, 'eve');
   for (const o of festivals.filter((f) => f.top && (f.eveKatha || f.katha))) claim(o, 'why');
   return plan;
 }
 
 /**
  * What a day's devotional story is about (`date`: the run's India date):
- *  1. a festival's katha on its lead days (festivalPlan): two days and one
- *     day before it;
+ *  1. a festival's katha on its lead day (festivalPlan): two days before it
+ *     (and the biggest festivals' "why" Short about a week before);
  *  2. during Navratri, that day's form of Durga;
  *  3. a festival day whose katha wasn't told ahead (no Short day free): its
- *     katha today, as before;
+ *     katha today;
  *  4. the festival day itself, its kathas already out: a seldom-told katha
  *     of the festival's deity (`festivalToday`, the scout picks it);
  *  5. the eve of a monthly vrat (lib/hindu-days.js: Ekadashi, Pradosh,
@@ -388,7 +386,7 @@ function kathaOfDay(date, { isShortDay } = {}) {
   const navratri = navratriDeity(date);
   if (navratri) return { deity: navratri, occasion: devotional };
   if (devotional) {
-    const toldAhead = [...plan.values()].some((p) => p.occasion === devotional && p.lead === 'katha');
+    const toldAhead = [...plan.values()].some((p) => p.occasion === devotional && p.lead === 'eve');
     const festival = festivalDeity(devotional);
     if (festival && !toldAhead) return { deity: festival, occasion: devotional };
     const own = deityByKey(devotional.deity);
@@ -452,11 +450,10 @@ function festivalOfWeek(sundayDate) {
 }
 
 /** One line describing a katha slot, for prompts. `chosenLater`: the trend
- *  scout picks the katha on the day, so only the deity (or the vrat) is named. */
-function describeKatha({ deity, occasion, vrat, lead }, { chosenLater = false } = {}) {
-  if (deity && chosenLater && !lead && !occasion) {
-    return vrat ? `${vrat.hindi} की कथा (${deity.hindi})` : `${deity.name} (${deity.hindi}): a seldom-told katha`;
-  }
+ *  scout picks the deity and katha on the day, so nothing is named. */
+function describeKatha({ deity, occasion }, { chosenLater = false } = {}) {
+  // The trend scout picks tomorrow's deity and katha tomorrow: nothing to name.
+  if (chosenLater) return 'a katha chosen tomorrow from what is trending';
   if (deity) return `${deity.name} (${deity.hindi}): ${deity.katha}`;
   return occasion ? `the festival ${occasion.name}` : '';
 }

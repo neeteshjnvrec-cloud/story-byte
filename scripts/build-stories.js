@@ -50,7 +50,7 @@ const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
 const { qualityGate, checkAndImprove } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
 const { nicheHints, searchTermHints } = require('./lib/strategy');
-const { scoutTopic, scoutEnabled } = require('./lib/trend-scout');
+const { scoutDay, scoutEnabled } = require('./lib/trend-scout');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
@@ -197,9 +197,9 @@ async function markSlotSuccess(slot) {
   }
 }
 
-/** Whether tomorrow's katha is left to tomorrow's trend scout (a plain deity or vrat day). */
-function nextChosenLater(next) {
-  return Boolean(scoutEnabled() && next?.deity && !next.lead && !next.occasion);
+/** Whether tomorrow's topic is left to tomorrow's trend scout (it picks the deity and the katha). */
+function nextChosenLater() {
+  return scoutEnabled();
 }
 
 /** The kathas the daily stories told in the last `days` days, for the scout not to repeat. */
@@ -290,7 +290,7 @@ async function generateText(groq, slot) {
         `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers` +
         // Tomorrow's katha is chosen tomorrow by the trend scout: promising a
         // particular event could be broken (a test teased "a sadhu who shook the earth").
-        (nextChosenLater(slot.next) ? '. Its katha is chosen tomorrow, so name only the deity (or the vrat) and promise an unheard katha, never a particular event, person or place' : '') + '"' : '')
+        (nextChosenLater() ? '. Tomorrow\'s katha is chosen tomorrow from what is trending, so promise only "एक और अनसुनी कथा" — never a deity, event, person or place' : '') + '"' : '')
     : '';
   // Devotional: the complete katha is the Short, about two and a half
   // minutes (SHORT_AIM_SEC in lib/short-style.js: our 2-2.6-minute kathas
@@ -653,19 +653,28 @@ async function run() {
   if (slot.trends.trending.length) console.log(`📈 Trending today: ${slot.trends.trending.join(' | ')}`);
   // Which of the deity's kathas to tell, from what is rising right now
   // (lib/trend-scout.js); the calendar's katha if it can't choose.
+  // The day's topic — deity AND katha — from what is rising now
+  // (lib/trend-scout.js scoutDay): the calendar's festivals and vrats are
+  // bonuses in its score, not rules. The calendar's choice if it can't choose.
   if (slot.genre === 'devotional' && !EVE) {
     const recent = await recentKathas(db, DATE);
-    const brief = await scoutTopic({
-      date: DATE, slot, recent,
-      ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.2, maxTokens: 4000 }),
-    });
-    if (brief) {
-      slot.deity = { ...slot.deity, katha: brief.katha };
+    const scouted = await scoutDay({
+      date: DATE, calendar: slot, isShortDay: postsShort, recent, trends: slot.trends,
+      ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.2, maxTokens: 6000 }),
+    }).catch((e) => { console.warn(`  ⚠️  Scout failed (${e.message}) — the calendar's katha`); return null; });
+    if (scouted) {
+      const { brief } = scouted;
+      // The winner's slot replaces the calendar's deity/occasion/vrat/lead.
+      for (const k of ['deity', 'occasion', 'vrat', 'lead', 'festivalOn', 'festivalToday']) delete slot[k];
+      Object.assign(slot, scouted.slot);
+      slot.format = scouted.slot.format || shortFormat(DATE);
+      MORNING_EVE_OF = slot.lead ? slot.festivalOn : null;
       slot.brief = brief;
-      console.log(`🔭 Scout: ${brief.katha}${brief.lesserKnown ? ' (seldom told)' : ''} — ${brief.why.join(' ')}`);
+      console.log(`🔭 Scout: ${brief.deityName} — ${brief.katha}${brief.lesserKnown ? ' (seldom told)' : ''}`);
+      console.log(`   ${brief.why.join(' · ')} · trending: ${brief.trendingDeities.join(', ') || '—'}`);
       if (brief.errors.length) console.warn(`  ⚠️  Scout signals missing: ${brief.errors.join(' · ')}`);
-    } else if (scoutEnabled()) {
-      console.log(`🔭 Scout: the calendar's katha today (${slot.lead ? 'festival lead day' : slot.occasion ? 'festival' : 'nothing to choose from'})`);
+      // Search suggestions for the chosen deity, for the title and tags.
+      if (slot.deity) slot.trends = await devotionalTrends([`${slot.deity.hindi} की कथा`, slot.deity.hindi, slot.occasion?.name]);
     }
   }
   const pendingSlots = [{ ...slot, retry: failedSlots.length > 0 }];
@@ -710,7 +719,7 @@ async function run() {
       try {
         // Step 1: Generate text
         let content = await withSharpHook(groq, slot, await generateText(groq, slot));
-        if (slot.next && !content.nextTeaser) content.nextTeaser = fallbackTeaser(slot.next);
+        if (slot.next && !content.nextTeaser) content.nextTeaser = scoutEnabled() ? 'कल सुनिए — एक और अनसुनी कथा 🙏' : fallbackTeaser(slot.next);
         const id = `${DATE}_${slot.language}_${slot.genre}_${EVE ? 'eve_' : ''}${slug(content.title)}`;
         const existing = await db.collection('stories').doc(id).get();
         if (!TEST_RUN && existing.exists && existing.data().audioUrl) {
