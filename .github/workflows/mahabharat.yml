@@ -6,14 +6,16 @@ name: Mahabharat Episodes
 # Facebook at 12:30 IST, each in the series playlist. The episode plan is
 # scripts/epics/mahabharat.js; see scripts/epic-episode.js. It starts at
 # episode 1 (the next episode is the one after the highest published).
+#
+# PAUSED (Dec 2026): Monday's long video is now the weekly trending "why"
+# video (weekly-katha.yml) while the channel grows. To resume, put back
+# (Monday 01:37 IST, backup 05:07, public 12:30) and take the schedule out
+# of weekly-katha.yml:
+#   schedule:
+#     - cron: '7 20 * * 0'
+#     - cron: '37 23 * * 0'
+# A manual run still works (it makes the next episode).
 on:
-  schedule:
-    # Monday 01:37 IST (20:07 UTC Sunday), public at 12:30 (the weekday
-    # lunch peak for long videos): hours of room for GitHub's delays and for
-    # a remake after a failed quality check. 05:07 IST (23:37 UTC) is the
-    # backup run: it stops if today's episode is already made.
-    - cron: '7 20 * * 0'
-    - cron: '37 23 * * 0'
   workflow_dispatch:
     inputs:
       episode:

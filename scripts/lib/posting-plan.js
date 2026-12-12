@@ -3,12 +3,12 @@
  * accounts (YouTube, Instagram, Facebook, Telegram), so each post gets its
  * audience instead of the accounts flooding:
  *
- *   Mon  Mahabharat (long, the week's only one)
+ *   Mon  the weekly long "why" video on a trending topic (weekly-katha.yml; the Mahabharat is paused)
  *   Tue–Sun  the daily Short
  *
  * Shorts most days because that's where a small channel's viewers come from:
  * our katha Shorts' top ones drew 300-420 views, the 15-minute episodes a
- * median of 11 (reports/social, Nov 2026). The Ramayan and the weekly katha
+ * median of 11 (reports/social, Nov 2026). The Ramayan and the Mahabharat
  * are paused (their workflows say how to resume).
  *
  * The daily story is still written every day for the app (audio, page,
@@ -18,7 +18,7 @@
  *
  * Videos are made early and published at the hour people in India watch
  * (IST): the Short at SHORT_TIME (default 18:30, ahead of the 7–10 PM Shorts
- * peak), the Mahabharat at 12:30 (the weekday lunch peak for long videos).
+ * peak), the weekly long video at 12:30 (the weekday lunch peak for long videos).
  * YouTube and Facebook take the time at upload; Instagram and Telegram, which
  * can't be scheduled, are posted by the Scheduled Posts workflow
  * (scheduled-posts.yml) at that time.

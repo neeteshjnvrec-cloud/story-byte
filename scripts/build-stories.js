@@ -269,16 +269,18 @@ async function generateText(groq, slot) {
       // Viewers stay through a katha Short when it is a mystery they need
       // solved, and leave halfway through a famous story told straight
       // (reports/social: 80-100% watched vs 50-60%).
-      ' Build it as a mystery: that opening raises a question (why, how, what happened) that the katha answers only in ' +
-      'its last few sentences — never give the answer away early. Every 3-4 sentences, a turn: a new obstacle, a ' +
+      ' Build it as a mystery around ONE "why" (क्यों / कैसे) question: the very first sentence asks it — the same question ' +
+      'as socialTitle and hookText, about the most surprising thing in this story — and the Short answers it only in its last ' +
+      'few sentences; never give the answer away early, and never end without answering it. Every 3-4 sentences, a turn: a new obstacle, a ' +
       'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
       'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
       'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints() + searchTermHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
-    ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: one fitting emoji, then the ' +
-      'deity\'s name first (the word people search), then the hook: a क्यों/क्या question or a startling claim about a specific ' +
-      'unexpected event in this katha, never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", e.g. \\"😱 धनतेरस की कथा: यमराज रुक गया क्यों?\\"",' +
+    ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: the why question this Short ' +
+      'answers — the deity\'s name (the word people search) and a क्यों/कैसे question about the most surprising, specific thing ' +
+      'in this story, ending with one fitting emoji; never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", e.g. \\"भगवान विष्णु को ' +
+      'क्यों लगाना पड़ा घोड़े का सिर? 😱\\" (the niche\'s most-viewed Short, 9.4M)",' +
       '"commentQuestion":"one warm Hindi question inviting viewers to reply in the comments about this katha, max 120 chars, ' +
       'ending with 🙏 — e.g. which moment moved them, or which katha they want next",' +
       '"hookText":"the on-screen hook drawn big over the first 3 seconds: Hindi, at most 30 characters, a question ' +
@@ -290,18 +292,18 @@ async function generateText(groq, slot) {
         // particular event could be broken (a test teased "a sadhu who shook the earth").
         (nextChosenLater(slot.next) ? '. Its katha is chosen tomorrow, so name only the deity (or the vrat) and promise an unheard katha, never a particular event, person or place' : '') + '"' : '')
     : '';
-  // Devotional: the complete katha is the Short, so it must be short and
-  // still actually finish. Our Shorts of 2-2.6 minutes held viewers but got
-  // few views; the channel's best (9-16s clips, the 80s Lakshman-Ravan reel)
-  // were short. Madhur at +30% speaks ~2.9 words a second, so 170-200 words
-  // is a ~60-70s katha and 140-170 a ~50-60s fact, 45-75s with the ending
-  // (SHORT_AIM_SEC in lib/short-style.js). slot.maxWords tightens it for the
-  // one rewrite when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 30}-${slot.maxWords}` : slot.format === 'fact' ? '140-170' : '170-200';
+  // Devotional: the complete katha is the Short, about two and a half
+  // minutes (SHORT_AIM_SEC in lib/short-style.js: our 2-2.6-minute kathas
+  // held 74-84% of viewers, the sub-minute ones ~31%, and the niche's top
+  // channel makes every Short 2-3 minutes). Madhur at +30% speaks ~2.9 words
+  // a second, so 330-390 words is a ~2-2.2-minute katha and 300-350 a
+  // ~1.8-2-minute fact, ~2-2.5 minutes with the spoken ending. slot.maxWords
+  // tightens it for the one rewrite when a story runs long.
+  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '300-350' : '330-390';
   const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
-    ? `${words} words, spoken style, no markdown — the complete ~55-second explainer: the fact, the why, the answer, one line of its meaning. Every sentence earns its place`
+    ? `${words} words, spoken style, no markdown — the complete ~2-minute explainer: the why question, the scripture's story that answers it, where it is still seen today (only if true), the answer and one line of its meaning. Every sentence earns its place`
     : slot.genre === 'devotional'
-    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about a minute, with a clear beginning, middle ` +
+    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about two minutes, with a clear beginning, middle ` +
       'and ending: only the moments that matter (no scene-setting, no repeating), tell the resolution fully, then close ' +
       'with one line of its lesson for life today — the lesson is what viewers share. Never stop mid-story'
     : '450-800 words, spoken style, no markdown';
@@ -570,7 +572,8 @@ async function run() {
   slot.look = styleOfDay(DATE);
   // Full katha one day, a ~70s "why / surprising fact" explainer the next
   // (lib/short-style.js shortFormat). The festival-eve post stays a katha.
-  slot.format = EVE ? 'katha' : shortFormat(DATE);
+  // A big festival's "why" Short a week ahead is a fact explainer.
+  slot.format = EVE ? 'katha' : slot.format || shortFormat(DATE);
   // A festival in the next three days, for the fact explainer to tie into.
   slot.soon = [0, 1, 2, 3].map((k) => getOccasion(addDays(DATE, k))).find((o) => o && o.devotional !== false) || null;
   console.log(`📐 Format: ${slot.format === 'fact' ? 'why / surprising fact (~70s)' : 'complete katha'}`);
@@ -701,7 +704,7 @@ async function run() {
         if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > SHORT_AIM_SEC)) {
           console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than our Shorts (${SHORT_AIM_SEC}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 150 : 175 }));
+            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 320 : 350 }));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {

@@ -41,6 +41,9 @@ const DEITIES = {
       'Krishna eats one leaf of spinach from Draupadi\'s empty pot and Durvasa\'s ten thousand disciples feel full (Mahabharata, Vana Parva tradition)',
       'Barbarik offers his head before the war and watches all of Kurukshetra from a hilltop: Khatu Shyam (Skanda Purana / folk tradition)',
       'Krishna fights Shiva himself to free his grandson Aniruddha from Banasura (Bhagavata Purana)',
+      'Why Govardhan hill is believed to shrink a little every day: Sage Pulastya\'s curse (Garga Samhita / folk tradition)',
+      'Why Jagannath\'s wooden forms are replaced every twelve years and the sacred \'Brahma padartha\' is moved in darkness (Nabakalebara, Jagannath temple tradition)',
+      'Why Krishna ate Vidura\'s simple meal and left Duryodhana\'s royal feast (Mahabharata, Udyoga Parva tradition)',
     ],
   },
   1: {
@@ -68,6 +71,8 @@ const DEITIES = {
       'The hunter Kannappa offers his own eyes to stop the Shivling\'s eyes from bleeding (Periya Puranam)',
       'Shiva grants Bhasmasura the boon to burn anyone he touches, and Vishnu as Mohini saves him (Puranic and folk tradition)',
       'Why Shiva wears the crescent moon: Chandra, cursed by Daksha to waste away, is saved by Shiva (Shiva Purana)',
+      'Why Nandi always sits facing the Shivling and devotees whisper their wishes in his ear (temple tradition / Shiva Purana)',
+      'Why no one has ever climbed Mount Kailash, Shiva\'s abode (living belief / folk tradition)',
     ],
   },
   2: {
@@ -95,6 +100,11 @@ const DEITIES = {
       'Why Hanuman covers himself in sindoor: he sees Sita\'s sindoor and wants Ram to live forever (folk tradition)',
       'Hanuman breaks Sita\'s pearl necklace looking for Ram inside each pearl (folk tradition)',
       'Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki\'s stays first (folk tradition)',
+      'Sampati, Jatayu\'s elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)',
+      'Why Urmila slept through Lakshmana\'s fourteen years of exile (folk tradition)',
+      'Bharat vows to enter the fire if Ram does not return on the very day the fourteen years end, and Hanuman races to tell him (Valmiki Ramayana, Yuddha Kanda / Ramcharitmanas)',
+      'Shanta, Ram\'s elder sister, and the sage Rishyashringa whose yagna brought the four princes (Valmiki Ramayana, Bala Kanda)',
+      'Why Hanuman is believed to be alive even today, one of the chiranjeevis (Mahabharata / folk tradition)',
     ],
   },
   3: {
@@ -122,6 +132,7 @@ const DEITIES = {
       'Ganesha\'s marriage to Riddhi and Siddhi, and why he kept stopping everyone else\'s weddings (Shiva Purana / folk tradition)',
       'The demon Gajamukhasura, struck by Ganesha\'s broken tusk, becomes his mouse Mooshak (Ganesha Purana)',
       'Ganesha and Kartikeya: the fruit of knowledge and why Kartikeya left for the south (Skanda Purana / folk tradition)',
+      'Why Ganesha\'s idol is immersed in water after Ganesh Chaturthi (Ganesha Purana / living tradition)',
     ],
   },
   // Thursday: Vishnu. His avatar Shorts (Matsya, Kalki, Kurma) are among the
@@ -151,6 +162,8 @@ const DEITIES = {
       'Hayagriva: Vishnu with a horse\'s head brings the stolen Vedas back from the demons Madhu and Kaitabha (Mahabharata / Devi Bhagavata)',
       'Vrinda\'s devotion protects her husband Jalandhara, and why Tulsi is married to Vishnu as Shaligram (Padma Purana / Shiva Purana)',
       'Vishnu becomes Mohini and the demons willingly hand over the nectar (Bhagavata Purana)',
+      'Why Vishnu sleeps four months each year, from Devshayani to Dev Uthani Ekadashi (Bhagavata Purana / Padma Purana)',
+      'Why we cannot see Sheshnag, on whom the earth is said to rest (Vishnu Purana / Bhagavata Purana)',
     ],
   },
   5: {
@@ -313,7 +326,10 @@ function festivalDeity(occasion, eve = false) {
 // in its order of preference (days before the festival). The year's biggest
 // festivals (`top`) claim their days first; a cluster (Dhanteras, Diwali,
 // Govardhan, Bhai Dooj) then spreads back over the days before it.
-const FESTIVAL_LEAD = { eve: [2, 3, 1], katha: [1, 2, 0] };
+// The year's biggest festivals (`top`) also get a "why" Short about a week
+// ahead (the niche's top channel posted Dhanteras 8 days early: 8M views),
+// once every festival's two kathas have their days.
+const FESTIVAL_LEAD = { eve: [2, 3, 1], katha: [1, 2, 0], why: [7, 6, 8, 5] };
 
 const DEITY_ALIASES = { ganesha: 'ganesh', lakshmi: 'devi', parvati: 'devi', saraswati: 'devi', durga: 'devi' };
 /** A deity of DEITIES by key (or a festival's alias: ganesha, lakshmi…), or null. */
@@ -334,14 +350,16 @@ function festivalPlan(date, { isShortDay = () => true } = {}) {
   const festivals = OCCASIONS.filter((o) => o.genre === 'devotional' && (o.eveKatha || o.katha) && near(o.date))
     .sort((a, b) => Number(Boolean(b.top)) - Number(Boolean(a.top)) || a.date.localeCompare(b.date));
   const plan = new Map();
+  const claim = (o, lead) => {
+    const day = FESTIVAL_LEAD[lead].map((n) => addDays(o.date, -n))
+      .find((d) => !plan.has(d) && isShortDay(d) && !navratriDeity(d));
+    if (day) plan.set(day, { deity: festivalDeity(o, lead !== 'katha'), occasion: o, festivalOn: o.date, lead, ...(lead === 'why' && { format: 'fact' }) });
+  };
   for (const o of festivals) {
-    for (const lead of ['eve', 'katha']) {
-      if (!(lead === 'eve' ? o.eveKatha : o.katha)) continue;
-      const day = FESTIVAL_LEAD[lead].map((n) => addDays(o.date, -n))
-        .find((d) => !plan.has(d) && isShortDay(d) && !navratriDeity(d));
-      if (day) plan.set(day, { deity: festivalDeity(o, lead === 'eve'), occasion: o, festivalOn: o.date, lead });
-    }
+    if (o.eveKatha) claim(o, 'eve');
+    if (o.katha) claim(o, 'katha');
   }
+  for (const o of festivals.filter((f) => f.top && (f.eveKatha || f.katha))) claim(o, 'why');
   return plan;
 }
 
