@@ -197,7 +197,62 @@ async function youtube() {
       v.likes = Number(entry.match(/starRating count="(\d+)"/)?.[1] ?? 0);
     }
   }
+  // Exact counts from the YouTube Data API when the channel's login is set:
+  // the scraped page changes without warning (in December 2026 every Short's
+  // views came back empty, and the week's strategy ranked every deity at 0).
+  const api = await uploadsFromApi().catch((e) => {
+    console.warn(`YouTube Data API: ${e.message} — using the scraped counts`);
+    return null;
+  });
+  if (api?.length) {
+    const byId = new Map(api.map((v) => [v.id, v]));
+    const fill = (list) => list.forEach((v) => {
+      const a = byId.get(v.id);
+      if (a) Object.assign(v, { views: a.views, likes: a.likes, published: a.published || v.published });
+    });
+    fill(videos);
+    fill(shorts);
+    // Anything the scrape missed (or the whole list, when the page changed).
+    const seen = new Set([...videos, ...shorts].map((v) => v.id));
+    for (const a of api.filter((v) => !seen.has(v.id))) (a.format === 'short' ? shorts : videos).push(a);
+    const missing = [...videos, ...shorts].filter((v) => v.views == null).length;
+    if (missing) console.warn(`YouTube: ${missing} videos still without a view count`);
+  }
   return { handle: YT_HANDLE, channelId, videos, shorts };
+}
+
+/** The channel's last ~200 uploads with exact views and likes (Data API,
+ *  ~10 quota units), or null without the login. A Short is 3 minutes or less. */
+async function uploadsFromApi() {
+  const { YOUTUBE_CLIENT_ID: id, YOUTUBE_CLIENT_SECRET: secret, YOUTUBE_REFRESH_TOKEN: token } = process.env;
+  if (!id || !secret || !token) return null;
+  const { google } = require('googleapis');
+  const auth = new google.auth.OAuth2(id, secret);
+  auth.setCredentials({ refresh_token: token });
+  const data = google.youtube({ version: 'v3', auth });
+  const me = ((await data.channels.list({ part: ['contentDetails'], mine: true })).data.items || [])[0];
+  const uploads = me?.contentDetails?.relatedPlaylists?.uploads;
+  if (!uploads) return null;
+  const ids = [];
+  let pageToken;
+  do {
+    const res = await data.playlistItems.list({ part: ['contentDetails'], playlistId: uploads, maxResults: 50, pageToken });
+    ids.push(...(res.data.items || []).map((i) => i.contentDetails.videoId));
+    pageToken = res.data.nextPageToken;
+  } while (pageToken && ids.length < 200);
+  const out = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const res = await data.videos.list({ part: ['snippet', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50) });
+    for (const v of res.data.items || []) {
+      const length = isoSeconds(v.contentDetails?.duration);
+      out.push({
+        id: v.id, format: length && length <= 180 ? 'short' : 'video', title: v.snippet?.title || null,
+        views: Number(v.statistics?.viewCount ?? 0), likes: Number(v.statistics?.likeCount ?? 0),
+        published: v.snippet?.publishedAt || null, length,
+      });
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
