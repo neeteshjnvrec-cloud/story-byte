@@ -468,10 +468,22 @@ async function makeFacebookReel({ groq, slot, content, narrateText, workDir, out
     const user = `Narration (keep its very first sentence exactly as it is: it is the why question; keep the answer at the end ` +
       'and the key turns; the same facts only, nothing new; spoken Hindi, no markdown; 180-215 words; end on the answer and one ' +
       `line of its meaning — no "subscribe", no app):\n${content.text}`;
-    const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.3, maxTokens: 3000 }));
-    const text = String(reply.text || '').replace(/\s+/g, ' ').trim();
-    const words = text.split(' ').length;
-    if (words < 120 || words > 260) throw new Error(`${words} words`);
+    // Reasoning models think before answering: a 3,000-token budget came back
+    // cut off (no JSON) in a test, so more room and a second try.
+    let text = '';
+    let words = 0;
+    for (let attempt = 1; attempt <= 2 && !text; attempt++) {
+      try {
+        const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.3, maxTokens: 7000 }));
+        const t = String(reply.text || '').replace(/\s+/g, ' ').trim();
+        words = t.split(' ').length;
+        if (words >= 120 && words <= 260) text = t;
+        else console.warn(`  Facebook Reel text attempt ${attempt}: ${words} words`);
+      } catch (e) {
+        console.warn(`  Facebook Reel text attempt ${attempt}: ${String(e.message).slice(0, 100)}`);
+      }
+    }
+    if (!text) throw new Error('no ~80s retelling written');
     const mp3 = path.join(workDir, 'fb-reel.mp3');
     const srt = path.join(workDir, 'fb-reel.srt');
     const res = await narrateText(text, mp3, srt);
@@ -1273,14 +1285,22 @@ async function run() {
             youtubeId: ytPost.posted ? ytPost.videoId : null,
             facebookVideoId: fbVideo.posted ? fbVideo.videoId : null,
           },
-          files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath },
+          files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath,
+            // Instagram's fallback if it won't process the 2-2.5-minute Reel (post-reel.js).
+            'reel-short.mp4': p.fbReelPath || null },
         });
 
         if (!queued) {
           // Instagram gets reelVideoUrl: for devotional stories the complete
           // katha video, otherwise the ~85s clip (falling back to the full
           // video when no clipping was needed).
-          const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
+          let igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
+          // Instagram has at times refused to process Reels over ~90s: then
+          // the ~80s version made for Facebook goes instead.
+          if (!igReel.posted && p.fbReelPath) {
+            console.log('  🔁 Instagram refused the full Reel — posting the ~80s version');
+            igReel = await postStoryReel(socialStory, `${SITE}/instagram/${mediaKey(p.id)}/fb-reel.mp4`);
+          }
           // The story's page in the app plays its Short too (StoryDetailScreen).
           if (ytPost.posted && ytPost.videoId) {
             await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })
