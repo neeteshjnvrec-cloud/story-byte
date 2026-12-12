@@ -1,0 +1,52 @@
+name: Reply to Comments
+
+# Replies to viewers' comments on our own Shorts (YouTube) and Reels
+# (Instagram): short, warm, in the commenter's language, about the katha
+# (scripts/reply-comments.js). Spam, links and abuse are skipped; at most
+# REPLY_MAX replies a run. Three times a day, after the 18:30 Short has had
+# time to collect comments and the next morning.
+on:
+  schedule:
+    - cron: '17 15 * * *'   # 20:47 IST
+    - cron: '47 17 * * *'   # 23:17 IST
+    - cron: '17 4 * * *'    # 09:47 IST
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: print the replies, post nothing'
+        type: boolean
+        default: true
+
+concurrency:
+  group: reply-comments
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install pipeline deps
+        working-directory: scripts
+        run: npm install
+      - name: Reply
+        working-directory: scripts
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          REPLY_MAX: ${{ vars.REPLY_MAX }}
+          # A manual run is a dry run unless it's unticked; scheduled runs post.
+          REPLY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: node reply-comments.js
