@@ -40,7 +40,7 @@ const { postStoryVideo, commentOnFacebook } = require('./lib/facebook');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { postStoryToYouTube, commentOnYouTube } = require('./lib/youtube');
 const { occasionPhrase, getOccasion } = require('./occasions');
-const { kathaOfDay, nextKatha, eveKathaOf, describeKatha, istDate, addDays, GENERAL_HASHTAGS } = require('./lib/devotional-calendar');
+const { kathaOfDay, nextKatha, eveKathaOf, festivalPlan, describeKatha, istDate, addDays, GENERAL_HASHTAGS } = require('./lib/devotional-calendar');
 const { appendSpokenTeaser, fallbackTeaser, endingCandidates } = require('./lib/teaser');
 const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
@@ -49,7 +49,8 @@ const { whatWorks } = require('./lib/what-works');
 const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
 const { qualityGate, checkAndImprove } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
-const { nicheHints } = require('./lib/strategy');
+const { nicheHints, searchTermHints } = require('./lib/strategy');
+const { scoutTopic, scoutEnabled } = require('./lib/trend-scout');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
@@ -196,6 +197,17 @@ async function markSlotSuccess(slot) {
   }
 }
 
+/** The kathas the daily stories told in the last `days` days, for the scout not to repeat. */
+async function recentKathas(db, date, days = 60) {
+  try {
+    const snap = await db.collection('stories').where('generatedDate', '>=', addDays(date, -days)).get();
+    return snap.docs.map((d) => d.get('katha')).filter(Boolean);
+  } catch (e) {
+    console.warn(`  ⚠️  Recent kathas not read: ${e.message}`);
+    return [];
+  }
+}
+
 /** `text` cut to at most `max` characters at a word boundary. */
 function capAtWord(text, max) {
   if (text.length <= max) return text;
@@ -225,9 +237,22 @@ async function generateText(groq, slot) {
       (slot.soon ? ` ${occasionPhrase(slot.soon, DATE)}: tie the fact to it if it genuinely connects, saying when it is.` : '')
     : '';
   const kathaInstruction = slot.deity && slot.format !== 'fact'
-    ? ` Retell this well-known katha of ${slot.deity.name} (${slot.deity.hindi}): "${slot.deity.katha}". Stay faithful ` +
+    ? ` Retell this ${slot.brief?.lesserKnown ? 'seldom-told but authentic' : 'well-known'} katha of ${slot.deity.name} (${slot.deity.hindi}): "${slot.deity.katha}". Stay faithful ` +
       'to the traditional version from the Puranas / Ramayana / Mahabharata — no invented characters or modern ' +
-      'settings — but tell it vividly, with emotion, dialogue and devotion.'
+      'settings — but tell it vividly, with emotion, dialogue and devotion.' +
+      (slot.brief?.folk ? ' It is a folk tradition, not scripture: say so once, naturally (लोक मान्यता के अनुसार…).' : '')
+    : '';
+  // The trend scout's brief (lib/trend-scout.js): why this katha today, the
+  // angle to open on and the words searchers use for it.
+  const briefInstruction = slot.brief && slot.genre === 'devotional'
+    ? (slot.brief.angle ? ` Open on this angle: "${slot.brief.angle}".` : '') +
+      (slot.brief.titleWords?.length ? ` People searching for this story use: ${slot.brief.titleWords.map((w) => `"${w}"`).join(', ')} — ` +
+        'use the one that truly fits in socialTitle and searchTags.' : '') +
+      ' The title names the deity people know first; the story itself is what they have not heard.' +
+      (slot.festivalToday ? ` Today is ${slot.festivalToday.name}: mention it in one line if this katha genuinely connects, never force it.` : '') +
+      (slot.vrat ? ` Tomorrow (${slot.vrat.date}) is ${slot.vrat.name} (${slot.vrat.hindi}): this is its katha; say so in the description.` : '')
+    : slot.vrat && slot.genre === 'devotional'
+    ? ` Tomorrow (${slot.vrat.date}) is ${slot.vrat.name} (${slot.vrat.hindi}): this is its katha; say so in the description.`
     : '';
   // The whole katha is the Short, so it has to grip from the first line and
   // be complete — a real run posted only its first minute, cut off mid-story.
@@ -243,7 +268,7 @@ async function generateText(groq, slot) {
       'its last few sentences — never give the answer away early. Every 3-4 sentences, a turn: a new obstacle, a ' +
       'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
       'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
-      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints()
+      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints() + searchTermHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
     ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: one fitting emoji, then the ' +
@@ -255,7 +280,7 @@ async function generateText(groq, slot) {
       'or a startling claim from this katha that stops a scrolling viewer, no emoji — e.g. \\"सूरज को फल समझकर निगल गए!\\"",' +
       '"searchTags":["8-12 short YouTube search tags for this katha, Hindi and Hinglish, e.g. the deity\'s name + कथा"]' +
       (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
-        `tomorrow for the next katha — ${describeKatha(slot.next).replace(/"/g, "'")} — a curiosity hook, no spoilers"` : '')
+        `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers"` : '')
     : '';
   // Devotional: the complete katha is the Short, so it must be short and
   // still actually finish. Our Shorts of 2-2.6 minutes held viewers but got
@@ -284,7 +309,7 @@ async function generateText(groq, slot) {
       (trending.length ? ` Trending in India today: ${trending.join(', ')} — if one genuinely connects to this katha, ` +
         'reference it in the description.' : '')
     : '';
-  const sys = `You are a storyteller for an audio app. ${PROMPTS[slot.genre] || PROMPTS.drama}${occasionInstruction}${factInstruction}${kathaInstruction}${hookInstruction}${trendInstruction} Write in ${langInstruction} ` +
+  const sys = `You are a storyteller for an audio app. ${PROMPTS[slot.genre] || PROMPTS.drama}${occasionInstruction}${factInstruction}${kathaInstruction}${briefInstruction}${hookInstruction}${trendInstruction} Write in ${langInstruction} ` +
     `JSON only: {"title":"max 60 chars","description":"one sentence","text":"${textSpec}","tags":["genre"]${socialTitleSpec}}.`;
   const userPrompt = slot.deity && slot.format === 'fact' ? `Explain one surprising fact or "why" about ${slot.deity.name}, around this katha: ${slot.deity.katha}.`
     : slot.deity ? `Tell the katha: ${slot.deity.katha}.`
@@ -486,6 +511,13 @@ async function run() {
     console.log(`✓ No festival tomorrow (${EVE_OF}) — nothing to post this afternoon.`);
     process.exit(0);
   }
+  // A festival's kathas now go out two days and one day before it, in the
+  // morning runs (devotional-calendar.js festivalPlan): this afternoon run
+  // only steps in for a festival none of those days could take.
+  if (EVE && [...festivalPlan(DATE, { isShortDay: postsShort }).entries()].some(([d, p]) => p.festivalOn === EVE_OF && d <= DATE)) {
+    console.log(`✓ ${EVE_OF}'s festival kathas were already told ahead — nothing to post this afternoon.`);
+    process.exit(0);
+  }
 
   // Select slots: prioritize failed slots for retry, then random
   let available = [...SLOTS];
@@ -516,17 +548,16 @@ async function run() {
   // takes the day, or else it's the weekday's deity and this week's katha.
   // Non-devotional occasions (e.g. Gandhi Jayanti, Karva Chauth) no longer
   // replace the devotional story.
-  // A Short day before a festival: post the festival's katha today, a day
-  // ahead of the people searching for it (the afternoon eve run then finds
-  // it and only adds nothing). Otherwise the day's katha.
-  const morningEve = !EVE && POST_SOCIAL ? eveKathaOf(addDays(DATE, 1)) : null;
-  if (morningEve) MORNING_EVE_OF = addDays(DATE, 1);
-  const slot = { ...DAILY_SLOT, ...(eve || morningEve || kathaOfDay(DATE)) };
+  // The day's katha (lib/devotional-calendar.js kathaOfDay): a festival's
+  // kathas two days and one day before it, Navratri's forms, the eve of a
+  // monthly vrat (Ekadashi, Pradosh…), else the weekday's deity.
+  const slot = { ...DAILY_SLOT, ...(eve || kathaOfDay(DATE, { isShortDay: postsShort })) };
+  if (slot.lead) MORNING_EVE_OF = slot.festivalOn;
   console.log(POST_SOCIAL ? `📣 A Short day: today's story is posted to YouTube, Instagram, Facebook and Telegram`
     : '📵 Not a Short day (one video a day: long videos Mon/Wed/Fri/Sun): today\'s story is for the app only');
   const occasion = slot.occasion;
   // Tomorrow's katha, teased at the end of today's Short (lib/teaser.js).
-  slot.next = nextKatha(DATE);
+  slot.next = nextKatha(DATE, { isShortDay: postsShort });
   // The day's look: camera moves, colour grade, captions, hook style, music.
   slot.look = styleOfDay(DATE);
   // Full katha one day, a ~70s "why / surprising fact" explainer the next
@@ -537,7 +568,7 @@ async function run() {
   console.log(`📐 Format: ${slot.format === 'fact' ? 'why / surprising fact (~70s)' : 'complete katha'}`);
   if (slot.deity) console.log(`🙏 Today's katha: ${slot.deity.name} — ${slot.deity.katha}`);
   if (slot.occasion) console.log(`🎉 ${EVE ? 'Tomorrow' : 'Today'}'s occasion: ${occasion.name}`);
-  console.log(`🔔 Tomorrow: ${describeKatha(slot.next)}`);
+  console.log(`🔔 Tomorrow: ${describeKatha(slot.next, { chosenLater: scoutEnabled() })}`);
   // What India is searching for about today's deity/festival right now, so
   // the title, hook and tags use viewers' own words (lib/trends.js).
   // Hindi seeds only: an English deity name autocompletes to unrelated
@@ -547,6 +578,23 @@ async function run() {
   ]);
   console.log(`📈 Searches: ${slot.trends.searches.join(' | ') || 'none'}`);
   if (slot.trends.trending.length) console.log(`📈 Trending today: ${slot.trends.trending.join(' | ')}`);
+  // Which of the deity's kathas to tell, from what is rising right now
+  // (lib/trend-scout.js); the calendar's katha if it can't choose.
+  if (slot.genre === 'devotional' && !EVE) {
+    const recent = await recentKathas(db, DATE);
+    const brief = await scoutTopic({
+      date: DATE, slot, recent,
+      ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.2, maxTokens: 4000 }),
+    });
+    if (brief) {
+      slot.deity = { ...slot.deity, katha: brief.katha };
+      slot.brief = brief;
+      console.log(`🔭 Scout: ${brief.katha}${brief.lesserKnown ? ' (seldom told)' : ''} — ${brief.why.join(' ')}`);
+      if (brief.errors.length) console.warn(`  ⚠️  Scout signals missing: ${brief.errors.join(' · ')}`);
+    } else if (scoutEnabled()) {
+      console.log(`🔭 Scout: the calendar's katha today (${slot.lead ? 'festival lead day' : slot.occasion ? 'festival' : 'nothing to choose from'})`);
+    }
+  }
   const pendingSlots = [{ ...slot, retry: failedSlots.length > 0 }];
 
   console.log(`🎯 Selected ${pendingSlots.length} slots for today\n`);
@@ -1047,7 +1095,11 @@ async function run() {
       tags: p.slot.occasion ? [...p.content.tags, p.slot.occasion.name] : p.content.tags,
       occasion: p.slot.occasion?.name || null,
       // The festival this afternoon post is the eve of (festival-eve run).
-      eveOf: EVE_OF || MORNING_EVE_OF,
+      eveOf: EVE_OF,
+      // The festival this morning story was told ahead of (two days or one
+      // day before it). Not eveOf: the morning run's "already made today?"
+      // check skips eveOf stories as the afternoon run's.
+      festivalLead: MORNING_EVE_OF,
       // What the social posts were titled, so reports/social can tie each
       // YouTube/Instagram/Facebook post back to its story.
       socialTitle: p.content.socialTitle || null,
@@ -1055,6 +1107,12 @@ async function run() {
       deity: p.slot.deity?.key || null,
       // 'katha' or 'fact' (lib/short-style.js shortFormat), for reports/social's comparison.
       shortFormat: p.slot.format || null,
+      // The katha told (the scout won't repeat it for 60 days) and, when the
+      // trend scout chose it, its score and evidence, for reports/social to
+      // compare scout-picked Shorts with the rest.
+      katha: p.slot.deity?.katha || null,
+      scout: p.slot.brief ? { score: p.slot.brief.score, lesserKnown: p.slot.brief.lesserKnown,
+        signals: p.slot.brief.candidates?.[0]?.signals || [], vrat: p.slot.vrat?.key || null } : null,
       createdAt: admin.firestore.FieldValue.serverTimestamp(), updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     };
     await db.collection('stories').doc(p.id).set(storyData, { merge: true });

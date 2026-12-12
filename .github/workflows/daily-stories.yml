@@ -32,6 +32,11 @@ on:
         description: 'Test run: make a story + Short even if today has one, post and save nothing, download the video from this run'
         type: boolean
         default: false
+      test_date:
+        description: 'Test run only: the India date to make it for (YYYY-MM-DD; blank = today), e.g. to try the trend scout on a plain day'
+        required: false
+        default: ''
+        type: string
       style:
         description: 'Picture art style, used only when the Short is made from pictures (blank = the DEVOTIONAL_STYLE variable, else realistic)'
         required: false
@@ -165,6 +170,7 @@ jobs:
           # or pictures (AI scene pictures with camera moves, as before).
           SHORTS_STYLE: ${{ inputs.shorts_style || vars.SHORTS_STYLE }}
           TEST_RUN: ${{ inputs.test_run && '1' || '' }}
+          STORY_DATE: ${{ inputs.test_run && inputs.test_date || '' }}
           # katha / fact pins the daily Short's format; blank alternates (scripts/lib/short-style.js).
           SHORT_FORMAT: ${{ inputs.short_format || vars.SHORT_FORMAT }}
           # One video a day on the social accounts: the Short posts on these IST
@@ -179,6 +185,10 @@ jobs:
           # Every video passes the quality check before upload (scripts/lib/quality-check.js);
           # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
           QUALITY_GATE: ${{ vars.QUALITY_GATE }}
+          # The trend scout picks which of the day's deity's kathas to tell, from
+          # what is rising now (scripts/lib/trend-scout.js); SCOUT=off (repo
+          # variable) tells the calendar's katha instead.
+          SCOUT: ${{ vars.SCOUT }}
           # Optional: your WhatsApp Channel's invite link, added to every
           # post's description (repository variable).
           WHATSAPP_CHANNEL_URL: ${{ vars.WHATSAPP_CHANNEL_URL }}
@@ -210,6 +220,8 @@ jobs:
           # after posting, and each one otherwise rides along in every deploy.
           node scripts/prune-old-videos.js || true
           git add public/audio public/covers public/s public/index.html public/sitemap.xml public/robots.txt public/long-videos.json public/video.html public/watch.html 2>/dev/null || true
+          # The trend scout's brief: why today's katha was chosen (scripts/lib/trend-scout.js).
+          git add reports/brief 2>/dev/null || true
           git commit -m "chore: daily story audio + covers ($(TZ=Asia/Kolkata date +%F))" || echo "nothing to commit"
           # The community workflow pushes to main too; rebase so a stale branch
           # doesn't reject the push. A real push failure must stay loud — it

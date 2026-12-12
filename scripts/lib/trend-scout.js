@@ -1,0 +1,302 @@
+/**
+ * The trend scout: before the daily story is written (build-stories.js), it
+ * looks at what is rising right now and picks WHICH katha of the day's deity
+ * to tell. The deity stays the calendar's (lib/devotional-calendar.js), so
+ * yesterday's spoken teaser ("कल सुनिए … हनुमान जी की …") still holds.
+ *
+ * Signals, each best-effort (a failed one is reported and left out):
+ *  - YouTube: Hindi devotional Shorts published in the last 3 days, by views
+ *    per hour since upload (official Data API, ~300 quota units a day);
+ *  - competitors: the channels behind those Shorts, and their outliers —
+ *    a recent Short at 3x or more that channel's usual views is a topic the
+ *    audience has just proven it wants (~15 units);
+ *  - Instagram: top posts for the deity's hashtag (Graph API hashtag search,
+ *    one hashtag a day: the limit is 30 a week);
+ *  - Google: today's devotional trending searches and YouTube's search
+ *    suggestions (lib/trends.js, already fetched for the writer);
+ *  - our own: the words people searched to find our channel (weekly report,
+ *    lib/strategy.js `searchTerms`) and the kathas we told recently.
+ *
+ * The story model matches the signals to the deity's kathas (its well-known
+ * `kathas` and seldom-told `lesserKnown`, each with a source); the score is
+ * computed here from that evidence, so every choice can be explained:
+ * rising Shorts and outliers weigh most, then Instagram and searches, and a
+ * seldom-told katha gets a bonus (they held 74-84% of viewers vs ~31% for
+ * the famous ones, reports/social Dec 2026). The result, a brief, is saved
+ * as reports/brief/<date>.json and shown on the run page.
+ *
+ * Never throws; returns null when it can't choose, and the calendar's katha
+ * is told as before. SCOUT=off (repo variable) turns it off.
+ */
+const fs = require('fs');
+const path = require('path');
+const { extractJson } = require('./carousel-copy');
+
+const BRIEF_DIR = path.join(__dirname, '..', '..', 'reports', 'brief');
+const REPORT = path.join(__dirname, '..', '..', 'reports', 'social', 'latest.json');
+const HOURS = 72;
+const OUR_CHANNEL = /storybyte|cute_krishna|littlekrishna|LatestStories4u/i;
+
+const scoutEnabled = () => String(process.env.SCOUT || 'on').trim().toLowerCase() !== 'off';
+
+function youtubeClient() {
+  const { YOUTUBE_CLIENT_ID: id, YOUTUBE_CLIENT_SECRET: secret, YOUTUBE_REFRESH_TOKEN: token } = process.env;
+  if (!id || !secret || !token) return null;
+  const { google } = require('googleapis');
+  const auth = new google.auth.OAuth2(id, secret);
+  auth.setCredentials({ refresh_token: token });
+  return google.youtube({ version: 'v3', auth });
+}
+
+const isoSeconds = (iso) => {
+  const m = String(iso || '').match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  return m ? (Number(m[1] || 0) * 3600) + (Number(m[2] || 0) * 60) + Number(m[3] || 0) : 0;
+};
+
+/** Full details for video ids: [{ id, title, channel, channelId, views, published, length }]. */
+async function videoDetails(yt, ids) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const res = await yt.videos.list({ part: ['snippet', 'statistics', 'contentDetails'], id: ids.slice(i, i + 50) });
+    for (const v of res.data.items || []) {
+      out.push({
+        id: v.id, title: v.snippet?.title || '', channel: v.snippet?.channelTitle || '', channelId: v.snippet?.channelId,
+        views: Number(v.statistics?.viewCount || 0), published: v.snippet?.publishedAt, length: isoSeconds(v.contentDetails?.duration),
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Hindi devotional Shorts published in the last `hours`, for each query,
+ * with views per hour since upload, fastest first. Also used by the weekly
+ * report's niche scan (hours = 7 days).
+ */
+async function risingShorts(queries, { hours = HOURS, perQuery = 25 } = {}) {
+  const yt = youtubeClient();
+  if (!yt) throw new Error('no YouTube login (YOUTUBE_CLIENT_ID / _SECRET / _REFRESH_TOKEN)');
+  const after = new Date(Date.now() - hours * 3600e3).toISOString();
+  const ids = new Set();
+  for (const q of queries.filter(Boolean)) {
+    const res = await yt.search.list({
+      part: ['id'], q, type: ['video'], videoDuration: 'short', order: 'viewCount', publishedAfter: after,
+      regionCode: 'IN', relevanceLanguage: 'hi', maxResults: perQuery,
+    });
+    (res.data.items || []).forEach((i) => i.id?.videoId && ids.add(i.id.videoId));
+  }
+  const now = Date.now();
+  return (await videoDetails(yt, [...ids]))
+    .filter((v) => v.length && v.length <= 180 && !OUR_CHANNEL.test(v.channel))
+    .map((v) => ({ ...v, perHour: Math.round(v.views / Math.max(1, (now - Date.parse(v.published)) / 3600e3)) }))
+    .sort((a, b) => b.perHour - a.perHour);
+}
+
+/** Recent Shorts at 3x+ their own channel's median views, from the channels behind `rising`. */
+async function competitorOutliers(rising, { channels = 6, days = 14 } = {}) {
+  const yt = youtubeClient();
+  if (!yt || !rising.length) return [];
+  const top = [...new Map(rising.map((v) => [v.channelId, v])).keys()].slice(0, channels);
+  const res = await yt.channels.list({ part: ['contentDetails'], id: top });
+  const out = [];
+  for (const ch of res.data.items || []) {
+    const uploads = ch.contentDetails?.relatedPlaylists?.uploads;
+    if (!uploads) continue;
+    const items = (await yt.playlistItems.list({ part: ['contentDetails'], playlistId: uploads, maxResults: 20 })).data.items || [];
+    const vids = (await videoDetails(yt, items.map((i) => i.contentDetails.videoId))).filter((v) => v.length && v.length <= 180);
+    if (vids.length < 5) continue;
+    const sorted = vids.map((v) => v.views).sort((a, b) => a - b);
+    const median = sorted[Math.floor(sorted.length / 2)] || 1;
+    for (const v of vids) {
+      const ageDays = (Date.now() - Date.parse(v.published)) / 86400e3;
+      if (ageDays <= days && v.views >= 3 * median && v.views >= 500) out.push({ ...v, ratio: Math.round((v.views / median) * 10) / 10 });
+    }
+  }
+  return out.sort((a, b) => b.ratio - a.ratio).slice(0, 10);
+}
+
+/** Top Instagram posts for `hashtag` (no #), via the business account's hashtag search. */
+async function instagramTop(hashtag) {
+  const { IG_BUSINESS_ACCOUNT_ID: user, IG_ACCESS_TOKEN: token } = process.env;
+  if (!user || !token || !hashtag) return [];
+  const api = async (p, params) => {
+    const url = new URL(`https://graph.facebook.com/v21.0/${p}`);
+    Object.entries({ ...params, access_token: token }).forEach(([k, v]) => url.searchParams.set(k, v));
+    const res = await fetch(url);
+    const json = await res.json();
+    if (!res.ok || json.error) throw new Error(json.error?.message || `HTTP ${res.status}`);
+    return json;
+  };
+  const id = (await api('ig_hashtag_search', { user_id: user, q: hashtag })).data?.[0]?.id;
+  if (!id) return [];
+  const media = (await api(`${id}/top_media`, { user_id: user, fields: 'caption,like_count,comments_count,timestamp,media_type', limit: 30 })).data || [];
+  return media.filter((m) => m.caption)
+    .map((m) => ({ caption: m.caption.replace(/\s+/g, ' ').slice(0, 160), likes: m.like_count || 0, comments: m.comments_count || 0, at: m.timestamp }))
+    .sort((a, b) => (b.likes + 3 * b.comments) - (a.likes + 3 * a.comments)).slice(0, 8);
+}
+
+function weeklyStrategy() {
+  try {
+    return JSON.parse(fs.readFileSync(REPORT, 'utf8')).strategy || {};
+  } catch {
+    return {};
+  }
+}
+
+const normal = (s) => String(s || '').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+
+// Words that say nothing about WHICH story: a search for "गणपति बप्पा की
+// कथा" is about the deity, not a katha (a first test matched exactly such
+// searches to the most famous katha). A signal left with no other word is
+// dropped before matching.
+const GENERIC = new Set(('कथा कहानी की का के को में से और है हैं जी श्री जय भगवान माँ माता देव देवी बाबा भक्ति भक्त शॉर्ट्स ' +
+  'story stories katha kahani ki ka ke ji shri sri jai jay bhagwan bhakti shorts short reels viral trending new video status ' +
+  'हिंदी hindi सच्ची अद्भुत रहस्य पौराणिक पूरी सम्पूर्ण सुनिए सुनाइए सुनो बताइए मोरया morya bappa बप्पा god lord').split(/\s+/));
+// Searches about things that aren't a story at all: decorations, drawings,
+// idols, songs, aarti, dates (a test matched "गणपति बप्पा डेकोरेशन" to a katha).
+const NOT_A_STORY = /डेकोरेशन|सजावट|decoration|drawing|ड्राइंग|चित्र|मूर्ति|murti|idol|photo|फोटो|wallpaper|वॉलपेपर|rangoli|रंगोली|image|painting|पेंटिंग|गाना|गाने|song|भजन|bhajan|आरती|aarti|चालीसा|chalisa|मंत्र|mantra|lyrics|ringtone|status|स्टेटस|कब है|kab hai|तारीख|date|मुहूर्त|muhurat|शुभ समय|timing|live|लाइव/i;
+
+function isSpecific(text, deity) {
+  if (NOT_A_STORY.test(text)) return false;
+  const own = new Set(normal(`${deity.name} ${deity.hindi} ${deity.key} ${(deity.hashtags || []).join(' ')}`).split(' '));
+  return normal(text.replace(/#\S+/g, ' ')).split(' ').some((w) => w.length > 1 && !GENERIC.has(w) && !own.has(w) && !/^\d+$/.test(w));
+}
+
+/** Each signal's weight in the score. */
+function signalWeight(sig) {
+  if (sig.kind === 'youtube') return sig.rank < 3 ? 3 : sig.rank < 8 ? 2 : 1;
+  if (sig.kind === 'outlier') return Math.min(3, 1 + sig.ratio / 3);
+  if (sig.kind === 'instagram') return sig.rank < 3 ? 1.5 : 1;
+  // Search suggestions are evergreen (the same ones every week); alone they
+  // shouldn't outweigh a seldom-told katha. Google's trending list is today's.
+  if (sig.kind === 'search') return 1;
+  if (sig.kind === 'trending') return 2;
+  if (sig.kind === 'ours') return 2;
+  return 1;
+}
+const LESSER_BONUS = 1.5;
+
+/**
+ * Picks today's katha. `slot`: the day's slot (deity from the calendar);
+ * `recent`: kathas told in the last weeks (strings); `ask(sys, user)`: the
+ * story model (JSON text). Returns the brief or null.
+ */
+async function scoutTopic({ date, slot, recent = [], ask }) {
+  if (!scoutEnabled() || !slot?.deity || slot.lead || (slot.occasion && !slot.festivalToday)) return null;
+  const deity = slot.deity;
+  const errors = [];
+  const tryIt = async (name, fn, fallback) => {
+    try {
+      return await fn();
+    } catch (e) {
+      errors.push(`${name}: ${String(e.message).slice(0, 140)}`);
+      return fallback;
+    }
+  };
+
+  // The candidates: the vrat's kathas on a vrat eve, else the deity's
+  // well-known and seldom-told ones; minus what we told lately.
+  const told = new Set(recent.map(normal));
+  const pool = (slot.vrat ? (deity.kathas || []).map((k) => ({ katha: k, lesser: false }))
+    : [...(deity.kathas || []).map((k) => ({ katha: k, lesser: false })), ...(deity.lesserKnown || []).map((k) => ({ katha: k, lesser: true }))])
+    .filter((c) => !told.has(normal(c.katha)));
+  if (!pool.length) return null;
+
+  const seed = slot.vrat ? `${slot.vrat.hindi} की कथा` : `${deity.hindi} की कथा`;
+  const rising = await tryIt('YouTube rising', () => risingShorts([seed, `${deity.hindi} shorts`, slot.vrat ? `${slot.vrat.hindi} व्रत` : `${deity.hindi} रहस्य`]), []);
+  const outliers = await tryIt('competitor outliers', () => competitorOutliers(rising), []);
+  const tag = String(deity.hashtags?.[0] || '').replace(/^#/, '');
+  const insta = await tryIt('Instagram', () => instagramTop(tag), []);
+  const strategy = weeklyStrategy();
+
+  const signals = [
+    ...rising.slice(0, 12).map((v, rank) => ({ id: `Y${rank + 1}`, kind: 'youtube', rank, text: v.title, detail: `${v.perHour}/hour, ${v.views} views, ${v.channel}` })),
+    ...outliers.map((v, rank) => ({ id: `O${rank + 1}`, kind: 'outlier', rank, ratio: v.ratio, text: v.title, detail: `${v.ratio}x ${v.channel}'s usual` })),
+    ...insta.map((m, rank) => ({ id: `I${rank + 1}`, kind: 'instagram', rank, text: m.caption, detail: `${m.likes} likes, ${m.comments} comments` })),
+    ...(slot.trends?.trending || []).slice(0, 5).map((q, rank) => ({ id: `T${rank + 1}`, kind: 'trending', rank, text: q, detail: 'trending on Google today' })),
+    ...(slot.trends?.searches || []).slice(0, 10).map((q, rank) => ({ id: `G${rank + 1}`, kind: 'search', rank, text: q, detail: 'a YouTube search suggestion' })),
+    ...(strategy.searchTerms || []).slice(0, 10).map((t, rank) => ({ id: `S${rank + 1}`, kind: 'ours', rank, text: t.term, detail: `${t.views} views came to us searching this` })),
+  ];
+
+  const dropped = signals.filter((sig) => !isSpecific(sig.text, deity)).map((sig) => sig.id);
+  const usable = signals.filter((sig) => !dropped.includes(sig.id));
+  let picks = [];
+  if (ask && usable.length) {
+    const sys = 'You match trend signals to kathas for a Hindi devotional YouTube Shorts channel. Reply with JSON only.';
+    const user = [
+      `Deity of the day: ${deity.name} (${deity.hindi}).${slot.vrat ? ` Tomorrow is ${slot.vrat.name} (${slot.vrat.hindi}).` : ''}${slot.festivalToday ? ` Today is ${slot.festivalToday.name}.` : ''}`,
+      'Kathas we may tell (only these):',
+      ...pool.map((c, i) => `K${i + 1}. ${c.katha}`),
+      '',
+      'What is rising or searched right now (ids: Y = Shorts gaining views fastest in the last 3 days, O = a channel\'s outlier hit, I = top Instagram posts, T = trending on Google today, G = YouTube search suggestions, S = what people searched to find our channel):',
+      ...usable.map((s) => `${s.id}. ${s.text} (${s.detail})`),
+      '',
+      'For up to 4 kathas that these signals point to, give the signal ids that are genuinely about the same story, event, ' +
+      'question or theme (not just the same deity: every signal is about this deity). A signal supports a katha only if it ' +
+      'names that katha\'s event, a character in it, an object in it or the question it answers. When in doubt, leave it out: ' +
+      'a katha with no matching signal gets []. ' +
+      'For each, an "angle": the question or surprising moment to open on, in Hindi, at most 12 words, true to the katha; and ' +
+      '"titleWords": 2-4 words or phrases from the signals that searchers use and that truly describe it.',
+      'JSON: {"picks":[{"k":"K3","signals":["Y2","O1"],"angle":"…","titleWords":["…"]}]}',
+    ].join('\n');
+    picks = await tryIt('matching', async () => (extractJson(await ask(sys, user)).picks || []), []);
+  }
+
+  // The score, from the evidence the model named (only ids that exist).
+  const byId = new Map(usable.map((s) => [s.id, s]));
+  const scored = pool.map((c, i) => {
+    const p = picks.find((x) => String(x.k).toUpperCase() === `K${i + 1}`) || {};
+    const evidence = (p.signals || []).map((id) => byId.get(String(id).toUpperCase())).filter(Boolean);
+    const score = evidence.reduce((t, s) => t + signalWeight(s), 0) + (c.lesser ? LESSER_BONUS : 0);
+    // Title words must be searchers' own words: found in a signal or the katha.
+    const said = normal(`${usable.map((x) => x.text).join(' ')} ${c.katha}`);
+    const titleWords = (p.titleWords || []).filter((w) => normal(w) && said.includes(normal(w))).slice(0, 4);
+    return { ...c, score: Math.round(score * 10) / 10, evidence, angle: p.angle || '', titleWords };
+  }).sort((a, b) => b.score - a.score);
+
+  // No signal points anywhere: a seldom-told katha in turn, for variety.
+  const anyEvidence = scored.some((c) => c.evidence.length);
+  const week = Math.floor(Date.parse(`${date}T00:00:00Z`) / (7 * 86400000));
+  const lesser = scored.filter((c) => c.lesser);
+  const chosen = anyEvidence ? scored[0] : (lesser.length ? lesser[week % lesser.length] : scored[week % scored.length]);
+  const why = anyEvidence
+    ? [`score ${chosen.score}: ${chosen.evidence.map((s) => `${s.id} "${s.text.slice(0, 70)}" (${s.detail})`).join('; ') || 'no direct signal'}${chosen.lesser ? ` + seldom-told bonus ${LESSER_BONUS}` : ''}`]
+    : ['no rising signal matched a katha today: a seldom-told one in turn'];
+
+  const brief = {
+    date, deity: deity.key, deityName: deity.hindi, katha: chosen.katha, lesserKnown: chosen.lesser,
+    source: (chosen.katha.match(/\(([^)]+)\)\s*$/) || [])[1] || null,
+    folk: /folk/i.test(chosen.katha), angle: chosen.angle, titleWords: chosen.titleWords, score: chosen.score, why,
+    vrat: slot.vrat || null, festivalToday: slot.festivalToday?.name || null,
+    genericSignals: dropped,
+    candidates: scored.slice(0, 6).map((c) => ({ katha: c.katha, score: c.score, lesser: c.lesser, signals: c.evidence.map((s) => s.id) })),
+    signals: { youtube: rising.slice(0, 12), outliers, instagram: insta, searches: slot.trends?.searches || [], ours: (strategy.searchTerms || []).slice(0, 10) },
+    errors,
+  };
+  saveBrief(brief);
+  return brief;
+}
+
+function saveBrief(brief) {
+  try {
+    fs.mkdirSync(BRIEF_DIR, { recursive: true });
+    fs.writeFileSync(path.join(BRIEF_DIR, `${brief.date}.json`), `${JSON.stringify(brief, null, 2)}\n`);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      const lines = [
+        `### 🔭 Trend scout — ${brief.date}`,
+        `**Today's katha:** ${brief.katha}${brief.lesserKnown ? ' _(seldom told)_' : ''}`,
+        `**Why:** ${brief.why.join(' ')}`,
+        brief.angle ? `**Angle:** ${brief.angle} · **Title words:** ${brief.titleWords.join(', ')}` : '',
+        '', '| Score | Signals | Katha |', '| --- | --- | --- |',
+        ...brief.candidates.map((c) => `| ${c.score} | ${c.signals.join(' ') || '—'} | ${c.katha}${c.lesser ? ' (seldom told)' : ''} |`),
+        '', `Rising on YouTube: ${brief.signals.youtube.slice(0, 5).map((v) => `"${v.title}" ${v.perHour}/h`).join(' · ') || '—'}`,
+        brief.errors.length ? `⚠️ ${brief.errors.join(' · ')}` : '', '',
+      ];
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${lines.filter((l) => l !== null).join('\n')}\n`);
+    }
+  } catch (e) {
+    console.warn(`  ⚠️  Brief not saved: ${e.message}`);
+  }
+}
+
+module.exports = { scoutTopic, scoutEnabled, risingShorts, competitorOutliers, instagramTop, isSpecific };
