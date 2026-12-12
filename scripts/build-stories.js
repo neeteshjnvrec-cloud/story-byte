@@ -296,10 +296,11 @@ async function generateText(groq, slot) {
   // minutes (SHORT_AIM_SEC in lib/short-style.js: our 2-2.6-minute kathas
   // held 74-84% of viewers, the sub-minute ones ~31%, and the niche's top
   // channel makes every Short 2-3 minutes). Madhur at +30% speaks ~2.9 words
-  // a second, so 330-390 words is a ~2-2.2-minute katha and 300-350 a
-  // ~1.8-2-minute fact, ~2-2.5 minutes with the spoken ending. slot.maxWords
-  // tightens it for the one rewrite when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '300-350' : '330-390';
+  // a second, and the models write ~85% of what they're asked (a test asked
+  // 300-350 got ~270: 94s), so asking 380-440 gives a ~1.9-2.2-minute katha
+  // and 340-400 a ~1.7-2-minute fact, ~2-2.5 minutes with the spoken ending.
+  // slot.maxWords tightens it for the one rewrite when a story runs long.
+  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '340-400' : '380-440';
   const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
     ? `${words} words, spoken style, no markdown — the complete ~2-minute explainer: the why question, the scripture's story that answers it, where it is still seen today (only if true), the answer and one line of its meaning. Every sentence earns its place`
     : slot.genre === 'devotional'
@@ -704,7 +705,7 @@ async function run() {
         if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > SHORT_AIM_SEC)) {
           console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than our Shorts (${SHORT_AIM_SEC}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 320 : 350 }));
+            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 360 : 400 }));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {
@@ -713,7 +714,7 @@ async function run() {
         }
         const dur = durationSec(audio) || Math.max(60, Math.round(content.text.split(/\s+/).length / 2.5));
 
-        console.log(`✅ generated ${id} (${dur}s)`);
+        console.log(`✅ generated ${id} (${dur}s)${content.socialTitle ? ` — "${content.socialTitle}"` : ''}`);
 
         // Step 4: Render Instagram carousel slides (cover + story-arc quote
         // cards + CTA). Written alongside the audio/cover so the single

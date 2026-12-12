@@ -207,8 +207,9 @@ async function matchAndScore({ date, pool, signals, deity, context, ask, tryIt, 
       '',
       'For up to 4 kathas that these signals point to, give the signal ids that are genuinely about the same story, event, ' +
       'question or theme (not just the same deity). A signal supports a katha only if it names that katha\'s event, a ' +
-      'character in it, an object in it or the question it answers. When in doubt, leave it out: a katha with no matching ' +
-      'signal gets []. ' +
+      'character in it, an object in it or the question it answers — the same story, not a shared word (a Short about a ' +
+      'cowherd\'s devotion is not the katha where Ganesha appears as a cowherd boy). When in doubt, leave it out: a katha ' +
+      'with no matching signal gets []. ' +
       'For each, an "angle": the क्यों / कैसे question the video opens on and answers at the end, in Hindi, at most 12 words, ' +
       'true to the katha (the hook viewers stay for); and "titleWords": 2-4 words or phrases from the signals that ' +
       'searchers use and that truly describe it.',
