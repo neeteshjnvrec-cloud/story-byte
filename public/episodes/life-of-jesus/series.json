@@ -142,6 +142,13 @@
       "title": "Feeding the Five Thousand",
       "description": "Jesus feeds five thousand with five loaves and two fish, showing boundless compassion, while a restless crowd seeks to crown Him king, prompting His solitary retreat.",
       "summary": "Jesus sees a great multitude gathered on the hill and, moved with compassion, teaches them about the Kingdom and heals many who are sick, saying, “Your faith has healed you.” The people listen intently, and the day is filled with his words and miraculous cures, leaving the crowd refreshed in spirit but still hungry for more. As evening draws near, the disciples urge Jesus to send the crowd away, but Andrew points out a young boy with five barley loaves and two small fish. Jesus takes the loaves, looks up to heaven and says, “Give thanks,” then breaks the bread and distributes it. All five thousand men, plus women and children, eat their fill, and the disciples collect twelve full baskets of leftovers. Seeing the sign, the crowd cries out, “Make Him king for us!” but Jesus, aware of their intent, withdraws to a solitary mountain alone. The disciples, still on the lake, set out in the boat, rowing against a night wind as the stars rise above the water, their hearts heavy with the day’s events."
+    },
+    {
+      "season": "1",
+      "episode": "21",
+      "title": "Jesus Walks on Water",
+      "description": "A night of miracles on the storm‑tossed lake leads to a daring step of faith, followed by a startling confession that reshapes the disciples’ destiny.",
+      "summary": "As darkness falls, the disciples struggle against the wind while Jesus walks toward their boat on the sea. They cry out in terror, \"Lord, is it you?\" and He answers, \"Take courage, it is I; do not be afraid.\" The wind ceases and the disciples are left trembling yet awestruck. Peter, hearing Jesus, steps out of the boat and walks on the water toward Him. When he sees the strong wind he begins to sink and shouts, \"Lord, save me!\" Jesus immediately reaches out, grabs him, and says, \"You of little faith, why did you doubt?\" The two return to the boat, and the storm calms completely. At daybreak Jesus gathers the crowd and declares, \"I am the bread of life.\" When many disciples turn away, Peter declares, \"Lord, to whom shall we go? You have the words of eternal life.\" The episode closes with Jesus asking them, \"Who do you say I am?\""
     }
   ],
   "characters": [
@@ -151,15 +158,9 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Andrew",
-      "role": "Peter's brother, a fisherman and disciple",
-      "look": "Andrew: a lean fisherman with dark hair and a short beard in a grey tunic"
-    },
-    {
-      "name": "Boy with loaves",
-      "nativeName": "Boy with loaves",
-      "role": "Provides the five loaves and two fish for the miracle",
-      "look": "a small child in a simple tunic, barefoot, holding a basket filled with bread and fish"
+      "name": "Peter",
+      "role": "Simon Peter, a fisherman, the leading disciple",
+      "look": "Peter: a sturdy fisherman in his thirties with curly greying dark hair, a thick beard and a brown tunic"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
