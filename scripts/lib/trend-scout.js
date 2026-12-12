@@ -299,4 +299,4 @@ function saveBrief(brief) {
   }
 }
 
-module.exports = { scoutTopic, scoutEnabled, risingShorts, competitorOutliers, instagramTop, isSpecific };
+module.exports = { scoutTopic, scoutEnabled, risingShorts, competitorOutliers, instagramTop, isSpecific, NOT_A_STORY };

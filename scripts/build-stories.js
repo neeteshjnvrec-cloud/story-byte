@@ -197,6 +197,11 @@ async function markSlotSuccess(slot) {
   }
 }
 
+/** Whether tomorrow's katha is left to tomorrow's trend scout (a plain deity or vrat day). */
+function nextChosenLater(next) {
+  return Boolean(scoutEnabled() && next?.deity && !next.lead && !next.occasion);
+}
+
 /** The kathas the daily stories told in the last `days` days, for the scout not to repeat. */
 async function recentKathas(db, date, days = 60) {
   try {
@@ -280,7 +285,10 @@ async function generateText(groq, slot) {
       'or a startling claim from this katha that stops a scrolling viewer, no emoji — e.g. \\"सूरज को फल समझकर निगल गए!\\"",' +
       '"searchTags":["8-12 short YouTube search tags for this katha, Hindi and Hinglish, e.g. the deity\'s name + कथा"]' +
       (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
-        `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers"` : '')
+        `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers` +
+        // Tomorrow's katha is chosen tomorrow by the trend scout: promising a
+        // particular event could be broken (a test teased "a sadhu who shook the earth").
+        (nextChosenLater(slot.next) ? '. Its katha is chosen tomorrow, so name only the deity (or the vrat) and promise an unheard katha, never a particular event, person or place' : '') + '"' : '')
     : '';
   // Devotional: the complete katha is the Short, so it must be short and
   // still actually finish. Our Shorts of 2-2.6 minutes held viewers but got

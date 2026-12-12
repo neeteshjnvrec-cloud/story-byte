@@ -64,7 +64,14 @@ function buildStrategy(report) {
     .sort((a, b) => b.avgViews - a.avgViews);
 
   const niche = (report.niche?.videos || []).slice(0, 10).map((v) => ({ title: v.title, views: v.views, channel: v.channel }));
-  const searchTerms = (report.retention?.searchTerms || []).slice(0, 15);
+  // Only devotional, story-related terms: most of ours were searches for murti
+  // videos and unrelated words ("vishnu bhagwan ki murti", "jack the stranger"),
+  // never words for a katha's title.
+  const { DEVOTIONAL } = require('./trends');
+  const { NOT_A_STORY } = require('./trend-scout');
+  const searchTerms = (report.retention?.searchTerms || [])
+    .filter((t) => t.views >= 2 && DEVOTIONAL.test(t.term) && !NOT_A_STORY.test(t.term) && !/murti|मूर्ति|mitti|मिट्टी/i.test(t.term))
+    .slice(0, 15);
 
   // The scout's Shorts against the calendar-picked ones (views, % watched).
   const groups = { scout: [], calendar: [] };
