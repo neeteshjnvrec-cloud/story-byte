@@ -36,7 +36,7 @@ const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/cap
 const { renderExplainerShort, explainerEnabled } = require('./lib/explainer');
 const { REEL_MAX_SEC, clipScenes, clipAudio } = require('./lib/video-clip');
 const { postStoryReel, commentOnInstagram } = require('./lib/instagram');
-const { postStoryVideo, commentOnFacebook } = require('./lib/facebook');
+const { postStoryVideo, postReelToFacebook, commentOnFacebook } = require('./lib/facebook');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { postStoryToYouTube, commentOnYouTube } = require('./lib/youtube');
 const { occasionPhrase, getOccasion } = require('./occasions');
@@ -450,6 +450,54 @@ function coverPrompt(slotOrStory, content) {
   return `${finalSubject}. ${mood}, ${storyArtStyle(genre, { orientation: 'square' })}`;
 }
 
+// Facebook Page Reels must be 3-90 seconds (Meta's Reels Publishing API),
+// and Facebook shows Reels to non-followers far more than page videos (ours
+// drew 0-2 reactions). So the 2-2.5-minute Short gets its own ~80s Reel:
+// the same why, retold compact, in the same voice and look. Over this, the
+// Reel isn't made and Facebook gets the full Short as a page video.
+const FB_REEL_MAX_SEC = 88;
+
+/**
+ * The daily Short retold in ~80 seconds for a Facebook Reel: the same first
+ * sentence (the why question) and the same answer, voiced, scored and
+ * rendered like the Short. Returns the mp4 path, or null on any failure.
+ */
+async function makeFacebookReel({ groq, slot, content, narrateText, workDir, outDir, render }) {
+  try {
+    const sys = 'You condense the narration of a Hindi devotional YouTube Short for an ~80-second Facebook Reel. Reply with JSON only: {"text": string}.';
+    const user = `Narration (keep its very first sentence exactly as it is: it is the why question; keep the answer at the end ` +
+      'and the key turns; the same facts only, nothing new; spoken Hindi, no markdown; 180-215 words; end on the answer and one ' +
+      `line of its meaning — no "subscribe", no app):\n${content.text}`;
+    const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.3, maxTokens: 3000 }));
+    const text = String(reply.text || '').replace(/\s+/g, ' ').trim();
+    const words = text.split(' ').length;
+    if (words < 120 || words > 260) throw new Error(`${words} words`);
+    const mp3 = path.join(workDir, 'fb-reel.mp3');
+    const srt = path.join(workDir, 'fb-reel.srt');
+    const res = await narrateText(text, mp3, srt);
+    const dur = exactDuration(mp3);
+    // A little over is sped up (pitch kept), at most 12%.
+    const tempo = Math.max(1, dur / (FB_REEL_MAX_SEC - 2));
+    if (!dur || tempo > 1.12) throw new Error(`${Math.round(dur)}s of narration is too long for a Reel`);
+    const cuesRaw = res?.subtitlesPath && fs.existsSync(res.subtitlesPath) ? parseSrt(fs.readFileSync(res.subtitlesPath, 'utf8')) : [];
+    if (!cuesRaw.length) throw new Error('no word timings');
+    const cues = cuesRaw.map((c) => ({ ...c, start: c.start / tempo, end: c.end / tempo }));
+    const spoken = dur / tempo;
+    const audio = mixDevotionalMusic(mp3, path.join(workDir, 'fb-reel-audio.mp3'), { variant: slot.look?.seed || 0, tempo, tailSec: 1.5 });
+    if (!audio) throw new Error('no audio mix');
+    const out = await render({ text, cues, audioPath: audio, totalSec: spoken + 1.5, spokenEndSec: spoken, outPath: path.join(outDir, 'fb-reel.mp4') });
+    if (!out) throw new Error('render failed');
+    const len = exactDuration(out);
+    const q = checkAndImprove(out, { kind: 'reel' });
+    if (!q.ok || len > 90 || len < 3) throw new Error(`quality: ${[...q.problems, len > 90 ? `${Math.round(len)}s` : ''].filter(Boolean).join('; ')}`);
+    console.log(`  🎞️  Facebook Reel made: ${Math.round(len)}s (${words} words)`);
+    return out;
+  } catch (e) {
+    console.warn(`  ⚠️  No Facebook Reel (${String(e.message).slice(0, 160)}) — Facebook gets the full Short as a video`);
+    return null;
+  }
+}
+
 function exactDuration(file) {
   try { return parseFloat(execFileSync('ffprobe', ['-v', 'quiet', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim()) || 0; }
   catch (e) { return 0; }
@@ -749,6 +797,7 @@ async function run() {
         let videoUrl = null;
         let reelVideoUrl = null;
         let shortPath = null;
+        let fbReelPath = null;
         let thumbPath = null;
         let videoSec = 0;
         if (igSlideUrls.length) {
@@ -852,6 +901,18 @@ async function run() {
               } catch (e) {
                 thumbPath = null;
                 console.warn(`  ⚠️  Thumbnail failed for ${id}: ${e.message}`);
+              }
+              // Facebook's own ~80s Reel of the same why (FB Reels: 3-90s).
+              if (willPost && process.env.FB_REEL !== 'off') {
+                fbReelPath = await makeFacebookReel({
+                  groq, slot, content, narrateText, workDir, outDir,
+                  render: (o) => renderExplainerShort({
+                    title: content.title, context: [slot.deity?.katha, slot.occasion?.name].filter(Boolean).join(' '),
+                    deityKey: slot.deity?.key, hookText: hookTextOf(content),
+                    ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 }),
+                    goldWords: [slot.deity?.hindi, slot.occasion?.name], ...o,
+                  }),
+                });
               }
               fs.rmSync(workDir, { recursive: true, force: true });
               fs.rmSync(teaserDir, { recursive: true, force: true });
@@ -997,7 +1058,7 @@ async function run() {
           }
         }
 
-        generated = { id, slot, content, duration: dur, igSlideUrls, igHook, videoUrl, reelVideoUrl, shortPath, thumbPath, videoSec };
+        generated = { id, slot, content, duration: dur, igSlideUrls, igHook, videoUrl, reelVideoUrl, shortPath, fbReelPath, thumbPath, videoSec };
         if (!TEST_RUN) await markSlotSuccess(slot);
         usedSlots.add(slotKey);
       } catch (e) {
@@ -1150,6 +1211,9 @@ async function run() {
         nextTeaser: devotional ? p.content.nextTeaser : null,
         hashtags: devotional ? [...new Set([...deityTags, ...GENERAL_HASHTAGS, p.slot.occasion?.hashtag].filter(Boolean))] : null,
         isShort: devotional && p.videoSec > 0 && p.videoSec <= 180,
+        // The Reel caption's own parts (lib/instagram.js shortCaption).
+        deityHashtags: devotional ? deityTags : null,
+        commentQuestion: devotional ? p.content.commentQuestion || null : null,
         // What people search (lib/trends.js via the writer): two become hashtags (lib/hashtags.js).
         searchTags: devotional ? (p.content.searchTags || []) : [],
         // Search tags come from the writer, who picked them from what people
@@ -1192,7 +1256,10 @@ async function run() {
         // for a failed video got a median of 7 views on Instagram against 117
         // for Reels (reports/social, Nov 2026), and a weak post costs the
         // account reach. A failed video post just logs.
-        const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl, { publishAt }) : { posted: false };
+        // A Facebook Reel when one was made (scheduled like the Short), else
+        // the full Short as a page video, as before.
+        let fbVideo = p.fbReelPath ? await postReelToFacebook(socialStory, p.fbReelPath, { publishAt }) : { posted: false };
+        if (!fbVideo.posted && p.videoUrl) fbVideo = await postStoryVideo(socialStory, p.videoUrl, { publishAt });
 
         // Independent of whether Facebook succeeded, so one platform's failure
         // never costs another. Reads straight off local disk.
@@ -1224,7 +1291,8 @@ async function run() {
           if (question) {
             if (ytPost.posted) await commentOnYouTube(ytPost.videoId, question);
             if (fbVideo.posted && fbVideo.videoId) await commentOnFacebook(fbVideo.videoId, question);
-            if (igReel.posted && igReel.mediaId) await commentOnInstagram(igReel.mediaId, question);
+            // The Reel's caption already asks the question.
+            if (igReel.posted && igReel.mediaId && !socialStory.commentQuestion) await commentOnInstagram(igReel.mediaId, question);
           }
         }
       }

@@ -199,7 +199,8 @@ async function due(folder) {
   if (meta.comment) {
     if (meta.youtubeId) await commentOnYouTube(meta.youtubeId, meta.comment);
     if (meta.facebookVideoId) await commentOnFacebook(meta.facebookVideoId, meta.comment);
-    if (ig.posted && ig.mediaId) await commentOnInstagram(ig.mediaId, meta.comment);
+    // The Reel's caption already asks the question (lib/instagram.js shortCaption).
+    if (ig.posted && ig.mediaId && !story.commentQuestion) await commentOnInstagram(ig.mediaId, meta.comment);
   }
   console.log(`Done: Instagram ${ig.posted ? 'yes' : 'no'}; YouTube ${meta.youtubeId || 'no'} and Facebook ${meta.facebookVideoId || 'no'} were scheduled for ${meta.publishAt}`);
 }
