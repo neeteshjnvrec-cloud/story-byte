@@ -50,7 +50,7 @@ const { renderEpisodeThumbnail, THUMB_WIDTH, THUMB_HEIGHT } = require('./lib/epi
 const { uploadEpisodeToYouTube, addToYouTubePlaylist } = require('./lib/youtube');
 const { uploadEpisodeToFacebook } = require('./lib/facebook');
 const { postEpisodeToTelegram } = require('./lib/telegram');
-const { qualityGate, QUALITY_EXIT } = require('./lib/quality-check');
+const { qualityGate, checkText, QUALITY_EXIT } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
 const { pause, RETRY_WAITS_SEC } = require('./lib/narrate');
 const { synthSarvam } = require('./lib/sarvam-tts');
@@ -82,6 +82,11 @@ const KATHA_HASHTAGS = String(process.env.EPISODE_HASHTAGS || '').split(/\s+/).f
 // EPISODE_PUBLISH_AT schedules the YouTube video (an ISO time).
 const EPIC = process.env.EPISODE_EPIC ? require(`./epics/${process.env.EPISODE_EPIC}`) : null;
 const EPIC_EP = EPIC && EPIC.episodes[Number(episode) - 1];
+// The part of the epic an episode belongs to: the Ramayan's and the Life of
+// Jesus's plans call it `kand`, the Mahabharat's `parva`. (Reading only `kand`
+// put "(undefined)" in Mahabharat episode 2's description, and the quality
+// check rightly blocked its upload, twice.)
+const EPIC_PART = EPIC_EP ? String(EPIC_EP.kand || EPIC_EP.parva || '').trim() : '';
 if (EPIC && !EPIC_EP) throw new Error(`${EPIC.name} has no episode ${episode} (its plan has ${EPIC.episodes.length})`);
 const EPIC_NEXT = EPIC && EPIC.episodes[Number(episode)];
 const PUBLISH_AT = String(process.env.EPISODE_PUBLISH_AT || '').trim() || undefined;
@@ -434,7 +439,7 @@ function epicPlanPrompt(bible) {
   const previous = EPIC.episodes[n - 2];
   return `You plan episode ${n} of ${EPIC.episodes.length} of "${EPIC.seriesName}", a narrated YouTube series in ${languageName()} that ` +
     `retells the ${EPIC.name} faithfully and in order, as told in ${EPIC.source}. ` +
-    `This episode (${EPIC_EP.kand}, "${EPIC_EP.title}") tells exactly these events, from start to end, and nothing else: ` +
+    `This episode (${[EPIC_PART, `"${EPIC_EP.title}"`].filter(Boolean).join(', ')}) tells exactly these events, from start to end, and nothing else: ` +
     `${EPIC_EP.events}\n` +
     (previous ? `The previous episode told: ${previous.events}\n` : 'This is the first episode of the series.\n') +
     (EPIC_NEXT ? `The next episode will tell: ${EPIC_NEXT.events} Tell none of it in this episode.\n` : 'This is the last episode of the series.\n') +
@@ -1042,7 +1047,7 @@ function epicMetadata({ plan, cues, parts }) {
   const description = [
     plan.description,
     '',
-    `📖 ${EPIC.seriesName} — ${w.episode} ${n} / ${EPIC.episodes.length} (${EPIC_EP.kand})`,
+    `📖 ${EPIC.seriesName} — ${w.episode} ${n} / ${EPIC.episodes.length}${EPIC_PART ? ` (${EPIC_PART})` : ''}`,
     ...(previous ? [`${w.previous}: ${previous.title}${previousUrl ? ` ${previousUrl}` : ''}`] : []),
     ...(EPIC_NEXT ? [`${w.next}: ${EPIC_NEXT.title} — ${EPIC.schedule}`] : []),
     ...(chapters.length ? ['', w.chapters, ...chapters.map((m) => `${timestamp(m.time)} ${m.label}`)] : []),
@@ -1182,6 +1187,15 @@ async function main() {
 
   const parsed = parseSrt(fs.readFileSync(subtitlesPath, 'utf8'));
   const cues = parsed.length ? parsed : [{ start: 0, end: audioDuration, text: '' }];
+
+  // The title and description are checked before the long render: a template
+  // leftover in them ("undefined") is a code bug that making the episode
+  // again can't fix, so the run stops here and says so.
+  if (publish && !/^(warn|off)$/i.test(String(process.env.QUALITY_GATE || '').trim())) {
+    const early = buildMetadata({ plan, bible, cues: parsed, parts });
+    const { problems } = checkText({ title: early.title, description: early.description, language });
+    if (problems.length) throw new Error(`The episode's title/description would fail the quality check: ${problems.join('; ')}`);
+  }
 
   const videoPath = path.join(outputDirectory, 'episode.mp4');
   let explainerDone = false;
