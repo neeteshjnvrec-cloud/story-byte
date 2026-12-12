@@ -193,12 +193,15 @@ async function due(folder) {
   const { commentOnYouTube } = require('./lib/youtube');
   const { postStoryToTelegram } = require('./lib/telegram');
   const story = meta.story;
-  let ig = file('story.mp4') ? await postStoryReel(story, `${SITE}/instagram/${folder}/story.mp4`) : { posted: false };
-  // Instagram has at times refused to process Reels over ~90s: then the ~80s
-  // version made for Facebook goes instead (build-stories.js makeFacebookReel).
-  if (!ig.posted && file('reel-short.mp4')) {
-    console.log('🔁 Instagram refused the full Reel — posting the ~80s version');
-    ig = await postStoryReel(story, `${SITE}/instagram/${folder}/reel-short.mp4`);
+  // Instagram gets the same ~80s Reel as Facebook (build-stories.js
+  // makeFacebookReel): Reels that short are processed reliably and suit the
+  // feed; the full 2-2.5-minute Short only when there's no short one, or
+  // Instagram refuses it.
+  let ig = { posted: false };
+  if (file('reel-short.mp4')) ig = await postStoryReel(story, `${SITE}/instagram/${folder}/reel-short.mp4`);
+  if (!ig.posted && file('story.mp4')) {
+    if (file('reel-short.mp4')) console.log('🔁 The ~80s Reel failed — posting the full Short');
+    ig = await postStoryReel(story, `${SITE}/instagram/${folder}/story.mp4`);
   }
   await postStoryToTelegram(story, { videoPath: file('full.mp4') || file('story.mp4'), coverPath: file('cover.jpg') });
   await saveYoutubeId(meta.storyId, meta.youtubeId);

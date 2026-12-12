@@ -452,7 +452,8 @@ function coverPrompt(slotOrStory, content) {
 
 // Facebook Page Reels must be 3-90 seconds (Meta's Reels Publishing API),
 // and Facebook shows Reels to non-followers far more than page videos (ours
-// drew 0-2 reactions). So the 2-2.5-minute Short gets its own ~80s Reel:
+// drew 0-2 reactions). So the 2-2.5-minute Short gets its own ~80s Reel,
+// which Instagram gets too (Reels that short are processed reliably):
 // the same why, retold compact, in the same voice and look. Over this, the
 // Reel isn't made and Facebook gets the full Short as a page video.
 const FB_REEL_MAX_SEC = 88;
@@ -1286,7 +1287,7 @@ async function run() {
             facebookVideoId: fbVideo.posted ? fbVideo.videoId : null,
           },
           files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath,
-            // Instagram's fallback if it won't process the 2-2.5-minute Reel (post-reel.js).
+            // The ~80s Reel: Instagram's (and Facebook's) version (post-reel.js).
             'reel-short.mp4': p.fbReelPath || null },
         });
 
@@ -1294,12 +1295,12 @@ async function run() {
           // Instagram gets reelVideoUrl: for devotional stories the complete
           // katha video, otherwise the ~85s clip (falling back to the full
           // video when no clipping was needed).
-          let igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
-          // Instagram has at times refused to process Reels over ~90s: then
-          // the ~80s version made for Facebook goes instead.
-          if (!igReel.posted && p.fbReelPath) {
-            console.log('  🔁 Instagram refused the full Reel — posting the ~80s version');
-            igReel = await postStoryReel(socialStory, `${SITE}/instagram/${mediaKey(p.id)}/fb-reel.mp4`);
+          // Instagram gets the same ~80s Reel as Facebook; the full Short
+          // only when there's no short one, or Instagram refuses it.
+          let igReel = p.fbReelPath ? await postStoryReel(socialStory, `${SITE}/instagram/${mediaKey(p.id)}/fb-reel.mp4`) : { posted: false };
+          if (!igReel.posted && p.reelVideoUrl) {
+            if (p.fbReelPath) console.log('  🔁 The ~80s Reel failed on Instagram — posting the full Short');
+            igReel = await postStoryReel(socialStory, p.reelVideoUrl);
           }
           // The story's page in the app plays its Short too (StoryDetailScreen).
           if (ytPost.posted && ytPost.videoId) {
