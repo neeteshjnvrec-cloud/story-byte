@@ -4,32 +4,38 @@
   "language": "hi",
   "characters": [
     {
-      "name": "Shiva",
-      "nativeName": "शिव",
-      "role": "Deity",
-      "look": "ash‑smeared skin, matted hair with crescent moon, third eye, serpents, trident, damaru"
+      "name": "Rama",
+      "nativeName": "राम",
+      "role": "Protagonist, prince of Ayodhya, husband of Sita",
+      "look": "dark blue complexion, crown, dhoti, bow and arrow, holding broken bow"
     },
     {
-      "name": "Brahma",
-      "nativeName": "ब्रह्मा",
-      "role": "Creator",
-      "look": "four heads, four arms, holding Vedas, rosary, water pot, seated on lotus"
+      "name": "Sita",
+      "nativeName": "सीता",
+      "role": "Princess of Mithila, bride",
+      "look": "golden skin, simple white sari, lotus flower, garland in hand"
     },
     {
-      "name": "Vishnu",
-      "nativeName": "विष्णु",
-      "role": "Preserver",
-      "look": "blue skin, four arms, holding conch, discus, mace, lotus, crown"
+      "name": "Janaka",
+      "nativeName": "जनक",
+      "role": "King of Mithila, father of Sita",
+      "look": "elderly king, golden crown, royal robes, regal bearing"
+    },
+    {
+      "name": "Vishwamitra",
+      "nativeName": "विष्वामित्र",
+      "role": "Sage who escorted Rama and Lakshmana to Janakpur",
+      "look": "white beard, saffron robe, matted hair, staff"
     }
   ],
-  "setting": "The story unfolds on the celestial plane, amidst the boundless sky where the three gods convene.",
+  "setting": "Janakpur, the ancient kingdom of Mithila, during Sita’s swayamvar on the auspicious day of Vivah Panchami.",
   "episodes": [
     {
       "season": "2026",
-      "episode": "1129",
-      "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
-      "description": "शिव जी ने ब्रह्मा और विष्णु को दिखाया अपने असीम प्रकाश का अद्भुत रूप। इस कथा में मिलती है आध्यात्मिक शक्ति और विनम्रता का सन्देश।",
-      "summary": "In the beginning, the universe quivers as Brahma and Vishnu, the great creator and preserver, wander in search of a true seat of power, their hearts heavy with pride and curiosity. Suddenly, a blinding column of radiant light pierces the heavens, and Shiva appears, his presence overwhelming and serene, challenging their ego with the infinite Jyotirlinga. The story concludes with Shiva revealing the lesson of humility, urging the gods to respect the boundless cosmic truth, and bestowing blessings upon all seekers. The middle of the tale deepens as Brahma, with his four faces, attempts to measure the pillar, while Vishnu, bearing his conch and discus, circles it in devotion. Their efforts fail, and the endless light reflects their inner turmoil, showcasing Shiva’s timeless form—ash‑smeared skin, matted hair, crescent moon, and trident—standing as the eternal axis. Emotions rise, pride gives way to awe, and the divine trio experiences a profound transformation. Finally, Shiva dissolves the pillar, reminding Brahma and Vishnu that true power lies beyond form, in the boundless spirit. He grants them wisdom, restores balance, and blesses humanity with the promise of the Jyotirlinga’s protective light. The katha ends with a heartfelt invocation: May the infinite light of Mahadev guide you toward peace and devotion."
+      "episode": "1212",
+      "title": "भगवान राम को क्यों मिला शिव का धनुष? | विवाह पंचमी की कथा",
+      "description": "सिंहासनों की ललक, शिव के धनुष की शक्ति और सच्चे प्रेम की जीत—देखिए कैसे राम ने धनुष तोड़ा और सीता ने उसे हार दिया। इस पवित्र कथा से जीवन में धैर्य और भक्ति का संदेश पाएँ।",
+      "summary": "On the radiant day of Vivah Panchami, the kingdom of Janakpur buzzed with anticipation as princes from far and wide gathered for Sita’s swayamvar. The air was thick with the challenge set by King Janaka: lift the mighty bow of Shiva, a task no mortal had ever succeeded in. The crowd held its breath, hoping for a hero to emerge. When all mighty kings failed, young Prince Rama stepped forward, lifted the massive bow of Shiva, and with a divine surge, shattered it, echoing through the heavens. The broken bow fell with a thunderous sound, and Sita, moved by his strength and devotion, placed her fragrant garland upon his neck. The onlookers wept with joy as the union of destiny unfolded before them. Seeing the broken bow, King Janaka declared Rama his son‑in‑law, and the celestial wedding was celebrated with hymns, fire rituals, and blessings from sages. The marriage of Rama and Sita on Vivah Panchami became a timeless symbol of righteousness triumphing over doubt. May this story inspire unwavering faith and grant you divine blessings."
     }
   ],
   "style": "realistic"
