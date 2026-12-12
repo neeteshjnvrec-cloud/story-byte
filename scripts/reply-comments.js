@@ -13,6 +13,10 @@
  * quota units the uploads also use). REPLY_DRY_RUN=1 prints the replies
  * without posting them.
  *
+ * REPLY_CHANNEL=jesus answers on the Life of Jesus channel (TheMysteryJesus,
+ * its own YouTube login; no Instagram) as that channel, in English or the
+ * commenter's language.
+ *
  * Env: GROQ_API_KEY (GROQ_MODEL), YOUTUBE_CLIENT_ID / _SECRET / _REFRESH_TOKEN
  * (youtube.force-ssl scope), IG_BUSINESS_ACCOUNT_ID, IG_ACCESS_TOKEN
  * (instagram_manage_comments).
@@ -28,6 +32,27 @@ const SINCE = Date.now() - DAYS * 86400e3;
 const MODELS = String(process.env.GROQ_MODEL || '').replace(/[[\]'"]/g, '').split(',').map((m) => m.trim()).filter(Boolean)
   .concat(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile']);
 const GRAPH = `https://graph.facebook.com/${process.env.IG_GRAPH_VERSION || 'v21.0'}`;
+const JESUS = process.env.REPLY_CHANNEL === 'jesus';
+
+// Who replies, and how: StoryByte's Hindi devotional kathas, or the Life of
+// Jesus channel (episodes and Shorts from the four Gospels).
+const VOICE = JESUS ? {
+  sys: 'You reply, as the TheMysteryJesus channel, to viewers\' comments on its Life of Jesus episodes and Shorts, told from the four Gospels. Reply with JSON only.',
+  rules: 'A reply: in the same language as the comment (usually English); 1-2 short sentences, at most 140 characters; warm, ' +
+    'humble and Christian in tone (🙏 or ✝️ is fine); about what they said and the video\'s Gospel story. If they ask about the ' +
+    'story, answer briefly and faithfully to the Gospels (a verse reference is welcome). A prayer request: "Praying for you…" in ' +
+    'a sentence. "Amen" or praise: a short blessing back. Never a link, never ask them to subscribe, never argue about churches ' +
+    'or doctrine, never medical, legal or money advice, never the same reply twice.',
+  skip: 'Skip (reply null): spam, links, self-promotion, scams, abuse or hate, mockery, political or religious fights, and comments with no meaning.',
+} : {
+  sys: 'You reply, as the StoryByte channel, to viewers\' comments on its Hindi devotional katha Shorts and Reels. Reply with JSON only.',
+  rules: 'A reply: in the same language and script as the comment (Hindi, Hinglish or English); 1-2 short sentences, at most 140 ' +
+    'characters; warm and devotional (one fitting emoji like 🙏 is fine); about what they said and the video\'s katha. If they ask ' +
+    'something about the katha, answer briefly and faithfully to the scriptures, or say we will tell it in a coming katha. If they ' +
+    'ask for a katha, thank them and say we will bring it. Never a link, never ask them to subscribe, never promise a date, never ' +
+    'argue, never the same reply twice.',
+  skip: 'Skip (reply null): spam, links, self-promotion, abuse or hate, political or communal fights, and comments with no meaning.',
+};
 
 function youtubeClient() {
   const { YOUTUBE_CLIENT_ID: id, YOUTUBE_CLIENT_SECRET: secret, YOUTUBE_REFRESH_TOKEN: token } = process.env;
@@ -41,6 +66,9 @@ function youtubeClient() {
 async function youtubeComments(yt) {
   const me = ((await yt.channels.list({ part: ['id'], mine: true })).data.items || [])[0]?.id;
   if (!me) return { me: null, list: [] };
+  // The Life of Jesus run must never answer on another channel (or the reverse).
+  const expected = String(process.env.YOUTUBE_CHANNEL_ID || '').trim();
+  if (expected && me !== expected) throw new Error(`the YouTube login is for ${me}, not ${expected} — not replying`);
   const res = await yt.commentThreads.list({ part: ['snippet', 'replies'], allThreadsRelatedToChannelId: me, maxResults: 50, order: 'time' });
   const threads = (res.data.items || []).filter((t) => {
     const top = t.snippet?.topLevelComment?.snippet;
@@ -91,15 +119,11 @@ async function instagramComments() {
 
 /** One model call for every pending comment: Map(id → reply), skipped ones left out. */
 async function writeReplies(groq, pending) {
-  const sys = 'You reply, as the StoryByte channel, to viewers\' comments on its Hindi devotional katha Shorts and Reels. Reply with JSON only.';
+  const sys = VOICE.sys;
   const user = [
     'For each comment, write a reply or skip it.',
-    'A reply: in the same language and script as the comment (Hindi, Hinglish or English); 1-2 short sentences, at most 140 ' +
-    'characters; warm and devotional (one fitting emoji like 🙏 is fine); about what they said and the video\'s katha. If they ask ' +
-    'something about the katha, answer briefly and faithfully to the scriptures, or say we will tell it in a coming katha. If they ' +
-    'ask for a katha, thank them and say we will bring it. Never a link, never ask them to subscribe, never promise a date, never ' +
-    'argue, never the same reply twice.',
-    'Skip (reply null): spam, links, self-promotion, abuse or hate, political or communal fights, and comments with no meaning.',
+    VOICE.rules,
+    VOICE.skip,
     '',
     ...pending.map((c, i) => `C${i + 1}. [${c.platform}] video: "${c.title.slice(0, 90)}" — ${c.author}: "${c.text.replace(/\s+/g, ' ').slice(0, 300)}"`),
     '',
@@ -119,7 +143,7 @@ async function main() {
   const yt = youtubeClient();
   const errors = [];
   const youtube = yt ? await youtubeComments(yt).catch((e) => { errors.push(`YouTube: ${e.message}`); return { list: [] }; }) : { list: [] };
-  const insta = await instagramComments().catch((e) => { errors.push(`Instagram: ${e.message}`); return []; });
+  const insta = JESUS ? [] : await instagramComments().catch((e) => { errors.push(`Instagram: ${e.message}`); return []; });
   errors.forEach((e) => console.warn(`⚠️  ${e}`));
   // Taking turns between the two, newest first, up to the cap.
   const pending = [];

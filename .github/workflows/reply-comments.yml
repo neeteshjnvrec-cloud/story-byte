@@ -2,7 +2,8 @@ name: Reply to Comments
 
 # Replies to viewers' comments on our own Shorts (YouTube) and Reels
 # (Instagram): short, warm, in the commenter's language, about the katha
-# (scripts/reply-comments.js). Spam, links and abuse are skipped; at most
+# (scripts/reply-comments.js). A second step does the same on the Life of
+# Jesus channel (TheMysteryJesus, its own login, YouTube only, in English). Spam, links and abuse are skipped; at most
 # REPLY_MAX replies a run. Three times a day, after the 18:30 Short has had
 # time to collect comments and the next morning.
 on:
@@ -48,5 +49,20 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           REPLY_MAX: ${{ vars.REPLY_MAX }}
           # A manual run is a dry run unless it's unticked; scheduled runs post.
+          REPLY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
+        run: node reply-comments.js
+      - name: Reply on the Life of Jesus channel
+        if: always()
+        working-directory: scripts
+        env:
+          REPLY_CHANNEL: jesus
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.JESUS_YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.JESUS_YOUTUBE_CLIENT_SECRET || secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.JESUS_YOUTUBE_REFRESH_TOKEN }}
+          # @TheMysteryJesus: it stops if the login is for any other channel.
+          YOUTUBE_CHANNEL_ID: UCVAOB3qVcF_xeW0yuPEr5Pg
+          REPLY_MAX: ${{ vars.REPLY_MAX }}
           REPLY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
         run: node reply-comments.js

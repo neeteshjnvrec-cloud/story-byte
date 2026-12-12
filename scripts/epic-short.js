@@ -69,21 +69,23 @@ async function writeShort(groq, { n, story, plan }) {
   const ending = epic.shorts.ending(n);
   const sys = `You write the narration of a YouTube Short (about 50 seconds, ${WORDS.min}-${WORDS.max} words) cut from ` +
     `episode ${n} of "${epic.seriesName}", a narrated ${epic.genre} series in English. Pick the single most gripping ` +
-    'moment of the episode and tell it as one complete little story: the first sentence (at most 10 words) drops the ' +
-    'viewer straight into that moment — who, and what is at stake — with no greeting, no "in this video", no scenery. ' +
-    'Then what happens, in plain spoken sentences a listener follows at once, building to its turn and ending on the ' +
-    'words or the sign that resolves it, quoted closely from the Gospel. ' +
+    'moment of the episode and build the Short on ONE "why" (or "how") question that moment answers: the first sentence ' +
+    '(at most 12 words) asks it — e.g. "Why did Jesus let a sinful woman touch his feet?" — with no greeting, no "in this ' +
+    'video", no scenery. Then the moment itself (who, what is at stake), in plain spoken sentences a listener follows at ' +
+    'once, building to its turn; the last sentences answer the question, with the words or the sign that resolves it, ' +
+    'quoted closely from the Gospel. Never answer it early, never end without answering it. ' +
     `Keep strictly to ${epic.source}. Only people the episode names; no invented names or events. ` +
     `Do NOT write the closing line; "${ending}" is added after your text. ` +
-    'Also a title (at most 55 characters, a curiosity hook that makes someone tap, no hashtags, no emoji, no clickbait ' +
-    'lie) and hookText (at most 30 characters, drawn big on the first frame). ' +
+    'Also a title: the same why/how question, at most 55 characters, ending with "?", no hashtags, no emoji, no clickbait ' +
+    'lie (the question the Short truly answers); and hookText: that question in at most 30 characters, drawn big on the ' +
+    'first frame. ' +
     'Reply with JSON only: {"title": string, "hookText": string, "text": string}.';
   const user = `Episode ${n}: ${plan.title}\nWhat the episode tells: ${plan.events}\n\nThe episode's narration (for its ` +
     `facts and Gospel quotes):\n${String(story.text).slice(0, 14000)}`;
   let lastErr;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.6, maxTokens: 3000 }));
+      const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.6, maxTokens: 6000 }));
       let text = withoutRepeats(String(reply.text || '').replace(/\s+/g, ' ').trim()).text;
       const title = String(reply.title || '').replace(/#\S+/g, '').trim();
       const hookText = String(reply.hookText || '').trim().slice(0, 34);
@@ -92,6 +94,8 @@ async function writeShort(groq, { n, story, plan }) {
       if (words < WORDS.min * 0.85 || words > WORDS.max * 1.15) throw new Error(`${words} words`);
       if (first > 14) throw new Error(`first sentence is ${first} words`);
       if (title.length < 10) throw new Error('no title');
+      // The why hook: the title is the question the Short answers.
+      if (!/\?\s*$/.test(title) || !/\b(why|how|what|who)\b/i.test(title)) throw new Error(`title isn't a why question: ${title}`);
       text = `${text} ${ending}`;
       return { title: title.slice(0, 70), hookText, text };
     } catch (e) {
