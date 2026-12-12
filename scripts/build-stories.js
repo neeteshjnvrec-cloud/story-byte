@@ -36,11 +36,11 @@ const { renderKaraokeShort, emphasisWords, karaokeEnabled } = require('./lib/cap
 const { renderExplainerShort, explainerEnabled } = require('./lib/explainer');
 const { REEL_MAX_SEC, clipScenes, clipAudio } = require('./lib/video-clip');
 const { postStoryReel, commentOnInstagram } = require('./lib/instagram');
-const { postStoryVideo, commentOnFacebook } = require('./lib/facebook');
+const { postStoryVideo, postReelToFacebook, commentOnFacebook } = require('./lib/facebook');
 const { postStoryToTelegram } = require('./lib/telegram');
 const { postStoryToYouTube, commentOnYouTube } = require('./lib/youtube');
 const { occasionPhrase, getOccasion } = require('./occasions');
-const { kathaOfDay, nextKatha, eveKathaOf, describeKatha, istDate, addDays, GENERAL_HASHTAGS } = require('./lib/devotional-calendar');
+const { kathaOfDay, nextKatha, eveKathaOf, festivalPlan, describeKatha, istDate, addDays, GENERAL_HASHTAGS } = require('./lib/devotional-calendar');
 const { appendSpokenTeaser, fallbackTeaser, endingCandidates } = require('./lib/teaser');
 const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
@@ -49,7 +49,8 @@ const { whatWorks } = require('./lib/what-works');
 const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
 const { qualityGate, checkAndImprove } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
-const { nicheHints } = require('./lib/strategy');
+const { nicheHints, searchTermHints } = require('./lib/strategy');
+const { scoutTopic, scoutEnabled } = require('./lib/trend-scout');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
@@ -196,6 +197,22 @@ async function markSlotSuccess(slot) {
   }
 }
 
+/** Whether tomorrow's katha is left to tomorrow's trend scout (a plain deity or vrat day). */
+function nextChosenLater(next) {
+  return Boolean(scoutEnabled() && next?.deity && !next.lead && !next.occasion);
+}
+
+/** The kathas the daily stories told in the last `days` days, for the scout not to repeat. */
+async function recentKathas(db, date, days = 60) {
+  try {
+    const snap = await db.collection('stories').where('generatedDate', '>=', addDays(date, -days)).get();
+    return snap.docs.map((d) => d.get('katha')).filter(Boolean);
+  } catch (e) {
+    console.warn(`  ⚠️  Recent kathas not read: ${e.message}`);
+    return [];
+  }
+}
+
 /** `text` cut to at most `max` characters at a word boundary. */
 function capAtWord(text, max) {
   if (text.length <= max) return text;
@@ -225,9 +242,22 @@ async function generateText(groq, slot) {
       (slot.soon ? ` ${occasionPhrase(slot.soon, DATE)}: tie the fact to it if it genuinely connects, saying when it is.` : '')
     : '';
   const kathaInstruction = slot.deity && slot.format !== 'fact'
-    ? ` Retell this well-known katha of ${slot.deity.name} (${slot.deity.hindi}): "${slot.deity.katha}". Stay faithful ` +
+    ? ` Retell this ${slot.brief?.lesserKnown ? 'seldom-told but authentic' : 'well-known'} katha of ${slot.deity.name} (${slot.deity.hindi}): "${slot.deity.katha}". Stay faithful ` +
       'to the traditional version from the Puranas / Ramayana / Mahabharata — no invented characters or modern ' +
-      'settings — but tell it vividly, with emotion, dialogue and devotion.'
+      'settings — but tell it vividly, with emotion, dialogue and devotion.' +
+      (slot.brief?.folk ? ' It is a folk tradition, not scripture: say so once, naturally (लोक मान्यता के अनुसार…).' : '')
+    : '';
+  // The trend scout's brief (lib/trend-scout.js): why this katha today, the
+  // angle to open on and the words searchers use for it.
+  const briefInstruction = slot.brief && slot.genre === 'devotional'
+    ? (slot.brief.angle ? ` Open on this angle: "${slot.brief.angle}".` : '') +
+      (slot.brief.titleWords?.length ? ` People searching for this story use: ${slot.brief.titleWords.map((w) => `"${w}"`).join(', ')} — ` +
+        'use the one that truly fits in socialTitle and searchTags.' : '') +
+      ' The title names the deity people know first; the story itself is what they have not heard.' +
+      (slot.festivalToday ? ` Today is ${slot.festivalToday.name}: mention it in one line if this katha genuinely connects, never force it.` : '') +
+      (slot.vrat ? ` Tomorrow (${slot.vrat.date}) is ${slot.vrat.name} (${slot.vrat.hindi}): this is its katha; say so in the description.` : '')
+    : slot.vrat && slot.genre === 'devotional'
+    ? ` Tomorrow (${slot.vrat.date}) is ${slot.vrat.name} (${slot.vrat.hindi}): this is its katha; say so in the description.`
     : '';
   // The whole katha is the Short, so it has to grip from the first line and
   // be complete — a real run posted only its first minute, cut off mid-story.
@@ -239,36 +269,42 @@ async function generateText(groq, slot) {
       // Viewers stay through a katha Short when it is a mystery they need
       // solved, and leave halfway through a famous story told straight
       // (reports/social: 80-100% watched vs 50-60%).
-      ' Build it as a mystery: that opening raises a question (why, how, what happened) that the katha answers only in ' +
-      'its last few sentences — never give the answer away early. Every 3-4 sentences, a turn: a new obstacle, a ' +
+      ' Build it as a mystery around ONE "why" (क्यों / कैसे) question: the very first sentence asks it — the same question ' +
+      'as socialTitle and hookText, about the most surprising thing in this story — and the Short answers it only in its last ' +
+      'few sentences; never give the answer away early, and never end without answering it. Every 3-4 sentences, a turn: a new obstacle, a ' +
       'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
       'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
-      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints()
+      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints() + searchTermHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
-    ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: one fitting emoji, then the ' +
-      'deity\'s name first (the word people search), then the hook: a क्यों/क्या question or a startling claim about a specific ' +
-      'unexpected event in this katha, never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", e.g. \\"😱 धनतेरस की कथा: यमराज रुक गया क्यों?\\"",' +
+    ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: the why question this Short ' +
+      'answers — the deity\'s name (the word people search) and a क्यों/कैसे question about the most surprising, specific thing ' +
+      'in this story, ending with one fitting emoji; never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", e.g. \\"भगवान विष्णु को ' +
+      'क्यों लगाना पड़ा घोड़े का सिर? 😱\\" (the niche\'s most-viewed Short, 9.4M)",' +
       '"commentQuestion":"one warm Hindi question inviting viewers to reply in the comments about this katha, max 120 chars, ' +
       'ending with 🙏 — e.g. which moment moved them, or which katha they want next",' +
       '"hookText":"the on-screen hook drawn big over the first 3 seconds: Hindi, at most 30 characters, a question ' +
       'or a startling claim from this katha that stops a scrolling viewer, no emoji — e.g. \\"सूरज को फल समझकर निगल गए!\\"",' +
       '"searchTags":["8-12 short YouTube search tags for this katha, Hindi and Hinglish, e.g. the deity\'s name + कथा"]' +
       (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
-        `tomorrow for the next katha — ${describeKatha(slot.next).replace(/"/g, "'")} — a curiosity hook, no spoilers"` : '')
+        `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers` +
+        // Tomorrow's katha is chosen tomorrow by the trend scout: promising a
+        // particular event could be broken (a test teased "a sadhu who shook the earth").
+        (nextChosenLater(slot.next) ? '. Its katha is chosen tomorrow, so name only the deity (or the vrat) and promise an unheard katha, never a particular event, person or place' : '') + '"' : '')
     : '';
-  // Devotional: the complete katha is the Short, so it must be short and
-  // still actually finish. Our Shorts of 2-2.6 minutes held viewers but got
-  // few views; the channel's best (9-16s clips, the 80s Lakshman-Ravan reel)
-  // were short. Madhur at +30% speaks ~2.9 words a second, so 170-200 words
-  // is a ~60-70s katha and 140-170 a ~50-60s fact, 45-75s with the ending
-  // (SHORT_AIM_SEC in lib/short-style.js). slot.maxWords tightens it for the
-  // one rewrite when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 30}-${slot.maxWords}` : slot.format === 'fact' ? '140-170' : '170-200';
+  // Devotional: the complete katha is the Short, about two and a half
+  // minutes (SHORT_AIM_SEC in lib/short-style.js: our 2-2.6-minute kathas
+  // held 74-84% of viewers, the sub-minute ones ~31%, and the niche's top
+  // channel makes every Short 2-3 minutes). Madhur at +30% speaks ~2.9 words
+  // a second, and the models write ~85% of what they're asked (a test asked
+  // 300-350 got ~270: 94s), so asking 380-440 gives a ~1.9-2.2-minute katha
+  // and 340-400 a ~1.7-2-minute fact, ~2-2.5 minutes with the spoken ending.
+  // slot.maxWords tightens it for the one rewrite when a story runs long.
+  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '340-400' : '380-440';
   const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
-    ? `${words} words, spoken style, no markdown — the complete ~55-second explainer: the fact, the why, the answer, one line of its meaning. Every sentence earns its place`
+    ? `${words} words, spoken style, no markdown — the complete ~2-minute explainer: the why question, the scripture's story that answers it, where it is still seen today (only if true), the answer and one line of its meaning. Every sentence earns its place`
     : slot.genre === 'devotional'
-    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about a minute, with a clear beginning, middle ` +
+    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about two minutes, with a clear beginning, middle ` +
       'and ending: only the moments that matter (no scene-setting, no repeating), tell the resolution fully, then close ' +
       'with one line of its lesson for life today — the lesson is what viewers share. Never stop mid-story'
     : '450-800 words, spoken style, no markdown';
@@ -284,7 +320,7 @@ async function generateText(groq, slot) {
       (trending.length ? ` Trending in India today: ${trending.join(', ')} — if one genuinely connects to this katha, ` +
         'reference it in the description.' : '')
     : '';
-  const sys = `You are a storyteller for an audio app. ${PROMPTS[slot.genre] || PROMPTS.drama}${occasionInstruction}${factInstruction}${kathaInstruction}${hookInstruction}${trendInstruction} Write in ${langInstruction} ` +
+  const sys = `You are a storyteller for an audio app. ${PROMPTS[slot.genre] || PROMPTS.drama}${occasionInstruction}${factInstruction}${kathaInstruction}${briefInstruction}${hookInstruction}${trendInstruction} Write in ${langInstruction} ` +
     `JSON only: {"title":"max 60 chars","description":"one sentence","text":"${textSpec}","tags":["genre"]${socialTitleSpec}}.`;
   const userPrompt = slot.deity && slot.format === 'fact' ? `Explain one surprising fact or "why" about ${slot.deity.name}, around this katha: ${slot.deity.katha}.`
     : slot.deity ? `Tell the katha: ${slot.deity.katha}.`
@@ -414,6 +450,67 @@ function coverPrompt(slotOrStory, content) {
   return `${finalSubject}. ${mood}, ${storyArtStyle(genre, { orientation: 'square' })}`;
 }
 
+// Facebook Page Reels must be 3-90 seconds (Meta's Reels Publishing API),
+// and Facebook shows Reels to non-followers far more than page videos (ours
+// drew 0-2 reactions). So the 2-2.5-minute Short gets its own ~80s Reel,
+// which Instagram gets too (Reels that short are processed reliably):
+// the same why, retold compact, in the same voice and look. Over this, the
+// Reel isn't made and Facebook gets the full Short as a page video.
+const FB_REEL_MAX_SEC = 88;
+
+/**
+ * The daily Short retold in ~80 seconds for a Facebook Reel: the same first
+ * sentence (the why question) and the same answer, voiced, scored and
+ * rendered like the Short. Returns the mp4 path, or null on any failure.
+ */
+async function makeFacebookReel({ groq, slot, content, narrateText, workDir, outDir, render }) {
+  try {
+    const sys = 'You condense the narration of a Hindi devotional YouTube Short for an ~80-second Facebook Reel. Reply with JSON only: {"text": string}.';
+    const user = `Narration (keep its very first sentence exactly as it is: it is the why question; keep the answer at the end ` +
+      'and the key turns; the same facts only, nothing new; spoken Hindi, no markdown; 180-215 words; end on the answer and one ' +
+      `line of its meaning — no "subscribe", no app):\n${content.text}`;
+    // Reasoning models think before answering: a 3,000-token budget came back
+    // cut off (no JSON) in a test, so more room and a second try.
+    let text = '';
+    let words = 0;
+    for (let attempt = 1; attempt <= 2 && !text; attempt++) {
+      try {
+        const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.3, maxTokens: 7000 }));
+        const t = String(reply.text || '').replace(/\s+/g, ' ').trim();
+        words = t.split(' ').length;
+        if (words >= 120 && words <= 260) text = t;
+        else console.warn(`  Facebook Reel text attempt ${attempt}: ${words} words`);
+      } catch (e) {
+        console.warn(`  Facebook Reel text attempt ${attempt}: ${String(e.message).slice(0, 100)}`);
+      }
+    }
+    if (!text) throw new Error('no ~80s retelling written');
+    const mp3 = path.join(workDir, 'fb-reel.mp3');
+    const srt = path.join(workDir, 'fb-reel.srt');
+    const res = await narrateText(text, mp3, srt);
+    const dur = exactDuration(mp3);
+    // A little over is sped up (pitch kept), at most 12%.
+    const tempo = Math.max(1, dur / (FB_REEL_MAX_SEC - 2));
+    if (!dur || tempo > 1.12) throw new Error(`${Math.round(dur)}s of narration is too long for a Reel`);
+    const cuesRaw = res?.subtitlesPath && fs.existsSync(res.subtitlesPath) ? parseSrt(fs.readFileSync(res.subtitlesPath, 'utf8')) : [];
+    if (!cuesRaw.length) throw new Error('no word timings');
+    const cues = cuesRaw.map((c) => ({ ...c, start: c.start / tempo, end: c.end / tempo }));
+    const spoken = dur / tempo;
+    const audio = mixDevotionalMusic(mp3, path.join(workDir, 'fb-reel-audio.mp3'), { variant: slot.look?.seed || 0, tempo, tailSec: 1.5 });
+    if (!audio) throw new Error('no audio mix');
+    const out = await render({ text, cues, audioPath: audio, totalSec: spoken + 1.5, spokenEndSec: spoken, outPath: path.join(outDir, 'fb-reel.mp4') });
+    if (!out) throw new Error('render failed');
+    const len = exactDuration(out);
+    const q = checkAndImprove(out, { kind: 'reel' });
+    if (!q.ok || len > 90 || len < 3) throw new Error(`quality: ${[...q.problems, len > 90 ? `${Math.round(len)}s` : ''].filter(Boolean).join('; ')}`);
+    console.log(`  🎞️  Facebook Reel made: ${Math.round(len)}s (${words} words)`);
+    return out;
+  } catch (e) {
+    console.warn(`  ⚠️  No Facebook Reel (${String(e.message).slice(0, 160)}) — Facebook gets the full Short as a video`);
+    return null;
+  }
+}
+
 function exactDuration(file) {
   try { return parseFloat(execFileSync('ffprobe', ['-v', 'quiet', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim()) || 0; }
   catch (e) { return 0; }
@@ -486,6 +583,13 @@ async function run() {
     console.log(`✓ No festival tomorrow (${EVE_OF}) — nothing to post this afternoon.`);
     process.exit(0);
   }
+  // A festival's kathas now go out two days and one day before it, in the
+  // morning runs (devotional-calendar.js festivalPlan): this afternoon run
+  // only steps in for a festival none of those days could take.
+  if (EVE && [...festivalPlan(DATE, { isShortDay: postsShort }).entries()].some(([d, p]) => p.festivalOn === EVE_OF && d <= DATE)) {
+    console.log(`✓ ${EVE_OF}'s festival kathas were already told ahead — nothing to post this afternoon.`);
+    process.exit(0);
+  }
 
   // Select slots: prioritize failed slots for retry, then random
   let available = [...SLOTS];
@@ -516,28 +620,28 @@ async function run() {
   // takes the day, or else it's the weekday's deity and this week's katha.
   // Non-devotional occasions (e.g. Gandhi Jayanti, Karva Chauth) no longer
   // replace the devotional story.
-  // A Short day before a festival: post the festival's katha today, a day
-  // ahead of the people searching for it (the afternoon eve run then finds
-  // it and only adds nothing). Otherwise the day's katha.
-  const morningEve = !EVE && POST_SOCIAL ? eveKathaOf(addDays(DATE, 1)) : null;
-  if (morningEve) MORNING_EVE_OF = addDays(DATE, 1);
-  const slot = { ...DAILY_SLOT, ...(eve || morningEve || kathaOfDay(DATE)) };
+  // The day's katha (lib/devotional-calendar.js kathaOfDay): a festival's
+  // kathas two days and one day before it, Navratri's forms, the eve of a
+  // monthly vrat (Ekadashi, Pradosh…), else the weekday's deity.
+  const slot = { ...DAILY_SLOT, ...(eve || kathaOfDay(DATE, { isShortDay: postsShort })) };
+  if (slot.lead) MORNING_EVE_OF = slot.festivalOn;
   console.log(POST_SOCIAL ? `📣 A Short day: today's story is posted to YouTube, Instagram, Facebook and Telegram`
     : '📵 Not a Short day (one video a day: long videos Mon/Wed/Fri/Sun): today\'s story is for the app only');
   const occasion = slot.occasion;
   // Tomorrow's katha, teased at the end of today's Short (lib/teaser.js).
-  slot.next = nextKatha(DATE);
+  slot.next = nextKatha(DATE, { isShortDay: postsShort });
   // The day's look: camera moves, colour grade, captions, hook style, music.
   slot.look = styleOfDay(DATE);
   // Full katha one day, a ~70s "why / surprising fact" explainer the next
   // (lib/short-style.js shortFormat). The festival-eve post stays a katha.
-  slot.format = EVE ? 'katha' : shortFormat(DATE);
+  // A big festival's "why" Short a week ahead is a fact explainer.
+  slot.format = EVE ? 'katha' : slot.format || shortFormat(DATE);
   // A festival in the next three days, for the fact explainer to tie into.
   slot.soon = [0, 1, 2, 3].map((k) => getOccasion(addDays(DATE, k))).find((o) => o && o.devotional !== false) || null;
   console.log(`📐 Format: ${slot.format === 'fact' ? 'why / surprising fact (~70s)' : 'complete katha'}`);
   if (slot.deity) console.log(`🙏 Today's katha: ${slot.deity.name} — ${slot.deity.katha}`);
   if (slot.occasion) console.log(`🎉 ${EVE ? 'Tomorrow' : 'Today'}'s occasion: ${occasion.name}`);
-  console.log(`🔔 Tomorrow: ${describeKatha(slot.next)}`);
+  console.log(`🔔 Tomorrow: ${describeKatha(slot.next, { chosenLater: scoutEnabled() })}`);
   // What India is searching for about today's deity/festival right now, so
   // the title, hook and tags use viewers' own words (lib/trends.js).
   // Hindi seeds only: an English deity name autocompletes to unrelated
@@ -547,6 +651,23 @@ async function run() {
   ]);
   console.log(`📈 Searches: ${slot.trends.searches.join(' | ') || 'none'}`);
   if (slot.trends.trending.length) console.log(`📈 Trending today: ${slot.trends.trending.join(' | ')}`);
+  // Which of the deity's kathas to tell, from what is rising right now
+  // (lib/trend-scout.js); the calendar's katha if it can't choose.
+  if (slot.genre === 'devotional' && !EVE) {
+    const recent = await recentKathas(db, DATE);
+    const brief = await scoutTopic({
+      date: DATE, slot, recent,
+      ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.2, maxTokens: 4000 }),
+    });
+    if (brief) {
+      slot.deity = { ...slot.deity, katha: brief.katha };
+      slot.brief = brief;
+      console.log(`🔭 Scout: ${brief.katha}${brief.lesserKnown ? ' (seldom told)' : ''} — ${brief.why.join(' ')}`);
+      if (brief.errors.length) console.warn(`  ⚠️  Scout signals missing: ${brief.errors.join(' · ')}`);
+    } else if (scoutEnabled()) {
+      console.log(`🔭 Scout: the calendar's katha today (${slot.lead ? 'festival lead day' : slot.occasion ? 'festival' : 'nothing to choose from'})`);
+    }
+  }
   const pendingSlots = [{ ...slot, retry: failedSlots.length > 0 }];
 
   console.log(`🎯 Selected ${pendingSlots.length} slots for today\n`);
@@ -645,7 +766,7 @@ async function run() {
         if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > SHORT_AIM_SEC)) {
           console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than our Shorts (${SHORT_AIM_SEC}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 150 : 175 }));
+            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 360 : 400 }));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {
@@ -654,7 +775,7 @@ async function run() {
         }
         const dur = durationSec(audio) || Math.max(60, Math.round(content.text.split(/\s+/).length / 2.5));
 
-        console.log(`✅ generated ${id} (${dur}s)`);
+        console.log(`✅ generated ${id} (${dur}s)${content.socialTitle ? ` — "${content.socialTitle}"` : ''}`);
 
         // Step 4: Render Instagram carousel slides (cover + story-arc quote
         // cards + CTA). Written alongside the audio/cover so the single
@@ -689,6 +810,7 @@ async function run() {
         let videoUrl = null;
         let reelVideoUrl = null;
         let shortPath = null;
+        let fbReelPath = null;
         let thumbPath = null;
         let videoSec = 0;
         if (igSlideUrls.length) {
@@ -792,6 +914,18 @@ async function run() {
               } catch (e) {
                 thumbPath = null;
                 console.warn(`  ⚠️  Thumbnail failed for ${id}: ${e.message}`);
+              }
+              // Facebook's own ~80s Reel of the same why (FB Reels: 3-90s).
+              if (willPost && process.env.FB_REEL !== 'off') {
+                fbReelPath = await makeFacebookReel({
+                  groq, slot, content, narrateText, workDir, outDir,
+                  render: (o) => renderExplainerShort({
+                    title: content.title, context: [slot.deity?.katha, slot.occasion?.name].filter(Boolean).join(' '),
+                    deityKey: slot.deity?.key, hookText: hookTextOf(content),
+                    ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 }),
+                    goldWords: [slot.deity?.hindi, slot.occasion?.name], ...o,
+                  }),
+                });
               }
               fs.rmSync(workDir, { recursive: true, force: true });
               fs.rmSync(teaserDir, { recursive: true, force: true });
@@ -937,7 +1071,7 @@ async function run() {
           }
         }
 
-        generated = { id, slot, content, duration: dur, igSlideUrls, igHook, videoUrl, reelVideoUrl, shortPath, thumbPath, videoSec };
+        generated = { id, slot, content, duration: dur, igSlideUrls, igHook, videoUrl, reelVideoUrl, shortPath, fbReelPath, thumbPath, videoSec };
         if (!TEST_RUN) await markSlotSuccess(slot);
         usedSlots.add(slotKey);
       } catch (e) {
@@ -1047,7 +1181,11 @@ async function run() {
       tags: p.slot.occasion ? [...p.content.tags, p.slot.occasion.name] : p.content.tags,
       occasion: p.slot.occasion?.name || null,
       // The festival this afternoon post is the eve of (festival-eve run).
-      eveOf: EVE_OF || MORNING_EVE_OF,
+      eveOf: EVE_OF,
+      // The festival this morning story was told ahead of (two days or one
+      // day before it). Not eveOf: the morning run's "already made today?"
+      // check skips eveOf stories as the afternoon run's.
+      festivalLead: MORNING_EVE_OF,
       // What the social posts were titled, so reports/social can tie each
       // YouTube/Instagram/Facebook post back to its story.
       socialTitle: p.content.socialTitle || null,
@@ -1055,6 +1193,12 @@ async function run() {
       deity: p.slot.deity?.key || null,
       // 'katha' or 'fact' (lib/short-style.js shortFormat), for reports/social's comparison.
       shortFormat: p.slot.format || null,
+      // The katha told (the scout won't repeat it for 60 days) and, when the
+      // trend scout chose it, its score and evidence, for reports/social to
+      // compare scout-picked Shorts with the rest.
+      katha: p.slot.deity?.katha || null,
+      scout: p.slot.brief ? { score: p.slot.brief.score, lesserKnown: p.slot.brief.lesserKnown,
+        signals: p.slot.brief.candidates?.[0]?.signals || [], vrat: p.slot.vrat?.key || null } : null,
       createdAt: admin.firestore.FieldValue.serverTimestamp(), updatedAt: admin.firestore.FieldValue.serverTimestamp(),
     };
     await db.collection('stories').doc(p.id).set(storyData, { merge: true });
@@ -1080,6 +1224,9 @@ async function run() {
         nextTeaser: devotional ? p.content.nextTeaser : null,
         hashtags: devotional ? [...new Set([...deityTags, ...GENERAL_HASHTAGS, p.slot.occasion?.hashtag].filter(Boolean))] : null,
         isShort: devotional && p.videoSec > 0 && p.videoSec <= 180,
+        // The Reel caption's own parts (lib/instagram.js shortCaption).
+        deityHashtags: devotional ? deityTags : null,
+        commentQuestion: devotional ? p.content.commentQuestion || null : null,
         // What people search (lib/trends.js via the writer): two become hashtags (lib/hashtags.js).
         searchTags: devotional ? (p.content.searchTags || []) : [],
         // Search tags come from the writer, who picked them from what people
@@ -1122,7 +1269,10 @@ async function run() {
         // for a failed video got a median of 7 views on Instagram against 117
         // for Reels (reports/social, Nov 2026), and a weak post costs the
         // account reach. A failed video post just logs.
-        const fbVideo = p.videoUrl ? await postStoryVideo(socialStory, p.videoUrl, { publishAt }) : { posted: false };
+        // A Facebook Reel when one was made (scheduled like the Short), else
+        // the full Short as a page video, as before.
+        let fbVideo = p.fbReelPath ? await postReelToFacebook(socialStory, p.fbReelPath, { publishAt }) : { posted: false };
+        if (!fbVideo.posted && p.videoUrl) fbVideo = await postStoryVideo(socialStory, p.videoUrl, { publishAt });
 
         // Independent of whether Facebook succeeded, so one platform's failure
         // never costs another. Reads straight off local disk.
@@ -1136,14 +1286,22 @@ async function run() {
             youtubeId: ytPost.posted ? ytPost.videoId : null,
             facebookVideoId: fbVideo.posted ? fbVideo.videoId : null,
           },
-          files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath },
+          files: { 'story.mp4': reelPath || ytVideo, 'full.mp4': reelPath && reelPath !== ytVideo ? ytVideo : null, 'cover.jpg': coverPath,
+            // The ~80s Reel: Instagram's (and Facebook's) version (post-reel.js).
+            'reel-short.mp4': p.fbReelPath || null },
         });
 
         if (!queued) {
           // Instagram gets reelVideoUrl: for devotional stories the complete
           // katha video, otherwise the ~85s clip (falling back to the full
           // video when no clipping was needed).
-          const igReel = p.reelVideoUrl ? await postStoryReel(socialStory, p.reelVideoUrl) : { posted: false };
+          // Instagram gets the same ~80s Reel as Facebook; the full Short
+          // only when there's no short one, or Instagram refuses it.
+          let igReel = p.fbReelPath ? await postStoryReel(socialStory, `${SITE}/instagram/${mediaKey(p.id)}/fb-reel.mp4`) : { posted: false };
+          if (!igReel.posted && p.reelVideoUrl) {
+            if (p.fbReelPath) console.log('  🔁 The ~80s Reel failed on Instagram — posting the full Short');
+            igReel = await postStoryReel(socialStory, p.reelVideoUrl);
+          }
           // The story's page in the app plays its Short too (StoryDetailScreen).
           if (ytPost.posted && ytPost.videoId) {
             await db.collection('stories').doc(p.id).update({ youtubeId: ytPost.videoId, youtubeKind: 'short' })
@@ -1154,7 +1312,8 @@ async function run() {
           if (question) {
             if (ytPost.posted) await commentOnYouTube(ytPost.videoId, question);
             if (fbVideo.posted && fbVideo.videoId) await commentOnFacebook(fbVideo.videoId, question);
-            if (igReel.posted && igReel.mediaId) await commentOnInstagram(igReel.mediaId, question);
+            // The Reel's caption already asks the question.
+            if (igReel.posted && igReel.mediaId && !socialStory.commentQuestion) await commentOnInstagram(igReel.mediaId, question);
           }
         }
       }

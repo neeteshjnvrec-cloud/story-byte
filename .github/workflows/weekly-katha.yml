@@ -1,19 +1,18 @@
 name: Weekly Long Katha
 
-# A ~15-minute 16:9 devotional katha every Sunday morning (IST), titled the
-# way people search ("शिव जी की कथा: …") and published to YouTube and
-# Facebook. Long videos are what YouTube search ranks and what earns watch
-# hours; the daily Shorts bring the views. See scripts/weekly-katha.js.
-#
-# PAUSED (Nov 2026): the Mahabharat on Mondays is the only long video while
-# the channel grows on Shorts. To resume, put back (Sunday 01:37 IST,
-# backup 04:37, public 09:00 with PUBLISH_HOUR_IST below):
-#   schedule:
-#     - cron: '7 20 * * 6'
-#     - cron: '7 23 * * 6'
-# with a '37 3 * * 0' run in scheduled-posts.yml, and take Sunday out of
-# SHORT_DAYS. A manual run still works.
+# Every Monday, the week's long video: a ~10-minute "why" video on what is
+# trending (scripts/weekly-katha.js: a festival in the coming week, else the
+# trend scout's seldom-told katha of any deity), its title and first line
+# asking the question it answers. Published to YouTube and Facebook at 12:30
+# IST. In place of the Mahabharat series (mahabharat.yml, paused) while the
+# channel grows; Shorts stay daily Tue–Sun.
 on:
+  schedule:
+    # Monday 01:37 IST (20:07 UTC Sunday), public at 12:30 (the weekday lunch
+    # peak); 05:07 IST is the backup run, which stops if it's already made.
+    # The 12:37 Monday run in scheduled-posts.yml sends its Telegram post.
+    - cron: '7 20 * * 0'
+    - cron: '37 23 * * 0'
   workflow_dispatch:
     inputs:
       deity:
@@ -105,7 +104,10 @@ jobs:
           DEVOTIONAL_STYLE: ${{ vars.DEVOTIONAL_STYLE }}
           # explainer (default: code-drawn characters, Madhur's voice at +30%) or pictures.
           LONG_STYLE: ${{ vars.LONG_STYLE }}
-          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '09:00' || '' }}
+          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '12:30' || '' }}
+          # About 10 minutes (build-landscape-episode.js LONG_MINUTES).
+          LONG_MINUTES: ${{ vars.LONG_MINUTES }}
+          SCOUT: ${{ vars.SCOUT }}
           GH_TOKEN: ${{ github.token }}
           # Every video passes the quality check before upload (scripts/lib/quality-check.js);
           # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
@@ -137,6 +139,8 @@ jobs:
           # A failed run leaves empty files (e.g. a 0-byte audio.mp3) — never commit those.
           find public/episodes -type f -size 0 -delete 2>/dev/null || true
           git add public/episodes/bhakti-katha 2>/dev/null || true
+          # The trend scout's brief: why this week's topic (scripts/lib/trend-scout.js).
+          git add reports/brief 2>/dev/null || true
           git commit -m "chore: weekly long katha $(TZ=Asia/Kolkata date +%F)" || echo "nothing to commit"
           for delay in 2 4 8 16; do
             git pull --rebase --autostash || true

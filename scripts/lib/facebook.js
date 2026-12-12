@@ -8,6 +8,7 @@
  * caught and logged — same pattern as lib/instagram.js, so a broken
  * Facebook post never blocks a story's own publish.
  */
+const fs = require('fs');
 const GRAPH = `https://graph.facebook.com/${process.env.IG_GRAPH_VERSION || 'v21.0'}`;
 
 async function fbCall(method, path, params) {
@@ -132,6 +133,55 @@ async function postStoryVideo(story, videoUrl, { publishAt } = {}) {
   }
 }
 
+/**
+ * Publishes a ≤90s vertical video from disk as a Facebook Page Reel
+ * (Meta's Reels Publishing API: start → upload to rupload.facebook.com →
+ * finish). Facebook shows Reels to people who don't follow the Page; a page
+ * video mostly reaches followers (ours drew 0-2 reactions). Reels must be
+ * 3-90 seconds, so the daily Short (2-2.5 minutes) gets its own ~80s Reel
+ * (build-stories.js). `publishAt` (ISO, >10 minutes ahead) schedules it.
+ * Returns { posted, videoId } or { posted: false, reason }.
+ */
+async function postReelToFacebook(story, filePath, { publishAt } = {}) {
+  const pageId = process.env.FB_PAGE_ID;
+  const token = process.env.FB_PAGE_ACCESS_TOKEN;
+  if (!pageId || !token) return { posted: false, reason: 'not_configured' };
+  if (!filePath || !fs.existsSync(filePath)) return { posted: false, reason: 'no_video' };
+  const version = process.env.IG_GRAPH_VERSION || 'v21.0';
+  try {
+    const start = await fbCall('POST', `/${pageId}/video_reels`, { upload_phase: 'start' });
+    const videoId = start.video_id;
+    if (!videoId) throw new Error('no video_id from the upload start');
+    const bytes = fs.readFileSync(filePath);
+    const up = await fetch(`https://rupload.facebook.com/video-upload/${version}/${videoId}`, {
+      method: 'POST',
+      headers: { Authorization: `OAuth ${token}`, offset: '0', file_size: String(bytes.length), 'Content-Type': 'application/octet-stream' },
+      body: bytes,
+    });
+    const upJson = await up.json().catch(() => ({}));
+    if (!up.ok || !upJson.success) throw new Error(upJson.error?.message || upJson.debug_info?.message || `upload HTTP ${up.status}`);
+    const when = publishAt && Date.parse(publishAt) - Date.now() > 12 * 60e3 ? Math.floor(Date.parse(publishAt) / 1000) : null;
+    await fbCall('POST', `/${pageId}/video_reels`, {
+      upload_phase: 'finish', video_id: videoId, description: buildMessage(story),
+      video_state: when ? 'SCHEDULED' : 'PUBLISHED', ...(when && { scheduled_publish_time: String(when) }),
+    });
+    // Processing errors surface here (bad format, too long…), not at finish.
+    for (let i = 0; i < 12; i++) {
+      const st = (await fbCall('GET', `/${videoId}`, { fields: 'status' })).status || {};
+      if (st.video_status === 'error' || st.processing_phase?.status === 'error') {
+        throw new Error(`processing failed: ${JSON.stringify(st.processing_phase?.errors || st).slice(0, 200)}`);
+      }
+      if (['ready', 'upload_complete'].includes(st.video_status) || ['complete'].includes(st.processing_phase?.status)) break;
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+    console.log(`  ✅ Facebook Reel ${when ? `scheduled for ${publishAt}` : 'published'} (video id ${videoId})`);
+    return { posted: true, videoId, reel: true };
+  } catch (e) {
+    console.warn(`  ⚠️  Facebook Reel failed for "${story.title}": ${e.message}`);
+    return { posted: false, reason: e.message };
+  }
+}
+
 const VIDEO_GRAPH = `https://graph-video.facebook.com/${process.env.IG_GRAPH_VERSION || 'v21.0'}`;
 
 async function fbVideoPhase(pageId, form) {
@@ -165,7 +215,6 @@ async function uploadEpisodeToFacebook({ videoPath, thumbnailPath, title, descri
     console.log('  ℹ️  Facebook not configured — skipping (see INSTAGRAM-SETUP.md).');
     return { posted: false, reason: 'not_configured' };
   }
-  const fs = require('fs');
   const path = require('path');
   if (!videoPath || !fs.existsSync(videoPath)) return { posted: false, reason: 'no_video' };
 
@@ -242,4 +291,4 @@ async function commentOnFacebook(objectId, text) {
   }
 }
 
-module.exports = { postStoryToFacebook, postStoryVideo, uploadEpisodeToFacebook, commentOnFacebook };
+module.exports = { postStoryToFacebook, postStoryVideo, postReelToFacebook, uploadEpisodeToFacebook, commentOnFacebook };

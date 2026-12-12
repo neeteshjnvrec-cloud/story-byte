@@ -1,20 +1,26 @@
 /**
- * The weekly long katha video: picks this week's katha and renders it with
- * the landscape engine in katha mode (build-landscape-episode.js), a
- * ~15-minute 16:9 retelling under the Hindi title people search for,
- * published to YouTube and Facebook.
+ * The weekly long video (Mondays, 12:30 IST, in place of the Mahabharat
+ * series while the channel grows): a ~10-minute "why" video on what is
+ * trending, rendered with the landscape engine in katha mode
+ * (build-landscape-episode.js) and published to YouTube and Facebook. Its
+ * title and first sentence ask the क्यों / कैसे question the video answers.
  *
- * A festival on that Sunday or in the week after it (occasions.js) takes
- * the week, with its best-known katha: "करवा चौथ की कथा" is what people
- * search for that week, and a long video needs a few days to be found.
- * Otherwise the deity rotates week by week through the seven weekday
- * deities, and the katha is a different one from the deity's Short that
- * week, so the long video never repeats the Short.
+ * A festival in the coming week (occasions.js) takes it, with its
+ * best-known katha: that is what people search for that week. Otherwise the
+ * trend scout (lib/trend-scout.js scoutLongTopic) picks a seldom-told katha
+ * of any deity from what is rising this week: Shorts by views per hour,
+ * competitor outliers, Google trending, our own search terms; not one a
+ * recent long video told. Without the scout (SCOUT=off, or it fails) the
+ * deity rotates week by week as before.
  *
  * Env: everything build-landscape-episode.js takes. KATHA_DEITY (a key such
  * as "hanuman") and KATHA_INDEX pick the katha by hand instead.
  */
+const fs = require('fs');
 const path = require('path');
+const Groq = require('groq-sdk');
+const { callGroqJson } = require('./lib/carousel-copy');
+const { scoutLongTopic } = require('./lib/trend-scout');
 const { DEITIES, festivalOfWeek, istDate } = require('./lib/devotional-calendar');
 const { devotionalTrends } = require('./lib/trends');
 const { shortsStyleKey } = require('./lib/short-style');
@@ -35,6 +41,43 @@ function pick(now = new Date()) {
   return { deity, katha: deity.kathas[index % deity.kathas.length] };
 }
 
+/** The kathas of this series' recent long videos (their story.json). */
+function recentLongKathas() {
+  const root = path.join(__dirname, '..', 'public', 'episodes', 'bhakti-katha');
+  const out = [];
+  if (!fs.existsSync(root)) return out;
+  for (const season of fs.readdirSync(root)) {
+    const dir = path.join(root, season);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const ep of fs.readdirSync(dir)) {
+      try {
+        const story = JSON.parse(fs.readFileSync(path.join(dir, ep, 'story.json'), 'utf8'));
+        if (story.katha) out.push(story.katha);
+      } catch { /* not an episode */ }
+    }
+  }
+  return out;
+}
+
+/** This week's topic: a festival, else the trend scout's, else the rotation. */
+async function choose(date, trending) {
+  const choosing = process.env.KATHA_DEITY || (process.env.KATHA_INDEX !== undefined && process.env.KATHA_INDEX !== '');
+  const festival = !choosing && festivalOfWeek(date);
+  if (festival) return { ...festival, why: 'a festival this week' };
+  if (!choosing && process.env.GROQ_API_KEY) {
+    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const models = String(process.env.GROQ_MODEL || '').replace(/[[\]'"]/g, '').split(',').map((m) => m.trim()).filter(Boolean)
+      .concat(['openai/gpt-oss-120b', 'openai/gpt-oss-20b']);
+    const brief = await scoutLongTopic({
+      date, deities: DEITIES, recent: recentLongKathas(), trending,
+      ask: (sys, user) => callGroqJson(groq, models, { sys, user, temperature: 0.2, maxTokens: 4000 }),
+    }).catch((e) => { console.warn(`⚠️  Scout failed (${e.message}) — this week's rotation instead`); return null; });
+    const deity = brief && DEITIES[Object.keys(DEITIES).find((k) => DEITIES[k].key === brief.deity)];
+    if (deity) return { deity, katha: brief.katha, brief, why: brief.why.join(' ') };
+  }
+  return { ...pick(), why: 'the weekly rotation' };
+}
+
 async function main() {
   // The backup cron (a second scheduled run hours later) stops when the first
   // one already made today's episode; it only steps in when that one failed.
@@ -42,11 +85,13 @@ async function main() {
     console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
     return;
   }
-  const { deity, katha } = pick();
-  console.log(`📿 This week's long katha: ${deity.name} — ${katha}`);
+  const date = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const general = await devotionalTrends([]);
+  const { deity, katha, brief, why } = await choose(date, general.trending);
+  console.log(`📿 This week's long video: ${deity.name} — ${katha} (${why})`);
+  if (brief?.angle) console.log(`❓ The why: ${brief.angle}`);
   const trends = await devotionalTrends([`${deity.hindi} की कथा`, deity.hindi]);
   console.log(`📈 Searches: ${trends.searches.join(' | ') || 'none'}`);
-  const date = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   // Made again once if it fails the quality check (lib/quality-check.js).
   buildEpisodeRemakingOnce({
     stdio: 'inherit',
@@ -65,6 +110,10 @@ async function main() {
       EPISODE_DEITY: deity.hindi,
       EPISODE_SEARCHES: trends.searches.join('\n'),
       EPISODE_HASHTAGS: deity.hashtags.join(' '),
+      // The trend scout's why question, searchers' words and folk flag.
+      EPISODE_HOOK: brief?.angle || '',
+      EPISODE_TITLE_WORDS: (brief?.titleWords || []).join('\n'),
+      EPISODE_FOLK: brief?.folk ? '1' : '',
       // The same look as the daily Shorts (DEVOTIONAL_STYLE, else realistic)
       // unless the run asks for another: passed explicitly, because the
       // "Bhakti Katha" series bible saved cartoon3d on its first run and an

@@ -8,7 +8,12 @@
  *    each has at least MIN_SAMPLES Shorts; until then they take turns;
  *  - deities: our Shorts' average views by deity, best first;
  *  - niche: the most-viewed Hindi devotional Shorts on YouTube this week (other
- *    channels'), as topics and title styles that are pulling viewers now.
+ *    channels'), as topics and title styles that are pulling viewers now;
+ *  - searchTerms: what people typed into YouTube search before watching us
+ *    (YouTube Analytics), our best title words;
+ *  - scout: the trend scout's Shorts (lib/trend-scout.js) against the rest,
+ *    so we know whether choosing by trends pays;
+ *  - pacing: where our daily Shorts lose viewers, as a note for the writer.
  *
  * Never throws: no report, or too little data, means "take turns" and no hints.
  */
@@ -59,7 +64,33 @@ function buildStrategy(report) {
     .sort((a, b) => b.avgViews - a.avgViews);
 
   const niche = (report.niche?.videos || []).slice(0, 10).map((v) => ({ title: v.title, views: v.views, channel: v.channel }));
-  return { builtAt: new Date().toISOString(), format, formats: { katha, fact }, deities, niche };
+  // Only devotional, story-related terms: most of ours were searches for murti
+  // videos and unrelated words ("vishnu bhagwan ki murti", "jack the stranger"),
+  // never words for a katha's title.
+  const { DEVOTIONAL } = require('./trends');
+  const { NOT_A_STORY } = require('./trend-scout');
+  const searchTerms = (report.retention?.searchTerms || [])
+    .filter((t) => t.views >= 2 && DEVOTIONAL.test(t.term) && !NOT_A_STORY.test(t.term) && !/murti|मूर्ति|mitti|मिट्टी/i.test(t.term))
+    .slice(0, 15);
+
+  // The scout's Shorts against the calendar-picked ones (views, % watched).
+  const groups = { scout: [], calendar: [] };
+  for (const v of retention) {
+    const s = storyOf(v.title);
+    if (!s || !s.isDaily || s.genre !== 'devotional') continue;
+    groups[s.scout ? 'scout' : 'calendar'].push(v);
+  }
+  const sum = (list) => ({ count: list.length, views: Math.round(avg(list, (v) => v.views || 0)), watched: Math.round(avg(list, (v) => cap(v.avgViewPercent))) });
+  const scout = { scout: sum(groups.scout), calendar: sum(groups.calendar) };
+
+  // Pacing: where the daily Shorts lose people (avg share still watching at
+  // the halfway point), turned into one note for the writer.
+  const daily = retention.filter((v) => storyOf(v.title)?.isDaily && v.keptAtHalf != null);
+  const half = Math.round(avg(daily, (v) => cap(v.keptAtHalf)));
+  const pacing = daily.length >= 3 && half < 45
+    ? `Our last ${daily.length} Shorts kept only ${half}% of viewers to the halfway point: give a first payoff (a surprising detail, a turn) within the first third, and keep every sentence moving the story.`
+    : '';
+  return { builtAt: new Date().toISOString(), format, formats: { katha, fact }, deities, niche, searchTerms, scout, pacing };
 }
 
 function load() {
@@ -85,4 +116,12 @@ function nicheHints() {
     'quality to this katha in your own words — never copy a title or invent a story to match them.';
 }
 
-module.exports = { buildStrategy, preferredFormat, nicheHints, MIN_SAMPLES };
+/** One prompt sentence with the words people searched to find us, and this week's pacing note, or ''. */
+function searchTermHints() {
+  const st = load() || {};
+  const terms = (st.searchTerms || []).slice(0, 8).map((t) => `"${t.term}"`);
+  return (terms.length ? ` People found our channel by searching: ${terms.join(', ')}. Use one of these words in socialTitle when it truly fits this katha.` : '') +
+    (st.pacing ? ` ${st.pacing}` : '');
+}
+
+module.exports = { buildStrategy, preferredFormat, nicheHints, searchTermHints, MIN_SAMPLES };

@@ -61,9 +61,13 @@ function main() {
     const seen = new Set();
     const end = `${Number(cal.istDate().slice(0, 4)) + 1}-12-31`;
     for (let d = cal.istDate(); d <= end; d = cal.addDays(d, 1)) {
-      const katha = cal.kathaOfDay(d).deity?.katha;
-      if (!katha || seen.has(katha)) continue;
-      seen.add(katha);
+      seen.add(cal.kathaOfDay(d).deity?.katha);
+    }
+    // Every katha the trend scout may choose: each deity's seldom-told ones
+    // and the monthly vrats' (lib/hindu-days.js).
+    for (const deity of Object.values(cal.DEITIES)) [...deity.kathas, ...(deity.lesserKnown || [])].forEach((k) => seen.add(k));
+    require('./lib/hindu-days').MONTHLY.forEach((v) => v.kathas.forEach((k) => seen.add(k)));
+    for (const katha of [...seen].filter(Boolean)) {
       const { missingProps } = episodeGaps(katha, []);
       if (missingProps.length) gaps.push(`Daily katha "${katha.slice(0, 70)}": ${missingProps.map((p) => `no prop "${p}"`).join(', ')}`);
     }

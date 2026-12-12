@@ -193,13 +193,23 @@ async function due(folder) {
   const { commentOnYouTube } = require('./lib/youtube');
   const { postStoryToTelegram } = require('./lib/telegram');
   const story = meta.story;
-  const ig = file('story.mp4') ? await postStoryReel(story, `${SITE}/instagram/${folder}/story.mp4`) : { posted: false };
+  // Instagram gets the same ~80s Reel as Facebook (build-stories.js
+  // makeFacebookReel): Reels that short are processed reliably and suit the
+  // feed; the full 2-2.5-minute Short only when there's no short one, or
+  // Instagram refuses it.
+  let ig = { posted: false };
+  if (file('reel-short.mp4')) ig = await postStoryReel(story, `${SITE}/instagram/${folder}/reel-short.mp4`);
+  if (!ig.posted && file('story.mp4')) {
+    if (file('reel-short.mp4')) console.log('🔁 The ~80s Reel failed — posting the full Short');
+    ig = await postStoryReel(story, `${SITE}/instagram/${folder}/story.mp4`);
+  }
   await postStoryToTelegram(story, { videoPath: file('full.mp4') || file('story.mp4'), coverPath: file('cover.jpg') });
   await saveYoutubeId(meta.storyId, meta.youtubeId);
   if (meta.comment) {
     if (meta.youtubeId) await commentOnYouTube(meta.youtubeId, meta.comment);
     if (meta.facebookVideoId) await commentOnFacebook(meta.facebookVideoId, meta.comment);
-    if (ig.posted && ig.mediaId) await commentOnInstagram(ig.mediaId, meta.comment);
+    // The Reel's caption already asks the question (lib/instagram.js shortCaption).
+    if (ig.posted && ig.mediaId && !story.commentQuestion) await commentOnInstagram(ig.mediaId, meta.comment);
   }
   console.log(`Done: Instagram ${ig.posted ? 'yes' : 'no'}; YouTube ${meta.youtubeId || 'no'} and Facebook ${meta.facebookVideoId || 'no'} were scheduled for ${meta.publishAt}`);
 }

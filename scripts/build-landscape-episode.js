@@ -77,6 +77,11 @@ const KATHA = String(process.env.EPISODE_KATHA || '').trim();
 const KATHA_DEITY = String(process.env.EPISODE_DEITY || '').trim();
 const KATHA_SEARCHES = String(process.env.EPISODE_SEARCHES || '').split('\n').map((s) => s.trim()).filter(Boolean).slice(0, 8);
 const KATHA_HASHTAGS = String(process.env.EPISODE_HASHTAGS || '').split(/\s+/).filter((t) => t.startsWith('#'));
+// The weekly long video's "why" (weekly-katha.js, from the trend scout): the
+// क्यों / कैसे question its title and first sentence ask and its end answers.
+const KATHA_HOOK = String(process.env.EPISODE_HOOK || '').trim();
+const KATHA_TITLE_WORDS = String(process.env.EPISODE_TITLE_WORDS || '').split('\n').map((s) => s.trim()).filter(Boolean);
+const KATHA_FOLK = process.env.EPISODE_FOLK === '1';
 
 // Epic mode (see the header): the plan, and this episode's entry in it.
 // EPISODE_PUBLISH_AT schedules the YouTube video (an ISO time).
@@ -119,7 +124,11 @@ const VOICE_RATE = process.env.EPISODE_RATE || (language === 'hi' ? '+30%' : '')
 // A real Mahabharat run asked for 2,800 got 2,417 words (12.5 minutes): the
 // models write ~85% of the budget, so Hindi asks for more.
 // (English: the Life of Jesus's episodes came out ~11.4 minutes at 2,600 asked.)
-const TARGET_WORDS = language === 'en' ? 3000 : 3200;
+// The weekly "why" video (katha mode) is ~10 minutes (LONG_MINUTES): the
+// niche's long videos that do get watched are 5-11 minutes, and ours at 15
+// were watched 4-16% of the way.
+const LONG_MINUTES = KATHA ? Number(process.env.LONG_MINUTES) || 10 : 15;
+const TARGET_WORDS = Math.round((language === 'en' ? 3000 : 3200) * LONG_MINUTES / 15);
 // One model call asked for the whole 2,000-2,500 words came back with 1,292
 // in a real run (a 9-minute "15-minute" episode) — long-form output is
 // exactly what these models cut short. Planning an outline first and then
@@ -422,8 +431,10 @@ function kathaPlanPrompt() {
     `"${KATHA}" of ${KATHA_DEITY || 'the deity'}, as told in the Puranas / Ramayana / Mahabharata — no invented ` +
     'characters, no modern settings. Reply with JSON only: {"title": string, "description": string, "chapters": [string, ...], ' +
     '"parts": [string, ...], "characters": [{"name": string, "nativeName": string, "role": string, "look": string}], "setting": string}. ' +
-    `"title" is the YouTube title in ${languageName()}, at most 70 characters, starting with the deity's name and the ` +
-    'word कथा the way people search, then what happens — e.g. "शिव जी की कथा: नीलकंठ — जब महादेव ने पिया हलाहल विष".' +
+    `"title" is the YouTube title in ${languageName()}, at most 70 characters: the why question this video answers, ` +
+    'with the deity\'s name people search, then the katha\'s name — e.g. "भगवान विष्णु को क्यों लगाना पड़ा घोड़े का सिर? | ' +
+    'हयग्रीव अवतार की कथा".' + (KATHA_HOOK ? ` The question is: "${KATHA_HOOK}" (keep its meaning).` : '') +
+    (KATHA_TITLE_WORDS.length ? ` Searchers use: ${KATHA_TITLE_WORDS.map((w) => `"${w}"`).join(', ')}; use the one that truly fits.` : '') +
     `${searches} "description" is 1-2 enticing sentences and "chapters" exactly ${PARTS} short chapter titles, both in ` +
     `${languageName()}. "parts" has exactly ${PARTS} English entries, in order, each a 3-5 sentence summary: part 1 opens ` +
     'with a strong hook, the middle tells the heart of the katha with its emotional turns, the last reaches the ' +
@@ -559,9 +570,11 @@ const COLD_OPEN = EPIC
     'why to stay. Then go back and tell how it came to this, starting with a person doing or saying something — ' +
     'never with the time of day, the sun, the sky, the wind or the scenery. '
   : KATHA
-  ? 'Open cold — no greeting, no "एक समय की बात है", no scene-setting: the first 3-4 sentences (about 30 seconds) drop ' +
-    'the listener into the most astonishing moment of this katha and end on the question it raises; then go back and ' +
-    'tell how it came to this. The very first sentence has at most 12 words. '
+  ? `Open cold on the WHY — no greeting, no "एक समय की बात है", no scene-setting: the very first sentence (at most 12 words) ` +
+    `asks the क्यों / कैसे question this video answers${KATHA_HOOK ? ` ("${KATHA_HOOK}")` : ''}; the next 2-3 sentences (about ` +
+    '30 seconds) show the most astonishing moment of this katha and promise, spoken straight to the viewer, that the answer ' +
+    'comes by the end (आज जानिए…); then go back and tell how it came to this. The answer is given only in the last part, ' +
+    'clearly, returning to that first question. ' + (KATHA_FOLK ? 'This katha is a folk tradition: say so once, naturally (लोक मान्यता के अनुसार…). ' : '')
   : 'Open cold — no greeting, no recap, no scene-setting: the first 3-4 sentences (about 30 seconds) drop the listener ' +
     'into the most dramatic or mysterious moment of this episode from the outline — a danger, a shock or a secret — and ' +
     'end on the question it raises; then go back and tell how it came to this. The very first sentence has at most 12 words. ';
@@ -1178,11 +1191,11 @@ async function main() {
     throw new Error('Could not determine generated audio duration');
   }
   console.log(`Audio duration: ${Math.round(audioDuration)} seconds`);
-  if (audioDuration < 780) {
-    console.warn(`Audio is shorter than the expected 13-minute minimum: ${Math.round(audioDuration)} seconds`);
+  if (audioDuration < LONG_MINUTES * 52) {
+    console.warn(`Audio is shorter than the expected ${Math.round(LONG_MINUTES * 52 / 60)}-minute minimum: ${Math.round(audioDuration)} seconds`);
   }
-  if (audioDuration > 960) {
-    console.warn(`Audio is longer than the expected 16-minute maximum: ${Math.round(audioDuration)} seconds`);
+  if (audioDuration > LONG_MINUTES * 64) {
+    console.warn(`Audio is longer than the expected ${Math.round(LONG_MINUTES * 64 / 60)}-minute maximum: ${Math.round(audioDuration)} seconds`);
   }
 
   const parsed = parseSrt(fs.readFileSync(subtitlesPath, 'utf8'));
@@ -1383,6 +1396,8 @@ async function main() {
         language,
         generatedTitle: plan.title,
         description: plan.description,
+        // The weekly "why" video's katha (weekly-katha.js won't repeat it).
+        ...(KATHA && { katha: KATHA, hook: KATHA_HOOK || null }),
         chapters: plan.chapters,
         outline: plan.parts,
         wordCount,

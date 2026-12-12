@@ -3,7 +3,9 @@
 ## Strategy for the coming week (lib/strategy.js)
 - **Short format:** taking turns (not enough data yet) · katha: 1 Shorts, 32% watched, 797 views each · fact: 2 Shorts, 31% watched, 496 views each
 - **Deities by views:** hanuman 226 (7), surya 201 (2), ganesh 171 (10), vishnu 116 (10), shiva 104 (8), shani 33 (5), ram 32 (2), devi 27 (18), krishna 20 (9), parvati 18 (2), lakshmi 16 (2), yama 14 (2)
-- **Top in the niche this week:** —
+- **Top in the niche this week:** ""नाथ, अपराध हो गया" भक्त की यह पुकार सुन ठाकुर जी दौड़े आए @BhaktiPath | Indresh ji #shorts" 2613731 · "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending" 2482274 · "🌺 शबरी माता का संतों के प्रति अद्भुत प्रेम और सेवा भाव 🙏❤️#shorts" 2147987 · "ऋषियों ने शबरी को 'चोर' कहा, फिर रो पड़े 😢 | शबरी कथा भाग 3 #shorts" 1903207 · "#shorts एक राम भक्त की कहानी 🚩🙏🏼 || जय श्री राम #viralvideo #trending #vlog #shortvideo #viral" 1700675
+- **How people found us (YouTube search, 28 days):** "hari om har har mahadev shambhu tripurari" 18 · "vishnu bhagwan ki murti" 17 · "hanuman ki murti" 7 · "jack the stranger" 6 · "narsingh bhagwan ki murti kaise banaen" 4 · "radha mitti" 4 · "ardhnarishwar status" 3 · "वादिनी की" 3 · "aap to nirale baba roop bhi nirala" 2 · "discipline challenge" 2
+- **Trend scout (lib/trend-scout.js):** scout-picked 0 Shorts, 0 views and 0% watched each · calendar-picked 12, 380 views and 65% watched each
 
 ## YouTube
 71 videos (899 views), 129 Shorts (117811 views)

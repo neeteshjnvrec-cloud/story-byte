@@ -61,10 +61,13 @@ function styleOfDay(dateStr) {
 // by at most MAX_TEMPO, and the music tail after the last word shrinks
 // before the video is allowed past SHORTS_MAX_SEC.
 const SHORTS_MAX_SEC = 176;
-// What we aim for (build-stories.js): katha Shorts of 2-2.6 minutes held
-// viewers but got few views, the channel's short ones the most. Narration
-// longer than this (before the spoken ending) is rewritten shorter once.
-const SHORT_AIM_SEC = Number(process.env.SHORT_AIM_SEC) || 75;
+// What we aim for (build-stories.js): about two and a half minutes. In
+// Nov 2026 we cut Shorts to 45-75s and only ~31% of each was watched; our
+// own 2-2.6-minute kathas had kept 74-84%, and the niche's biggest channel
+// (Priyansh Shukla, 2.8M subscribers) makes every Short 2:03-2:59 (median
+// 2:32, ~1M views each, Dec 2026). Narration longer than this (before the
+// spoken ending) is rewritten shorter once.
+const SHORT_AIM_SEC = Number(process.env.SHORT_AIM_SEC) || 150;
 const MAX_TEMPO = 1.15;
 const END_TAIL_SEC = 2.5;
 const MIN_TAIL_SEC = 0.8;

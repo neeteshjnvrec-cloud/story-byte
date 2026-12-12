@@ -30,6 +30,21 @@ const DEITIES = {
       'Krishna protects Draupadi\'s honour with an endless sari',
       'The demoness Putana comes as a nurse and baby Krishna defeats her',
     ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'Brahma hides the cowherd boys and calves for a year, and Krishna becomes every one of them (Bhagavata Purana)',
+      'The Syamantaka jewel: Krishna, accused of theft, fights Jambavan for 28 days to clear his name (Bhagavata Purana)',
+      'Mucukunda, who slept for ages, wakes and his gaze burns the invader Kalayavana whom Krishna led into the cave (Bhagavata Purana)',
+      'Narada visits Dwaraka and finds Krishna in every one of his 16,108 palaces at once (Bhagavata Purana)',
+      'The old fruit seller gives grain to little Krishna and her basket fills with jewels (Bhagavata Purana)',
+      'Krishna eats one leaf of spinach from Draupadi\'s empty pot and Durvasa\'s ten thousand disciples feel full (Mahabharata, Vana Parva tradition)',
+      'Barbarik offers his head before the war and watches all of Kurukshetra from a hilltop: Khatu Shyam (Skanda Purana / folk tradition)',
+      'Krishna fights Shiva himself to free his grandson Aniruddha from Banasura (Bhagavata Purana)',
+      'Why Govardhan hill is believed to shrink a little every day: Sage Pulastya\'s curse (Garga Samhita / folk tradition)',
+      'Why Jagannath\'s wooden forms are replaced every twelve years and the sacred \'Brahma padartha\' is moved in darkness (Nabakalebara, Jagannath temple tradition)',
+      'Why Krishna ate Vidura\'s simple meal and left Duryodhana\'s royal feast (Mahabharata, Udyoga Parva tradition)',
+    ],
   },
   1: {
     key: 'shiva', name: 'Shiva', hindi: 'महादेव',
@@ -44,6 +59,20 @@ const DEITIES = {
       'Shiva appears as an endless pillar of light before Brahma and Vishnu (Jyotirlinga)',
       'Ravana tries to lift Kailash and Shiva presses it down with his toe',
       'Nandi\'s devotion — how Nandi became Shiva\'s vahana and gatekeeper',
+    ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'Shiva wanders as Bhikshatana, the beggar, to humble the proud sages of the Daruka forest (Shiva Purana / Kurma Purana)',
+      'Shiva comes as a hunter (Kirata) and fights Arjuna over a boar before giving him the Pashupata weapon (Mahabharata, Vana Parva)',
+      'Kamadeva shoots his arrow at meditating Shiva and is burned to ash by the third eye (Shiva Purana)',
+      'Tripurantaka: Shiva destroys the three flying cities of the demons with a single arrow (Shiva Purana / Mahabharata)',
+      'The boy Upamanyu asks for milk, and Shiva tests his devotion as Indra before giving him an ocean of milk (Mahabharata, Anushasana Parva)',
+      'The hunter Kannappa offers his own eyes to stop the Shivling\'s eyes from bleeding (Periya Puranam)',
+      'Shiva grants Bhasmasura the boon to burn anyone he touches, and Vishnu as Mohini saves him (Puranic and folk tradition)',
+      'Why Shiva wears the crescent moon: Chandra, cursed by Daksha to waste away, is saved by Shiva (Shiva Purana)',
+      'Why Nandi always sits facing the Shivling and devotees whisper their wishes in his ear (temple tradition / Shiva Purana)',
+      'Why no one has ever climbed Mount Kailash, Shiva\'s abode (living belief / folk tradition)',
     ],
   },
   2: {
@@ -60,6 +89,23 @@ const DEITIES = {
       'Hanuman humbles Bhima as an old monkey whose tail Bhima cannot lift',
       'Hanuman meets Ram for the first time in the forest of Kishkindha',
     ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'Panchmukhi Hanuman: Hanuman takes five faces to blow out five lamps and kill Ahiravan in Patal (Ramayana regional tradition / folk tradition)',
+      'Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)',
+      'The sages\' curse: why child Hanuman forgot his own powers until Jambavan reminded him (Valmiki Ramayana, Uttara Kanda)',
+      'Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)',
+      'Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)',
+      'Why Hanuman covers himself in sindoor: he sees Sita\'s sindoor and wants Ram to live forever (folk tradition)',
+      'Hanuman breaks Sita\'s pearl necklace looking for Ram inside each pearl (folk tradition)',
+      'Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki\'s stays first (folk tradition)',
+      'Sampati, Jatayu\'s elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)',
+      'Why Urmila slept through Lakshmana\'s fourteen years of exile (folk tradition)',
+      'Bharat vows to enter the fire if Ram does not return on the very day the fourteen years end, and Hanuman races to tell him (Valmiki Ramayana, Yuddha Kanda / Ramcharitmanas)',
+      'Shanta, Ram\'s elder sister, and the sage Rishyashringa whose yagna brought the four princes (Valmiki Ramayana, Bala Kanda)',
+      'Why Hanuman is believed to be alive even today, one of the chiranjeevis (Mahabharata / folk tradition)',
+    ],
   },
   3: {
     key: 'ganesh', name: 'Ganesh', hindi: 'गणपति बप्पा',
@@ -74,6 +120,19 @@ const DEITIES = {
       'How the mouse Mooshak became Ganesha\'s vahana',
       'Ganesha and the old woman\'s simple devotion',
       'Ganesha humbles the proud river Kaveri and Sage Agastya\'s pot',
+    ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'Ganesha swallows the fire-demon Analasura and only durva grass cools him: why durva is offered (Ganesha Purana)',
+      'Why Tulsi is never offered to Ganesha: the curse Tulsi and Ganesha gave each other (Brahma Vaivarta Purana)',
+      'Ravana carries Shiva\'s Atmalinga, and Ganesha as a cowherd boy sets it down at Gokarna (Shiva Purana / folk tradition)',
+      'Ganesha as Vakratunda defeats the demon of jealousy, Matsarasura (Mudgala Purana)',
+      'Parashurama\'s axe breaks Ganesha\'s tusk at Kailash and he becomes Ekadanta (Brahmanda Purana)',
+      'Ganesha\'s marriage to Riddhi and Siddhi, and why he kept stopping everyone else\'s weddings (Shiva Purana / folk tradition)',
+      'The demon Gajamukhasura, struck by Ganesha\'s broken tusk, becomes his mouse Mooshak (Ganesha Purana)',
+      'Ganesha and Kartikeya: the fruit of knowledge and why Kartikeya left for the south (Skanda Purana / folk tradition)',
+      'Why Ganesha\'s idol is immersed in water after Ganesh Chaturthi (Ganesha Purana / living tradition)',
     ],
   },
   // Thursday: Vishnu. His avatar Shorts (Matsya, Kalki, Kurma) are among the
@@ -92,6 +151,20 @@ const DEITIES = {
       'Gajendra Moksha — Vishnu saves the elephant king from the crocodile',
       'Kalki avatar — the prophecy of Vishnu\'s final avatar on a white horse',
     ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'Durvasa curses King Ambarisha and Vishnu\'s Sudarshan chakra chases the sage across the three worlds (Bhagavata Purana)',
+      'Jaya and Vijaya, Vishnu\'s gatekeepers, are cursed by the four Kumaras and choose three lives as his enemies (Bhagavata Purana)',
+      'Sage Bhrigu kicks Vishnu in the chest and Vishnu asks if his foot was hurt (Bhagavata Purana / Padma Purana)',
+      'Ajamila calls his son Narayana as he dies and Vishnu\'s messengers stop Yama\'s (Bhagavata Purana)',
+      'Vishnu offers his own lotus eye to Shiva to complete a thousand lotuses and receives the Sudarshan chakra (Shiva Purana)',
+      'Hayagriva: Vishnu with a horse\'s head brings the stolen Vedas back from the demons Madhu and Kaitabha (Mahabharata / Devi Bhagavata)',
+      'Vrinda\'s devotion protects her husband Jalandhara, and why Tulsi is married to Vishnu as Shaligram (Padma Purana / Shiva Purana)',
+      'Vishnu becomes Mohini and the demons willingly hand over the nectar (Bhagavata Purana)',
+      'Why Vishnu sleeps four months each year, from Devshayani to Dev Uthani Ekadashi (Bhagavata Purana / Padma Purana)',
+      'Why we cannot see Sheshnag, on whom the earth is said to rest (Vishnu Purana / Bhagavata Purana)',
+    ],
   },
   5: {
     key: 'devi', name: 'Maa Durga and Maa Lakshmi', hindi: 'माँ दुर्गा',
@@ -106,6 +179,18 @@ const DEITIES = {
       'Shailaputri — Parvati is reborn as the daughter of the Himalaya',
       'Maa Vaishno Devi and Bhairavnath',
       'Why Lakshmi chose Vishnu at the ocean churning',
+    ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'Kaushiki emerges from Parvati\'s body to destroy the demon brothers Shumbha and Nishumbha (Devi Mahatmya)',
+      'Chamunda kills the demon generals Chanda and Munda and gets her name (Devi Mahatmya)',
+      'Shakambhari: the goddess sheds tears for a hundred years to end a famine and feeds the world with vegetables (Devi Bhagavata Purana)',
+      'Bhramari Devi becomes a swarm of bees to kill the demon Arunasura, whom no two- or four-legged creature could kill (Devi Bhagavata Purana)',
+      'Durvasa\'s garland falls from Indra\'s elephant and Lakshmi leaves the heavens (Vishnu Purana)',
+      'Annapurna: Shiva calls food an illusion, Parvati disappears, and the world starves until Shiva begs from her (folk tradition / Annapurna katha)',
+      'Kamakhya: where Sati\'s body fell, and why the temple closes for three days a year (Kalika Purana / folk tradition)',
+      'The goddess Lakshmi is cursed to be born as a mare and finds Vishnu again as Hayagriva (Devi Bhagavata Purana)',
     ],
   },
   // Saturday: Shani Dev, whose best-known kathas are with Hanuman.
@@ -122,6 +207,16 @@ const DEITIES = {
       'Shani Dev\'s birth — son of Surya and Chhaya',
       'Raja Harishchandra\'s trials of truth',
       'Pippalada and Shani Dev — the sage who questioned the planets',
+    ],
+    // Authentic but seldom told, each with its source (folk traditions say so):
+    // the trend scout (lib/trend-scout.js) chooses among these and `kathas`.
+    lesserKnown: [
+      'King Dasharatha confronts Shani Dev in the sky and wins his promise with the Shani stotra (Padma Purana)',
+      'Why Shani Dev limps: the quarrel with Yama and Chhaya\'s curse (Brahma Vaivarta Purana / folk tradition)',
+      'Shani Dev\'s gaze makes even Shiva hide as an elephant for a day (folk tradition)',
+      'How Shani came to Shingnapur, the village with no doors (folk tradition)',
+      'King Vikramaditya, cursed by Shani, loses everything and serves at an oil press (folk tradition, Shani Mahatmya)',
+      'Pippalada\'s anger turns on Shani for his father\'s death, and Shiva makes peace between them (Shiva Purana / folk tradition)',
     ],
   },
 };
@@ -224,30 +319,112 @@ function festivalDeity(occasion, eve = false) {
   };
 }
 
+// A festival's kathas go out BEFORE it: a new Short takes a day or three to
+// be picked up, so a katha posted the evening before was still warming up
+// when people searched on the day. The best-known katha (eveKatha) two days
+// before, the other (katha) the day before, each on the first free Short day
+// in its order of preference (days before the festival). The year's biggest
+// festivals (`top`) claim their days first; a cluster (Dhanteras, Diwali,
+// Govardhan, Bhai Dooj) then spreads back over the days before it.
+// The year's biggest festivals (`top`) also get a "why" Short about a week
+// ahead (the niche's top channel posted Dhanteras 8 days early: 8M views),
+// once every festival's two kathas have their days.
+const FESTIVAL_LEAD = { eve: [2, 3, 1], katha: [1, 2, 0], why: [7, 6, 8, 5] };
+
+const DEITY_ALIASES = { ganesha: 'ganesh', lakshmi: 'devi', parvati: 'devi', saraswati: 'devi', durga: 'devi' };
+/** A deity of DEITIES by key (or a festival's alias: ganesha, lakshmi…), or null. */
+function deityByKey(key) {
+  const k = DEITY_ALIASES[key] || key;
+  return Object.values(DEITIES).find((d) => d.key === k) || null;
+}
+
 /**
- * What a day's devotional story is about: a festival with its own katha
- * (occasions.js); else during Navratri that day's form of Durga (plus the
- * Navratri occasion); else any other devotional occasion; else the
- * weekday's deity and that week's katha. `date` is the run's India
- * date (YYYY-MM-DD).
+ * Which festival katha is told on which day, around `date`:
+ * Map(date → { deity, occasion, festivalOn, lead: 'eve' | 'katha' }).
+ * `isShortDay(date)`: days a Short goes out (lib/posting-plan.js postsShort);
+ * a lead post only takes those. Navratri days are its own forms'.
  */
-function kathaOfDay(date) {
+function festivalPlan(date, { isShortDay = () => true } = {}) {
+  const { OCCASIONS } = require('../occasions');
+  const near = (d) => { const k = (Date.parse(`${d}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`)) / 86400000; return k >= -5 && k <= 20; };
+  const festivals = OCCASIONS.filter((o) => o.genre === 'devotional' && (o.eveKatha || o.katha) && near(o.date))
+    .sort((a, b) => Number(Boolean(b.top)) - Number(Boolean(a.top)) || a.date.localeCompare(b.date));
+  const plan = new Map();
+  const claim = (o, lead) => {
+    const day = FESTIVAL_LEAD[lead].map((n) => addDays(o.date, -n))
+      .find((d) => !plan.has(d) && isShortDay(d) && !navratriDeity(d));
+    if (day) plan.set(day, { deity: festivalDeity(o, lead !== 'katha'), occasion: o, festivalOn: o.date, lead, ...(lead === 'why' && { format: 'fact' }) });
+  };
+  for (const o of festivals) {
+    if (o.eveKatha) claim(o, 'eve');
+    if (o.katha) claim(o, 'katha');
+  }
+  for (const o of festivals.filter((f) => f.top && (f.eveKatha || f.katha))) claim(o, 'why');
+  return plan;
+}
+
+/**
+ * What a day's devotional story is about (`date`: the run's India date):
+ *  1. a festival's katha on its lead days (festivalPlan): two days and one
+ *     day before it;
+ *  2. during Navratri, that day's form of Durga;
+ *  3. a festival day whose katha wasn't told ahead (no Short day free): its
+ *     katha today, as before;
+ *  4. the festival day itself, its kathas already out: a seldom-told katha
+ *     of the festival's deity (`festivalToday`, the scout picks it);
+ *  5. the eve of a monthly vrat (lib/hindu-days.js: Ekadashi, Pradosh,
+ *     Sankashti, Purnima, Amavasya tomorrow): a katha of that vrat;
+ *  6. otherwise the weekday's deity and this week's katha.
+ * The deity is always the calendar's, so tomorrow's teaser can name it; the
+ * trend scout (lib/trend-scout.js) only picks which of its kathas to tell.
+ */
+function kathaOfDay(date, { isShortDay } = {}) {
   const { getOccasion } = require('../occasions');
   const occasion = getOccasion(date);
   const devotional = occasion?.genre === 'devotional' ? occasion : undefined;
-  // A festival with its own katha wins even on a Navratri day (Ram Navami
-  // is Chaitra Navratri's ninth day): it's what people search for that day.
-  const festival = devotional && festivalDeity(devotional);
-  if (festival) return { deity: festival, occasion: devotional };
+  const plan = festivalPlan(date, { isShortDay });
+  const lead = plan.get(date);
+  if (lead) return lead;
   const navratri = navratriDeity(date);
   if (navratri) return { deity: navratri, occasion: devotional };
-  if (devotional) return { occasion: devotional };
+  if (devotional) {
+    const toldAhead = [...plan.values()].some((p) => p.occasion === devotional && p.lead === 'katha');
+    const festival = festivalDeity(devotional);
+    if (festival && !toldAhead) return { deity: festival, occasion: devotional };
+    const own = deityByKey(devotional.deity);
+    if (own) {
+      const pool = own.lesserKnown?.length ? own.lesserKnown : own.kathas;
+      const week = Math.floor(Date.parse(`${date}T00:00:00Z`) / (7 * 86400000));
+      return { deity: { ...own, katha: pool[week % pool.length] }, festivalToday: devotional };
+    }
+    if (!festival) return { occasion: devotional };
+  }
+  const vrat = monthlyEve(date);
+  if (vrat) return vrat;
   return { deity: deityOfDay(date) };
 }
 
+/** The eve of a monthly vrat (tomorrow is Ekadashi…), as a katha slot, or null. */
+function monthlyEve(date) {
+  let found;
+  try {
+    found = require('./hindu-days').monthlyDaysOn(addDays(date, 1))[0];
+  } catch {
+    return null; // no astronomy-engine: the weekday deity as before
+  }
+  const base = found && deityByKey(found.deity);
+  if (!base) return null;
+  const week = Math.floor(Date.parse(`${date}T00:00:00Z`) / (7 * 86400000));
+  return {
+    deity: { ...base, katha: found.kathas[week % found.kathas.length], kathas: found.kathas,
+      hashtags: [...found.hashtags, ...base.hashtags].slice(0, 4) },
+    vrat: { key: found.key, name: found.name, hindi: found.hindi, date: addDays(date, 1), paksha: found.paksha },
+  };
+}
+
 /** Tomorrow's katha, as tomorrow's daily run will choose it. */
-function nextKatha(date) {
-  return kathaOfDay(addDays(date, 1));
+function nextKatha(date, opts) {
+  return kathaOfDay(addDays(date, 1), opts);
 }
 
 /**
@@ -274,13 +451,17 @@ function festivalOfWeek(sundayDate) {
   return eve ? { deity: eve.deity, katha: eve.deity.katha } : null;
 }
 
-/** One line describing a katha slot, for prompts. */
-function describeKatha({ deity, occasion }) {
+/** One line describing a katha slot, for prompts. `chosenLater`: the trend
+ *  scout picks the katha on the day, so only the deity (or the vrat) is named. */
+function describeKatha({ deity, occasion, vrat, lead }, { chosenLater = false } = {}) {
+  if (deity && chosenLater && !lead && !occasion) {
+    return vrat ? `${vrat.hindi} की कथा (${deity.hindi})` : `${deity.name} (${deity.hindi}): a seldom-told katha`;
+  }
   if (deity) return `${deity.name} (${deity.hindi}): ${deity.katha}`;
   return occasion ? `the festival ${occasion.name}` : '';
 }
 
 module.exports = {
-  DEITIES, GENERAL_HASHTAGS, istWeekday, istDate, addDays, deityOfDay, navratriDeity, festivalDeity, kathaOfDay, nextKatha,
-  eveKathaOf, festivalOfWeek, describeKatha,
+  DEITIES, GENERAL_HASHTAGS, istWeekday, istDate, addDays, deityOfDay, deityByKey, navratriDeity, festivalDeity, festivalPlan,
+  kathaOfDay, nextKatha, monthlyEve, eveKathaOf, festivalOfWeek, describeKatha,
 };

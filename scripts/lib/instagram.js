@@ -62,12 +62,38 @@ function firstSentence(text) {
 const { appLink } = require('./app-link');
 const APP_LINK = appLink('instagram', 'daily_short');
 const { teaserLines, followLines } = require('./social-extras');
-const { hashtagsFor } = require('./hashtags');
+const { hashtagsFor, asHashtag } = require('./hashtags');
 
 // `story.description` is expected to already be the curiosity hook produced
 // alongside the slides (lib/carousel-copy) when one was generated — this
 // only falls back to the raw first sentence if that's missing.
+// A daily Short's Reel caption: the why question first (what shows before
+// "more"), one line of hook, the comment question and a save/share ask
+// (Instagram's ranking weighs comments, saves and shares), tomorrow's
+// teaser, "link in bio" (caption links aren't clickable) and five focused
+// hashtags: the occasion's, the deity's two, one searchers use, #storybyte.
+function shortCaption(story) {
+  const hook = (story.description || firstSentence(story.text) || '').trim();
+  const own = [story.occasionHashtag, ...(story.deityHashtags || []).slice(0, 2)].filter(Boolean);
+  const searched = (story.searchTags || []).map(asHashtag).filter(Boolean).slice(0, 1);
+  const tags = [...new Set([...own, ...searched].map((t) => t.toLowerCase()))].slice(0, 4);
+  return [
+    story.title,
+    '',
+    hook,
+    '',
+    ...(story.commentQuestion ? [`💬 ${story.commentQuestion}`] : []),
+    '🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏',
+    '',
+    ...teaserLines(story),
+    '🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में',
+    '',
+    [...tags, '#storybyte'].join(' '),
+  ].join('\n');
+}
+
 function buildCaption(story) {
+  if (story.isShort && story.deityHashtags) return shortCaption(story);
   const hook = (story.description || firstSentence(story.text) || '').trim();
   const tag = (story.genre || 'story').replace(/[^a-zA-Z0-9]/g, '');
   // A devotional Short's title already opens with its own emoji hook.

@@ -321,7 +321,19 @@ async function retention() {
       keptAtHalf: keptAt(curve, 0.5),
     });
   }
-  return { range, videos };
+  // What people typed into YouTube search before watching us (last 28 days):
+  // our best title words (lib/strategy.js searchTerms).
+  let searchTerms = [];
+  try {
+    const res = await analytics.reports.query({
+      ...range, startDate: day(new Date(Date.now() - 28 * 864e5)), dimensions: 'insightTrafficSourceDetail',
+      filters: 'insightTrafficSourceType==YT_SEARCH', metrics: 'views', sort: '-views', maxResults: 25,
+    });
+    searchTerms = (res.data.rows || []).map(([term, views]) => ({ term, views }));
+  } catch (e) {
+    console.warn(`  search terms: ${e.message}`);
+  }
+  return { range, videos, searchTerms };
 }
 
 // The Life of Jesus channel (TheMysteryJesus): its own token, its own section.
@@ -459,7 +471,8 @@ async function app() {
       generatedDate: s.generatedDate || null, duration: s.duration || null,
       plays: s.plays || 0, likes: s.likesCount || 0, shares: s.sharesCount || 0,
       rating: s.rating || 0, ratingCount: s.ratingCount || 0, hookText: s.hookText || null,
-      shortFormat: s.shortFormat || null,
+      shortFormat: s.shortFormat || null, katha: s.katha || null, scout: s.scout || null,
+      festivalLead: s.festivalLead || null,
     };
   });
   fs.rmSync(sa, { force: true });
@@ -499,7 +512,12 @@ function summary(report) {
         `katha: ${f.katha?.count || 0} Shorts, ${f.katha?.watched || 0}% watched, ${f.katha?.views || 0} views each · ` +
         `fact: ${f.fact?.count || 0} Shorts, ${f.fact?.watched || 0}% watched, ${f.fact?.views || 0} views each`,
       `- **Deities by views:** ${(st.deities || []).map((d) => `${d.deity} ${d.avgViews} (${d.shorts})`).join(', ') || '—'}`,
-      `- **Top in the niche this week:** ${(st.niche || []).slice(0, 5).map((v) => `"${v.title}" ${v.views}`).join(' · ') || '—'}`, '');
+      `- **Top in the niche this week:** ${(st.niche || []).slice(0, 5).map((v) => `"${v.title}" ${v.views}`).join(' · ') || '—'}`,
+      `- **How people found us (YouTube search, 28 days):** ${(st.searchTerms || []).slice(0, 10).map((t) => `"${t.term}" ${t.views}`).join(' · ') || '—'}`,
+      `- **Trend scout (lib/trend-scout.js):** scout-picked ${st.scout?.scout?.count || 0} Shorts, ${st.scout?.scout?.views || 0} views and ` +
+        `${st.scout?.scout?.watched || 0}% watched each · calendar-picked ${st.scout?.calendar?.count || 0}, ${st.scout?.calendar?.views || 0} views and ` +
+        `${st.scout?.calendar?.watched || 0}% watched each`,
+      ...(st.pacing ? [`- **Pacing:** ${st.pacing}`] : []), '');
   }
   const yt = report.youtube;
   if (yt?.videos) {
@@ -619,6 +637,17 @@ function summary(report) {
 const NICHE_QUERIES = ['भक्ति कथा shorts', 'पौराणिक कथा', 'महादेव की कथा', 'हनुमान जी की कथा', 'श्री कृष्ण कथा shorts', 'रामायण कथा shorts'];
 
 async function niche() {
+  // The official Data API first (the scraped search page changed in
+  // December 2026 and returned nothing); the scrape below as the fallback.
+  try {
+    const { risingShorts } = require('./lib/trend-scout');
+    const videos = (await risingShorts(NICHE_QUERIES, { hours: 7 * 24, perQuery: 15 }))
+      .sort((a, b) => b.views - a.views).slice(0, 20)
+      .map((v) => ({ id: v.id, title: v.title, channel: v.channel, views: v.views, perHour: v.perHour, length: v.length }));
+    if (videos.length) return { queries: NICHE_QUERIES, videos, source: 'api' };
+  } catch (e) {
+    console.warn(`  niche via the Data API: ${e.message} — reading the search page instead`);
+  }
   const seen = new Map();
   for (const q of NICHE_QUERIES) {
     try {
