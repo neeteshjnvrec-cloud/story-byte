@@ -47,6 +47,14 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           IG_BUSINESS_ACCOUNT_ID: ${{ secrets.IG_BUSINESS_ACCOUNT_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # Instagram commenters also get a DM (the full Short on YouTube and the
+          # app): sent through the Page, once Meta grants instagram_manage_messages.
+          # IG_DM=off (repo variable) turns it off.
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          IG_DM: ${{ vars.IG_DM }}
+          # To find each Reel's story and its YouTube Short.
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           REPLY_MAX: ${{ vars.REPLY_MAX }}
           # A manual run is a dry run unless it's unticked; scheduled runs post.
           REPLY_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
