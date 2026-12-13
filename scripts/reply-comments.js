@@ -13,6 +13,13 @@
  * quota units the uploads also use). REPLY_DRY_RUN=1 prints the replies
  * without posting them.
  *
+ * Instagram commenters also get one private message (Instagram allows one
+ * per comment, within 7 days): a greeting for the katha's deity, thanks,
+ * the link to that katha's full Short on YouTube and the app link. It
+ * needs the instagram_manage_messages permission (Meta App Review); until
+ * then the DM fails quietly and the public reply still goes out. IG_DM=off
+ * turns it off. YouTube has no private messages.
+ *
  * REPLY_CHANNEL=jesus answers on the Life of Jesus channel (TheMysteryJesus,
  * its own YouTube login; no Instagram) as that channel, in English or the
  * commenter's language.
@@ -139,6 +146,76 @@ async function writeReplies(groq, pending) {
   return out;
 }
 
+// The greeting a devotee of each deity uses (the story doc's `deity`).
+const GREETING = {
+  hanuman: 'जय श्री राम', ram: 'जय श्री राम', shiva: 'हर हर महादेव', krishna: 'राधे राधे', ganesh: 'गणपति बप्पा मोरया',
+  vishnu: 'ॐ नमो नारायणाय', devi: 'जय माता दी', shani: 'जय शनि देव',
+};
+const { appLink } = require('./lib/app-link');
+
+/** The daily story whose Reel carries `title` (its caption's first line): { youtubeId, deity } or null. */
+const storyCache = new Map();
+async function storyFor(title) {
+  if (!title || !process.env.FIREBASE_SERVICE_ACCOUNT) return null;
+  if (storyCache.has(title)) return storyCache.get(title);
+  let found = null;
+  try {
+    const admin = require('firebase-admin');
+    if (!admin.apps.length) admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)) });
+    const snap = await admin.firestore().collection('stories').where('socialTitle', '==', title.trim()).limit(1).get();
+    found = snap.empty ? null : { youtubeId: snap.docs[0].get('youtubeId') || null, deity: snap.docs[0].get('deity') || null };
+  } catch (e) {
+    console.warn(`  ⚠️  Story for "${title.slice(0, 40)}" not read: ${e.message}`);
+  }
+  storyCache.set(title, found);
+  return found;
+}
+
+/** The private message to an Instagram commenter, laid out for a phone. */
+function dmText({ story, channelShorts }) {
+  const greet = GREETING[story?.deity] || 'जय श्री राम';
+  const video = story?.youtubeId ? `https://youtube.com/shorts/${story.youtubeId}` : channelShorts;
+  return [
+    `🙏 ${greet}!`,
+    '',
+    'आपके प्यार भरे कमेंट के लिए दिल से धन्यवाद 🌸',
+    '',
+    '📿 यह पूरी कथा यहाँ देखिए:',
+    `▶️ ${video}`,
+    '',
+    '🎧 ऐसी सैकड़ों कथाएँ ऑडियो में, बिल्कुल मुफ़्त — StoryByte ऐप पर:',
+    `📱 ${appLink('instagram', 'comment_dm')}`,
+    '',
+    '🔔 हर शाम 6:30 बजे एक नई कथा आती है।',
+    'भगवान आपकी हर मनोकामना पूरी करें 🙏',
+  ].join('\n');
+}
+
+let dmBlocked = '';
+/** One private reply to an Instagram comment (Messenger Platform, via the Page). */
+async function sendInstagramDM(commentId, text) {
+  if (process.env.IG_DM === 'off' || dmBlocked) return false;
+  const page = process.env.FB_PAGE_ID;
+  const token = process.env.FB_PAGE_ACCESS_TOKEN || process.env.IG_ACCESS_TOKEN;
+  const from = page || process.env.IG_BUSINESS_ACCOUNT_ID;
+  try {
+    const body = new URLSearchParams({ recipient: JSON.stringify({ comment_id: commentId }), message: JSON.stringify({ text }), access_token: token });
+    const res = await fetch(`${GRAPH}/${from}/messages`, { method: 'POST', body });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.error) throw new Error(json.error?.message || `HTTP ${res.status}`);
+    return true;
+  } catch (e) {
+    // No permission yet (App Review): stop trying for this run, say why once.
+    if (/permission|not authorized|\(#(10|200|230|3)\)/i.test(e.message)) {
+      dmBlocked = e.message;
+      console.warn(`  ℹ️  Instagram DMs need the instagram_manage_messages permission (Meta App Review) — replies only for now: ${e.message.slice(0, 120)}`);
+    } else {
+      console.warn(`  ⚠️  Instagram DM failed: ${e.message.slice(0, 160)}`);
+    }
+    return false;
+  }
+}
+
 async function main() {
   const yt = youtubeClient();
   const errors = [];
@@ -156,6 +233,7 @@ async function main() {
 
   const replies = await writeReplies(new Groq({ apiKey: process.env.GROQ_API_KEY }), pending);
   let sent = 0;
+  let dms = 0;
   for (const c of pending) {
     const text = replies.get(c.id);
     if (!text) {
@@ -163,19 +241,27 @@ async function main() {
       continue;
     }
     console.log(`  ${DRY ? '📝' : '↩️ '} [${c.platform}] "${c.text.slice(0, 60)}" → ${text}`);
-    if (DRY) continue;
+    if (DRY) {
+      if (c.platform === 'instagram' && !JESUS) console.log(`     ✉️  DM:\n${dmText({ story: await storyFor(c.title), channelShorts: '(our channel Shorts)' }).replace(/^/gm, '       ')}`);
+      continue;
+    }
     try {
       if (c.platform === 'youtube') {
         await yt.comments.insert({ part: ['snippet'], requestBody: { snippet: { parentId: c.id, textOriginal: text } } });
       } else {
         await ig('POST', `/${c.id}/replies`, { message: text });
+        // The private message: the full Short on YouTube and the app.
+        const story = await storyFor(c.title);
+        if (await sendInstagramDM(c.id, dmText({ story, channelShorts: youtube.me ? `https://www.youtube.com/channel/${youtube.me}/shorts` : 'https://www.youtube.com/results?search_query=StoryByte' }))) {
+          dms += 1;
+        }
       }
       sent += 1;
     } catch (e) {
       console.warn(`  ⚠️  [${c.platform}] reply failed: ${e.message}`);
     }
   }
-  console.log(`✅ ${DRY ? 'Dry run: nothing posted' : `${sent} replies posted`}`);
+  console.log(`✅ ${DRY ? 'Dry run: nothing posted' : `${sent} replies posted, ${dms} Instagram DMs sent`}`);
 }
 
 main().catch((e) => {
