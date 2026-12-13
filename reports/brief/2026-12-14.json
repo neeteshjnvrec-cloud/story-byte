@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-14",
+  "deity": "shiva",
+  "deityName": "महादेव",
+  "katha": "Shiva catches the descending Ganga in his hair to save the earth",
+  "lesserKnown": false,
+  "calendar": null,
+  "source": null,
+  "folk": false,
+  "angle": "शिव ने जटा में गंगा को क्यों पकड़ा?",
+  "titleWords": [
+    "जटाएँ",
+    "कैलाश"
+  ],
+  "score": 3.5,
+  "why": [
+    "score 3.5: O8 \"😱माता पार्वती ने खोल दी शिवजी की जटाएँ! फिर कैलाश में मच गया हाहाकार \" (40.2x Fact Ziya 's usual)",
+    "bonus 0.5"
+  ],
+  "trendingDeities": [
+    "shiva 24.5",
+    "devi 18.5",
+    "hanuman 16.5",
+    "krishna 13.5"
+  ],
+  "calendarDefault": "shiva: Parvati's tapasya to win Shiva as her husband",
+  "genericSignals": [
+    "Y3",
+    "O4",
+    "I3",
+    "I4",
+    "I8",
+    "G1",
+    "G2",
+    "G3",
+    "G5",
+    "S2",
+    "S3",
+    "S5",
+    "S7"
+  ],
+  "candidates": [
+    {
+      "katha": "Shiva catches the descending Ganga in his hair to save the earth",
+      "score": 3.5,
+      "lesser": false,
+      "signals": [
+        "O8"
+      ]
+    },
+    {
+      "katha": "Parvati's tapasya to win Shiva as her husband",
+      "score": 3.5,
+      "lesser": false,
+      "signals": [
+        "O2"
+      ]
+    },
+    {
+      "katha": "Shiva wanders as Bhikshatana, the beggar, to humble the proud sages of the Daruka forest (Shiva Purana / Kurma Purana)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Shiva comes as a hunter (Kirata) and fights Arjuna over a boar before giving him the Pashupata weapon (Mahabharata, Vana Parva)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kamadeva shoots his arrow at meditating Shiva and is burned to ash by the third eye (Shiva Purana)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "The boy Upamanyu asks for milk, and Shiva tests his devotion as Indra before giving him an ocean of milk (Mahabharata, Anushasana Parva)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "The hunter Kannappa offers his own eyes to stop the Shivling's eyes from bleeding (Periya Puranam)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Shiva grants Bhasmasura the boon to burn anyone he touches, and Vishnu as Mohini saves him (Puranic and folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "CUP0fflfju4",
+        "title": "💥अंधे सूरदास जी की पुकार सुनकर दौड़े स्वयं श्रीकृष्ण! 😭 भाग -3 | अद्भुत लीला💥 Indresh Upadhyay katha",
+        "channel": "bhakti-ai-studio ",
+        "channelId": "UCevVwKH9RnpS3NOS0FfsUrA",
+        "views": 3977988,
+        "published": "2026-12-11T04:18:55Z",
+        "length": 161,
+        "perHour": 62823
+      },
+      {
+        "id": "AP2wxxOOwwU",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "NEELAM",
+        "channelId": "UCbsQycMEjbayRzXStxTc0Vw",
+        "views": 2979557,
+        "published": "2026-12-11T03:56:38Z",
+        "length": 5,
+        "perHour": 46781
+      },
+      {
+        "id": "9gVmqvUic2A",
+        "title": "सुबह उठते ही यह मंत्र जरूर बोले #shorts #viral #premanandjimaharaj",
+        "channel": "SANT PREM MARG",
+        "channelId": "UCvZHCEoKYJ_vDbZRjeUAzCQ",
+        "views": 919555,
+        "published": "2026-12-12T14:56:36Z",
+        "length": 30,
+        "perHour": 32049
+      },
+      {
+        "id": "tqR-RqmfaB8",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "NEELAM",
+        "channelId": "UCbsQycMEjbayRzXStxTc0Vw",
+        "views": 308913,
+        "published": "2026-12-13T03:57:00Z",
+        "length": 5,
+        "perHour": 19694
+      },
+      {
+        "id": "BPeWBDuvSJw",
+        "title": "जब चूहों ने तोड़ा महादेव का ध्यान, फिर जो हुआ 😂 | शिव-पार्वती",
+        "channel": "Fact Ziya ",
+        "channelId": "UCH5LCbwqO7dvicGGnLd0mTA",
+        "views": 1082050,
+        "published": "2026-12-11T02:30:06Z",
+        "length": 37,
+        "perHour": 16613
+      },
+      {
+        "id": "Yjz6DFrEwhU",
+        "title": "जब एक रहस्यमयी शक्ति ने ब्रह्मांड से महादेव का नाम मिटा दिया 😱🔱 कौन थी वो 'शून्य' शक्ति? | सनातन कथा",
+        "channel": "Sanatan Katha",
+        "channelId": "UCJcEIsAhlv2UblyvX-PvHyg",
+        "views": 485726,
+        "published": "2026-12-12T13:40:03Z",
+        "length": 176,
+        "perHour": 16208
+      },
+      {
+        "id": "haM-IBmpQm0",
+        "title": "घर के नीचे लेटा राक्षस: वास्तु पुरुष की कथा #hindumythology #vishnupurana #sanatandharma",
+        "channel": "Mantra Moments",
+        "channelId": "UCr10YyVirySwFOwHAYzcU5w",
+        "views": 434826,
+        "published": "2026-12-12T13:00:17Z",
+        "length": 61,
+        "perHour": 14196
+      },
+      {
+        "id": "OPbol0fuHTQ",
+        "title": "आखिर गोवर्धन पर्वत को छूते ही हनुमान जी का शरीर पत्थर का क्यों बन गया?😱",
+        "channel": "MrAnkitAC ",
+        "channelId": "UCIjRV8FxAEb7_c6oxf9UXhQ",
+        "views": 510548,
+        "published": "2026-12-12T03:20:47Z",
+        "length": 62,
+        "perHour": 12672
+      },
+      {
+        "id": "M48dnRneAhM",
+        "title": "मुस्लिम याकूब हुसैन कैसे बने श्रीकृष्ण की परम भक्त😱 @BhaktiPath | Indresh Ji Maharaj  #shorts",
+        "channel": "Moksha Path Hindi",
+        "channelId": "UCXr3H9ILN8X28wFLl3GE1-Q",
+        "views": 860942,
+        "published": "2026-12-10T23:16:20Z",
+        "length": 178,
+        "perHour": 12594
+      },
+      {
+        "id": "b7LgnAUBwgk",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "chandankumar098",
+        "channelId": "UCt0znjLbJbqxw3iNkQKuedg",
+        "views": 184232,
+        "published": "2026-12-13T04:32:48Z",
+        "length": 7,
+        "perHour": 12210
+      },
+      {
+        "id": "lUMz1awwjgs",
+        "title": "भगवान का नाम कब लेना चाहिए #shorts #viral #premanandjipravachan",
+        "channel": "SANT PREM MARG",
+        "channelId": "UCvZHCEoKYJ_vDbZRjeUAzCQ",
+        "views": 78756,
+        "published": "2026-12-13T12:30:27Z",
+        "length": 29,
+        "perHour": 11049
+      },
+      {
+        "id": "73Q-8NPFhEo",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "channelId": "UC2-sfN2G2oj36THdgWe5yPw",
+        "views": 404772,
+        "published": "2026-12-12T03:15:31Z",
+        "length": 7,
+        "perHour": 10025
+      }
+    ],
+    "outliers": [
+      {
+        "id": "BPeWBDuvSJw",
+        "title": "जब चूहों ने तोड़ा महादेव का ध्यान, फिर जो हुआ 😂 | शिव-पार्वती",
+        "channel": "Fact Ziya ",
+        "channelId": "UCH5LCbwqO7dvicGGnLd0mTA",
+        "views": 1082050,
+        "published": "2026-12-11T02:30:06Z",
+        "length": 37,
+        "ratio": 405.6
+      },
+      {
+        "id": "FCx_z1coRk0",
+        "title": "दो-दो पार्वती को देखकर उलझ गए महादेव! 😲 आखिर असली पार्वती कौन थी? 🔱",
+        "channel": "Fact Ziya ",
+        "channelId": "UCH5LCbwqO7dvicGGnLd0mTA",
+        "views": 980640,
+        "published": "2026-12-09T02:30:27Z",
+        "length": 47,
+        "ratio": 367.6
+      },
+      {
+        "id": "haM-IBmpQm0",
+        "title": "घर के नीचे लेटा राक्षस: वास्तु पुरुष की कथा #hindumythology #vishnupurana #sanatandharma",
+        "channel": "Mantra Moments",
+        "channelId": "UCr10YyVirySwFOwHAYzcU5w",
+        "views": 434826,
+        "published": "2026-12-12T13:00:17Z",
+        "length": 61,
+        "ratio": 119.2
+      },
+      {
+        "id": "9gVmqvUic2A",
+        "title": "सुबह उठते ही यह मंत्र जरूर बोले #shorts #viral #premanandjimaharaj",
+        "channel": "SANT PREM MARG",
+        "channelId": "UCvZHCEoKYJ_vDbZRjeUAzCQ",
+        "views": 919555,
+        "published": "2026-12-12T14:56:36Z",
+        "length": 30,
+        "ratio": 97.7
+      },
+      {
+        "id": "CUP0fflfju4",
+        "title": "💥अंधे सूरदास जी की पुकार सुनकर दौड़े स्वयं श्रीकृष्ण! 😭 भाग -3 | अद्भुत लीला💥 Indresh Upadhyay katha",
+        "channel": "bhakti-ai-studio ",
+        "channelId": "UCevVwKH9RnpS3NOS0FfsUrA",
+        "views": 3977988,
+        "published": "2026-12-11T04:18:55Z",
+        "length": 161,
+        "ratio": 77.8
+      },
+      {
+        "id": "2o-77Ibe4Z8",
+        "title": "जब माता पार्वती और भोलेनाथ पहुंचे सोनपुर मेला 😂 भोलेनाथ का झूले पर छूटा पसीना! 🙏🤣",
+        "channel": "Fact Ziya ",
+        "channelId": "UCH5LCbwqO7dvicGGnLd0mTA",
+        "views": 119277,
+        "published": "2026-12-03T02:30:00Z",
+        "length": 42,
+        "ratio": 44.7
+      },
+      {
+        "id": "398EjN-iseQ",
+        "title": "महादेव ने किया पार्वती का अपमान करने वाली का घमंड चूर! 🔱😡 | शिव-पार्वती कथा",
+        "channel": "Fact Ziya ",
+        "channelId": "UCH5LCbwqO7dvicGGnLd0mTA",
+        "views": 113098,
+        "published": "2026-12-10T02:30:05Z",
+        "length": 39,
+        "ratio": 42.4
+      },
+      {
+        "id": "1okLmHJnJP0",
+        "title": "😱माता पार्वती ने खोल दी शिवजी की जटाएँ! फिर कैलाश में मच गया हाहाकार 😱🔱",
+        "channel": "Fact Ziya ",
+        "channelId": "UCH5LCbwqO7dvicGGnLd0mTA",
+        "views": 107137,
+        "published": "2026-12-08T02:30:27Z",
+        "length": 39,
+        "ratio": 40.2
+      },
+      {
+        "id": "AP2wxxOOwwU",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "NEELAM",
+        "channelId": "UCbsQycMEjbayRzXStxTc0Vw",
+        "views": 2979557,
+        "published": "2026-12-11T03:56:38Z",
+        "length": 5,
+        "ratio": 28.8
+      },
+      {
+        "id": "Dm0TP2JWSh4",
+        "title": "जिसका मांस राक्षसों ने भी खाने से कर दिया इनकार! 😱 गौतम का भयानक पाप | Mahabharat Katha",
+        "channel": "Sanatan Katha",
+        "channelId": "UCJcEIsAhlv2UblyvX-PvHyg",
+        "views": 1822964,
+        "published": "2026-12-02T13:45:35Z",
+        "length": 173,
+        "ratio": 19.1
+      }
+    ],
+    "comments": [
+      {
+        "text": "पर मुस्लिम क्रिश्चियन सब वास्तु पूजा नहीं करते फिर भी कुश कैसे रह्ते है? 😂",
+        "likes": 29,
+        "video": "घर के नीचे लेटा राक्षस: वास्तु पुरुष की कथा #hindumythology #vishnupurana #sanatandharma",
+        "channel": "Mantra Moments"
+      },
+      {
+        "text": "अपने धर्म का मजाक बनाना इतना अच्छा लगता है क्या हमारे देवी देवता ऐसी अभद्र भाषा का उपयोग करते थे शर्म आनी चाहिए तुमको ऐसी वीडियो बनाने में",
+        "likes": 8,
+        "video": "दो-दो पार्वती को देखकर उलझ गए महादेव! 😲 आखिर असली पार्वती कौन थी? 🔱",
+        "channel": "Fact Ziya "
+      },
+      {
+        "text": "Ishisab se to jo non Hindu log hai unka to sukoon chain sab barbaad ya khatam hojana chahiye tha abtak ?",
+        "likes": 3,
+        "video": "घर के नीचे लेटा राक्षस: वास्तु पुरुष की कथा #hindumythology #vishnupurana #sanatandharma",
+        "channel": "Mantra Moments"
+      }
+    ],
+    "instagram": [
+      {
+        "caption": "Hanuman jiiiiiiiiiiiii 🤗🙏🌸. . . #HanumanArt #artist #art #RamNaam #Bhakti",
+        "likes": 843792,
+        "comments": 1552,
+        "at": "2026-12-09T01:01:39+0000"
+      },
+      {
+        "caption": "Shree Hari Maha Prabhu ⭕️‼️⭕️🚩🙏 . . . . . . . . . . . . . . . . . . . . #jagannath #bhakti #devotional #facts #instagood",
+        "likes": 91011,
+        "comments": 2505,
+        "at": "2026-12-10T03:35:25+0000"
+      },
+      {
+        "caption": "हर हर महादेव 🕉️🙇🏻‍♂️🙏 . . #deoghar #photography #jyotirling #sanatandharma #mahadev",
+        "likes": 77421,
+        "comments": 3579,
+        "at": "2026-12-08T17:39:40+0000"
+      },
+      {
+        "caption": "🔱 HAR HAR MAHADEV • JAI SHREE MAHAKAL 🕉️🙏 ✨ जहाँ हर धड़कन में शिव हैं, हर मंत्र में महाकाल और हर आत्मा में भक्ति है… वो पवित्र नगरी है उज्जैन — श्री महाकालेश",
+        "likes": 78685,
+        "comments": 416,
+        "at": "2026-12-03T12:12:11+0000"
+      },
+      {
+        "caption": "Premanand Ji Maharaj is one of the most respected spiritual voices, known for his deep wisdom, simple teachings, and powerful words about life, love, and devoti",
+        "likes": 35851,
+        "comments": 74,
+        "at": "2026-12-09T06:07:15+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 28 नवंबर 2026, कार्तिक कृष्ण पंचमी - शनिवार मध्याह्न श्रृंगार 112612228 #somnath #maha",
+        "likes": 31737,
+        "comments": 1151,
+        "at": "2026-11-28T07:08:16+0000"
+      },
+      {
+        "caption": "🌌🙏 जब स्वयं नारायण अपना विराट स्वरूप दिखाते हैं, तब समस्त ब्रह्मांड भी उनके भीतर समाया दिखाई देता है… 🙏🌌 न कोई आदि, न कोई अंत… न कोई सीमा, न कोई बंधन। वही प",
+        "likes": 30072,
+        "comments": 163,
+        "at": "2026-12-09T14:04:44+0000"
+      },
+      {
+        "caption": "Ram dulare❣️.. #bhakti #sketch #pencil #drawing #artist",
+        "likes": 29095,
+        "comments": 422,
+        "at": "2026-12-12T05:01:53+0000"
+      }
+    ],
+    "searches": [
+      "महादेव की कथा",
+      "महादेव",
+      "महादेव की कथा सुनाइए",
+      "महादेव की कथा सोमवार",
+      "महादेव की कथा बताइए",
+      "महादेव की कथाएं",
+      "महादेव की कथा सुनाओ",
+      "महादेव की कथा वार्ता",
+      "महादेव की कथा वागड़ी में",
+      "महादेव की कथा बताएं",
+      "महादेव सोंग",
+      "महादेव की कथा कहानी"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 18
+      },
+      {
+        "term": "vishnu bhagwan ki murti",
+        "views": 17
+      },
+      {
+        "term": "hanuman ki murti",
+        "views": 7
+      },
+      {
+        "term": "jack the stranger",
+        "views": 6
+      },
+      {
+        "term": "narsingh bhagwan ki murti kaise banaen",
+        "views": 4
+      },
+      {
+        "term": "radha mitti",
+        "views": 4
+      },
+      {
+        "term": "ardhnarishwar status",
+        "views": 3
+      },
+      {
+        "term": "वादिनी की",
+        "views": 3
+      },
+      {
+        "term": "aap to nirale baba roop bhi nirala",
+        "views": 2
+      },
+      {
+        "term": "discipline challenge",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
