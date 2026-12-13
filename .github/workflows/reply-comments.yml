@@ -4,13 +4,12 @@ name: Reply to Comments
 # (Instagram): short, warm, in the commenter's language, about the katha
 # (scripts/reply-comments.js). A second step does the same on the Life of
 # Jesus channel (TheMysteryJesus, its own login, YouTube only, in English). Spam, links and abuse are skipped; at most
-# REPLY_MAX replies a run. Three times a day, after the 18:30 Short has had
-# time to collect comments and the next morning.
+# REPLY_MAX replies a run. Every hour, so commenters hear back quickly.
 on:
   schedule:
-    - cron: '17 15 * * *'   # 20:47 IST
-    - cron: '47 17 * * *'   # 23:17 IST
-    - cron: '17 4 * * *'    # 09:47 IST
+    # Every hour (at :17): a run with no new comments ends in seconds and
+    # costs ~3 YouTube quota units; only actual replies cost 50 each.
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
