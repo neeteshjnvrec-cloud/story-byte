@@ -1,15 +1,25 @@
 {
-  "generatedAt": "2026-12-12T08:16:55.323Z",
+  "generatedAt": "2026-12-14T18:58:39.673Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
     "videos": [
       {
+        "id": "nnZKBd2119g",
+        "format": "video",
+        "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
+        "views": 4,
+        "age": "9 hours ago",
+        "length": "10:53",
+        "published": "2026-12-14T09:29:08Z",
+        "likes": 0
+      },
+      {
         "id": "r82OIsO0ueA",
         "format": "video",
         "title": "महाभारत एपिसोड 1: शांतनु और गंगा | Mahabharat Episode 1",
-        "views": 6,
-        "age": "11 days ago",
+        "views": 7,
+        "age": "2 weeks ago",
         "length": "15:17",
         "published": "2026-11-30T14:16:28Z",
         "likes": 1
@@ -19,17 +29,17 @@
         "format": "video",
         "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
         "views": 12,
-        "age": "12 days ago",
+        "age": "2 weeks ago",
         "length": "16:45",
-        "published": "2026-11-29T14:32:22Z",
-        "likes": 1
+        "likes": 1,
+        "published": "2026-11-29T14:32:22Z"
       },
       {
         "id": "A2Veaxa6H0A",
         "format": "video",
         "title": "Couple Spark: Your Daily Astrology Reading, Free + Play Together #couple #love  #astrology",
         "views": 6,
-        "age": "13 days ago",
+        "age": "2 weeks ago",
         "length": "0:36",
         "likes": 0,
         "published": "2026-11-28T14:30:36Z"
@@ -79,7 +89,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 12: कैकेयी के दो वरदान | Ramayan Episode 12",
         "views": 54,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "15:49",
         "likes": 0,
         "published": "2026-11-23T12:58:21Z"
@@ -109,7 +119,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 9: सीता-राम विवाह | Ramayan Episode 9",
         "views": 3,
-        "age": "3 weeks ago",
+        "age": "4 weeks ago",
         "length": "16:10",
         "likes": 0,
         "published": "2026-11-16T12:17:24Z"
@@ -119,7 +129,7 @@
         "format": "video",
         "title": "छठ माँ की कथा: राजा प्रियव्रत के शिशु को जीवन मिला",
         "views": 0,
-        "age": "3 weeks ago",
+        "age": "4 weeks ago",
         "length": "15:28",
         "likes": 0,
         "published": "2026-11-15T13:24:06Z"
@@ -129,7 +139,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 8: परशुराम-लक्ष्मण संवाद | Ramayan Episode 8",
         "views": 15,
-        "age": "4 weeks ago",
+        "age": "1 month ago",
         "length": "15:26",
         "likes": 0,
         "published": "2026-11-13T11:47:30Z"
@@ -295,16 +305,6 @@
         "published": "2026-10-17T19:39:25Z"
       },
       {
-        "id": "dap9qNOiUEI",
-        "format": "video",
-        "title": "Navratri | Season 1 Episode Day 7: Shadows Over the Sacred Flame",
-        "views": 2,
-        "age": "1 month ago",
-        "length": "16:39",
-        "likes": 1,
-        "published": "2026-10-17T12:27:03Z"
-      },
-      {
         "id": "Ww8sdrFZ3bY",
         "format": "video",
         "title": "LatestStories4u is live",
@@ -312,6 +312,15 @@
         "likes": 0,
         "published": "2026-10-27T15:57:23Z",
         "length": 0
+      },
+      {
+        "id": "dap9qNOiUEI",
+        "format": "video",
+        "title": "Navratri | Season 1 Episode Day 7: Shadows Over the Sacred Flame",
+        "views": 2,
+        "likes": 1,
+        "published": "2026-10-17T12:27:03Z",
+        "length": 999
       },
       {
         "id": "XfGf4sKSxIw",
@@ -676,10 +685,26 @@
     ],
     "shorts": [
       {
+        "id": "zpW2ngozS0Q",
+        "format": "short",
+        "title": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😮 #mahadev #harharmahadev #shorts",
+        "views": 37,
+        "published": "2026-12-13T13:00:03Z",
+        "likes": 0
+      },
+      {
+        "id": "xRnziF1FgNU",
+        "format": "short",
+        "title": "शिव का धनुष क्यों नहीं उठ पाया कोई, राम ने कैसे तोड़ा? 😲 #VivahPanchami #siyaram #shorts",
+        "views": 131,
+        "published": "2026-12-12T12:00:34Z",
+        "likes": 5
+      },
+      {
         "id": "ZifecVwhUfU",
         "format": "short",
         "title": "😱 माँ दुर्गा: विवाह पंचमी को क्यों माँ लक्ष्मी का पूजन? #maadurga #jaimatadi #shorts",
-        "views": 3,
+        "views": 12,
         "published": "2026-12-11T13:00:39Z",
         "likes": 1
       },
@@ -687,7 +712,7 @@
         "id": "KUNjgpTOWOY",
         "format": "short",
         "title": "😱 विष्णु: बौना ने तीन पग में तीन लोक क्यों मापे? #vishnu #narayan #shorts",
-        "views": 18,
+        "views": 21,
         "published": "2026-12-10T13:00:25Z",
         "likes": 1
       },
@@ -695,7 +720,7 @@
         "id": "EE-EhneQsoE",
         "format": "short",
         "title": "😱 गणेश बप्पा की टूटी दाँत: क्यों नहीं लगाते शंख? #ganpatibappamorya #ganesha #shorts",
-        "views": 859,
+        "views": 860,
         "published": "2026-12-09T13:00:37Z",
         "likes": 24
       },
@@ -703,7 +728,7 @@
         "id": "6RZT0XU5mhA",
         "format": "short",
         "title": "🗺️ A Whimsical Journey Through Papercraft Worlds",
-        "views": 7,
+        "views": 8,
         "published": "2026-12-09T08:30:00Z",
         "likes": 1
       },
@@ -711,9 +736,9 @@
         "id": "Svg5fTRwFE4",
         "format": "short",
         "title": "😱 हनुमान जी: संजीवनी पहाड़ उठाना क्यों? #hanuman #jaishreeram #shorts",
-        "views": 812,
+        "views": 815,
         "published": "2026-12-08T13:00:30Z",
-        "likes": 29
+        "likes": 30
       },
       {
         "id": "UdFHdeAUQX0",
@@ -768,16 +793,16 @@
         "format": "short",
         "title": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद #shorts #ramayan",
         "views": 241,
-        "published": "2026-11-29T07:55:48Z",
-        "likes": 4
+        "likes": 4,
+        "published": "2026-11-29T07:55:48Z"
       },
       {
         "id": "cXdmtrPWoL0",
         "format": "short",
         "title": "😱 बाल कृष्ण के मुँह में यशोदा ने देखा ब्रह्मांड #shorts",
         "views": 17,
-        "published": "2026-11-29T04:25:03Z",
-        "likes": 2
+        "likes": 2,
+        "published": "2026-11-29T04:25:03Z"
       },
       {
         "id": "M50icM0zhDY",
@@ -1023,7 +1048,7 @@
         "id": "PkckhriLzjE",
         "format": "short",
         "title": "😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts",
-        "views": 420,
+        "views": 422,
         "likes": 4,
         "published": "2026-11-05T16:01:26Z"
       },
@@ -1049,7 +1074,8 @@
         "title": "😲 हनुमान जी की कथा – जम्बवन ने शक्ति की याद दिलाई #shorts",
         "views": 108,
         "likes": 5,
-        "published": "2026-11-03T04:34:19Z"
+        "published": "2026-11-03T04:34:19Z",
+        "length": 141
       },
       {
         "id": "ryCnQ2N1j80",
@@ -1057,7 +1083,8 @@
         "title": "😱 महादेव की कथा सुनाइए: अनंत प्रकाश की चुनौती! #shorts",
         "views": 18,
         "likes": 0,
-        "published": "2026-11-02T03:22:10Z"
+        "published": "2026-11-02T03:22:10Z",
+        "length": 136
       },
       {
         "id": "bDDhGihkN9E",
@@ -1531,7 +1558,7 @@
         "id": "u_rgaLHXcm0",
         "format": "short",
         "title": "#youtubeshorts #aiart #art",
-        "views": 197,
+        "views": 199,
         "likes": 4,
         "published": "2026-08-19T16:32:47Z",
         "length": 10
@@ -1760,41 +1787,14 @@
         "likes": 91,
         "published": "2026-07-07T07:30:28Z",
         "length": 21
-      },
-      {
-        "id": "WzzNMvMVzsw",
-        "format": "short",
-        "title": "🔱 Divine Trishul to Kedarnath Temple | Hyper Realistic 8K Transformation #shorts #mahadev",
-        "views": 1758,
-        "likes": 20,
-        "published": "2026-07-06T00:00:02Z",
-        "length": 11
-      },
-      {
-        "id": "6ZKpQ-O_k4o",
-        "format": "short",
-        "title": "🔥 भगवान शिव का डमरू बना विशाल आदियोगी प्रतिमा! #trending #adiyogi #mahadev #shorts",
-        "views": 1308,
-        "likes": 20,
-        "published": "2026-07-05T11:50:18Z",
-        "length": 11
-      },
-      {
-        "id": "_xRlMaDmgcw",
-        "format": "short",
-        "title": "✨ दुनिया का सबसे सुंदर Marble Radha Krishna Transformation! 💙 #bhakti #radha #shorts",
-        "views": 1222,
-        "likes": 29,
-        "published": "2026-07-05T01:45:37Z",
-        "length": 11
       }
     ]
   },
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-13",
-      "endDate": "2026-12-12"
+      "startDate": "2026-09-15",
+      "endDate": "2026-12-14"
     },
     "videos": [
       {
@@ -1887,11 +1887,11 @@
         "published": "2026-12-09T13:00:37Z",
         "format": "short",
         "length": 57,
-        "views": 849,
+        "views": 860,
         "avgViewSec": 17,
         "avgViewPercent": 31,
         "keptAt3s": 103,
-        "keptAtHalf": 26
+        "keptAtHalf": 27
       },
       {
         "id": "Svg5fTRwFE4",
@@ -1899,7 +1899,7 @@
         "published": "2026-12-08T13:00:30Z",
         "format": "short",
         "length": 74,
-        "views": 797,
+        "views": 814,
         "avgViewSec": 23,
         "avgViewPercent": 32,
         "keptAt3s": 104,
@@ -1911,7 +1911,7 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 714,
+        "views": 769,
         "avgViewSec": 12,
         "avgViewPercent": 114,
         "keptAt3s": 137,
@@ -1923,11 +1923,11 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 636,
-        "avgViewSec": 14,
-        "avgViewPercent": 128,
-        "keptAt3s": 156,
-        "keptAtHalf": 136
+        "views": 648,
+        "avgViewSec": 13,
+        "avgViewPercent": 127,
+        "keptAt3s": 154,
+        "keptAtHalf": 135
       },
       {
         "id": "xwE_g2FTepM",
@@ -2103,7 +2103,7 @@
         "published": "2026-06-15T11:45:33Z",
         "format": "short",
         "length": 11,
-        "views": 177,
+        "views": 184,
         "avgViewSec": 13,
         "avgViewPercent": 120,
         "keptAt3s": 146,
@@ -2115,7 +2115,7 @@
         "published": "2026-08-19T16:32:47Z",
         "format": "short",
         "length": 10,
-        "views": 175,
+        "views": 176,
         "avgViewSec": 64,
         "avgViewPercent": 643,
         "keptAt3s": 1268,
@@ -2165,11 +2165,7 @@
       },
       {
         "term": "vishnu bhagwan ki murti",
-        "views": 17
-      },
-      {
-        "term": "hanuman ki murti",
-        "views": 7
+        "views": 14
       },
       {
         "term": "jack the stranger",
@@ -2184,16 +2180,12 @@
         "views": 4
       },
       {
+        "term": "aap to nirale baba roop bhi nirala",
+        "views": 3
+      },
+      {
         "term": "ardhnarishwar status",
         "views": 3
-      },
-      {
-        "term": "वादिनी की",
-        "views": 3
-      },
-      {
-        "term": "aap to nirale baba roop bhi nirala",
-        "views": 2
       },
       {
         "term": "discipline challenge",
@@ -2201,10 +2193,6 @@
       },
       {
         "term": "fa fa fa funk song video",
-        "views": 2
-      },
-      {
-        "term": "hanuman murti",
         "views": 2
       },
       {
@@ -2236,19 +2224,23 @@
         "views": 1
       },
       {
-        "term": "chhath puja ka gana",
-        "views": 1
-      },
-      {
         "term": "dangal tv sohni",
         "views": 1
       },
       {
-        "term": "doremon new movies hindi",
+        "term": "dilruba dilnasheen bhajan version",
         "views": 1
       },
       {
         "term": "durga ashtami",
+        "views": 1
+      },
+      {
+        "term": "hanuman ki murti",
+        "views": 1
+      },
+      {
+        "term": "hanuman murti",
         "views": 1
       },
       {
@@ -2258,37 +2250,75 @@
       {
         "term": "hari om mahadev",
         "views": 1
+      },
+      {
+        "term": "hulku",
+        "views": 1
+      },
+      {
+        "term": "jara paas baitho banke song",
+        "views": 1
       }
     ]
   },
   "instagram": {
     "account": {
       "id": "17841411923308355",
-      "followers_count": 40,
+      "followers_count": 41,
       "follows_count": 124,
-      "media_count": 77,
+      "media_count": 79,
       "username": "cute_krishna.ai"
     },
     "media": [
       {
+        "id": "18652211599043799",
+        "caption": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😮\n\nत्रिपुर के तीन नगरों को एक ही बाण में कैसे बँधाया गया?\n\n💬 क्या इस कहानी ने आपके दिल को छू लिया? अपना विचार बताइए 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#mahadev #harharmahadev #महादेवकथा #storybyte",
+        "comments_count": 2,
+        "like_count": 6,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/Dg5COPLBVYy/",
+        "timestamp": "2026-12-13T13:56:12+0000",
+        "reach": 121,
+        "saved": 0,
+        "shares": 73,
+        "total_interactions": 81,
+        "views": 136
+      },
+      {
+        "id": "18173747299476134",
+        "caption": "शिव का धनुष क्यों नहीं उठ पाया कोई, राम ने कैसे तोड़ा? 😲\n\nक्या आप जानते हैं कि कौन सी शक्ति ने शिव का अटल धनुष तोड़ा?\n\n💬 कौन सा मोड़ आपको सबसे अधिक प्रेरित करता है? 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए कैसे राम और सीता ने पहली बार एक फूल बगीचे में मिलें।\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#vivahpanchami #siyaram #विवाहपंचमीकथा #storybyte",
+        "comments_count": 3,
+        "like_count": 7,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/Dg2r3L_hhs0/",
+        "timestamp": "2026-12-12T16:02:16+0000",
+        "reach": 120,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 10,
+        "views": 133
+      },
+      {
         "id": "18338428399263703",
         "caption": "😱 माँ दुर्गा: विवाह पंचमी को क्यों माँ लक्ष्मी का पूजन?\n\nक्यों केवल पंचमी को दुर्गा शिखर में रखा जाता है माँ लक्ष्मी का कलश?\n\n🔔 कल सुनिए, हनुमान जी का पहला मिलन किष्किंधा में\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-2ddcf1\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#maadurga #jaimatadi #maalakshmi #navratri #bhakti #sanatandharma #hindu #reels #reelsindia #viral #trending #explorepage #माँदुर्गाकथा #शक्तिपीठकथा #storybyte",
-        "comments_count": 1,
-        "like_count": 1,
+        "comments_count": 3,
+        "like_count": 3,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Dg0OQDpqrwD/",
         "timestamp": "2026-12-11T17:04:53+0000",
-        "reach": 44,
+        "reach": 51,
         "saved": 0,
         "shares": 2,
-        "total_interactions": 4,
-        "views": 49
+        "total_interactions": 8,
+        "views": 57
       },
       {
         "id": "17952575526122026",
         "caption": "😱 विष्णु: बौना ने तीन पग में तीन लोक क्यों मापे?\n\nबौना वामन ने तीन पगों में क्या अद्भुत कर दिखाया?\n\n🔔 कल सुनिए, माँ दुर्गा की शक्ति‑पिथ के रहस्य!\n\n▶️ Play the full story — free, fully narrated:\nhttps://storybyte-76716.web.app/s/devotional-153b4c\n(or tap the link in bio)\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vishnu #narayan #harinarayan #dashavatar #bhakti #sanatandharma #hindu #reels #reelsindia #viral #trending #explorepage #विष्णुकथा #वामनअवतार #storybyte",
-        "comments_count": 1,
+        "comments_count": 3,
         "like_count": 3,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
@@ -2297,8 +2327,8 @@
         "reach": 10,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 4,
-        "views": 12
+        "total_interactions": 6,
+        "views": 14
       },
       {
         "id": "18135426772870480",
@@ -2378,17 +2408,17 @@
       {
         "id": "18117052265333948",
         "caption": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद\n\nरावण अंतिम साँसें ले रहा था, और राम ने लक्ष्मण से कहा: \"जाओ, उससे सीखो।\" पर पहली बार रावण चुप क्यों रहा? और फिर उसने कौन सी तीन सीख दीं? पूरी कथा सुनिए।\n\n▶️ Play the full story — free, fully narrated. Link in bio.\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#ramayan #ravan #lakshman #shriram #hindikatha #bhakti #sanatandharma #hindu #storybyte",
-        "comments_count": 1,
+        "comments_count": 2,
         "like_count": 36,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DgUVx7NIxfa/",
         "timestamp": "2026-11-29T07:55:05+0000",
-        "reach": 791,
+        "reach": 792,
         "saved": 5,
         "shares": 1,
-        "total_interactions": 44,
-        "views": 873
+        "total_interactions": 45,
+        "views": 874
       },
       {
         "id": "18019585397974603",
@@ -2403,7 +2433,7 @@
         "saved": 0,
         "shares": 0,
         "total_interactions": 3,
-        "views": 16
+        "views": 18
       },
       {
         "id": "17898999201614516",
@@ -3341,11 +3371,41 @@
   "facebook": {
     "page": {
       "name": "Littlekrishna.ai",
-      "followers_count": 4186,
-      "fan_count": 4186,
+      "followers_count": 4183,
+      "fan_count": 4183,
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122121282993332133",
+        "message": "जाने कैसे राम ने शिव के धनु को उठाकर तोड़ दिया और सीता ने उसे मालाओं से सजा दिया, जिससे हुआ उनका पवित्र विवाह। इस कथा में प्रेम, धैर्य और दिव्य शक्ति का अद्भुत संगम दिखाया गया है।\n\n⏱️ अध्याय\n0:00 शिव का धनु और स्वयंबर\n3:59 राम का पराक्रम\n7:25 विवाह पंचमी की महिमा\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vivahpanchami #siyaram #janakpur #jaishreeram #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
+        "created_time": "2026-12-14T09:34:28+0000",
+        "permalink_url": "https://www.facebook.com/reel/1187795203704662/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 0,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122121205143332133",
+        "message": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😮\n\nत्रिपुर के तीन नगरों को एक ही बाण में कैसे बँधाया गया?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-85f5e5\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-13T13:00:03+0000",
+        "permalink_url": "https://www.facebook.com/reel/3667686280071567/",
+        "status_type": "added_video",
+        "reactions": 2,
+        "comments": 1,
+        "shares": 0
+      },
+      {
+        "id": "1036212629585326_122121136233332133",
+        "message": "शिव का धनुष क्यों नहीं उठ पाया कोई, राम ने कैसे तोड़ा? 😲\n\nक्या आप जानते हैं कि कौन सी शक्ति ने शिव का अटल धनुष तोड़ा?\n\n🔔 कल सुनिए कैसे राम और सीता ने पहली बार एक फूल बगीचे में मिलें।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-39cec4\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vivahpanchami #siyaram #janakpur #jaishreeram #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-12T13:00:00+0000",
+        "permalink_url": "https://www.facebook.com/reel/1491406666429696/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 1,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122121058791332133",
         "message": "😱 माँ दुर्गा: विवाह पंचमी को क्यों माँ लक्ष्मी का पूजन?\n\nक्यों केवल पंचमी को दुर्गा शिखर में रखा जाता है माँ लक्ष्मी का कलश?\n\n🔔 कल सुनिए, हनुमान जी का पहला मिलन किष्किंधा में\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-2ddcf1\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#maadurga #jaimatadi #maalakshmi #navratri #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -3532,7 +3592,7 @@
         "created_time": "2026-11-26T05:51:11+0000",
         "permalink_url": "https://www.facebook.com/reel/1693774269012124/",
         "status_type": "added_video",
-        "reactions": 4,
+        "reactions": 3,
         "comments": 1,
         "shares": 0
       },
@@ -5185,6 +5245,28 @@
       }
     ],
     "videos": [
+      {
+        "id": "1187795203704662",
+        "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
+        "description": "जाने कैसे राम ने शिव के धनु को उठाकर तोड़ दिया और सीता ने उसे मालाओं से सजा दिया, जिससे हुआ उनका पवित्र विवाह। इस कथा में प्रेम, धैर्य और दिव्य शक्ति का अद्भुत संगम दिखाया गया है।\n\n⏱️ अध्याय\n0:00 शिव का धनु और स्वयंबर\n3:59 राम का पराक्रम\n7:25 विवाह पंचमी की महिमा\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vivahpanchami #siyaram #janakpur #jaishreeram #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
+        "created_time": "2026-12-14T09:28:35+0000",
+        "length": 652.8,
+        "permalink_url": "/reel/1187795203704662/"
+      },
+      {
+        "id": "3667686280071567",
+        "description": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😮\n\nत्रिपुर के तीन नगरों को एक ही बाण में कैसे बँधाया गया?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-85f5e5\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-13T08:18:39+0000",
+        "length": 70.766,
+        "permalink_url": "/reel/3667686280071567/"
+      },
+      {
+        "id": "1491406666429696",
+        "description": "शिव का धनुष क्यों नहीं उठ पाया कोई, राम ने कैसे तोड़ा? 😲\n\nक्या आप जानते हैं कि कौन सी शक्ति ने शिव का अटल धनुष तोड़ा?\n\n🔔 कल सुनिए कैसे राम और सीता ने पहली बार एक फूल बगीचे में मिलें।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-39cec4\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#vivahpanchami #siyaram #janakpur #jaishreeram #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-12T09:47:07+0000",
+        "length": 65.2,
+        "permalink_url": "/reel/1491406666429696/"
+      },
       {
         "id": "1607961337686354",
         "description": "😱 माँ दुर्गा: विवाह पंचमी को क्यों माँ लक्ष्मी का पूजन?\n\nक्यों केवल पंचमी को दुर्गा शिखर में रखा जाता है माँ लक्ष्मी का कलश?\n\n🔔 कल सुनिए, हनुमान जी का पहला मिलन किष्किंधा में\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-2ddcf1\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#maadurga #jaimatadi #maalakshmi #navratri #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -11278,6 +11360,92 @@
         "festivalLead": null
       },
       {
+        "id": "2026-12-12_hi_devotional_विवाह-पंचमी-शिव-धनुष-की-रहस्यभरी-कथा",
+        "title": "विवाह पंचमी: शिव धनुष की रहस्यभरी कथा",
+        "socialTitle": "शिव का धनुष क्यों नहीं उठ पाया कोई, राम ने कैसे तोड़ा? 😲",
+        "deity": "ram",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": "Vivah Panchami",
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-12",
+        "duration": 110,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "शिव का धनुष तोड़ने का रहस्य?",
+        "shortFormat": "katha",
+        "katha": "At Sita's swayamvar in Janakpur, no king can lift Shiva's bow; Ram lifts it, breaks it, and Sita garlands him — the wedding of Ram and Sita on Vivah Panchami",
+        "scout": null,
+        "festivalLead": "2026-12-14"
+      },
+      {
+        "id": "2026-12-13_hi_devotional_महादेव-ने-त्रिपुर-को-एक-तीर-से-क्यों-नष्",
+        "title": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😱",
+        "socialTitle": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😮",
+        "deity": "shiva",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-13",
+        "duration": 112,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "तीन नगर एक तीर से क्यों?",
+        "shortFormat": "fact",
+        "katha": "Tripurantaka: Shiva destroys the three flying cities of the demons with a single arrow (Shiva Purana / Mahabharata)",
+        "scout": {
+          "lesserKnown": true,
+          "score": 3.5,
+          "signals": [
+            "S1"
+          ],
+          "vrat": null
+        },
+        "festivalLead": null
+      },
+      {
+        "id": "2026-12-14_hi_devotional_महादेव-की-कथा-जटा-में-गंगा-को-क्यों-पकड़",
+        "title": "महादेव की कथा: जटा में गंगा को क्यों पकड़ा?",
+        "socialTitle": "महादेव ने जटा में गंगा को क्यों पकड़ा? 😲",
+        "deity": "shiva",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-14",
+        "duration": 111,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "गंगा गिरती थी, शिव ने जटा थामा!",
+        "shortFormat": "katha",
+        "katha": "Shiva catches the descending Ganga in his hair to save the earth",
+        "scout": {
+          "lesserKnown": false,
+          "score": 3.5,
+          "signals": [
+            "O8"
+          ],
+          "vrat": null
+        },
+        "festivalLead": null
+      },
+      {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
         "title": "Sunset Whispers on the Shore",
         "socialTitle": null,
@@ -12454,6 +12622,30 @@
         "festivalLead": null
       },
       {
+        "id": "yt_nnZKBd2119g",
+        "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": false,
+        "status": "video",
+        "generatedDate": null,
+        "duration": 652,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": null,
+        "shortFormat": null,
+        "katha": null,
+        "scout": null,
+        "festivalLead": null
+      },
+      {
         "id": "yt_r82OIsO0ueA",
         "title": "महाभारत एपिसोड 1: शांतनु और गंगा | Mahabharat Episode 1",
         "socialTitle": null,
@@ -12706,164 +12898,164 @@
     ],
     "videos": [
       {
-        "id": "diyo70pdboM",
-        "title": "\"नाथ, अपराध हो गया\" भक्त की यह पुकार सुन ठाकुर जी दौड़े आए @BhaktiPath | Indresh ji #shorts",
-        "channel": "Moksha Path Hindi",
-        "views": 2613731,
-        "perHour": 20254,
-        "length": 171
+        "id": "CUP0fflfju4",
+        "title": "💥अंधे सूरदास जी की पुकार सुनकर दौड़े स्वयं श्रीकृष्ण! 😭 भाग -3 | अद्भुत लीला💥 Indresh Upadhyay katha",
+        "channel": "bhakti-ai-studio ",
+        "views": 3981814,
+        "perHour": 45932,
+        "length": 161
       },
       {
         "id": "AP2wxxOOwwU",
         "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
-        "channel": "bhagat maurya",
-        "views": 2482274,
-        "perHour": 87493,
+        "channel": "NEELAM",
+        "views": 3034761,
+        "perHour": 34858,
         "length": 5
-      },
-      {
-        "id": "sGmJJSSu-Mk",
-        "title": "🌺 शबरी माता का संतों के प्रति अद्भुत प्रेम और सेवा भाव 🙏❤️#shorts",
-        "channel": "JAI SHREE RADHE",
-        "views": 2147987,
-        "perHour": 13054,
-        "length": 178
-      },
-      {
-        "id": "aIbRUxFB-1o",
-        "title": "ऋषियों ने शबरी को 'चोर' कहा, फिर रो पड़े 😢 | शबरी कथा भाग 3 #shorts",
-        "channel": "deva.toontales",
-        "views": 1903207,
-        "perHour": 11663,
-        "length": 178
-      },
-      {
-        "id": "3LeDywQUf0o",
-        "title": "#shorts एक राम भक्त की कहानी 🚩🙏🏼 || जय श्री राम #viralvideo #trending #vlog #shortvideo #viral",
-        "channel": "Bhakti Dil Se ",
-        "views": 1700675,
-        "perHour": 26286,
-        "length": 15
-      },
-      {
-        "id": "99czRz5XjTM",
-        "title": "“भोले भक्त गोपाल की भक्ति स्वयं ठाकुर जी आए प्रसाद खाने!” 🙏",
-        "channel": "JAI SHREE RADHE",
-        "views": 1513486,
-        "perHour": 16537,
-        "length": 171
-      },
-      {
-        "id": "Sq7Tx6zUUtw",
-        "title": "तुलसीदास जी को हनुमान जी के दर्शन कैसे हुए?#shorts #spiritualstory #hanumanji #jaishreeram",
-        "channel": "Siyaram Katha Sagar ",
-        "views": 1412710,
-        "perHour": 8601,
-        "length": 128
-      },
-      {
-        "id": "vN_khLebg54",
-        "title": "Sita vs the 1000-headed Ravana 😨 #shorts #ramayan #ravana #mahakali #hindumythology",
-        "channel": "Mytho Legend",
-        "views": 1210726,
-        "perHour": 7295,
-        "length": 130
-      },
-      {
-        "id": "xwnTuTKsuA8",
-        "title": "100 साल बाद यशोदा मैया लाला से मिली 🥹 #radhakrishna #indreshji #shorts",
-        "channel": "कृपा श्यामा जू 🌸",
-        "views": 1161040,
-        "perHour": 13062,
-        "length": 138
       },
       {
         "id": "bwTAvLougt8",
         "title": "The Most Terrifying form of Hanuman Ji  | Ahiravan part 3 | #hindumythology #sanatandharma #ramayan",
         "channel": "Almost Relevant",
-        "views": 1140246,
-        "perHour": 69902,
+        "views": 2957623,
+        "perHour": 39434,
         "length": 178
       },
       {
-        "id": "5Wam5aNOZZU",
-        "title": "पार्वती महादेव की नोक झोंक#ShivParvati#bhakti#natak short",
-        "channel": "Priti Bhakti Vlogs 33",
-        "views": 1068619,
-        "perHour": 9211,
-        "length": 11
+        "id": "V97SKxrNbT8",
+        "title": "एक कंजूस सेठ जी और उनके चालाक मुनीम 😜 #indreshji #shorts #radhakrishna",
+        "channel": "Krishn Bhaktipath ",
+        "views": 2789840,
+        "perHour": 18491,
+        "length": 175
+      },
+      {
+        "id": "99czRz5XjTM",
+        "title": "“भोले भक्त गोपाल की भक्ति स्वयं ठाकुर जी आए प्रसाद खाने!” 🙏",
+        "channel": "JAI SHREE RADHE",
+        "views": 2114149,
+        "perHour": 14075,
+        "length": 171
+      },
+      {
+        "id": "48F52cGnj1Y",
+        "title": "राम नाम की शक्ति के आगे हर शक्ति हार गई! 🚩 | जय श्री राम ❤️ #raam",
+        "channel": "Factorial xyz",
+        "views": 2007219,
+        "perHour": 15364,
+        "length": 173
+      },
+      {
+        "id": "3LeDywQUf0o",
+        "title": "#shorts एक राम भक्त की कहानी 🚩🙏🏼 || जय श्री राम #viralvideo #trending #vlog #shortvideo #viral",
+        "channel": "Bhakti Dil Se ",
+        "views": 1712728,
+        "perHour": 13881,
+        "length": 15
+      },
+      {
+        "id": "xwnTuTKsuA8",
+        "title": "100 साल बाद यशोदा मैया लाला से मिली 🥹 #radhakrishna #indreshji #shorts",
+        "channel": "कृपा श्यामा जू 🌸",
+        "views": 1392780,
+        "perHour": 9438,
+        "length": 138
+      },
+      {
+        "id": "M48dnRneAhM",
+        "title": "मुस्लिम याकूब हुसैन कैसे बने श्रीकृष्ण की परम भक्त😱 @BhaktiPath | Indresh Ji Maharaj  #shorts",
+        "channel": "Moksha Path Hindi",
+        "views": 1319380,
+        "perHour": 14383,
+        "length": 178
+      },
+      {
+        "id": "BPeWBDuvSJw",
+        "title": "जब चूहों ने तोड़ा महादेव का ध्यान, फिर जो हुआ 😂 | शिव-पार्वती",
+        "channel": "Fact Ziya ",
+        "views": 1136318,
+        "perHour": 12839,
+        "length": 37
+      },
+      {
+        "id": "FCx_z1coRk0",
+        "title": "दो-दो पार्वती को देखकर उलझ गए महादेव! 😲 आखिर असली पार्वती कौन थी? 🔱",
+        "channel": "Fact Ziya ",
+        "views": 1135971,
+        "perHour": 8322,
+        "length": 47
       },
       {
         "id": "XG-nONjW-gM",
         "title": "आखिर क्यों एक भक्त ने भगवान से मुँह फेर लिया? 😢🙏 #shorts #shortvideo #shortsfeed #krishna #bhakti",
         "channel": "Kripa Madhuri",
-        "views": 1032618,
-        "perHour": 10778,
+        "views": 1064857,
+        "perHour": 6892,
         "length": 180
       },
       {
-        "id": "Odfe5QtNYx8",
-        "title": "😱 भगवान खुद चले गए भक्त के घर प्रसाद खाने 😂🙏लेकिन अगर पुजारी जी ने पहचान लिया तो क्या होगा#shorts",
-        "channel": "Kanha Leela",
-        "views": 1002783,
-        "perHour": 6041,
-        "length": 180
+        "id": "_YbIWheuXPk",
+        "title": "The Son Hanuman Ji Never  Knew He Had | Ahiravan part-2  #hindumythology #sanatandharma #ramayan",
+        "channel": "Almost Relevant",
+        "views": 1041533,
+        "perHour": 10212,
+        "length": 174
       },
       {
-        "id": "oJePRH0-adw",
-        "title": "भगवान श्री कृष्ण ने अपनी बंसी से बनाया था ये कुआ 😮 #vrindavan #youtubeshorts #foryou #viral #shorts",
-        "channel": "gautam singh ",
-        "views": 908356,
-        "perHour": 7216,
-        "length": 8
+        "id": "9gVmqvUic2A",
+        "title": "सुबह उठते ही यह मंत्र जरूर बोले #shorts #viral #premanandjimaharaj",
+        "channel": "SANT PREM MARG",
+        "views": 1003377,
+        "perHour": 19273,
+        "length": 30
       },
       {
-        "id": "RhBgjLfyagA",
-        "title": "🕉️कैलाश की सबसे धीमी पुकार | महादेव और नंदी की भावुक कहानी Mahadev ki kahani #mahadev #shorts #yt",
-        "channel": "VedRahasya   8m",
-        "views": 904190,
-        "perHour": 6085,
-        "length": 130
+        "id": "66Y8Eocgq2g",
+        "title": "Hanuman Ji Ki 8 Asli Siddhiyan Kya Thi? 99% Log Nahi Jante 9vi Shakti Sabse Mahaan! #shorts  #viral",
+        "channel": "Sonu AI 3D World 🔱",
+        "views": 854872,
+        "perHour": 10315,
+        "length": 177
       },
       {
-        "id": "BPeWBDuvSJw",
-        "title": "जब चूहों ने तोड़ा महादेव का ध्यान, फिर जो हुआ 😂 | शिव-पार्वती",
-        "channel": "Dev Bhakti 2.0",
-        "views": 815649,
-        "perHour": 27359,
-        "length": 37
-      },
-      {
-        "id": "1aQiYDu9un8",
-        "title": "#\"भक्त और भगवान काअटूट रिश्ता...मेरा बासुकि कहां है?🔱#हरहरमहादेव#shorts",
-        "channel": "Sadhana Patel",
-        "views": 791633,
-        "perHour": 6203,
-        "length": 11
-      },
-      {
-        "id": "eHUmfDx_7c4",
-        "title": "स्त्रियाँ शिव जैसा वर क्यों चाहती हैं?🔱❤️ |#Mahadev#Shorts#sad #truelove#shivparvati #viral#trending",
-        "channel": "Gyan Sagar Official ",
-        "views": 739975,
-        "perHour": 6010,
-        "length": 32
-      },
-      {
-        "id": "62I857XYYgI",
-        "title": "Shri Krishna Ki 16,100 Raniyan Kyun Thi? 😳 नरकासुर की कथा #krishna #shorts",
-        "channel": "Abraa Kaa Dabra Show",
-        "views": 717925,
-        "perHour": 6222,
-        "length": 176
-      },
-      {
-        "id": "PPbUC_mah2U",
+        "id": "ZOKVCDI9oSk",
         "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
         "channel": "All Funny Deshi",
-        "views": 644025,
-        "perHour": 15061,
+        "views": 820276,
+        "perHour": 6484,
         "length": 5
+      },
+      {
+        "id": "dIeo1Z8eA8g",
+        "title": "पाँच पांडव असल में कौन थे? इंद्र को महादेव ने कौन-सा श्राप दिया?",
+        "channel": "Hindi Vartalap",
+        "views": 784484,
+        "perHour": 6058,
+        "length": 168
+      },
+      {
+        "id": "nngf-orMgZc",
+        "title": "रामायण के बाद हनुमान जी का क्या हुआ?#shorts #hanuman #akshatguptapodcast #ramayan",
+        "channel": "Hindu IQ",
+        "views": 734066,
+        "perHour": 18126,
+        "length": 179
+      },
+      {
+        "id": "uwiPtDZCOEg",
+        "title": "💪हनुमान जी को ये 4 चीजें गुप्त दान कीजिए।#premanandjimaharaj #motivation#shortvideo",
+        "channel": "    Premanand Marg",
+        "views": 705598,
+        "perHour": 6577,
+        "length": 40
+      },
+      {
+        "id": "Zm0IwnGj378",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "views": 702407,
+        "perHour": 4418,
+        "length": 7
       }
     ],
     "source": "api"
@@ -12872,52 +13064,71 @@
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 848,
-      "views": 640009,
-      "videos": 38
+      "subscribers": 852,
+      "views": 641453,
+      "videos": 40
     },
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-13",
-      "endDate": "2026-12-12"
+      "startDate": "2026-09-15",
+      "endDate": "2026-12-14"
     },
-    "countries": [],
+    "countries": [
+      {
+        "country": "US",
+        "views": 243,
+        "minutes": 38,
+        "share": 100
+      },
+      {
+        "country": "ET",
+        "views": 0,
+        "minutes": 0,
+        "share": 0
+      },
+      {
+        "country": "MX",
+        "views": 0,
+        "minutes": 0,
+        "share": 0
+      }
+    ],
     "weekdays": [
       {
         "name": "Sun",
-        "views": 75,
-        "days": 13,
+        "views": 74,
+        "days": 12,
         "avg": 6
       },
       {
         "name": "Mon",
         "views": 69,
-        "days": 13,
-        "avg": 5
+        "days": 12,
+        "avg": 6
       },
       {
         "name": "Tue",
-        "views": 94,
+        "views": 92,
         "days": 13,
         "avg": 7
       },
       {
         "name": "Wed",
-        "views": 128,
+        "views": 127,
         "days": 13,
         "avg": 10
       },
       {
         "name": "Thu",
-        "views": 220,
-        "days": 12,
-        "avg": 18
+        "views": 265,
+        "days": 13,
+        "avg": 20
       },
       {
         "name": "Fri",
-        "views": 77,
-        "days": 12,
-        "avg": 6
+        "views": 889,
+        "days": 13,
+        "avg": 68
       },
       {
         "name": "Sat",
@@ -12928,62 +13139,75 @@
     ],
     "sources": [
       {
-        "source": "SUBSCRIBER",
-        "views": 199
-      },
-      {
         "source": "SHORTS",
-        "views": 184
+        "views": 958
       },
       {
         "source": "YT_SEARCH",
-        "views": 182
+        "views": 251
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 201
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 143
+        "views": 144
       },
       {
         "source": "YT_CHANNEL",
-        "views": 29
+        "views": 33
       },
       {
         "source": "PLAYLIST",
         "views": 16
       },
       {
-        "source": "NOTIFICATION",
-        "views": 12
+        "source": "YT_OTHER_PAGE",
+        "views": 14
       },
       {
-        "source": "YT_OTHER_PAGE",
-        "views": 8
+        "source": "NOTIFICATION",
+        "views": 12
       },
       {
         "source": "EXT_URL",
         "views": 4
       },
       {
-        "source": "NO_LINK_OTHER",
+        "source": "SOUND_PAGE",
         "views": 3
       },
       {
-        "source": "SOUND_PAGE",
-        "views": 3
+        "source": "NO_LINK_OTHER",
+        "views": 2
       }
     ],
-    "ages": [],
+    "ages": [
+      {
+        "age": "35-44",
+        "percent": 50
+      },
+      {
+        "age": "25-34",
+        "percent": 27
+      },
+      {
+        "age": "45-54",
+        "percent": 23
+      }
+    ],
     "videos": [
       {
-        "id": "EwUq2Vth_k4",
-        "title": "Simon’s Judgment Shattered by a Woman’s Love #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-02T17:00:16Z",
-        "length": 55,
-        "views": 135,
-        "avgViewSec": 18,
+        "id": "jtClnUdo-Vs",
+        "title": "When a Boy’s Loaves Fed Five Thousand #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-11T17:00:14Z",
+        "length": 58,
+        "views": 782,
+        "avgViewSec": 19,
         "avgViewPercent": 33,
-        "subscribersGained": 3,
-        "keptAt30s": 19,
+        "subscribersGained": 7,
+        "keptAt30s": 24,
         "keptAtHalf": 25
       },
       {
@@ -12991,12 +13215,24 @@
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 112,
+        "views": 170,
         "avgViewSec": 12,
         "avgViewPercent": 113,
-        "subscribersGained": 0,
-        "keptAt30s": 90,
+        "subscribersGained": 1,
+        "keptAt30s": 89,
         "keptAtHalf": 117
+      },
+      {
+        "id": "EwUq2Vth_k4",
+        "title": "Simon’s Judgment Shattered by a Woman’s Love #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-02T17:00:16Z",
+        "length": 55,
+        "views": 136,
+        "avgViewSec": 17,
+        "avgViewPercent": 33,
+        "subscribersGained": 3,
+        "keptAt30s": 19,
+        "keptAtHalf": 24
       },
       {
         "id": "bbKXLNImDp8",
@@ -13015,11 +13251,11 @@
         "title": "The Shepherds and the Wise Men | The Life of Jesus, Episode 3",
         "published": "2026-10-31T12:30:04Z",
         "length": 939,
-        "views": 65,
-        "avgViewSec": 96,
+        "views": 66,
+        "avgViewSec": 92,
         "avgViewPercent": 10,
         "subscribersGained": 0,
-        "keptAt30s": 53,
+        "keptAt30s": 56,
         "keptAtHalf": 6
       },
       {
@@ -13107,6 +13343,18 @@
         "keptAtHalf": 17
       },
       {
+        "id": "xqb1aLnHnoU",
+        "title": "When Death Met Faith: Jairus’s Daughter Rises #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-06T17:00:05Z",
+        "length": 60,
+        "views": 20,
+        "avgViewSec": 10,
+        "avgViewPercent": 17,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "z3ZG7Gwcqjs",
         "title": "The First Disciples | The Life of Jesus, Episode 7",
         "published": "2026-11-10T14:39:08Z",
@@ -13141,18 +13389,6 @@
         "subscribersGained": 0,
         "keptAt30s": 27,
         "keptAtHalf": 45
-      },
-      {
-        "id": "xqb1aLnHnoU",
-        "title": "When Death Met Faith: Jairus’s Daughter Rises #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-06T17:00:05Z",
-        "length": 60,
-        "views": 18,
-        "avgViewSec": 10,
-        "avgViewPercent": 17,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       },
       {
         "id": "c_XZ80y-GO8",
@@ -13191,6 +13427,18 @@
         "keptAtHalf": null
       },
       {
+        "id": "6YWGRRdQPiQ",
+        "title": "🌸 Jesus Christ Portrait Made Only with Real Flowers! 🌺✝️ | Amazing Floral Art #shorts",
+        "published": "2026-07-26T12:34:21Z",
+        "length": 9,
+        "views": 11,
+        "avgViewSec": 11,
+        "avgViewPercent": 133,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "9nvps3F_i9E",
         "title": "How a Jesus Bronze Collectible Sculpture Is Made | Complete Casting Process #jesus #shorts",
         "published": "2026-07-08T06:30:22Z",
@@ -13207,7 +13455,7 @@
         "title": "Master Sculptor Workshop | Jesus Marble Sculpture Process | Cinematic Storyboard  #jesus #shorts",
         "published": "2026-07-10T07:30:18Z",
         "length": 11,
-        "views": 9,
+        "views": 10,
         "avgViewSec": 14,
         "avgViewPercent": 136,
         "subscribersGained": 0,
@@ -13215,13 +13463,13 @@
         "keptAtHalf": null
       },
       {
-        "id": "sod4bxQ3VtQ",
-        "title": "The Death of John the Baptist | The Life of Jesus, Episode 19 #Jesus #LifeOfJesus",
-        "published": "2026-12-08T17:00:14Z",
-        "length": 1034,
-        "views": 7,
-        "avgViewSec": 17,
-        "avgViewPercent": 2,
+        "id": "gWH8ySNR9xU",
+        "title": "Herod’s Banquet: The Demand for John’s Head #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-09T17:00:15Z",
+        "length": 52,
+        "views": 9,
+        "avgViewSec": 33,
+        "avgViewPercent": 64,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -13251,25 +13499,13 @@
         "keptAtHalf": null
       },
       {
-        "id": "gWH8ySNR9xU",
-        "title": "Herod’s Banquet: The Demand for John’s Head #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-09T17:00:15Z",
-        "length": 52,
-        "views": 6,
-        "avgViewSec": 42,
-        "avgViewPercent": 81,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "6YWGRRdQPiQ",
-        "title": "🌸 Jesus Christ Portrait Made Only with Real Flowers! 🌺✝️ | Amazing Floral Art #shorts",
-        "published": "2026-07-26T12:34:21Z",
-        "length": 9,
+        "id": "sod4bxQ3VtQ",
+        "title": "The Death of John the Baptist | The Life of Jesus, Episode 19 #Jesus #LifeOfJesus",
+        "published": "2026-12-08T17:00:14Z",
+        "length": 1034,
         "views": 5,
-        "avgViewSec": 10,
-        "avgViewPercent": 118,
+        "avgViewSec": 17,
+        "avgViewPercent": 2,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -13323,14 +13559,26 @@
         "keptAtHalf": null
       },
       {
-        "id": "BxjPIwNERsE",
-        "title": "teri yado ki chadar ode #amen #jesus #faith",
-        "published": "2026-06-19T04:30:06Z",
-        "length": 16,
+        "id": "2ivcCWxjn4s",
+        "title": "Jairus's Daughter | The Life of Jesus, Episode 18 #Jesus #LifeOfJesus",
+        "published": "2026-12-05T17:00:05Z",
+        "length": 1071,
         "views": 2,
-        "avgViewSec": 5,
-        "avgViewPercent": 31,
-        "subscribersGained": 1,
+        "avgViewSec": 526,
+        "avgViewPercent": 49,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
+        "id": "B00YnpvSQk0",
+        "title": "When the Sea Stilled at His Command #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-05T17:00:34Z",
+        "length": 56,
+        "views": 2,
+        "avgViewSec": 23,
+        "avgViewPercent": 41,
+        "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
       },
@@ -13359,25 +13607,13 @@
         "keptAtHalf": null
       },
       {
-        "id": "2ivcCWxjn4s",
-        "title": "Jairus's Daughter | The Life of Jesus, Episode 18 #Jesus #LifeOfJesus",
-        "published": "2026-12-05T17:00:05Z",
-        "length": 1071,
+        "id": "BxjPIwNERsE",
+        "title": "teri yado ki chadar ode #amen #jesus #faith",
+        "published": "2026-06-19T04:30:06Z",
+        "length": 16,
         "views": 1,
-        "avgViewSec": 526,
-        "avgViewPercent": 49,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "B00YnpvSQk0",
-        "title": "When the Sea Stilled at His Command #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-05T17:00:34Z",
-        "length": 56,
-        "views": 1,
-        "avgViewSec": 23,
-        "avgViewPercent": 41,
+        "avgViewSec": 0,
+        "avgViewPercent": 0,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -13420,21 +13656,24 @@
       }
     ],
     "publishUtc": "17:00",
-    "suggested": null
+    "suggested": {
+      "utc": "20:00",
+      "coveredShare": 100
+    }
   },
   "strategy": {
-    "builtAt": "2026-12-12T08:19:02.707Z",
+    "builtAt": "2026-12-14T19:00:33.414Z",
     "format": "alternate",
     "formats": {
       "katha": {
         "count": 1,
         "watched": 32,
-        "views": 797
+        "views": 814
       },
       "fact": {
         "count": 2,
         "watched": 31,
-        "views": 496
+        "views": 502
       }
     },
     "deities": [
@@ -13456,12 +13695,17 @@
       {
         "deity": "vishnu",
         "shorts": 10,
-        "avgViews": 116
+        "avgViews": 117
       },
       {
         "deity": "shiva",
-        "shorts": 8,
-        "avgViews": 104
+        "shorts": 9,
+        "avgViews": 97
+      },
+      {
+        "deity": "ram",
+        "shorts": 3,
+        "avgViews": 65
       },
       {
         "deity": "shani",
@@ -13469,14 +13713,9 @@
         "avgViews": 33
       },
       {
-        "deity": "ram",
-        "shorts": 2,
-        "avgViews": 32
-      },
-      {
         "deity": "devi",
         "shorts": 18,
-        "avgViews": 27
+        "avgViews": 28
       },
       {
         "deity": "krishna",
@@ -13501,54 +13740,54 @@
     ],
     "niche": [
       {
-        "title": "\"नाथ, अपराध हो गया\" भक्त की यह पुकार सुन ठाकुर जी दौड़े आए @BhaktiPath | Indresh ji #shorts",
-        "views": 2613731,
-        "channel": "Moksha Path Hindi"
+        "title": "💥अंधे सूरदास जी की पुकार सुनकर दौड़े स्वयं श्रीकृष्ण! 😭 भाग -3 | अद्भुत लीला💥 Indresh Upadhyay katha",
+        "views": 3981814,
+        "channel": "bhakti-ai-studio "
       },
       {
         "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
-        "views": 2482274,
-        "channel": "bhagat maurya"
-      },
-      {
-        "title": "🌺 शबरी माता का संतों के प्रति अद्भुत प्रेम और सेवा भाव 🙏❤️#shorts",
-        "views": 2147987,
-        "channel": "JAI SHREE RADHE"
-      },
-      {
-        "title": "ऋषियों ने शबरी को 'चोर' कहा, फिर रो पड़े 😢 | शबरी कथा भाग 3 #shorts",
-        "views": 1903207,
-        "channel": "deva.toontales"
-      },
-      {
-        "title": "#shorts एक राम भक्त की कहानी 🚩🙏🏼 || जय श्री राम #viralvideo #trending #vlog #shortvideo #viral",
-        "views": 1700675,
-        "channel": "Bhakti Dil Se "
-      },
-      {
-        "title": "“भोले भक्त गोपाल की भक्ति स्वयं ठाकुर जी आए प्रसाद खाने!” 🙏",
-        "views": 1513486,
-        "channel": "JAI SHREE RADHE"
-      },
-      {
-        "title": "तुलसीदास जी को हनुमान जी के दर्शन कैसे हुए?#shorts #spiritualstory #hanumanji #jaishreeram",
-        "views": 1412710,
-        "channel": "Siyaram Katha Sagar "
-      },
-      {
-        "title": "Sita vs the 1000-headed Ravana 😨 #shorts #ramayan #ravana #mahakali #hindumythology",
-        "views": 1210726,
-        "channel": "Mytho Legend"
-      },
-      {
-        "title": "100 साल बाद यशोदा मैया लाला से मिली 🥹 #radhakrishna #indreshji #shorts",
-        "views": 1161040,
-        "channel": "कृपा श्यामा जू 🌸"
+        "views": 3034761,
+        "channel": "NEELAM"
       },
       {
         "title": "The Most Terrifying form of Hanuman Ji  | Ahiravan part 3 | #hindumythology #sanatandharma #ramayan",
-        "views": 1140246,
+        "views": 2957623,
         "channel": "Almost Relevant"
+      },
+      {
+        "title": "एक कंजूस सेठ जी और उनके चालाक मुनीम 😜 #indreshji #shorts #radhakrishna",
+        "views": 2789840,
+        "channel": "Krishn Bhaktipath "
+      },
+      {
+        "title": "“भोले भक्त गोपाल की भक्ति स्वयं ठाकुर जी आए प्रसाद खाने!” 🙏",
+        "views": 2114149,
+        "channel": "JAI SHREE RADHE"
+      },
+      {
+        "title": "राम नाम की शक्ति के आगे हर शक्ति हार गई! 🚩 | जय श्री राम ❤️ #raam",
+        "views": 2007219,
+        "channel": "Factorial xyz"
+      },
+      {
+        "title": "#shorts एक राम भक्त की कहानी 🚩🙏🏼 || जय श्री राम #viralvideo #trending #vlog #shortvideo #viral",
+        "views": 1712728,
+        "channel": "Bhakti Dil Se "
+      },
+      {
+        "title": "100 साल बाद यशोदा मैया लाला से मिली 🥹 #radhakrishna #indreshji #shorts",
+        "views": 1392780,
+        "channel": "कृपा श्यामा जू 🌸"
+      },
+      {
+        "title": "मुस्लिम याकूब हुसैन कैसे बने श्रीकृष्ण की परम भक्त😱 @BhaktiPath | Indresh Ji Maharaj  #shorts",
+        "views": 1319380,
+        "channel": "Moksha Path Hindi"
+      },
+      {
+        "title": "जब चूहों ने तोड़ा महादेव का ध्यान, फिर जो हुआ 😂 | शिव-पार्वती",
+        "views": 1136318,
+        "channel": "Fact Ziya "
       }
     ],
     "searchTerms": [
@@ -13557,59 +13796,7 @@
         "views": 18
       },
       {
-        "term": "vishnu bhagwan ki murti",
-        "views": 17
-      },
-      {
-        "term": "hanuman ki murti",
-        "views": 7
-      },
-      {
-        "term": "jack the stranger",
-        "views": 6
-      },
-      {
-        "term": "narsingh bhagwan ki murti kaise banaen",
-        "views": 4
-      },
-      {
-        "term": "radha mitti",
-        "views": 4
-      },
-      {
-        "term": "ardhnarishwar status",
-        "views": 3
-      },
-      {
-        "term": "वादिनी की",
-        "views": 3
-      },
-      {
-        "term": "aap to nirale baba roop bhi nirala",
-        "views": 2
-      },
-      {
-        "term": "discipline challenge",
-        "views": 2
-      },
-      {
-        "term": "fa fa fa funk song video",
-        "views": 2
-      },
-      {
-        "term": "hanuman murti",
-        "views": 2
-      },
-      {
         "term": "hariom har har mahadev shambhu",
-        "views": 2
-      },
-      {
-        "term": "hindi movie",
-        "views": 2
-      },
-      {
-        "term": "india pakistan border",
         "views": 2
       }
     ],
@@ -13621,7 +13808,7 @@
       },
       "calendar": {
         "count": 12,
-        "views": 380,
+        "views": 382,
         "watched": 65
       }
     },
