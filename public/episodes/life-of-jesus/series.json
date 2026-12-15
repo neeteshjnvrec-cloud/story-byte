@@ -156,6 +156,13 @@
       "title": "Peter's Confession and the Transfiguration",
       "description": "Peter boldly declares Jesus as the Messiah, prompting a promise of a lasting church, then the Son is glorified on the mountain as Moses and Elijah appear, and finally a desperate father’s plea leads to a healing that shows the power of the risen Lord.",
       "summary": "After the storm, Jesus asks, \"Who do you say I am?\" Peter answers, \"You are the Messiah, the Son of the living God.\" Jesus replies, \"Blessed are you, Simon son of Jonah, for this was not revealed to you by flesh or blood, but by my Father in heaven. And I tell you, you are Peter, and on this rock I will build my church, and the gates of Hades will not prevail against it.\" He then foretells, \"The Son of Man must suffer many things, be rejected, be killed, and on the third day rise again.\" When Peter protests, \"Never, Lord!\" Jesus rebukes him, \"Get behind me, Satan!\" Six days later Jesus leads Peter, James, and John up a high mountain. While they are with Him, \"His face shone like the sun, and His garments became dazzling white.\" Moses and Elijah appear, speaking with Him about His upcoming departure. Then a cloud overshadows them and a voice from the cloud says, \"This is my Son, whom I love. Listen to him!\" The three disciples fall to the ground, trembling with awe. Descending the mountain, they find a desperate father crying, \"Lord, have mercy on my son!\" The boy is possessed and mute, and the father pleads, \"He is tormented and cannot speak.\" Jesus asks, \"What is the matter with him?\" and commands the spirit, \"Be silent and come out!\" The spirit leaves, the boy is restored to speech, and the father falls at Jesus' feet, thanking Him for the miracle."
+    },
+    {
+      "season": "1",
+      "episode": "23",
+      "title": "Faith Like a Mustard Seed",
+      "description": "Jesus reveals that a mustard‑seed of faith can move mountains, defines true greatness through childlike humility, expands forgiveness to boundless limits, and ends with a lawyer’s probing question about who a neighbour truly is.",
+      "summary": "After descending the mountain, Jesus meets a desperate father whose son is tormented by an unclean spirit the disciples could not cast out. The father falls at Jesus’ feet and cries, \"I believe; help my unbelief!\" Jesus rebukes the disciples for their little faith and says, \"If you have faith as a mustard seed, you can say to this mountain, ‘Move from here to there,’ and it will move.\" He commands the spirit to be silent, the boy is healed, and the crowd marvels at the power of such tiny faith. The disciples begin to argue about who among them is the greatest. Jesus calls a little child to stand among them and says, \"Whoever welcomes one such child in my name welcomes me.\" Peter then asks, \"Lord, how many times shall I forgive a brother who sins against me?\" Jesus answers, \"Seventy times seven,\" and proceeds to tell the parable of the unforgiving servant, illustrating the kingdom’s demand for limitless mercy. A lawyer, an expert in the law, approaches Jesus and asks, \"Teacher, what must I do to inherit eternal life?\" After hearing Jesus speak of loving God with all one’s heart and loving one’s neighbour as oneself, the lawyer, seeking clarification, asks, \"And who is my neighbour?\" The episode ends on this poignant question, setting the stage for the lesson to follow."
     }
   ],
   "characters": [
@@ -168,32 +175,6 @@
       "name": "Peter",
       "role": "Simon Peter, a fisherman, the leading disciple",
       "look": "Peter: a sturdy fisherman in his thirties with curly greying dark hair, a thick beard and a brown tunic"
-    },
-    {
-      "name": "James",
-      "role": "son of Zebedee, a fisherman and disciple",
-      "look": "James: a strong young fisherman with dark hair and a beard in a dark blue tunic"
-    },
-    {
-      "name": "Apostle John",
-      "role": "son of Zebedee, the youngest disciple, \"the disciple Jesus loved\"",
-      "look": "Apostle John: a young man in his early twenties with wavy dark hair, barely a beard, in a green tunic"
-    },
-    {
-      "name": "Moses",
-      "role": "the great prophet of old",
-      "look": "Moses: a radiant old prophet with a long white beard and white robes, glowing with light"
-    },
-    {
-      "name": "Elijah",
-      "role": "the prophet of old",
-      "look": "Elijah: a radiant old prophet with a long grey beard and a rough mantle, glowing with light"
-    },
-    {
-      "name": "Father",
-      "nativeName": "Father",
-      "role": "Desperate father pleading for his son",
-      "look": "a distressed man in simple robes with a worried expression"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
