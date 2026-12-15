@@ -149,6 +149,13 @@
       "title": "Jesus Walks on Water",
       "description": "A night of miracles on the storm‑tossed lake leads to a daring step of faith, followed by a startling confession that reshapes the disciples’ destiny.",
       "summary": "As darkness falls, the disciples struggle against the wind while Jesus walks toward their boat on the sea. They cry out in terror, \"Lord, is it you?\" and He answers, \"Take courage, it is I; do not be afraid.\" The wind ceases and the disciples are left trembling yet awestruck. Peter, hearing Jesus, steps out of the boat and walks on the water toward Him. When he sees the strong wind he begins to sink and shouts, \"Lord, save me!\" Jesus immediately reaches out, grabs him, and says, \"You of little faith, why did you doubt?\" The two return to the boat, and the storm calms completely. At daybreak Jesus gathers the crowd and declares, \"I am the bread of life.\" When many disciples turn away, Peter declares, \"Lord, to whom shall we go? You have the words of eternal life.\" The episode closes with Jesus asking them, \"Who do you say I am?\""
+    },
+    {
+      "season": "1",
+      "episode": "22",
+      "title": "Peter's Confession and the Transfiguration",
+      "description": "Peter boldly declares Jesus as the Messiah, prompting a promise of a lasting church, then the Son is glorified on the mountain as Moses and Elijah appear, and finally a desperate father’s plea leads to a healing that shows the power of the risen Lord.",
+      "summary": "After the storm, Jesus asks, \"Who do you say I am?\" Peter answers, \"You are the Messiah, the Son of the living God.\" Jesus replies, \"Blessed are you, Simon son of Jonah, for this was not revealed to you by flesh or blood, but by my Father in heaven. And I tell you, you are Peter, and on this rock I will build my church, and the gates of Hades will not prevail against it.\" He then foretells, \"The Son of Man must suffer many things, be rejected, be killed, and on the third day rise again.\" When Peter protests, \"Never, Lord!\" Jesus rebukes him, \"Get behind me, Satan!\" Six days later Jesus leads Peter, James, and John up a high mountain. While they are with Him, \"His face shone like the sun, and His garments became dazzling white.\" Moses and Elijah appear, speaking with Him about His upcoming departure. Then a cloud overshadows them and a voice from the cloud says, \"This is my Son, whom I love. Listen to him!\" The three disciples fall to the ground, trembling with awe. Descending the mountain, they find a desperate father crying, \"Lord, have mercy on my son!\" The boy is possessed and mute, and the father pleads, \"He is tormented and cannot speak.\" Jesus asks, \"What is the matter with him?\" and commands the spirit, \"Be silent and come out!\" The spirit leaves, the boy is restored to speech, and the father falls at Jesus' feet, thanking Him for the miracle."
     }
   ],
   "characters": [
@@ -161,6 +168,32 @@
       "name": "Peter",
       "role": "Simon Peter, a fisherman, the leading disciple",
       "look": "Peter: a sturdy fisherman in his thirties with curly greying dark hair, a thick beard and a brown tunic"
+    },
+    {
+      "name": "James",
+      "role": "son of Zebedee, a fisherman and disciple",
+      "look": "James: a strong young fisherman with dark hair and a beard in a dark blue tunic"
+    },
+    {
+      "name": "Apostle John",
+      "role": "son of Zebedee, the youngest disciple, \"the disciple Jesus loved\"",
+      "look": "Apostle John: a young man in his early twenties with wavy dark hair, barely a beard, in a green tunic"
+    },
+    {
+      "name": "Moses",
+      "role": "the great prophet of old",
+      "look": "Moses: a radiant old prophet with a long white beard and white robes, glowing with light"
+    },
+    {
+      "name": "Elijah",
+      "role": "the prophet of old",
+      "look": "Elijah: a radiant old prophet with a long grey beard and a rough mantle, glowing with light"
+    },
+    {
+      "name": "Father",
+      "nativeName": "Father",
+      "role": "Desperate father pleading for his son",
+      "look": "a distressed man in simple robes with a worried expression"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
