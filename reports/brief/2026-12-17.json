@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-17",
+  "deity": "hanuman",
+  "deityName": "हनुमान जी",
+  "katha": "Panchmukhi Hanuman: Hanuman takes five faces to blow out five lamps and kill Ahiravan in Patal (Ramayana regional tradition / folk tradition)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "Ramayana regional tradition / folk tradition",
+  "folk": true,
+  "angle": "",
+  "titleWords": [],
+  "score": 2,
+  "why": [
+    "score 2: no direct signal + seldom-told bonus 1.5",
+    "bonus 2"
+  ],
+  "trendingDeities": [
+    "hanuman 28",
+    "krishna 15",
+    "shiva 8",
+    "vishnu 5.5"
+  ],
+  "calendarDefault": "vishnu: Varaha avatar — Vishnu as a boar lifts Mother Earth from the cosmic ocean",
+  "genericSignals": [
+    "I3",
+    "I7",
+    "G1",
+    "G3",
+    "G5",
+    "G6"
+  ],
+  "candidates": [
+    {
+      "katha": "Panchmukhi Hanuman: Hanuman takes five faces to blow out five lamps and kill Ahiravan in Patal (Ramayana regional tradition / folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Hanuman covers himself in sindoor: he sees Sita's sindoor and wants Ram to live forever (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Sampati, Jatayu's elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "efTqqSWBO60",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 1171104,
+        "published": "2026-12-15T02:30:07Z",
+        "length": 6,
+        "perHour": 28457
+      },
+      {
+        "id": "Dk5OyL6E6_c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 441406,
+        "published": "2026-12-16T02:18:01Z",
+        "length": 6,
+        "perHour": 25434
+      },
+      {
+        "id": "-24smCPwP28",
+        "title": "3 मिनट में हनुमान जी के 108 नाम | मंगलवार विशेष 🚩 #shorts",
+        "channel": "Divya Dhara",
+        "channelId": "UCjqEcBsrdO_1aifwL6FSSMA",
+        "views": 797386,
+        "published": "2026-12-15T03:47:20Z",
+        "length": 180,
+        "perHour": 20002
+      },
+      {
+        "id": "5Agh9M1w9GQ",
+        "title": "🚩देर है, अंधेर नहीं! | श्रीकृष्ण की ये बातें बदल देंगी आपकी सोच  | Krishna Vani #Shorts #Krishna 🔥",
+        "channel": "Geeta Vani",
+        "channelId": "UCDoc2G005G-4ZbUSjWTITyg",
+        "views": 420975,
+        "published": "2026-12-15T13:29:09Z",
+        "length": 154,
+        "perHour": 13954
+      },
+      {
+        "id": "OW1yyw_HTNc",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "chandankumar098",
+        "channelId": "UCt0znjLbJbqxw3iNkQKuedg",
+        "views": 179340,
+        "published": "2026-12-16T04:32:52Z",
+        "length": 7,
+        "perHour": 11871
+      },
+      {
+        "id": "oYhb7UnGYFA",
+        "title": "भगवान शिव की बहन कौन थीं? | असावरी देवी की अनसुनी कथा #shorts",
+        "channel": "श्रद्धा दीप",
+        "channelId": "UC3j2uXXxpXd-hWaT88b9tOQ",
+        "views": 350604,
+        "published": "2026-12-15T14:04:40Z",
+        "length": 98,
+        "perHour": 11854
+      },
+      {
+        "id": "ozNxWvbtFFY",
+        "title": "देखिए इस कुए को श्री कृष्ण ने अपनी बंसी से बनाया था 😮 #vrindavan #youtubeshorts #viral #shorts",
+        "channel": "gautam singh ",
+        "channelId": "UC9xn6IY9GdE7pCn9gsHpFuw",
+        "views": 204416,
+        "published": "2026-12-16T02:19:40Z",
+        "length": 8,
+        "perHour": 11797
+      },
+      {
+        "id": "lKpM1U4OYas",
+        "title": "Garud puran ke 4 bhayanak narak aur karmon ka fal [Pauranik katha] #shorts",
+        "channel": "Epic Tales India",
+        "channelId": "UC_tru5Z2ONoKAAfcUcSjhRQ",
+        "views": 311978,
+        "published": "2026-12-15T14:00:22Z",
+        "length": 103,
+        "perHour": 10522
+      },
+      {
+        "id": "bHHDfs7wHCQ",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 169481,
+        "published": "2026-12-16T02:30:19Z",
+        "length": 5,
+        "perHour": 9882
+      },
+      {
+        "id": "_w63dN0lYAA",
+        "title": "हिंदू धर्म अपनाना चाहता हूँ! आखिर क्यों? 😱 | अनिरुद्धाचार्य जी महाराज#shorts",
+        "channel": "Nisha Bhajan- Ram Ram",
+        "channelId": "UC2REPBJUQ0qPS2YxQNbU4Xw",
+        "views": 627552,
+        "published": "2026-12-14T01:30:45Z",
+        "length": 138,
+        "perHour": 9488
+      },
+      {
+        "id": "Q3TjvylhSTw",
+        "title": "🙏 मीराबाई का दिव्य स्वप्न विवाह! जब स्वयं द्वारिकाधीश बने दूल्हा और ब्रह्मा जी बने पुरोहित ❤️",
+        "channel": "JAI SHREE RADHE",
+        "channelId": "UC5Z-30P8j5kCxiU_9nwWsmQ",
+        "views": 277758,
+        "published": "2026-12-15T12:28:06Z",
+        "length": 151,
+        "perHour": 8906
+      },
+      {
+        "id": "5zhomFQhUUs",
+        "title": "#jay​​​​ Shri Radhe Krishna #🙏🥰jayShriRadheKrishna#aniruddh​​​​ Aacharya #Katha​​​​",
+        "channel": "official Sangya",
+        "channelId": "UCCYldn_lZZ0z4hNSXCcMovA",
+        "views": 128948,
+        "published": "2026-12-16T04:28:37Z",
+        "length": 12,
+        "perHour": 8496
+      }
+    ],
+    "outliers": [
+      {
+        "id": "5Agh9M1w9GQ",
+        "title": "🚩देर है, अंधेर नहीं! | श्रीकृष्ण की ये बातें बदल देंगी आपकी सोच  | Krishna Vani #Shorts #Krishna 🔥",
+        "channel": "Geeta Vani",
+        "channelId": "UCDoc2G005G-4ZbUSjWTITyg",
+        "views": 420975,
+        "published": "2026-12-15T13:29:09Z",
+        "length": 154,
+        "ratio": 198.7
+      },
+      {
+        "id": "k75f1V4CRdY",
+        "title": "एक महीने तक शादी क्यों नहीं होती? सूर्यदेव के रथ का वो रहस्य | 16 दिसंबर से खरमास",
+        "channel": "श्रद्धा दीप",
+        "channelId": "UC3j2uXXxpXd-hWaT88b9tOQ",
+        "views": 3184603,
+        "published": "2026-12-14T11:43:18Z",
+        "length": 98,
+        "ratio": 51.8
+      },
+      {
+        "id": "CQALEvFZlx4",
+        "title": "आज भी जगन्नाथ पुरी में धड़कता है श्री कृष्ण का जीवित हृदय! 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 4298752,
+        "published": "2026-12-03T12:59:11Z",
+        "length": 139,
+        "ratio": 18.2
+      },
+      {
+        "id": "2glplTGkUfg",
+        "title": "उत्पन्ना एकादशी पर सुनें विष्णु जी के 108 नाम 🙏 | 108 Names of Lord Vishnu",
+        "channel": "Divya Dhara",
+        "channelId": "UCjqEcBsrdO_1aifwL6FSSMA",
+        "views": 1295935,
+        "published": "2026-12-04T00:50:42Z",
+        "length": 160,
+        "ratio": 12.1
+      },
+      {
+        "id": "1CnT1w1kVUU",
+        "title": "श्रीकृष्ण कहते हैं ,जो तुम्हें छोड़कर चले गए, उन्हें भूल जाओ… अब मेरी बात सुनो! Krishna Vani #Shorts",
+        "channel": "Geeta Vani",
+        "channelId": "UCDoc2G005G-4ZbUSjWTITyg",
+        "views": 21829,
+        "published": "2026-12-13T13:29:13Z",
+        "length": 129,
+        "ratio": 10.3
+      },
+      {
+        "id": "Dk5OyL6E6_c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 441406,
+        "published": "2026-12-16T02:18:01Z",
+        "length": 6,
+        "ratio": 9.1
+      },
+      {
+        "id": "KxxEWcgeyog",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 413259,
+        "published": "2026-12-09T02:09:47Z",
+        "length": 6,
+        "ratio": 8.5
+      },
+      {
+        "id": "EBkqajmvo-k",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "chandankumar098",
+        "channelId": "UCt0znjLbJbqxw3iNkQKuedg",
+        "views": 1517097,
+        "published": "2026-12-04T04:38:54Z",
+        "length": 7,
+        "ratio": 8.1
+      },
+      {
+        "id": "GX-GGhrR0C8",
+        "title": "माता सीता ने फल्गु नदी को श्राप क्यों दिया? | गया की अनसुनी कथा",
+        "channel": "श्रद्धा दीप",
+        "channelId": "UC3j2uXXxpXd-hWaT88b9tOQ",
+        "views": 476368,
+        "published": "2026-12-11T05:27:24Z",
+        "length": 101,
+        "ratio": 7.7
+      },
+      {
+        "id": "-24smCPwP28",
+        "title": "3 मिनट में हनुमान जी के 108 नाम | मंगलवार विशेष 🚩 #shorts",
+        "channel": "Divya Dhara",
+        "channelId": "UCjqEcBsrdO_1aifwL6FSSMA",
+        "views": 797386,
+        "published": "2026-12-15T03:47:20Z",
+        "length": 180,
+        "ratio": 7.5
+      }
+    ],
+    "comments": [
+      {
+        "text": "108 नामों में से आपको कौन-सा नाम सबसे प्रिय है? 🪷 कमेंट में वही नाम लिखें 👇",
+        "likes": 245,
+        "video": "उत्पन्ना एकादशी पर सुनें विष्णु जी के 108 नाम 🙏 | 108 Names of Lord Vishnu",
+        "channel": "Divya Dhara"
+      },
+      {
+        "text": "Pine me please narayana Narayana ❤❤❤",
+        "likes": 4,
+        "video": "आज भी जगन्नाथ पुरी में धड़कता है श्री कृष्ण का जीवित हृदय! 😱 #facts",
+        "channel": "Priyansh Shukla"
+      }
+    ],
+    "instagram": [
+      {
+        "caption": "Hanuman jiiiiiiiiiiiii 🤗🙏🌸. . . #HanumanArt #artist #art #RamNaam #Bhakti",
+        "likes": 916573,
+        "comments": 1788,
+        "at": "2026-12-09T01:01:39+0000"
+      },
+      {
+        "caption": "🌺 माँ शीतला की कृपा से हर घर में सुख, शांति और खुशहाली बनी रहे। माँ अपने सभी भक्तों के दुख-दर्द दूर करें और सबकी झोली खुशियों से भर दें। 🙏❤️ सच्चे भक्त हैं तो",
+        "likes": 555133,
+        "comments": 50449,
+        "at": "2026-12-13T01:55:03+0000"
+      },
+      {
+        "caption": "Ram dulare❣️.. #bhakti #sketch #pencil #drawing #artist",
+        "likes": 108004,
+        "comments": 995,
+        "at": "2026-12-12T05:01:53+0000"
+      },
+      {
+        "caption": "Humble heart , fearless soul - SHIVA♥️ #bholenath #bhakti #shiva #cosmic",
+        "likes": 46315,
+        "comments": 28,
+        "at": "2026-12-12T14:30:04+0000"
+      },
+      {
+        "caption": "🌌🙏 जब स्वयं नारायण अपना विराट स्वरूप दिखाते हैं, तब समस्त ब्रह्मांड भी उनके भीतर समाया दिखाई देता है… 🙏🌌 न कोई आदि, न कोई अंत… न कोई सीमा, न कोई बंधन। वही प",
+        "likes": 38143,
+        "comments": 187,
+        "at": "2026-12-09T14:04:44+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 01 दिसंबर 2026, कार्तिक कृष्ण अष्टमी (कालभैरव अष्टमी) - मंगलवार मध्याह्न श्रृंगार 1226",
+        "likes": 34818,
+        "comments": 1153,
+        "at": "2026-12-01T07:06:57+0000"
+      },
+      {
+        "caption": "Jai bajarangbali #bhakti #sketch #pencil #drawings #artist",
+        "likes": 32408,
+        "comments": 1700,
+        "at": "2026-12-12T02:11:59+0000"
+      },
+      {
+        "caption": "Hanuman Ji, carries the strength to lift mountains and a heart that melts at the name of Shri Ram. Fearless in battle and gentle in devotion, he protects every ",
+        "likes": 32862,
+        "comments": 318,
+        "at": "2026-12-04T15:05:05+0000"
+      }
+    ],
+    "searches": [
+      "भगवान विष्णु की कथा",
+      "विष्णु भगवान की कथा छोटी सी",
+      "भगवान विष्णु",
+      "विष्णु भगवान की कथा सुना दो",
+      "भगवान विष्णु की कहानी",
+      "भगवान विष्णु का",
+      "विष्णु भगवान की कथा एकादशी",
+      "विष्णु भगवान की कथा बृहस्पतिवार",
+      "भगवान विष्णु का मत्स्य अवतार",
+      "विष्णु भगवान की कथा बृहस्पति",
+      "विष्णु भगवान की कथा दिखाइए",
+      "भगवान विष्णु के 108 नाम"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 18
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
