@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-18",
+  "deity": "krishna",
+  "deityName": "गीता जयंती",
+  "katha": "On the battlefield of Kurukshetra, Arjuna lays down his bow before his own family, and Krishna speaks the Bhagavad Gita to him — and shows him his universal form",
+  "lesserKnown": false,
+  "calendar": "Gita Jayanti on 2026-12-20",
+  "source": null,
+  "folk": false,
+  "angle": "क्यों कृष्ण ने अर्जुन को गीता सुनाई?",
+  "titleWords": [
+    "gita jayanti",
+    "speech",
+    "2026"
+  ],
+  "score": 8,
+  "why": [
+    "score 8: G2 \"gita jayanti express\" (a YouTube search suggestion); G4 \"gita jayanti speech\" (a YouTube search suggestion); G7 \"gita jayanti\" (a YouTube search suggestion); G10 \"gita jayanti 2026\" (a YouTube search suggestion)",
+    "bonus 4 (Gita Jayanti on 2026-12-20)"
+  ],
+  "trendingDeities": [
+    "hanuman 29",
+    "krishna 11.5",
+    "shiva 10",
+    "vishnu 3"
+  ],
+  "calendarDefault": "krishna: On the battlefield of Kurukshetra, Arjuna lays down his bow before his own family, and Krishna speaks the Bhagavad Gita to him — and shows him his universal form",
+  "genericSignals": [
+    "Y7",
+    "G1",
+    "G3",
+    "G5",
+    "G6",
+    "G8",
+    "G9"
+  ],
+  "candidates": [
+    {
+      "katha": "On the battlefield of Kurukshetra, Arjuna lays down his bow before his own family, and Krishna speaks the Bhagavad Gita to him — and shows him his universal form [Gita Jayanti on 2026-12-20]",
+      "score": 8,
+      "lesser": false,
+      "signals": [
+        "G2",
+        "G4",
+        "G7",
+        "G10"
+      ]
+    },
+    {
+      "katha": "Makhan chor — baby Krishna stealing butter and Yashoda catching him",
+      "score": 7.5,
+      "lesser": false,
+      "signals": [
+        "V1",
+        "O3",
+        "O5"
+      ]
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Hanuman covers himself in sindoor: he sees Sita's sindoor and wants Ram to live forever (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "efTqqSWBO60",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 1180529,
+        "published": "2026-12-15T02:30:07Z",
+        "length": 6,
+        "perHour": 18124
+      },
+      {
+        "id": "TaHdwCtqfKA",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Sonu_film1",
+        "channelId": "UC2b3ad9eINGJsRz2z6c85GQ",
+        "views": 299602,
+        "published": "2026-12-17T02:30:03Z",
+        "length": 6,
+        "perHour": 17482
+      },
+      {
+        "id": "Dk5OyL6E6_c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 555779,
+        "published": "2026-12-16T02:18:01Z",
+        "length": 6,
+        "perHour": 13445
+      },
+      {
+        "id": "-24smCPwP28",
+        "title": "3 मिनट में हनुमान जी के 108 नाम | मंगलवार विशेष 🚩 #shorts",
+        "channel": "Divya Dhara",
+        "channelId": "UCjqEcBsrdO_1aifwL6FSSMA",
+        "views": 835426,
+        "published": "2026-12-15T03:47:20Z",
+        "length": 180,
+        "perHour": 13084
+      },
+      {
+        "id": "H4BnmAE8-jw",
+        "title": "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha",
+        "channel": "Divine Bhakti vibes",
+        "channelId": "UC-F9NymSRhi6sw6ALSLVpOQ",
+        "views": 616162,
+        "published": "2026-12-15T14:40:20Z",
+        "length": 180,
+        "perHour": 11633
+      },
+      {
+        "id": "ppsQeDHY4EM",
+        "title": "प्रभु श्रीराम को बचाने के लिए खाई में कूद पड़े हनुमान जी!🚩🙏 #shorts",
+        "channel": "सनातन झंकार ",
+        "channelId": "UCvASusVgjBfSufOcSoMFNFg",
+        "views": 625087,
+        "published": "2026-12-15T03:30:14Z",
+        "length": 21,
+        "perHour": 9747
+      },
+      {
+        "id": "0ONd1nRjwbk",
+        "title": "सुबह उठते ही ये मंत्र जरूर बोले #radheradhe #premanandjimaharaj #youtubeshorts #viral #shorts",
+        "channel": "Radhakrishnan love jodi ",
+        "channelId": "UCXZA54cI6p9xAMKKQTtNhGA",
+        "views": 349782,
+        "published": "2026-12-16T07:25:13Z",
+        "length": 30,
+        "perHour": 9658
+      },
+      {
+        "id": "lKpM1U4OYas",
+        "title": "Garud puran ke 4 bhayanak narak aur karmon ka fal [Pauranik katha] #shorts",
+        "channel": "Epic Tales India",
+        "channelId": "UC_tru5Z2ONoKAAfcUcSjhRQ",
+        "views": 504945,
+        "published": "2026-12-15T14:00:22Z",
+        "length": 103,
+        "perHour": 9415
+      },
+      {
+        "id": "bWQLyiyIHeQ",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 155577,
+        "published": "2026-12-17T02:30:24Z",
+        "length": 5,
+        "perHour": 9081
+      },
+      {
+        "id": "5Agh9M1w9GQ",
+        "title": "🚩देर है, अंधेर नहीं! | श्रीकृष्ण की ये बातें बदल देंगी आपकी सोच  | Krishna Vani #Shorts #Krishna 🔥",
+        "channel": "Geeta Vani",
+        "channelId": "UCDoc2G005G-4ZbUSjWTITyg",
+        "views": 455273,
+        "published": "2026-12-15T13:29:09Z",
+        "length": 154,
+        "perHour": 8407
+      },
+      {
+        "id": "5UmCQYNBsOg",
+        "title": "काशी विश्वनाथ ज्योतिर्लिंग की अद्भुत कथा 😱 | कैसे प्रकट हुए बाबा विश्वनाथ? | Kashi Vishwanath",
+        "channel": "भोले के सरकारी भक्त ",
+        "channelId": "UC-i06NQmB0V1WA2PdcpY4Zw",
+        "views": 246110,
+        "published": "2026-12-16T12:32:13Z",
+        "length": 180,
+        "perHour": 7913
+      },
+      {
+        "id": "oYhb7UnGYFA",
+        "title": "भगवान शिव की बहन कौन थीं? | असावरी देवी की अनसुनी कथा #shorts",
+        "channel": "श्रद्धा दीप",
+        "channelId": "UC3j2uXXxpXd-hWaT88b9tOQ",
+        "views": 414897,
+        "published": "2026-12-15T14:04:40Z",
+        "length": 98,
+        "perHour": 7746
+      }
+    ],
+    "outliers": [
+      {
+        "id": "H4BnmAE8-jw",
+        "title": "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha",
+        "channel": "Divine Bhakti vibes",
+        "channelId": "UC-F9NymSRhi6sw6ALSLVpOQ",
+        "views": 616162,
+        "published": "2026-12-15T14:40:20Z",
+        "length": 180,
+        "ratio": 745.1
+      },
+      {
+        "id": "ppsQeDHY4EM",
+        "title": "प्रभु श्रीराम को बचाने के लिए खाई में कूद पड़े हनुमान जी!🚩🙏 #shorts",
+        "channel": "सनातन झंकार ",
+        "channelId": "UCvASusVgjBfSufOcSoMFNFg",
+        "views": 625087,
+        "published": "2026-12-15T03:30:14Z",
+        "length": 21,
+        "ratio": 392.4
+      },
+      {
+        "id": "8Pj-og2NSos",
+        "title": "माखन चुराकर भागे कान्हा, पीछे दौड़ीं राधा 😍❤️ | नटखट कृष्ण की लीला #Shorts",
+        "channel": "सनातन झंकार ",
+        "channelId": "UCvASusVgjBfSufOcSoMFNFg",
+        "views": 30179,
+        "published": "2026-12-16T13:07:25Z",
+        "length": 17,
+        "ratio": 18.9
+      },
+      {
+        "id": "daCy9yO2_S8",
+        "title": "“भोंदू के प्रेम के आगे झुक गए ठाकुरजी ❤️ | श्रीकृष्ण की अनोखी लीला”",
+        "channel": "Divine Bhakti vibes",
+        "channelId": "UC-F9NymSRhi6sw6ALSLVpOQ",
+        "views": 12672,
+        "published": "2026-12-10T11:40:10Z",
+        "length": 164,
+        "ratio": 15.3
+      },
+      {
+        "id": "yICw4k9NCDE",
+        "title": "राधा ने कान्हा को दिया माखन का प्यारा उपहार 😍❤️ | राधा-कृष्ण की सुंदर लीला #Shorts",
+        "channel": "सनातन झंकार ",
+        "channelId": "UCvASusVgjBfSufOcSoMFNFg",
+        "views": 18400,
+        "published": "2026-12-10T12:30:15Z",
+        "length": 14,
+        "ratio": 11.6
+      },
+      {
+        "id": "Dk5OyL6E6_c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 555779,
+        "published": "2026-12-16T02:18:01Z",
+        "length": 6,
+        "ratio": 11.4
+      },
+      {
+        "id": "_7RYCuuqdI0",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Sonu_film1",
+        "channelId": "UC2b3ad9eINGJsRz2z6c85GQ",
+        "views": 464385,
+        "published": "2026-12-13T02:30:38Z",
+        "length": 7,
+        "ratio": 9.5
+      },
+      {
+        "id": "KxxEWcgeyog",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 414552,
+        "published": "2026-12-09T02:09:47Z",
+        "length": 6,
+        "ratio": 8.5
+      },
+      {
+        "id": "2glplTGkUfg",
+        "title": "उत्पन्ना एकादशी पर सुनें विष्णु जी के 108 नाम 🙏 | 108 Names of Lord Vishnu",
+        "channel": "Divya Dhara",
+        "channelId": "UCjqEcBsrdO_1aifwL6FSSMA",
+        "views": 1322460,
+        "published": "2026-12-04T00:50:42Z",
+        "length": 160,
+        "ratio": 8.4
+      },
+      {
+        "id": "efTqqSWBO60",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 1180529,
+        "published": "2026-12-15T02:30:07Z",
+        "length": 6,
+        "ratio": 6.7
+      }
+    ],
+    "comments": [
+      {
+        "text": "अरे! माखन चुराकर भागने वाले हमारे नटखट कान्हा को राधा रानी ने पकड़ ही लिया! आपको राधा-कृष्ण की यह प्यारी शरारत कैसी लगी? ❤️ कमेंट में प्रेम से लिखें – राधे राधे! 🙏 जय श्री कृष्ण!",
+        "likes": 0,
+        "video": "माखन चुराकर भागे कान्हा, पीछे दौड़ीं राधा 😍❤️ | नटखट कृष्ण की लीला #Shorts",
+        "channel": "सनातन झंकार "
+      }
+    ],
+    "instagram": [],
+    "searches": [
+      "गीता जयंती",
+      "gita jayanti express",
+      "गीता जयंती कुरुक्षेत्र",
+      "gita jayanti speech",
+      "गीता पाठ की कथा",
+      "गीता जयंती कीर्तन",
+      "gita jayanti",
+      "गीता जी की कथा",
+      "गीता जयंती कुरूक्षेत्र",
+      "gita jayanti 2026",
+      "गीता जयंती एक्सप्रेस",
+      "gita jayanti 2026 date"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 18
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      }
+    ]
+  },
+  "errors": [
+    "Instagram #sanatandharma: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session ",
+    "Instagram #bhakti: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session "
+  ]
+}
