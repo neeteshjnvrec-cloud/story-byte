@@ -163,6 +163,13 @@
       "title": "Faith Like a Mustard Seed",
       "description": "Jesus reveals that a mustard‑seed of faith can move mountains, defines true greatness through childlike humility, expands forgiveness to boundless limits, and ends with a lawyer’s probing question about who a neighbour truly is.",
       "summary": "After descending the mountain, Jesus meets a desperate father whose son is tormented by an unclean spirit the disciples could not cast out. The father falls at Jesus’ feet and cries, \"I believe; help my unbelief!\" Jesus rebukes the disciples for their little faith and says, \"If you have faith as a mustard seed, you can say to this mountain, ‘Move from here to there,’ and it will move.\" He commands the spirit to be silent, the boy is healed, and the crowd marvels at the power of such tiny faith. The disciples begin to argue about who among them is the greatest. Jesus calls a little child to stand among them and says, \"Whoever welcomes one such child in my name welcomes me.\" Peter then asks, \"Lord, how many times shall I forgive a brother who sins against me?\" Jesus answers, \"Seventy times seven,\" and proceeds to tell the parable of the unforgiving servant, illustrating the kingdom’s demand for limitless mercy. A lawyer, an expert in the law, approaches Jesus and asks, \"Teacher, what must I do to inherit eternal life?\" After hearing Jesus speak of loving God with all one’s heart and loving one’s neighbour as oneself, the lawyer, seeking clarification, asks, \"And who is my neighbour?\" The episode ends on this poignant question, setting the stage for the lesson to follow."
+    },
+    {
+      "season": "1",
+      "episode": "24",
+      "title": "The Good Samaritan",
+      "description": "Jesus teaches the timeless truth of love through the Good Samaritan, then reveals the true devotion of Mary over Martha, and ends with a glimpse of a man born blind.",
+      "summary": "A lawyer who had earlier asked, “Who is my neighbour?” stands before Jesus. He replies, “A man was going down from Jerusalem to Jericho and fell among robbers….” He describes the priest and the Levite who passed by, and the Samaritan who stopped, bound his wounds, and took him to an inn. Jesus concludes, “Go and do likewise.” Later, Jesus and his disciples arrive at the house of Martha and Mary in Bethany. Martha is distracted with much serving, while Mary sits at the Lord’s feet, listening to his teaching. Seeing this, Jesus says to Martha, “Martha, Martha, you are worried and distracted by many things; but one thing is needed, and Mary has chosen what is better.” He adds, “It will not be taken away from her.” Continuing their journey toward Jerusalem, Jesus walks along the road and sees a man who has been blind from birth. He pauses, looking at the man with compassion, and the crowd around him watches in anticipation. This moment sets the stage for the next miraculous work."
     }
   ],
   "characters": [
@@ -172,9 +179,38 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Peter",
-      "role": "Simon Peter, a fisherman, the leading disciple",
-      "look": "Peter: a sturdy fisherman in his thirties with curly greying dark hair, a thick beard and a brown tunic"
+      "name": "Martha",
+      "role": "sister of Lazarus in Bethany",
+      "look": "Martha: a busy, warm woman in her thirties in a brown robe and head covering"
+    },
+    {
+      "name": "Mary of Bethany",
+      "role": "sister of Martha and Lazarus",
+      "look": "Mary of Bethany: a quiet young woman with long dark hair in a soft green robe"
+    },
+    {
+      "name": "Robbed Man",
+      "nativeName": "ὁ ἁμαρτωλὸς ἀνὴρ",
+      "role": "Man beaten by robbers",
+      "look": "A weary traveler in simple garments, bruised and bloodied"
+    },
+    {
+      "name": "Priest",
+      "nativeName": "ὁ ἱερεὺς",
+      "role": "Jewish priest who passes by",
+      "look": "A man in priestly white linen robes with a sash, head covered, holding a staff"
+    },
+    {
+      "name": "Levite",
+      "nativeName": "ὁ Λευίτης",
+      "role": "Jewish Levite who passes by",
+      "look": "A man in modest Levite attire, similar to a priest but less elaborate, carrying a scroll"
+    },
+    {
+      "name": "Samaritan",
+      "nativeName": "ὁ Σαμαρείτης",
+      "role": "Compassionate Samaritan who cares for the wounded man",
+      "look": "A middle‑aged Samaritan wearing a travel cloak of earth tones, with a kind face, carrying a staff and a bandage"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
