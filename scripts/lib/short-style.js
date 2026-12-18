@@ -210,7 +210,13 @@ function shortLength(dateStr) {
 // ours were all "why" questions).
 const TITLE_STYLES = ['question', 'untold', 'number'];
 function titleStyle(dateStr) {
-  return TITLE_STYLES[require('./posting-plan').shortIndex(dateStr) % TITLE_STYLES.length];
+  const i = require('./posting-plan').shortIndex(dateStr);
+  // Once the daily report has a winner (lib/strategy.js), it takes two days
+  // in three; the third day rotates through the others so they keep being tested.
+  const preferred = require('./strategy').preferredTitleStyle();
+  if (TITLE_STYLES.includes(preferred) && i % 3 !== 2) return preferred;
+  const others = TITLE_STYLES.includes(preferred) ? TITLE_STYLES.filter((t) => t !== preferred) : TITLE_STYLES;
+  return others[(TITLE_STYLES.includes(preferred) ? Math.floor(i / 3) : i) % others.length];
 }
 
 module.exports = { SHORT_AIM_SEC, AIM_SEC, shortLength, titleStyle, TITLE_STYLES,

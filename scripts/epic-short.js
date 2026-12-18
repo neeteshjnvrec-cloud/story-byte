@@ -65,7 +65,16 @@ function formatOf(date) {
   const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000);
   const styles = Object.keys(STYLES);
   const lengths = ['tight', 'deep', 'tight', 'standard'];
-  return { style: styles[day % styles.length], length: lengths[(day + Math.floor(day / 4)) % lengths.length] };
+  let style = styles[day % styles.length];
+  let length = lengths[(day + Math.floor(day / 4)) % lengths.length];
+  // Self-improving: once the daily report shows a winning style (by views) or
+  // length (by % watched), it takes two days in three; the third keeps testing.
+  const won = require('./lib/strategy').jesusPreferred();
+  if (day % 3 !== 2) {
+    if (won.style && STYLES[won.style]) style = won.style;
+    if (won.length && LENGTHS[won.length]) length = won.length;
+  }
+  return { style, length };
 }
 
 const readStory = (n) => {
