@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-19",
+  "deity": "shiva",
+  "deityName": "महादेव",
+  "katha": "Shiva grants Bhasmasura the boon to burn anyone he touches, and Vishnu as Mohini saves him (Puranic and folk tradition)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "Puranic and folk tradition",
+  "folk": true,
+  "angle": "भस्मासुर को मोहीनी ने क्यों बचाया?",
+  "titleWords": [
+    "भस्मासुर"
+  ],
+  "score": 6.5,
+  "why": [
+    "score 6.5: Y4 \"जब महादेव पर आया भस्मासुर का संकट, तब भगवान विष्णु ने मोहिनी रूप धरकर \" (11821/hour, 608004 views, Lord_Shiv); O4 \"जब महादेव पर आया भस्मासुर का संकट, तब भगवान विष्णु ने मोहिनी रूप धरकर \" (59x Lord_Shiv's usual) + seldom-told bonus 1.5",
+    "bonus 1.5"
+  ],
+  "trendingDeities": [
+    "shiva 25",
+    "hanuman 19",
+    "vishnu 11.5",
+    "krishna 6"
+  ],
+  "calendarDefault": "vishnu: Bhima cannot fast and Vyasa tells him of Nirjala Ekadashi, one fast for all twenty-four (Padma Purana / folk tradition)",
+  "genericSignals": [
+    "O10",
+    "I2",
+    "I3",
+    "I8",
+    "G1",
+    "G3",
+    "G5",
+    "G6",
+    "G7"
+  ],
+  "candidates": [
+    {
+      "katha": "Shiva grants Bhasmasura the boon to burn anyone he touches, and Vishnu as Mohini saves him (Puranic and folk tradition)",
+      "score": 6.5,
+      "lesser": true,
+      "signals": [
+        "Y4",
+        "O4"
+      ]
+    },
+    {
+      "katha": "How Ekadashi was born: the goddess Ekadashi emerges from sleeping Vishnu and slays the demon Mura (Padma Purana) [Ekadashi tomorrow]",
+      "score": 3.5,
+      "lesser": false,
+      "signals": [
+        "G8"
+      ]
+    },
+    {
+      "katha": "King Ambarisha keeps the Ekadashi vow and Vishnu's Sudarshan chakra protects him from Durvasa's curse (Bhagavata Purana) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Bhima cannot fast and Vyasa tells him of Nirjala Ekadashi, one fast for all twenty-four (Padma Purana / folk tradition) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "King Rukmangada will not break his Ekadashi vow even when Mohini demands his son's life (Narada Purana) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "King Mandhata's kingdom suffers three years of drought until he keeps the Ekadashi fast (Padma Purana) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Why rice is not eaten on Ekadashi: the sweat of Brahma and the demon who lives in grain (folk tradition) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "_4NLK9gBgC4",
+        "title": "देखिए श्री कृष्ण पूतना वध झाँकी 🙏😮",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 1171858,
+        "published": "2026-12-16T04:03:32Z",
+        "length": 11,
+        "perHour": 18430
+      },
+      {
+        "id": "I-_r5gNDNgg",
+        "title": "एक हनुमान भक्त की कहानी🚩 जय हनुमान #shorts #trend #hanuman #jaihanuman #bhakti #viralvideo #trending",
+        "channel": "Bind Kanha",
+        "channelId": "UCwrmY-a6Ac7Sx9LfKEJjWWA",
+        "views": 301674,
+        "published": "2026-12-18T02:31:00Z",
+        "length": 8,
+        "perHour": 17613
+      },
+      {
+        "id": "BOlVc3GXvec",
+        "title": "पिता से शर्मिंदा था बेटा 💔 पिता का अनमोल प्यार #fatherlove #bhagwatkatha #pitakapyar #bhakti #shorts",
+        "channel": "DivyaLok",
+        "channelId": "UC1RSGyloRbQwEVuWODMys3Q",
+        "views": 520753,
+        "published": "2026-12-17T09:30:08Z",
+        "length": 145,
+        "perHour": 15252
+      },
+      {
+        "id": "tXM6T2jTQkI",
+        "title": "जब महादेव पर आया भस्मासुर का संकट, तब भगवान विष्णु ने मोहिनी रूप धरकर की उनकी रक्षा! #shiv",
+        "channel": "Lord_Shiv",
+        "channelId": "UC6kGuuBr0fzduYLz7hArhLQ",
+        "views": 608004,
+        "published": "2026-12-16T16:12:32Z",
+        "length": 31,
+        "perHour": 11821
+      },
+      {
+        "id": "pEgirXejxoI",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Jatin Comedy Life",
+        "channelId": "UCzgS1MCunxtcmEcGFgGyGIQ",
+        "views": 434884,
+        "published": "2026-12-17T01:21:11Z",
+        "length": 6,
+        "perHour": 10283
+      },
+      {
+        "id": "Dk5OyL6E6_c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 559616,
+        "published": "2026-12-16T02:18:01Z",
+        "length": 6,
+        "perHour": 8564
+      },
+      {
+        "id": "WhHSOJPdJ6c",
+        "title": "घर के मुख्य द्वार पर ना रखें ये 2 चीजें #shorts #premanandjimaharaj",
+        "channel": "SANT PREM MARG",
+        "channelId": "UCvZHCEoKYJ_vDbZRjeUAzCQ",
+        "views": 336678,
+        "published": "2026-12-17T03:30:30Z",
+        "length": 44,
+        "perHour": 8388
+      },
+      {
+        "id": "JJ9o3KKovXg",
+        "title": "जलपरी ने हनुमान जी को गदा वापस की 🧜‍♀️✨ | Hanuman Ji Story",
+        "channel": "JAISHREERAM HANUMANJI",
+        "channelId": "UCaR9MDskAkUOwn0z2hQil2Q",
+        "views": 331026,
+        "published": "2026-12-17T01:31:07Z",
+        "length": 26,
+        "perHour": 7858
+      },
+      {
+        "id": "FtkLmH_G8Ss",
+        "title": "Little Krishna Brings a Dying Eagle Back to Life! ❤️🙏 | Divine Krishna Leela",
+        "channel": "Shorts Editor",
+        "channelId": "UCzUzHDV3MpMF5BGibtamiFw",
+        "views": 237343,
+        "published": "2026-12-17T13:25:40Z",
+        "length": 10,
+        "perHour": 7855
+      },
+      {
+        "id": "SYfx7FQ95Tw",
+        "title": "5 Aadat Jo Insaan Ko Kangal Bana Deti Hain! | Shri Krishna Ki Seekh#shorts",
+        "channel": "Dil Ki Baat Sach 01",
+        "channelId": "UCf7lMP5Rit2DBTPe53MKbbA",
+        "views": 223643,
+        "published": "2026-12-17T12:58:10Z",
+        "length": 163,
+        "perHour": 7291
+      },
+      {
+        "id": "9pDna23Spiw",
+        "title": "🍦 राधा और कृष्णा साथ में आइसक्रीम खाने का आनंद ले रहे है , #short #viral #radhakrishna",
+        "channel": "महादेव कृपा हर हर महादेव♥️",
+        "channelId": "UCfk_ExkkINQMZ_Lhq0PZxRA",
+        "views": 253477,
+        "published": "2026-12-17T04:40:19Z",
+        "length": 10,
+        "perHour": 6504
+      },
+      {
+        "id": "5KStEeOOczE",
+        "title": "इस मंदिर में भगवान विष्णु के दर्शन 3 अलग दरवाजों से क्यों होते हैं? 😱🔱 | Padmanabhaswamy #shorts",
+        "channel": "Sanatan Katha",
+        "channelId": "UCJcEIsAhlv2UblyvX-PvHyg",
+        "views": 184553,
+        "published": "2026-12-17T13:30:14Z",
+        "length": 179,
+        "perHour": 6123
+      }
+    ],
+    "outliers": [
+      {
+        "id": "wH8djsw4E48",
+        "title": "पिता की टूटी चप्पल देखकर भी नहीं समझा बेटा! 💔 #bhagavadgita #satsang #bhakti #prabachan #shorts",
+        "channel": "DivyaLok",
+        "channelId": "UC1RSGyloRbQwEVuWODMys3Q",
+        "views": 1930047,
+        "published": "2026-12-15T09:30:21Z",
+        "length": 143,
+        "ratio": 234.5
+      },
+      {
+        "id": "g8fs35MbnSM",
+        "title": "पापा अब कभी डांटने नहीं आएंगे! 💔😭 #sanatandharma #bhagavadgita #satsang #bhakti #prabachan #shorts",
+        "channel": "DivyaLok",
+        "channelId": "UC1RSGyloRbQwEVuWODMys3Q",
+        "views": 1446328,
+        "published": "2026-12-13T09:30:03Z",
+        "length": 120,
+        "ratio": 175.7
+      },
+      {
+        "id": "BOlVc3GXvec",
+        "title": "पिता से शर्मिंदा था बेटा 💔 पिता का अनमोल प्यार #fatherlove #bhagwatkatha #pitakapyar #bhakti #shorts",
+        "channel": "DivyaLok",
+        "channelId": "UC1RSGyloRbQwEVuWODMys3Q",
+        "views": 520753,
+        "published": "2026-12-17T09:30:08Z",
+        "length": 145,
+        "ratio": 63.3
+      },
+      {
+        "id": "tXM6T2jTQkI",
+        "title": "जब महादेव पर आया भस्मासुर का संकट, तब भगवान विष्णु ने मोहिनी रूप धरकर की उनकी रक्षा! #shiv",
+        "channel": "Lord_Shiv",
+        "channelId": "UC6kGuuBr0fzduYLz7hArhLQ",
+        "views": 608004,
+        "published": "2026-12-16T16:12:32Z",
+        "length": 31,
+        "ratio": 59
+      },
+      {
+        "id": "1i9YqfN8PqE",
+        "title": "पति की असली कीमत तब समझ आई… 💔😢 | दिल छू लेने वाली कहानी #husbandwife #bhakti #bhagwatkatha #viral",
+        "channel": "DivyaLok",
+        "channelId": "UC1RSGyloRbQwEVuWODMys3Q",
+        "views": 361727,
+        "published": "2026-12-09T09:30:18Z",
+        "length": 127,
+        "ratio": 43.9
+      },
+      {
+        "id": "fEi9AWE3sfU",
+        "title": "क्या था ऐसा वचन, जिसके लिए भगवान विष्णु को स्वयं महादेव के विरुद्ध सुदर्शन चक्र उठाना पड़ा? #shiv",
+        "channel": "Lord_Shiv",
+        "channelId": "UC6kGuuBr0fzduYLz7hArhLQ",
+        "views": 295528,
+        "published": "2026-12-13T20:02:59Z",
+        "length": 28,
+        "ratio": 28.7
+      },
+      {
+        "id": "UgoZn_JS2jw",
+        "title": "महादेव की रक्षा के लिए सुदर्शन चक्र को निगल लिया… वो थे महादेव के अंश, महापराक्रमी वीरभद्र! #shiv",
+        "channel": "Lord_Shiv",
+        "channelId": "UC6kGuuBr0fzduYLz7hArhLQ",
+        "views": 294488,
+        "published": "2026-12-14T18:34:20Z",
+        "length": 30,
+        "ratio": 28.6
+      },
+      {
+        "id": "7sBojzJGGJk",
+        "title": "एक पुकार और ब्रह्मांड के पार से दौड़ा चला आया उनका त्रिशूल!क्योंकि वो महाकाल की आज्ञा है! 🔱🔥#shiv",
+        "channel": "Lord_Shiv",
+        "channelId": "UC6kGuuBr0fzduYLz7hArhLQ",
+        "views": 267542,
+        "published": "2026-12-10T11:14:53Z",
+        "length": 14,
+        "ratio": 26
+      },
+      {
+        "id": "3SphSCU2ijw",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Jatin Comedy Life",
+        "channelId": "UCzgS1MCunxtcmEcGFgGyGIQ",
+        "views": 1009095,
+        "published": "2026-12-14T01:33:17Z",
+        "length": 7,
+        "ratio": 21.3
+      },
+      {
+        "id": "jQy05l-OFHs",
+        "title": "राम भक्त की कहानी🚩🙏 || hanuman ji baccha diya 🥰|| राम जी स्टेटस | #ram #youtubeshorts #shorts",
+        "channel": "Jatin Comedy Life",
+        "channelId": "UCzgS1MCunxtcmEcGFgGyGIQ",
+        "views": 722385,
+        "published": "2026-12-11T12:34:30Z",
+        "length": 10,
+        "ratio": 15.3
+      }
+    ],
+    "comments": [
+      {
+        "text": "Matlab Daksha ji ka Fielding set Bagwan Vishnu and Bagwan Shiv and Ma sab milke set Kiya hain kyunki sabhi ek hain😂😂😂😂😂 🙏🙏🙏🙏🙏🙏🌸🌸🌸🌸",
+        "likes": 6,
+        "video": "क्या था ऐसा वचन, जिसके लिए भगवान विष्णु को स्वयं महादेव के विरुद्ध सुदर्शन चक्र उठाना पड़ा? #shiv",
+        "channel": "Lord_Shiv"
+      }
+    ],
+    "instagram": [
+      {
+        "caption": "Hanuman jiiiiiiiiiiiii 🤗🙏🌸. . . #HanumanArt #artist #art #RamNaam #Bhakti",
+        "likes": 940572,
+        "comments": 1879,
+        "at": "2026-12-09T01:01:39+0000"
+      },
+      {
+        "caption": "Ram dulare❣️.. #bhakti #sketch #pencil #drawing #artist",
+        "likes": 121959,
+        "comments": 1139,
+        "at": "2026-12-12T05:01:53+0000"
+      },
+      {
+        "caption": "हर हर महादेव 🕉️🙇🏻‍♂️🙏 . . #deoghar #photography #jyotirling #sanatandharma #mahadev",
+        "likes": 77995,
+        "comments": 3663,
+        "at": "2026-12-08T17:39:40+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 16 दिसंबर 2026, मार्गशीर्ष शुक्ल सप्तमी - बुधवार मध्याह्न श्रृंगार 122612498 #somnath ",
+        "likes": 47767,
+        "comments": 1447,
+        "at": "2026-12-16T07:10:23+0000"
+      },
+      {
+        "caption": "Humble heart , fearless soul - SHIVA♥️ #bholenath #bhakti #shiva #cosmic",
+        "likes": 46514,
+        "comments": 28,
+        "at": "2026-12-12T14:30:04+0000"
+      },
+      {
+        "caption": "🌌🙏 जब स्वयं नारायण अपना विराट स्वरूप दिखाते हैं, तब समस्त ब्रह्मांड भी उनके भीतर समाया दिखाई देता है… 🙏🌌 न कोई आदि, न कोई अंत… न कोई सीमा, न कोई बंधन। वही प",
+        "likes": 39666,
+        "comments": 192,
+        "at": "2026-12-09T14:04:44+0000"
+      },
+      {
+        "caption": "Hanuman Ji, carries the strength to lift mountains and a heart that melts at the name of Shri Ram. Fearless in battle and gentle in devotion, he protects every ",
+        "likes": 36184,
+        "comments": 360,
+        "at": "2026-12-04T15:05:05+0000"
+      },
+      {
+        "caption": "Guruon ke Guru.. #bhakti #sketch #pencil #drawing #artist",
+        "likes": 27575,
+        "comments": 1753,
+        "at": "2026-12-17T02:07:23+0000"
+      }
+    ],
+    "searches": [
+      "भगवान विष्णु की कथा",
+      "विष्णु भगवान की कथा छोटी सी",
+      "भगवान विष्णु",
+      "विष्णु भगवान की कथा सुना दो",
+      "विष्णु भगवान की कथा सुनाइए",
+      "भगवान विष्णु की कहानी",
+      "भगवान विष्णु का",
+      "विष्णु भगवान की कथा एकादशी",
+      "भगवान विष्णु का मत्स्य अवतार",
+      "विष्णु भगवान की कथा बृहस्पतिवार",
+      "विष्णु भगवान की कथा बृहस्पति",
+      "भगवान विष्णु के 108 नाम"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 12
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
