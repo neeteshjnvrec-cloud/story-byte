@@ -39,15 +39,25 @@ module.exports = {
   lead: 'jesus',
   mark: 'TheMysteryJesus',
   // A ~55s Short from each episode (scripts/epic-short.js), public the day after
-  // it (Wed/Fri/Sun 17:00 UTC): the episodes are watched ~1 minute of 15, the
+  // it (Wed/Fri/Sun, see publishUtc): the episodes are watched ~1 minute of 15, the
   // channel's Shorts to the end, so each Short leads viewers to its episode.
   shorts: {
-    publishUtc: '17:00',
+    // Western peak (research, Dec 2026: US Shorts do best ~4-7 PM local,
+    // weekends mid-morning): weekdays 21:00 UTC (4 PM New York, 9 PM London),
+    // weekends 15:00 UTC (10 AM New York, 3 PM London).
+    publishUtc: '21:00',
+    publishUtcWeekend: '15:00',
+    // Which episode's story each Short tells, from competitor research
+    // (lib/trend-scout.js scoutSeriesShort): English Shorts rising in the US,
+    // competitor outliers and viewers' requests in their comments.
+    scout: true,
+    region: 'US',
+    scoutQueries: ['Jesus story shorts', 'Bible story', 'Jesus miracle', 'Bible facts shorts', 'Christian shorts'],
     ending: (n) => `The full story is episode ${n} of The Life of Jesus, on this channel.`,
     endText: (n) => `▶ Full story: Episode ${n}`,
   },
   // Extra Shorts for a season, made in one run (SHORT_SPECIALS=christmas, the
-  // workflow's "specials" input) and each scheduled for its date at 17:00 UTC.
+  // workflow's "specials" input) and each scheduled for its date at the Shorts hour.
   // YouTube Studio (Dec 2026): the niche's outliers ride Christmas and Advent
   // questions; ours come from the nativity episodes already made.
   shortSpecials: {

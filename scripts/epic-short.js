@@ -33,6 +33,7 @@ const { withoutRepeats, sentences } = require('./lib/hooks');
 const { checkAndImprove, qualityGate } = require('./lib/quality-check');
 const { uploadEpisodeToYouTube } = require('./lib/youtube');
 const { titleWithHashtags } = require('./lib/hashtags');
+const { scoutSeriesShort } = require('./lib/trend-scout');
 
 const KEY = String(process.env.EPIC || '').trim();
 const epic = require(`./epics/${KEY}`);
@@ -141,13 +142,37 @@ async function voice(text, dir) {
   return { audioPath, cues, spokenSec, totalSec: spokenSec + tailSec };
 }
 
-/** When the Short goes public: the day after the episode, at the plan's hour (UTC). */
+/** The plan's publishing hour (UTC) for `date`: its weekend hour on Sat/Sun. */
+function shortHourUtc(date) {
+  const day = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return String((day === 0 || day === 6) && epic.shorts.publishUtcWeekend ? epic.shorts.publishUtcWeekend : epic.shorts.publishUtc || '17:00');
+}
+
+/** When the Short goes public: the day after the episode, at the plan's hour for that day (UTC). */
 function publishTime(story) {
   if (String(process.env.SHORT_PUBLISH || '').trim() === 'now') return '';
   const base = new Date(story.published?.youtube?.publishAt || Date.now());
-  const [h, m] = String(epic.shorts.publishUtc || '17:00').split(':').map(Number);
-  const at = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 1, h, m || 0));
+  const day = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + 1)).toISOString().slice(0, 10);
+  const [h, m] = shortHourUtc(day).split(':').map(Number);
+  const at = new Date(`${day}T00:00:00Z`);
+  at.setUTCHours(h, m || 0);
   return at.getTime() - Date.now() > 15 * 60e3 ? at.toISOString().replace('.000Z', 'Z') : '';
+}
+
+/** Every published episode: [{ n, story }]. */
+function publishedEpisodes() {
+  if (!fs.existsSync(seasonDir)) return [];
+  return fs.readdirSync(seasonDir)
+    .map((d) => Number((d.match(/^episode-(\d+)$/) || [])[1]) || 0).filter(Boolean)
+    .map((n) => ({ n, story: readStory(n) })).filter((e) => e.story?.published?.youtube?.posted);
+}
+
+/** The Shorts already scheduled or made, from every episode: [{ n, date, posted }]. */
+function shortsSoFar() {
+  return publishedEpisodes().flatMap(({ n, story }) => [
+    ...(story.short ? [{ n, date: String(story.short.youtube?.publishAt || story.short.madeAt || '').slice(0, 10), posted: Boolean(story.short.youtube?.posted) }] : []),
+    ...Object.entries(story.specials || {}).map(([date, sp]) => ({ n, date, posted: Boolean(sp.youtube?.posted) })),
+  ]);
 }
 
 /**
@@ -222,9 +247,9 @@ const saveStory = (n, story) => fs.writeFileSync(path.join(seasonDir, `episode-$
  */
 async function specials(key) {
   const list = epic.shortSpecials?.[key] || [];
-  const [h, m] = String(epic.shorts.publishUtc || '17:00').split(':').map(Number);
   let failed = 0;
   for (const sp of list) {
+    const [h, m] = shortHourUtc(sp.date).split(':').map(Number);
     const at = new Date(`${sp.date}T00:00:00Z`);
     at.setUTCHours(h, m || 0);
     if (at.getTime() - Date.now() < 20 * 60e3) {
@@ -264,24 +289,50 @@ async function main() {
   }
   const special = String(process.env.SHORT_SPECIALS || '').trim();
   if (special) return specials(special);
-  const n = chosenEpisode();
-  const story = n && readStory(n);
-  if (!story?.text) {
+  const newest = chosenEpisode();
+  const newestStory = newest && readStory(newest);
+  if (!newestStory?.text) {
     console.log('No episode to cut a Short from.');
     return;
   }
-  if (story.short?.youtube?.posted && process.env.SHORT_REMAKE !== '1') {
-    console.log(`✓ Episode ${n}'s Short is already up: ${story.short.youtube.url}`);
+  if (PUBLISH && !newestStory.published?.youtube?.posted) {
+    console.log(`Episode ${newest} isn't on YouTube — no Short pointing to it.`);
     return;
   }
-  if (PUBLISH && !story.published?.youtube?.posted) {
-    console.log(`Episode ${n} isn't on YouTube — no Short pointing to it.`);
+  // The day this Short is for: the day after the newest episode.
+  const publishAt = PUBLISH ? publishTime(newestStory) : '';
+  const slot = (publishAt || new Date(Date.now() + 86400e3).toISOString()).slice(0, 10);
+  const done = shortsSoFar();
+  if (done.some((x) => x.date === slot && x.posted) && process.env.SHORT_REMAKE !== '1') {
+    console.log(`✓ The Short for ${slot} is already up.`);
     return;
   }
+
+  // Which episode's story, and its question: competitor research (lib/trend-scout.js
+  // scoutSeriesShort) when the plan asks for it; else the newest episode's best moment.
+  let n = newest;
+  let question = '';
+  if (epic.shorts.scout && !process.env.EPIC_EPISODE) {
+    const today = new Date().toISOString().slice(0, 10);
+    const lastShort = (k) => Math.min(...done.filter((x) => x.n === k && x.posted && x.date).map((x) => (Date.parse(today) - Date.parse(x.date)) / 86400e3), Infinity);
+    const episodes = publishedEpisodes().map(({ n: k }) => ({ n: k, title: epic.episodes[k - 1]?.title || '', events: epic.episodes[k - 1]?.events || '', shortDays: lastShort(k) }));
+    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+    const pick = await scoutSeriesShort({
+      date: slot, epic, episodes, newest,
+      ask: (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.2, maxTokens: 6000 }),
+    }).catch((e) => { console.warn(`⚠️  Scout failed (${e.message}) — the newest episode`); return null; });
+    if (pick && readStory(pick.n)?.text) {
+      ({ n, question } = pick);
+      console.log(`🔭 Scout: episode ${n}${question ? ` — "${question}"` : ''} (${pick.brief.why.join(' ')})`);
+      if (pick.brief.errors.length) console.warn(`  ⚠️  Scout signals missing: ${pick.brief.errors.join(' · ')}`);
+    }
+  }
+  const story = readStory(n);
   const plan = epic.episodes[n - 1];
-  console.log(`🎞️  ${epic.name}: a Short from episode ${n} (${plan.title})`);
-  const short = await makeShort({ n, story, plan, publishAt: PUBLISH ? publishTime(story) : '', label: `Short (episode ${n})` });
-  story.short = short;
+  console.log(`🎞️  ${epic.name}: the Short for ${slot}, from episode ${n} (${plan.title})`);
+  const short = await makeShort({ n, story, plan, question, publishAt, outName: `short-${slot}.mp4`, label: `Short ${slot} (episode ${n})` });
+  // Kept by its date on the episode it tells (a re-run skips a posted date).
+  story.specials = { ...(story.specials || {}), [slot]: short };
   saveStory(n, story);
   if (PUBLISH && !short.youtube?.posted) throw new Error(`the Short wasn't posted (${short.youtube?.reason})`);
 }

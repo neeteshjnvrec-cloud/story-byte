@@ -342,7 +342,7 @@ async function retention() {
 // they watch, how they find it, and their ages, and turns the countries
 // into a suggested publish time. Not part of `strategy` (StoryByte's).
 const JESUS_CHANNEL_ID = process.env.JESUS_YOUTUBE_CHANNEL_ID || 'UCVAOB3qVcF_xeW0yuPEr5Pg';
-const JESUS_PUBLISH_UTC = '17:00'; // .github/workflows/life-of-jesus.yml
+const JESUS_PUBLISH_UTC = '20:00 (weekends 15:00)'; // .github/workflows/life-of-jesus.yml
 
 // UTC offsets (standard time) of the countries an English Bible series is
 // most watched in; others are left out of the suggestion.

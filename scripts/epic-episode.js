@@ -61,9 +61,15 @@ function main() {
     console.log(`📖 ${epic.name}: all ${epic.episodes.length} episodes are done.`);
     return;
   }
-  // PUBLISH_HOUR_IST: '12:30' or '18' (India time, today).
+  // PUBLISH_HOUR_IST: '12:30' or '18' (India time, today). PUBLISH_UTC: '20:00'
+  // (UTC on today's India date) for a Western audience, PUBLISH_UTC_WEEKEND on
+  // Sat/Sun (the Life of Jesus: weekdays 20:00, weekends 15:00 UTC).
+  const istToday = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   const when = String(process.env.PUBLISH_HOUR_IST || '').trim();
-  const publishAt = /^\d{1,2}(:\d{2})?$/.test(when) ? istAt(new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), when) : '';
+  const weekend = [0, 6].includes(new Date(`${istToday}T00:00:00Z`).getUTCDay());
+  const utc = String((weekend && process.env.PUBLISH_UTC_WEEKEND) || process.env.PUBLISH_UTC || '').trim();
+  const publishAt = /^\d{1,2}:\d{2}$/.test(utc) ? `${istToday}T${utc.padStart(5, '0')}:00.000Z`
+    : /^\d{1,2}(:\d{2})?$/.test(when) ? istAt(istToday, when) : '';
   console.log(`📖 ${epic.name} episode ${n}/${epic.episodes.length}: ${epic.episodes[n - 1].title}` +
     (publishAt ? ` (public on YouTube at ${publishAt})` : ''));
   // Anything the explainer can't draw in this episode (scripts/check-epics.js): reported, never blocking.

@@ -37,7 +37,7 @@ const { extractJson } = require('./carousel-copy');
 const BRIEF_DIR = path.join(__dirname, '..', '..', 'reports', 'brief');
 const REPORT = path.join(__dirname, '..', '..', 'reports', 'social', 'latest.json');
 const HOURS = 72;
-const OUR_CHANNEL = /storybyte|cute_krishna|littlekrishna|LatestStories4u/i;
+const OUR_CHANNEL = /storybyte|cute_krishna|littlekrishna|LatestStories4u|TheMysteryJesus/i;
 
 const scoutEnabled = () => String(process.env.SCOUT || 'on').trim().toLowerCase() !== 'off';
 
@@ -75,7 +75,7 @@ async function videoDetails(yt, ids) {
  * with views per hour since upload, fastest first. Also used by the weekly
  * report's niche scan (hours = 7 days).
  */
-async function risingShorts(queries, { hours = HOURS, perQuery = 25 } = {}) {
+async function risingShorts(queries, { hours = HOURS, perQuery = 25, region = 'IN', language = 'hi' } = {}) {
   const yt = youtubeClient();
   if (!yt) throw new Error('no YouTube login (YOUTUBE_CLIENT_ID / _SECRET / _REFRESH_TOKEN)');
   const after = new Date(Date.now() - hours * 3600e3).toISOString();
@@ -83,7 +83,7 @@ async function risingShorts(queries, { hours = HOURS, perQuery = 25 } = {}) {
   for (const q of queries.filter(Boolean)) {
     const res = await yt.search.list({
       part: ['id'], q, type: ['video'], videoDuration: 'short', order: 'viewCount', publishedAfter: after,
-      regionCode: 'IN', relevanceLanguage: 'hi', maxResults: perQuery,
+      regionCode: region, relevanceLanguage: language, maxResults: perQuery,
     });
     (res.data.items || []).forEach((i) => i.id?.videoId && ids.add(i.id.videoId));
   }
@@ -102,10 +102,10 @@ const COMPETITORS = String(process.env.COMPETITOR_CHANNELS || 'UCdefYfRohqSQt6EI
 
 /** Recent Shorts at 3x+ their own channel's median views, from the watched
  *  competitors and the channels behind `rising`. */
-async function competitorOutliers(rising, { channels = 6, days = 14 } = {}) {
+async function competitorOutliers(rising, { channels = 6, days = 14, competitors = COMPETITORS } = {}) {
   const yt = youtubeClient();
   if (!yt) return [];
-  const top = [...new Set([...COMPETITORS, ...rising.map((v) => v.channelId)])].slice(0, channels + COMPETITORS.length);
+  const top = [...new Set([...competitors, ...rising.map((v) => v.channelId)])].slice(0, channels + competitors.length);
   const res = await yt.channels.list({ part: ['contentDetails'], id: top });
   const out = [];
   for (const ch of res.data.items || []) {
@@ -119,7 +119,7 @@ async function competitorOutliers(rising, { channels = 6, days = 14 } = {}) {
     for (const v of vids) {
       const ageDays = (Date.now() - Date.parse(v.published)) / 86400e3;
       // A watched competitor's hits count at 2x (its median is already ~1M).
-      const bar = COMPETITORS.includes(ch.id) ? 2 : 3;
+      const bar = competitors.includes(ch.id) ? 2 : 3;
       if (ageDays <= days && v.views >= bar * median && v.views >= 500) out.push({ ...v, ratio: Math.round((v.views / median) * 10) / 10 });
     }
   }
@@ -222,27 +222,28 @@ const LESSER_BONUS = 1.5;
  * ids that exist), plus `bonus(c)` (seldom told, a deity that does well…).
  * Returns { chosen, scored, why, dropped }.
  */
-async function matchAndScore({ date, pool, signals, deity, context, ask, tryIt, bonus = (c) => (c.lesser ? LESSER_BONUS : 0) }) {
+async function matchAndScore({ date, pool, signals, deity, context, ask, tryIt, bonus = (c) => (c.lesser ? LESSER_BONUS : 0),
+  channel = 'a Hindi devotional YouTube channel', items = 'kathas', angleLanguage = 'Hindi', angleWords = 'क्यों / कैसे' }) {
   const dropped = signals.filter((sig) => !isSpecific(sig.text, deity)).map((sig) => sig.id);
   const usable = signals.filter((sig) => !dropped.includes(sig.id));
   let picks = [];
   if (ask && usable.length) {
-    const sys = 'You match trend signals to kathas for a Hindi devotional YouTube channel. Reply with JSON only.';
+    const sys = `You match trend signals to ${items} for ${channel}. Reply with JSON only.`;
     const user = [
       context,
-      'Kathas we may tell (only these):',
+      `${items[0].toUpperCase()}${items.slice(1)} we may tell (only these):`,
       ...pool.map((c, i) => `K${i + 1}. ${c.katha}`),
       '',
       'What is rising or searched right now (ids: Y = Shorts gaining views fastest recently, O = a channel\'s outlier hit, V = a viewer\'s question or request in the comments of those Shorts, I = top Instagram posts, T = trending on Google today, G = YouTube search suggestions, S = what people searched to find our channel):',
       ...usable.map((s) => `${s.id}. ${s.text} (${s.detail})`),
       '',
-      'For up to 4 kathas that these signals point to, give the signal ids that are genuinely about the same story, event, ' +
-      'question or theme (not just the same deity). A signal supports a katha only if it names that katha\'s event, a ' +
+      `For up to 4 ${items} that these signals point to, give the signal ids that are genuinely about the same story, event, ` +
+      'question or theme (not just the same deity). A signal supports a story only if it names that story\'s event, a ' +
       'character in it, an object in it or the question it answers — the same story, not a shared word (a Short about a ' +
-      'cowherd\'s devotion is not the katha where Ganesha appears as a cowherd boy). When in doubt, leave it out: a katha ' +
+      'cowherd\'s devotion is not the katha where Ganesha appears as a cowherd boy). When in doubt, leave it out: a story ' +
       'with no matching signal gets []. ' +
-      'For each, an "angle": the क्यों / कैसे question the video opens on and answers at the end, in Hindi, at most 12 words, ' +
-      'true to the katha (the hook viewers stay for); and "titleWords": 2-4 words or phrases from the signals that ' +
+      `For each, an "angle": the ${angleWords} question the video opens on and answers at the end, in ${angleLanguage}, at most 12 words, naming its most surprising specific detail, ` +
+      'true to the story (the hook viewers stay for); and "titleWords": 2-4 words or phrases from the signals that ' +
       'searchers use and that truly describe it.',
       'JSON: {"picks":[{"k":"K3","signals":["Y2","O1"],"angle":"…क्यों…?","titleWords":["…"]}]}',
     ].join('\n');
@@ -450,6 +451,45 @@ async function scoutLongTopic({ date, deities, recent = [], trending = [], ask }
   return brief;
 }
 
+/**
+ * Which episode's story a series' Short tells today (the Life of Jesus: an
+ * English channel for a Western audience), from what is rising in its
+ * niche: English Shorts in the US region by views per hour, competitor
+ * outliers, and viewers' questions and requests in their comments.
+ * `episodes`: the published ones, [{ n, title, events, shortDays }] where
+ * shortDays is how many days since a Short last told it (Infinity: never).
+ * The newest episode gets a small bonus (its Short leads viewers to a new
+ * episode); one told in the last 21 days a penalty. Returns { n, question,
+ * brief } or null.
+ */
+async function scoutSeriesShort({ date, epic, episodes, newest, ask }) {
+  if (!scoutEnabled() || !episodes.length) return null;
+  const errors = [];
+  const tryIt = errorCatcher(errors);
+  const queries = epic.shorts.scoutQueries || ['Jesus story shorts', 'Bible story', 'Jesus miracle', 'Bible facts shorts'];
+  const rising = await tryIt('YouTube rising', () => risingShorts(queries, { region: epic.shorts.region || 'US', language: epic.language }), []);
+  const outliers = await tryIt('competitor outliers', () => competitorOutliers(rising, { competitors: epic.shorts.competitors || [] }), []);
+  const comments = await tryIt('competitor comments', () => competitorComments(topVideos(rising, outliers)), []);
+  const signals = signalList({ rising, outliers, comments });
+  const pool = episodes.map((e) => ({ katha: `Episode ${e.n}: ${e.title} — ${String(e.events).slice(0, 240)}`, n: e.n, shortDays: e.shortDays }));
+  const generic = { name: epic.shorts.genericWords || 'jesus christ god lord bible gospel christian faith amen holy', hindi: '', key: '', hashtags: [] };
+  const { chosen, scored, why, dropped } = await matchAndScore({
+    date, pool, signals, deity: generic, ask, tryIt,
+    context: `"${epic.seriesName}": an English YouTube channel for a Western audience. Each candidate is an episode already published; today's Short tells one moment of it.`,
+    channel: `an English ${epic.genre} YouTube channel`, items: 'episodes', angleLanguage: 'English', angleWords: 'why / how',
+    bonus: (c) => (c.n === newest ? 1 : 0) + (c.shortDays === Infinity ? 0.5 : 0) - (c.shortDays < 21 ? 3 : 0),
+  });
+  const winner = pool.find((c) => c.katha === chosen.katha) || pool[0];
+  const brief = {
+    date, series: epic.key, episode: winner.n, katha: winner.katha, question: chosen.angle || '', score: chosen.score, why,
+    genericSignals: dropped,
+    candidates: scored.slice(0, 6).map((c) => ({ katha: c.katha, score: c.score, signals: c.evidence.map((x) => x.id) })),
+    signals: { youtube: rising.slice(0, 12), outliers, comments }, errors,
+  };
+  saveBrief(brief, `${epic.key}-${date}`);
+  return { n: winner.n, question: chosen.angle || '', brief };
+}
+
 function saveBrief(brief, name = brief.date) {
   try {
     fs.mkdirSync(BRIEF_DIR, { recursive: true });
@@ -474,4 +514,4 @@ function saveBrief(brief, name = brief.date) {
   }
 }
 
-module.exports = { scoutDay, scoutLongTopic, scoutEnabled, risingShorts, competitorOutliers, competitorComments, instagramTop, isSpecific, NOT_A_STORY };
+module.exports = { scoutDay, scoutLongTopic, scoutSeriesShort, scoutEnabled, risingShorts, competitorOutliers, competitorComments, instagramTop, isSpecific, NOT_A_STORY };
