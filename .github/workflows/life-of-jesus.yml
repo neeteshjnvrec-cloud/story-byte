@@ -113,11 +113,10 @@ jobs:
           # @TheMysteryJesus: uploads stop if the token is for any other channel.
           YOUTUBE_CHANNEL_ID: UCVAOB3qVcF_xeW0yuPEr5Pg
         run: node epic-episode.js
-      # A ~55s Short from the episode's most gripping moment, on the same
-      # channel, public the next day (Wed/Fri 21:00, Sun 15:00 UTC), pointing to the
-      # episode (scripts/epic-short.js). Never fails the episode; a backup run
-      # makes it if this one didn't.
-      - name: Make the episode's Short
+      # The daily Shorts have their own workflow (life-of-jesus-shorts.yml);
+      # this step only makes a set of special Shorts when asked (specials input).
+      - name: Make the special Shorts
+        if: ${{ inputs.specials }}
         continue-on-error: true
         working-directory: scripts
         env:

@@ -300,8 +300,21 @@ async function main() {
     return;
   }
   // The day this Short is for: the day after the newest episode.
-  const publishAt = PUBLISH ? publishTime(newestStory) : '';
-  const slot = (publishAt || new Date(Date.now() + 86400e3).toISOString()).slice(0, 10);
+  // SHORT_DAILY=1 (the daily Shorts workflow): today's Short, public today at
+  // the plan's hour (UTC), or right away when that has passed. Otherwise the
+  // day after the newest episode.
+  let publishAt;
+  let slot;
+  if (process.env.SHORT_DAILY === '1') {
+    slot = new Date().toISOString().slice(0, 10);
+    const [h, m] = shortHourUtc(slot).split(':').map(Number);
+    const at = new Date(`${slot}T00:00:00Z`);
+    at.setUTCHours(h, m || 0);
+    publishAt = PUBLISH && at.getTime() - Date.now() > 15 * 60e3 ? at.toISOString().replace('.000Z', 'Z') : '';
+  } else {
+    publishAt = PUBLISH ? publishTime(newestStory) : '';
+    slot = (publishAt || new Date(Date.now() + 86400e3).toISOString()).slice(0, 10);
+  }
   const done = shortsSoFar();
   if (done.some((x) => x.date === slot && x.posted) && process.env.SHORT_REMAKE !== '1') {
     console.log(`✓ The Short for ${slot} is already up.`);

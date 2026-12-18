@@ -42,11 +42,13 @@ module.exports = {
   // it (Wed/Fri/Sun, see publishUtc): the episodes are watched ~1 minute of 15, the
   // channel's Shorts to the end, so each Short leads viewers to its episode.
   shorts: {
+    // One Short every day (.github/workflows/life-of-jesus-shorts.yml), at the
     // Western peak (research, Dec 2026: US Shorts do best ~4-7 PM local,
     // weekends mid-morning): weekdays 21:00 UTC (4 PM New York, 9 PM London),
-    // weekends 15:00 UTC (10 AM New York, 3 PM London).
+    // weekends 16:00 UTC (11 AM New York, 4 PM London; an hour after
+    // Saturday's episode).
     publishUtc: '21:00',
-    publishUtcWeekend: '15:00',
+    publishUtcWeekend: '16:00',
     // Which episode's story each Short tells, from competitor research
     // (lib/trend-scout.js scoutSeriesShort): English Shorts rising in the US,
     // competitor outliers and viewers' requests in their comments.
