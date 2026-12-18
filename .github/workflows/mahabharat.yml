@@ -89,6 +89,9 @@ jobs:
           SARVAM_SPEAKER: ${{ vars.SARVAM_SPEAKER }}
           EPIC: mahabharat
           EPIC_EPISODE: ${{ inputs.episode }}
+          # The series' days (IST weekdays): a scheduled run GitHub starts late, past
+          # midnight, makes nothing on another day (scripts/epic-episode.js).
+          EPISODE_DAYS: '1'
           # Scheduled runs go public on YouTube and Facebook at 12:30 IST (Telegram then too,
           # via scheduled-posts.yml); a manual run right away.
           PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '12:30' || '' }}

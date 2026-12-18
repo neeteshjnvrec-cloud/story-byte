@@ -342,7 +342,7 @@ async function retention() {
 // they watch, how they find it, and their ages, and turns the countries
 // into a suggested publish time. Not part of `strategy` (StoryByte's).
 const JESUS_CHANNEL_ID = process.env.JESUS_YOUTUBE_CHANNEL_ID || 'UCVAOB3qVcF_xeW0yuPEr5Pg';
-const JESUS_PUBLISH_UTC = '17:00'; // .github/workflows/life-of-jesus.yml
+const JESUS_PUBLISH_UTC = '20:00 (weekends 15:00)'; // .github/workflows/life-of-jesus.yml
 
 // UTC offsets (standard time) of the countries an English Bible series is
 // most watched in; others are left out of the suggestion.
@@ -450,7 +450,38 @@ async function jesusChannel() {
     });
   }
 
-  return { channel, range, countries, weekdays, sources, ages, videos, publishUtc: JESUS_PUBLISH_UTC, suggested: suggestedUtc(countries) };
+  return { channel, range, countries, weekdays, sources, ages, videos, publishUtc: JESUS_PUBLISH_UTC, suggested: suggestedUtc(countries), formats: jesusFormats(videos) };
+}
+
+/**
+ * The daily Shorts' title styles and lengths (epic-short.js records them on
+ * each episode's story.json `specials[date]`), each group's average % watched
+ * and views, to see which hold the channel's viewers.
+ */
+function jesusFormats(videos) {
+  const dir = path.join(ROOT, 'public', 'episodes', 'life-of-jesus', 'season-1');
+  const byTitle = new Map();
+  try {
+    for (const ep of fs.readdirSync(dir)) {
+      try {
+        const st = JSON.parse(fs.readFileSync(path.join(dir, ep, 'story.json'), 'utf8'));
+        for (const sp of Object.values(st.specials || {})) {
+          if (sp.style && sp.youtube?.videoId) byTitle.set(sp.youtube.videoId, { style: sp.style, length: sp.length });
+        }
+      } catch { /* not an episode */ }
+    }
+  } catch { return null; }
+  const groups = {};
+  for (const v of videos) {
+    const f = byTitle.get(v.id);
+    if (!f) continue;
+    for (const key of [`style: ${f.style}`, `length: ${f.length}`]) (groups[key] = groups[key] || []).push(v);
+  }
+  return Object.entries(groups).map(([group, list]) => ({
+    group, shorts: list.length,
+    watched: Math.round(list.reduce((t, v) => t + Math.min(100, v.avgViewPercent || 0), 0) / list.length),
+    views: Math.round(list.reduce((t, v) => t + (v.views || 0), 0) / list.length),
+  })).sort((a, b) => a.group.localeCompare(b.group));
 }
 
 // ---------------------------------------------------------------------------
@@ -472,6 +503,7 @@ async function app() {
       plays: s.plays || 0, likes: s.likesCount || 0, shares: s.sharesCount || 0,
       rating: s.rating || 0, ratingCount: s.ratingCount || 0, hookText: s.hookText || null,
       shortFormat: s.shortFormat || null, katha: s.katha || null, scout: s.scout || null,
+      shortLength: s.shortLength || null, titleStyle: s.titleStyle || null,
       festivalLead: s.festivalLead || null,
     };
   });
@@ -504,10 +536,13 @@ function table(rows, cols) {
 
 function summary(report) {
   const out = [`# Social performance snapshot — ${report.generatedAt.slice(0, 10)}`, ''];
+  out.push('## What changed since the last report (self-improving loop)',
+    ...(report.changes?.length ? report.changes.map((c) => `- ${c}`) : ['- No change: the data still points the same way (or there isn\'t enough yet).']),
+    '_History: reports/social/changes.md_', '');
   const st = report.strategy;
   if (st) {
     const f = st.formats || {};
-    out.push('## Strategy for the coming week (lib/strategy.js)',
+    out.push('## Strategy for the next videos (lib/strategy.js, rebuilt daily)',
       `- **Short format:** ${st.format === 'alternate' ? 'taking turns (not enough data yet)' : `**${st.format}** two Shorts in three, the other one in three`} · ` +
         `katha: ${f.katha?.count || 0} Shorts, ${f.katha?.watched || 0}% watched, ${f.katha?.views || 0} views each · ` +
         `fact: ${f.fact?.count || 0} Shorts, ${f.fact?.watched || 0}% watched, ${f.fact?.views || 0} views each`,
@@ -517,7 +552,10 @@ function summary(report) {
       `- **Trend scout (lib/trend-scout.js):** scout-picked ${st.scout?.scout?.count || 0} Shorts, ${st.scout?.scout?.views || 0} views and ` +
         `${st.scout?.scout?.watched || 0}% watched each · calendar-picked ${st.scout?.calendar?.count || 0}, ${st.scout?.calendar?.views || 0} views and ` +
         `${st.scout?.calendar?.watched || 0}% watched each`,
-      ...(st.pacing ? [`- **Pacing:** ${st.pacing}`] : []), '');
+      ...(st.pacing ? [`- **Pacing:** ${st.pacing}`] : []),
+      `- **Short length (lib/short-style.js):** ${st.length === 'alternate' ? 'taking turns' : `**${st.length}** two days in three`} · ` +
+        Object.entries(st.lengths || {}).map(([k, v]) => `${k}: ${v.count} Shorts, ${v.watched}% watched, ${v.views} views each`).join(' · '),
+      `- **Title styles:** ${st.titleStyle && st.titleStyle !== 'rotate' ? `**${st.titleStyle}** two days in three · ` : 'taking turns · '}${Object.entries(st.titleStyles || {}).map(([k, v]) => `${k}: ${v.count} Shorts, ${v.watched}% watched, ${v.views} views each`).join(' · ') || 'no data yet'}`, '');
   }
   const yt = report.youtube;
   if (yt?.videos) {
@@ -618,7 +656,8 @@ function summary(report) {
       `- **Countries:** ${j.countries.slice(0, 8).map((c) => `${c.country} ${c.share}%`).join(', ') || '—'}`,
       `- **Views by weekday (UTC, a day's average):** ${j.weekdays.map((w) => `${w.name} ${w.avg}`).join(', ')}`,
       `- **How they find it:** ${j.sources.slice(0, 6).map((x) => `${x.source} ${x.views}`).join(', ') || '—'}`,
-      `- **Ages:** ${j.ages.slice(0, 4).map((x) => `${x.age} ${x.percent}%`).join(', ') || '—'}`, '');
+      `- **Ages:** ${j.ages.slice(0, 4).map((x) => `${x.age} ${x.percent}%`).join(', ') || '—'}`,
+      `- **Short styles and lengths (avg % watched, views):** ${(j.formats || []).map((f) => `${f.group} ${f.watched}% / ${f.views} (${f.shorts})`).join(' · ') || 'no data yet'}`, '');
     if (j.videos.length) {
       out.push(table(j.videos.slice(0, 15), [['Views', (v) => v.views], ['Watched', (v) => `${v.avgViewPercent}%`],
         ['At 30s', (v) => (v.keptAt30s == null ? '' : `${v.keptAt30s}%`)], ['At half', (v) => (v.keptAtHalf == null ? '' : `${v.keptAtHalf}%`)],
@@ -682,7 +721,40 @@ async function niche() {
   return { queries: NICHE_QUERIES, videos };
 }
 
+/**
+ * What the self-improving loop changed since the last report: the choices
+ * that steer the next videos (format, length, title style, the Life of Jesus
+ * Shorts' style and length, the top deities). Each is a list of readable lines.
+ */
+function strategyChanges(before, after, jesusBefore, jesusAfter) {
+  const out = [];
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const say = (label, a, b) => { if (!same(a, b)) out.push(`${label}: ${a ?? '—'} → **${b ?? '—'}**`); };
+  say('StoryByte Short format', before?.format, after?.format);
+  say('StoryByte Short length', before?.length, after?.length);
+  say('StoryByte title style', before?.titleStyle, after?.titleStyle);
+  say('Top deities', (before?.deities || []).slice(0, 3).map((d) => d.deity).join(', '), (after?.deities || []).slice(0, 3).map((d) => d.deity).join(', '));
+  const jw = (formats, prefix, by) => {
+    const list = (formats || []).filter((g) => g.group.startsWith(prefix) && g.shorts >= 3).sort((a, b) => b[by] - a[by]);
+    return list.length >= 2 && list[0][by] > 1.15 * list[1][by] ? list[0].group.slice(prefix.length) : 'rotate';
+  };
+  say('Life of Jesus Short style', jw(jesusBefore, 'style: ', 'views'), jw(jesusAfter, 'style: ', 'views'));
+  say('Life of Jesus Short length', jw(jesusBefore, 'length: ', 'watched'), jw(jesusAfter, 'length: ', 'watched'));
+  return out;
+}
+
+// The niche scan costs ~600 YouTube quota units (6 searches), so it runs on
+// Mondays (IST) or with NICHE=always; on other days the last one is kept
+// (the daily trend scout reads the niche fresh anyway).
+function isNicheDay() {
+  return process.env.NICHE === 'always' || new Date(Date.now() + 5.5 * 3600e3).getUTCDay() === 1;
+}
+
 async function main() {
+  let previous = {};
+  try {
+    previous = JSON.parse(fs.readFileSync(path.join(OUT, 'latest.json'), 'utf8'));
+  } catch { /* the first report */ }
   const report = {
     generatedAt: new Date().toISOString(),
     youtube: await section('YouTube', youtube),
@@ -690,12 +762,24 @@ async function main() {
     instagram: await section('Instagram', instagram),
     facebook: await section('Facebook', facebook),
     app: await section('App', app),
-    niche: await section('Niche', niche),
+    niche: isNicheDay() || !previous.niche?.videos?.length ? await section('Niche', niche) : { ...previous.niche, reused: true },
     jesus: await section('Life of Jesus channel', jesusChannel),
   };
   // What to post next (lib/strategy.js), from all of the above.
   report.strategy = require('./lib/strategy').buildStrategy(report);
+  // The daily self-improving loop: what changed in the choices that steer the
+  // next videos, kept in reports/social/changes.md (newest first) and shown
+  // at the top of the summary.
+  report.changes = strategyChanges(previous.strategy, report.strategy, previous.jesus?.formats, report.jesus?.formats);
   fs.mkdirSync(OUT, { recursive: true });
+  try {
+    const log = path.join(OUT, 'changes.md');
+    const old = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').replace(/^# .*\n+/, '') : '';
+    const entry = `## ${report.generatedAt.slice(0, 10)}\n${report.changes.length ? report.changes.map((c) => `- ${c}`).join('\n') : '- No change: the data still points the same way (or there isn\'t enough yet).'}\n\n`;
+    fs.writeFileSync(log, `# What the self-improving loop changed\n\n${entry}${old}`.slice(0, 60000));
+  } catch (e) {
+    console.warn(`  changes log: ${e.message}`);
+  }
   fs.writeFileSync(path.join(OUT, 'latest.json'), JSON.stringify(report, null, 2));
   fs.writeFileSync(path.join(OUT, 'summary.md'), summary(report));
   console.log(`Wrote ${path.relative(ROOT, OUT)}/latest.json and summary.md`);

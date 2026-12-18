@@ -54,7 +54,7 @@ const { scoutDay, scoutEnabled } = require('./lib/trend-scout');
 const { renderShortThumbnail } = require('./lib/episode-thumbnail');
 const { theme } = require('./lib/genre-theme');
 const { iconographyFor } = require('./lib/iconography');
-const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat, SHORT_AIM_SEC } = require('./lib/short-style');
+const { styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, shortFormat, AIM_SEC, shortLength, titleStyle } = require('./lib/short-style');
 const { mixDevotionalMusic } = require('./lib/devotional-music');
 const { synthSarvam } = require('./lib/sarvam-tts');
 const { synth } = require('./lib/narrate');
@@ -202,6 +202,15 @@ function nextChosenLater() {
   return scoutEnabled();
 }
 
+// The three title styles (lib/short-style.js titleStyle; YouTube Studio, Dec
+// 2026: the niche's outliers pair a specific number or an untold angle with
+// the curiosity gap).
+const TITLE_STYLE_SPEC = {
+  question: 'a क्यों/कैसे question about the most surprising, specific thing in this story (e.g. \\"भगवान विष्णु को क्यों लगाना पड़ा घोड़े का सिर?\\")',
+  untold: 'an untold or skipped angle: the part of this story people never hear (e.g. \\"रावण के जन्म का वह रहस्य जो कोई नहीं बताता\\")',
+  number: 'a specific number, age or measure from this katha with its surprise (e.g. \\"60,000 साल के जटायु ने तोड़ा रावण का रथ\\"), only a number the katha really has; if it has none, its most surprising specific detail',
+};
+
 /** The kathas the daily stories told in the last `days` days, for the scout not to repeat. */
 async function recentKathas(db, date, days = 60) {
   try {
@@ -277,10 +286,7 @@ async function generateText(groq, slot) {
       'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints() + searchTermHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
-    ? ',"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters: the why question this Short ' +
-      'answers — the deity\'s name (the word people search) and a क्यों/कैसे question about the most surprising, specific thing ' +
-      'in this story, ending with one fitting emoji; never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", e.g. \\"भगवान विष्णु को ' +
-      'क्यों लगाना पड़ा घोड़े का सिर? 😱\\" (the niche\'s most-viewed Short, 9.4M)",' +
+    ? `,"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters, no hashtags: the deity\'s name (the word people search) and ${TITLE_STYLE_SPEC[slot.titleStyle] || TITLE_STYLE_SPEC.question}, ending with one fitting emoji; never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", never a number or claim the katha doesn\'t have",` +
       '"commentQuestion":"one warm Hindi question inviting viewers to reply in the comments about this katha, max 120 chars, ' +
       'ending with 🙏 — e.g. which moment moved them, or which katha they want next",' +
       '"hookText":"the on-screen hook drawn big over the first 3 seconds: Hindi, at most 30 characters, a question ' +
@@ -292,19 +298,23 @@ async function generateText(groq, slot) {
         // particular event could be broken (a test teased "a sadhu who shook the earth").
         (nextChosenLater() ? '. Tomorrow\'s katha is chosen tomorrow from what is trending, so promise only "एक और अनसुनी कथा" — never a deity, event, person or place' : '') + '"' : '')
     : '';
-  // Devotional: the complete katha is the Short, about two and a half
-  // minutes (SHORT_AIM_SEC in lib/short-style.js: our 2-2.6-minute kathas
-  // held 74-84% of viewers, the sub-minute ones ~31%, and the niche's top
-  // channel makes every Short 2-3 minutes). Madhur at +30% speaks ~2.9 words
+  // Devotional: the complete katha is the Short, in one of two lengths
+  // tested side by side (lib/short-style.js shortLength): 'long' ~2-2.5
+  // minutes (our 2-2.6-minute kathas held 74-84%; the niche's top channel
+  // makes 2-3-minute Shorts) or 'short' ~40-60s (YouTube Studio, Dec 2026:
+  // the niche's biggest outliers are 30-60s). Madhur at +30% speaks ~2.9 words
   // a second, and the models write ~85% of what they're asked (a test asked
-  // 300-350 got ~270: 94s), so asking 380-440 gives a ~1.9-2.2-minute katha
-  // and 340-400 a ~1.7-2-minute fact, ~2-2.5 minutes with the spoken ending.
-  // slot.maxWords tightens it for the one rewrite when a story runs long.
-  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}` : slot.format === 'fact' ? '340-400' : '380-440';
+  // 300-350 got ~270: 94s): long asks 380-440 (katha) / 340-400 (fact), short
+  // 150-190 / 140-175. slot.maxWords tightens it for the one rewrite when a
+  // story runs long.
+  const short = slot.length === 'short';
+  const words = slot.maxWords ? `${slot.maxWords - 40}-${slot.maxWords}`
+    : short ? (slot.format === 'fact' ? '140-175' : '150-190') : (slot.format === 'fact' ? '340-400' : '380-440');
+  const span = short ? 'under a minute' : 'about two minutes';
   const textSpec = slot.genre === 'devotional' && slot.format === 'fact'
-    ? `${words} words, spoken style, no markdown — the complete ~2-minute explainer: the why question, the scripture's story that answers it, where it is still seen today (only if true), the answer and one line of its meaning. Every sentence earns its place`
+    ? `${words} words, spoken style, no markdown — the complete explainer in ${span}: the why question, the scripture's story that answers it, ${short ? '' : 'where it is still seen today (only if true), '}the answer and one line of its meaning. Every sentence earns its place${short ? '; no setup at all, start on the hook' : ''}`
     : slot.genre === 'devotional'
-    ? `${words} words, spoken style, no markdown — the COMPLETE katha in about two minutes, with a clear beginning, middle ` +
+    ? `${words} words, spoken style, no markdown — the COMPLETE katha in ${span}${short ? ', starting directly on the hook with no setup' : ''}, with a clear beginning, middle ` +
       'and ending: only the moments that matter (no scene-setting, no repeating), tell the resolution fully, then close ' +
       'with one line of its lesson for life today — the lesson is what viewers share. Never stop mid-story'
     : '450-800 words, spoken style, no markdown';
@@ -636,6 +646,10 @@ async function run() {
   // (lib/short-style.js shortFormat). The festival-eve post stays a katha.
   // A big festival's "why" Short a week ahead is a fact explainer.
   slot.format = EVE ? 'katha' : slot.format || shortFormat(DATE);
+  // Two lengths and three title styles, tested side by side (lib/short-style.js).
+  slot.length = EVE ? 'long' : shortLength(DATE);
+  slot.titleStyle = titleStyle(DATE);
+  console.log(`📏 Length: ${slot.length} · title style: ${slot.titleStyle}`);
   // A festival in the next three days, for the fact explainer to tie into.
   slot.soon = [0, 1, 2, 3].map((k) => getOccasion(addDays(DATE, k))).find((o) => o && o.devotional !== false) || null;
   console.log(`📐 Format: ${slot.format === 'fact' ? 'why / surprising fact (~70s)' : 'complete katha'}`);
@@ -772,10 +786,11 @@ async function run() {
         // rewritten shorter once — a 3:01 upload is filed as a regular
         // video and gets a fraction of a Short's views. Same katha and
         // title; only the text changes.
-        if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > SHORT_AIM_SEC)) {
-          console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than our Shorts (${SHORT_AIM_SEC}s) — rewriting it shorter`);
+        const aim = AIM_SEC[slot.length] || AIM_SEC.long;
+        if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > aim)) {
+          console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than today's ${slot.length} Short (${aim}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.format === 'fact' ? 360 : 400 }));
+            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.length === 'short' ? (slot.format === 'fact' ? 160 : 175) : (slot.format === 'fact' ? 360 : 400) }));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {
@@ -925,7 +940,11 @@ async function run() {
                 console.warn(`  ⚠️  Thumbnail failed for ${id}: ${e.message}`);
               }
               // Facebook's own ~80s Reel of the same why (FB Reels: 3-90s).
-              if (willPost && process.env.FB_REEL !== 'off') {
+              // A short-length Short (under 90s) is already a Reel: Facebook and Instagram get it as it is.
+              if (willPost && process.env.FB_REEL !== 'off' && exactDuration(explainerPath) <= FB_REEL_MAX_SEC) {
+                fbReelPath = explainerPath;
+                console.log(`  🎞️  The Short (${Math.round(exactDuration(explainerPath))}s) is the Facebook and Instagram Reel too`);
+              } else if (willPost && process.env.FB_REEL !== 'off') {
                 fbReelPath = await makeFacebookReel({
                   groq, slot, content, narrateText, workDir, outDir,
                   render: (o) => renderExplainerShort({
@@ -1202,6 +1221,9 @@ async function run() {
       deity: p.slot.deity?.key || null,
       // 'katha' or 'fact' (lib/short-style.js shortFormat), for reports/social's comparison.
       shortFormat: p.slot.format || null,
+      // 'short' | 'long' and 'question' | 'untold' | 'number' (lib/short-style.js), for reports/social.
+      shortLength: p.slot.length || null,
+      titleStyle: p.slot.titleStyle || null,
       // The katha told (the scout won't repeat it for 60 days) and, when the
       // trend scout chose it, its score and evidence, for reports/social to
       // compare scout-picked Shorts with the rest.

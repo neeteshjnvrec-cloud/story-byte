@@ -90,7 +90,30 @@ function buildStrategy(report) {
   const pacing = daily.length >= 3 && half < 45
     ? `Our last ${daily.length} Shorts kept only ${half}% of viewers to the halfway point: give a first payoff (a surprising detail, a turn) within the first third, and keep every sentence moving the story.`
     : '';
-  return { builtAt: new Date().toISOString(), format, formats: { katha, fact }, deities, niche, searchTerms, scout, pacing };
+  // Short lengths and title styles (build-stories.js records them on the story).
+  const groupBy = (field) => {
+    const g = {};
+    for (const v of retention) {
+      const st = storyOf(v.title);
+      if (st?.[field]) (g[st[field]] = g[st[field]] || []).push(v);
+    }
+    return Object.fromEntries(Object.entries(g).map(([k, list]) => [k, sum(list)]));
+  };
+  const lengths = groupBy('shortLength');
+  const titleStyles = groupBy('titleStyle');
+  let length = 'alternate';
+  const sh = lengths.short;
+  const lo = lengths.long;
+  if (sh?.count >= MIN_SAMPLES && lo?.count >= MIN_SAMPLES) {
+    // Views decide (a Short's reach), unless one is watched far better.
+    if (Math.abs(sh.watched - lo.watched) >= 20) length = sh.watched > lo.watched ? 'short' : 'long';
+    else if (Math.max(sh.views, lo.views) > 1.3 * Math.min(sh.views, lo.views)) length = sh.views > lo.views ? 'short' : 'long';
+  }
+  // The title style that brings the most views, once at least two styles
+  // have enough Shorts (otherwise they keep taking turns).
+  const ready = Object.entries(titleStyles).filter(([, v]) => v.count >= MIN_SAMPLES).sort((a, b) => b[1].views - a[1].views);
+  const titleStyle = ready.length >= 2 && ready[0][1].views > 1.2 * ready[1][1].views ? ready[0][0] : 'rotate';
+  return { builtAt: new Date().toISOString(), format, formats: { katha, fact }, deities, niche, searchTerms, scout, pacing, length, lengths, titleStyles, titleStyle };
 }
 
 function load() {
@@ -116,6 +139,31 @@ function nicheHints() {
     'quality to this katha in your own words — never copy a title or invent a story to match them.';
 }
 
+/** The winning title style ('question' | 'untold' | 'number') or 'rotate'. */
+function preferredTitleStyle() {
+  return load()?.titleStyle || 'rotate';
+}
+
+/** The Life of Jesus Shorts' winning style and length from the report ({ style, length }, each or null). */
+function jesusPreferred() {
+  try {
+    const groups = JSON.parse(fs.readFileSync(REPORT, 'utf8')).jesus?.formats || [];
+    const best = (prefix, by) => {
+      const list = groups.filter((g) => g.group.startsWith(prefix) && g.shorts >= 3).sort((a, b) => b[by] - a[by]);
+      return list.length >= 2 && list[0][by] > 1.15 * list[1][by] ? list[0].group.slice(prefix.length) : null;
+    };
+    // The style by views (what gets the tap), the length by % watched (what holds).
+    return { style: best('style: ', 'views'), length: best('length: ', 'watched') };
+  } catch {
+    return { style: null, length: null };
+  }
+}
+
+/** 'short' | 'long' | 'alternate' for the daily Short's length. */
+function preferredLength() {
+  return load()?.length || 'alternate';
+}
+
 /** One prompt sentence with the words people searched to find us, and this week's pacing note, or ''. */
 function searchTermHints() {
   const st = load() || {};
@@ -124,4 +172,4 @@ function searchTermHints() {
     (st.pacing ? ` ${st.pacing}` : '');
 }
 
-module.exports = { buildStrategy, preferredFormat, nicheHints, searchTermHints, MIN_SAMPLES };
+module.exports = { buildStrategy, preferredFormat, preferredLength, preferredTitleStyle, jesusPreferred, nicheHints, searchTermHints, MIN_SAMPLES };

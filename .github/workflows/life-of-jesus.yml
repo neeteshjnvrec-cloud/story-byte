@@ -1,18 +1,19 @@
 name: Life of Jesus Episodes
 
 # The life of Jesus in 39 English episodes of ~15 minutes, in order from the
-# Gospels, every Tuesday, Thursday and Saturday, public at 17:00 UTC on its
+# Gospels, every Tuesday, Thursday and Saturday, public at the Western peak
+# (weekdays 20:00 UTC, Saturdays 15:00 UTC) on its
 # own YouTube channel (not StoryByte's: no Facebook, Telegram, app or
 # website). The episode plan is scripts/epics/life-of-jesus.js; see
 # scripts/epic-episode.js and YOUTUBE-SETUP.md → "A second channel".
 on:
   schedule:
-    # Tue/Thu/Sat 03:07 IST (21:37 UTC Mon/Wed/Fri), public at 17:00 UTC
-    # (12 PM New York, 9 AM Los Angeles, 5 PM London, 6 PM Lagos, 10:30 PM
-    # India): an English audience is mostly US, UK and Africa, and a video
-    # out a few hours before their 6-9 PM peak has been indexed and tested by
-    # then (18:00 IST was 7:30 AM in New York). A run GitHub starts hours
-    # late (it has: 7h) or a remake still makes it. After the 01:07 daily run, so the two
+    # Tue/Thu/Sat 03:07 IST (21:37 UTC Mon/Wed/Fri). Public for its Western
+    # audience (research, Dec 2026: US long videos do best ~2-4 PM ET on
+    # weekdays, weekends mid-morning): Tue/Thu 20:00 UTC (3 PM New York,
+    # 12 PM Los Angeles, 8 PM London, 9 PM Lagos/Europe), Sat 15:00 UTC
+    # (10 AM New York, 3 PM London). A run GitHub starts hours late (it
+    # has: 20h) or a remake still makes it. After the 01:07 daily run, so the two
     # don't share Cloudflare quota. 07:07 IST (01:37 UTC) is the backup run:
     # it stops if today's episode is already made.
     - cron: '37 21 * * 1,3,5'
@@ -29,6 +30,11 @@ on:
         required: true
         default: true
         type: boolean
+      specials:
+        description: 'Instead of an episode, make a set of special Shorts from the plan (e.g. christmas), each scheduled for its date'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -70,6 +76,7 @@ jobs:
         continue-on-error: true
         run: npx --yes hyperframes@0.9.106 browser ensure
       - name: Render and publish the next episode
+        if: ${{ !inputs.specials }}
         working-directory: scripts
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -88,9 +95,13 @@ jobs:
           # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
           QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           EPIC_EPISODE: ${{ inputs.episode }}
-          # Scheduled runs go public on YouTube at 18:00 IST; a manual run right away.
-          # 22:30 IST = 17:00 UTC (see the schedule above).
-          PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '22:30' || '' }}
+          # The series' days (IST weekdays): a scheduled run GitHub starts late, past
+          # midnight, makes nothing on another day (scripts/epic-episode.js).
+          EPISODE_DAYS: '2,4,6'
+          # Scheduled runs go public at the Western peak (see the schedule above);
+          # a manual run right away.
+          PUBLISH_UTC: ${{ github.event_name == 'schedule' && '20:00' || '' }}
+          PUBLISH_UTC_WEEKEND: ${{ github.event_name == 'schedule' && '15:00' || '' }}
           # A scheduled run has no inputs — publish then too.
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           # The Life of Jesus channel's own login (YOUTUBE-SETUP.md → "A second
@@ -102,11 +113,10 @@ jobs:
           # @TheMysteryJesus: uploads stop if the token is for any other channel.
           YOUTUBE_CHANNEL_ID: UCVAOB3qVcF_xeW0yuPEr5Pg
         run: node epic-episode.js
-      # A ~55s Short from the episode's most gripping moment, on the same
-      # channel, public the next day at 17:00 UTC (Wed/Fri/Sun), pointing to the
-      # episode (scripts/epic-short.js). Never fails the episode; a backup run
-      # makes it if this one didn't.
-      - name: Make the episode's Short
+      # The daily Shorts have their own workflow (life-of-jesus-shorts.yml);
+      # this step only makes a set of special Shorts when asked (specials input).
+      - name: Make the special Shorts
+        if: ${{ inputs.specials }}
         continue-on-error: true
         working-directory: scripts
         env:
@@ -115,6 +125,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EPIC: life-of-jesus
           EPIC_EPISODE: ${{ inputs.episode }}
+          # A set of special Shorts (the plan's shortSpecials) instead of the episode's.
+          SHORT_SPECIALS: ${{ inputs.specials }}
           QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           YOUTUBE_CLIENT_ID: ${{ secrets.JESUS_YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}

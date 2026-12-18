@@ -24,7 +24,7 @@ const { scoutLongTopic } = require('./lib/trend-scout');
 const { DEITIES, festivalOfWeek, istDate } = require('./lib/devotional-calendar');
 const { devotionalTrends } = require('./lib/trends');
 const { shortsStyleKey } = require('./lib/short-style');
-const { istAt, episodeMadeToday } = require('./lib/posting-plan');
+const { istAt, episodeRunNotNeeded } = require('./lib/posting-plan');
 const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 
 function pick(now = new Date()) {
@@ -81,8 +81,11 @@ async function choose(date, trending) {
 async function main() {
   // The backup cron (a second scheduled run hours later) stops when the first
   // one already made today's episode; it only steps in when that one failed.
-  if (process.env.GITHUB_EVENT_NAME === 'schedule' && episodeMadeToday('Bhakti Katha')) {
-    console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
+  // Mondays only (IST): a backup run GitHub starts past midnight mustn't make
+  // a second long video on Tuesday, a Short day.
+  const notNeeded = process.env.GITHUB_EVENT_NAME === 'schedule' && episodeRunNotNeeded('Bhakti Katha', { days: [1], withinHours: 72 });
+  if (notNeeded) {
+    console.log(`✓ Nothing to do: ${notNeeded}.`);
     return;
   }
   const date = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);

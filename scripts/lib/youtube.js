@@ -65,7 +65,12 @@ function capTags(tags, limit = 450) {
 // The festival's and deity's hashtags in the title too (lib/hashtags.js), then #shorts.
 function shortTitle(story) {
   const title = String(story.title || 'A story on StoryByte');
-  return titleWithHashtags(title, [story.occasionHashtag, ...(story.hashtags || [])], { end: story.isShort ? ['#shorts'] : [] });
+  // A Short's title is the hook alone: YouTube Studio (Dec 2026) found the
+  // niche's top Shorts use no hashtags in the title, so it reads cleanly on a
+  // phone; they stay in the description. (YouTube files it as a Short anyway:
+  // vertical and under 3 minutes.)
+  if (story.isShort) return title.slice(0, 100);
+  return titleWithHashtags(title, [story.occasionHashtag, ...(story.hashtags || [])]);
 }
 
 /**

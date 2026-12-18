@@ -13,7 +13,7 @@
  *
  * Env: everything build-landscape-episode.js takes.
  */
-const { istAt, episodeMadeToday } = require('./lib/posting-plan');
+const { istAt, episodeRunNotNeeded } = require('./lib/posting-plan');
 const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -47,8 +47,12 @@ function lastDone() {
 function main() {
   // The backup cron (a second scheduled run hours later) stops when the first
   // one already made today's episode; it only steps in when that one failed.
-  if (process.env.GITHUB_EVENT_NAME === 'schedule' && episodeMadeToday(epic.title)) {
-    console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
+  // EPISODE_DAYS (the workflow's, IST weekdays): a run GitHub starts late,
+  // past midnight, must not make an extra episode on another day.
+  const days = String(process.env.EPISODE_DAYS || '').split(',').filter((d) => /^[0-6]$/.test(d.trim())).map(Number);
+  const notNeeded = process.env.GITHUB_EVENT_NAME === 'schedule' && episodeRunNotNeeded(epic.title, { days: days.length ? days : null });
+  if (notNeeded) {
+    console.log(`✓ Nothing to do: ${notNeeded}.`);
     return;
   }
   const chosen = String(process.env.EPIC_EPISODE || '').trim();
@@ -57,9 +61,15 @@ function main() {
     console.log(`📖 ${epic.name}: all ${epic.episodes.length} episodes are done.`);
     return;
   }
-  // PUBLISH_HOUR_IST: '12:30' or '18' (India time, today).
+  // PUBLISH_HOUR_IST: '12:30' or '18' (India time, today). PUBLISH_UTC: '20:00'
+  // (UTC on today's India date) for a Western audience, PUBLISH_UTC_WEEKEND on
+  // Sat/Sun (the Life of Jesus: weekdays 20:00, weekends 15:00 UTC).
+  const istToday = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   const when = String(process.env.PUBLISH_HOUR_IST || '').trim();
-  const publishAt = /^\d{1,2}(:\d{2})?$/.test(when) ? istAt(new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), when) : '';
+  const weekend = [0, 6].includes(new Date(`${istToday}T00:00:00Z`).getUTCDay());
+  const utc = String((weekend && process.env.PUBLISH_UTC_WEEKEND) || process.env.PUBLISH_UTC || '').trim();
+  const publishAt = /^\d{1,2}:\d{2}$/.test(utc) ? `${istToday}T${utc.padStart(5, '0')}:00.000Z`
+    : /^\d{1,2}(:\d{2})?$/.test(when) ? istAt(istToday, when) : '';
   console.log(`📖 ${epic.name} episode ${n}/${epic.episodes.length}: ${epic.episodes[n - 1].title}` +
     (publishAt ? ` (public on YouTube at ${publishAt})` : ''));
   // Anything the explainer can't draw in this episode (scripts/check-epics.js): reported, never blocking.

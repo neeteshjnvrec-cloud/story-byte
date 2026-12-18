@@ -39,18 +39,51 @@ module.exports = {
   lead: 'jesus',
   mark: 'TheMysteryJesus',
   // A ~55s Short from each episode (scripts/epic-short.js), public the day after
-  // it (Wed/Fri/Sun 17:00 UTC): the episodes are watched ~1 minute of 15, the
+  // it (Wed/Fri/Sun, see publishUtc): the episodes are watched ~1 minute of 15, the
   // channel's Shorts to the end, so each Short leads viewers to its episode.
   shorts: {
-    publishUtc: '17:00',
+    // One Short every day (.github/workflows/life-of-jesus-shorts.yml), at the
+    // Western peak (research, Dec 2026: US Shorts do best ~4-7 PM local,
+    // weekends mid-morning): weekdays 21:00 UTC (4 PM New York, 9 PM London),
+    // weekends 16:00 UTC (11 AM New York, 4 PM London; an hour after
+    // Saturday's episode).
+    publishUtc: '21:00',
+    publishUtcWeekend: '16:00',
+    // Which episode's story each Short tells, from competitor research
+    // (lib/trend-scout.js scoutSeriesShort): English Shorts rising in the US,
+    // competitor outliers and viewers' requests in their comments.
+    scout: true,
+    region: 'US',
+    scoutQueries: ['Jesus story shorts', 'Bible story', 'Jesus miracle', 'Bible facts shorts', 'Christian shorts'],
     ending: (n) => `The full story is episode ${n} of The Life of Jesus, on this channel.`,
     endText: (n) => `▶ Full story: Episode ${n}`,
+  },
+  // Extra Shorts for a season, made in one run (SHORT_SPECIALS=christmas, the
+  // workflow's "specials" input) and each scheduled for its date at the Shorts hour.
+  // YouTube Studio (Dec 2026): the niche's outliers ride Christmas and Advent
+  // questions; ours come from the nativity episodes already made.
+  shortSpecials: {
+    christmas: [
+      { date: '2026-12-19', episode: 2, question: 'Why was Jesus born in a manger, not a house?',
+        ending: 'The full story is episode 2 of The Life of Jesus. Merry Christmas!' },
+      { date: '2026-12-21', episode: 3, question: 'Why did the angels tell shepherds first, not kings?',
+        ending: 'The full story is episode 3 of The Life of Jesus. Merry Christmas!' },
+      { date: '2026-12-22', episode: 3, question: 'Who were the wise men, and why did they follow a star?',
+        ending: 'The full story is episode 3 of The Life of Jesus. Merry Christmas!' },
+      { date: '2026-12-24', episode: 2, question: 'Why was Jesus born in Bethlehem, far from home?',
+        ending: 'The full story is episode 2 of The Life of Jesus. Merry Christmas, and God bless you!' },
+    ],
   },
   words: {
     episode: 'Episode', previous: '⏪ Previous episode', next: '⏩ Next episode', chapters: '⏱️ Chapters',
     subscribe: '🙏 Subscribe to follow the whole life of Jesus, episode by episode',
   },
   videoTitle: (n, title) => `${title} | The Life of Jesus, Episode ${n}`,
+  // The YouTube title is the episode's mystery question (the planner writes it;
+  // videoTitle when it can't): "Why Did Jesus Make a Samaritan the Hero? | The
+  // Life of Jesus Ep 24". YouTube Studio (Dec 2026): long-form CTR 2.27%; the
+  // niche's long-form outliers are titled around a question or a misconception.
+  questionTitle: (n, question) => `${question} | The Life of Jesus Ep ${n}`,
   hashtags: ['#Jesus', '#LifeOfJesus', '#BibleStory', '#Gospel', '#JesusChrist'],
   tags: ['life of jesus', 'jesus story', 'story of jesus', 'jesus christ', 'bible story', 'bible stories',
     'gospel story', 'new testament', 'jesus full story', 'bible audio story'],

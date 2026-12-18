@@ -67,11 +67,22 @@ function scheduleAt(date, hhmm, { leadMin = 20 } = {}) {
  * crons of the episode workflows stop on it, so a second run never makes the
  * next episode too.
  */
-function episodeMadeToday(series) {
+/**
+ * Whether a scheduled episode run should stand down: an episode of `series`
+ * was made (and put on YouTube) in the last `withinHours`, or today (India
+ * time) isn't one of the series' days (`days`, IST weekdays 0=Sun…6=Sat).
+ * GitHub starts scheduled runs hours late: Tuesday's Life of Jesus backup
+ * run started after midnight in Dec 2026, saw no episode made "today"
+ * (Wednesday) and made an extra episode on a Short day.
+ * Returns the reason to stand down, or ''.
+ */
+function episodeRunNotNeeded(series, { days = null, withinHours = 30 } = {}) {
   const fs = require('fs');
   const path = require('path');
+  const weekday = new Date(Date.now() + 5.5 * 3600e3).getUTCDay();
+  if (days && !days.includes(weekday)) return `today (IST weekday ${weekday}) isn't one of ${series}'s days (${days.join(',')})`;
   const root = path.join(__dirname, '..', '..', 'public', 'episodes');
-  const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
+  const since = Date.now() - withinHours * 3600e3;
   const walk = (dir, depth) => {
     if (!fs.existsSync(dir)) return false;
     for (const d of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -83,15 +94,19 @@ function episodeMadeToday(series) {
       }
       try {
         const st = JSON.parse(fs.readFileSync(path.join(sub, 'story.json'), 'utf8'));
-        const day = new Date(Date.parse(st.renderedAt) + 5.5 * 3600e3).toISOString().slice(0, 10);
-        if (st.seriesTitle === series && day === today && st.published?.youtube?.posted) return true;
+        if (st.seriesTitle === series && Date.parse(st.renderedAt) >= since && st.published?.youtube?.posted) return true;
       } catch {
         /* not an episode */
       }
     }
     return false;
   };
-  return walk(root, 0);
+  return walk(root, 0) ? `an episode of ${series} was already made in the last ${withinHours} hours` : '';
 }
 
-module.exports = { episodeMadeToday, postsShort, shortIndex, istAt, scheduleAt, SHORT_DAYS, SHORT_TIME };
+/** Kept for callers that only ask "made today?" (within the last 30 hours, any day). */
+function episodeMadeToday(series) {
+  return Boolean(episodeRunNotNeeded(series));
+}
+
+module.exports = { episodeMadeToday, episodeRunNotNeeded, postsShort, shortIndex, istAt, scheduleAt, SHORT_DAYS, SHORT_TIME };

@@ -1,19 +1,17 @@
 name: Social Analytics
 
 # Read-only: pulls post metrics from Instagram, Facebook, YouTube and the
-# app's own Firestore stats into reports/social/ (see scripts/analyze-social.js).
+# app's own Firestore stats into reports/social/ (see scripts/analyze-social.js),
+# and rebuilds the strategy the next videos follow (scripts/lib/strategy.js).
+# Daily, so the pipeline improves itself every day: the winning Short format,
+# length and title style (both channels) are adopted two days in three, and
+# reports/social/changes.md says what changed. The niche scan (~600 quota
+# units) runs on Mondays only; other days keep the last one.
 on:
   workflow_dispatch:
   schedule:
-    # Mondays 03:13 UTC (8:43 AM IST) — off the :00/:30 rush.
-    - cron: '13 3 * * 1'
-  # Runs once when the script or this file changes on the working branch,
-  # since workflow_dispatch only works once the workflow is on main.
-  push:
-    branches: [claude/new-session-x6j28s]
-    paths:
-      - scripts/analyze-social.js
-      - .github/workflows/social-analytics.yml
+    # 00:07 IST (18:37 UTC), before the 01:07 daily Short run uses it.
+    - cron: '37 18 * * *'
 
 permissions:
   contents: write
