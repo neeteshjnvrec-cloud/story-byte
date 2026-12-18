@@ -503,6 +503,7 @@ async function app() {
       plays: s.plays || 0, likes: s.likesCount || 0, shares: s.sharesCount || 0,
       rating: s.rating || 0, ratingCount: s.ratingCount || 0, hookText: s.hookText || null,
       shortFormat: s.shortFormat || null, katha: s.katha || null, scout: s.scout || null,
+      shortLength: s.shortLength || null, titleStyle: s.titleStyle || null,
       festivalLead: s.festivalLead || null,
     };
   });
@@ -548,7 +549,10 @@ function summary(report) {
       `- **Trend scout (lib/trend-scout.js):** scout-picked ${st.scout?.scout?.count || 0} Shorts, ${st.scout?.scout?.views || 0} views and ` +
         `${st.scout?.scout?.watched || 0}% watched each · calendar-picked ${st.scout?.calendar?.count || 0}, ${st.scout?.calendar?.views || 0} views and ` +
         `${st.scout?.calendar?.watched || 0}% watched each`,
-      ...(st.pacing ? [`- **Pacing:** ${st.pacing}`] : []), '');
+      ...(st.pacing ? [`- **Pacing:** ${st.pacing}`] : []),
+      `- **Short length (lib/short-style.js):** ${st.length === 'alternate' ? 'taking turns' : `**${st.length}** two days in three`} · ` +
+        Object.entries(st.lengths || {}).map(([k, v]) => `${k}: ${v.count} Shorts, ${v.watched}% watched, ${v.views} views each`).join(' · '),
+      `- **Title styles:** ${Object.entries(st.titleStyles || {}).map(([k, v]) => `${k}: ${v.count} Shorts, ${v.watched}% watched, ${v.views} views each`).join(' · ') || 'no data yet'}`, '');
   }
   const yt = report.youtube;
   if (yt?.videos) {

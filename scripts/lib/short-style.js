@@ -188,7 +188,32 @@ function shortFormat(dateStr) {
   return i % 2 === 0 ? 'katha' : 'fact';
 }
 
-module.exports = { SHORT_AIM_SEC,
+// Two lengths tested side by side (YouTube Studio, Dec 2026: the niche's
+// breakout Shorts are mostly 30-60s; ours at 2-2.6 minutes had held 74-84%,
+// and the niche's top channel makes 2-3-minute ones): 'short' ~40-60s,
+// 'long' ~2-2.5 minutes. SHORT_LENGTH (repo variable) pins one; once the
+// weekly report has enough of each (lib/strategy.js `lengths`), the winner
+// takes two days in three and the other keeps being tested.
+const AIM_SEC = { short: 62, long: SHORT_AIM_SEC };
+function shortLength(dateStr) {
+  const pinned = String(process.env.SHORT_LENGTH || '').trim().toLowerCase();
+  if (pinned === 'short' || pinned === 'long') return pinned;
+  const i = require('./posting-plan').shortIndex(dateStr);
+  const preferred = require('./strategy').preferredLength();
+  if (preferred === 'short' || preferred === 'long') return i % 3 === 2 ? (preferred === 'short' ? 'long' : 'short') : preferred;
+  // Every other pair of days, so each length meets both formats (katha / fact).
+  return Math.floor(i / 2) % 2 === 0 ? 'short' : 'long';
+}
+
+// Three title styles, rotating (YouTube Studio, Dec 2026: the niche's
+// outliers pair a specific number or an "untold" angle with the curiosity gap;
+// ours were all "why" questions).
+const TITLE_STYLES = ['question', 'untold', 'number'];
+function titleStyle(dateStr) {
+  return TITLE_STYLES[require('./posting-plan').shortIndex(dateStr) % TITLE_STYLES.length];
+}
+
+module.exports = { SHORT_AIM_SEC, AIM_SEC, shortLength, titleStyle, TITLE_STYLES,
   shortFormat,
   styleOfDay, fitShort, devotionalArtStyle, storyArtStyle, shortsStyleKey, artStyleFor, styleKey, STYLE_KEYS, SHORTS_MAX_SEC, MAX_TEMPO,
 };
