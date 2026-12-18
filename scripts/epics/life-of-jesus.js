@@ -46,11 +46,32 @@ module.exports = {
     ending: (n) => `The full story is episode ${n} of The Life of Jesus, on this channel.`,
     endText: (n) => `▶ Full story: Episode ${n}`,
   },
+  // Extra Shorts for a season, made in one run (SHORT_SPECIALS=christmas, the
+  // workflow's "specials" input) and each scheduled for its date at 17:00 UTC.
+  // YouTube Studio (Dec 2026): the niche's outliers ride Christmas and Advent
+  // questions; ours come from the nativity episodes already made.
+  shortSpecials: {
+    christmas: [
+      { date: '2026-12-19', episode: 2, question: 'Why was Jesus born in a manger, not a house?',
+        ending: 'The full story is episode 2 of The Life of Jesus. Merry Christmas!' },
+      { date: '2026-12-21', episode: 3, question: 'Why did the angels tell shepherds first, not kings?',
+        ending: 'The full story is episode 3 of The Life of Jesus. Merry Christmas!' },
+      { date: '2026-12-22', episode: 3, question: 'Who were the wise men, and why did they follow a star?',
+        ending: 'The full story is episode 3 of The Life of Jesus. Merry Christmas!' },
+      { date: '2026-12-24', episode: 2, question: 'Why was Jesus born in Bethlehem, far from home?',
+        ending: 'The full story is episode 2 of The Life of Jesus. Merry Christmas, and God bless you!' },
+    ],
+  },
   words: {
     episode: 'Episode', previous: '⏪ Previous episode', next: '⏩ Next episode', chapters: '⏱️ Chapters',
     subscribe: '🙏 Subscribe to follow the whole life of Jesus, episode by episode',
   },
   videoTitle: (n, title) => `${title} | The Life of Jesus, Episode ${n}`,
+  // The YouTube title is the episode's mystery question (the planner writes it;
+  // videoTitle when it can't): "Why Did Jesus Make a Samaritan the Hero? | The
+  // Life of Jesus Ep 24". YouTube Studio (Dec 2026): long-form CTR 2.27%; the
+  // niche's long-form outliers are titled around a question or a misconception.
+  questionTitle: (n, question) => `${question} | The Life of Jesus Ep ${n}`,
   hashtags: ['#Jesus', '#LifeOfJesus', '#BibleStory', '#Gospel', '#JesusChrist'],
   tags: ['life of jesus', 'jesus story', 'story of jesus', 'jesus christ', 'bible story', 'bible stories',
     'gospel story', 'new testament', 'jesus full story', 'bible audio story'],

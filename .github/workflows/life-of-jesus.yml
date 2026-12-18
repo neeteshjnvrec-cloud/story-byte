@@ -29,6 +29,11 @@ on:
         required: true
         default: true
         type: boolean
+      specials:
+        description: 'Instead of an episode, make a set of special Shorts from the plan (e.g. christmas), each scheduled for its date'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -70,6 +75,7 @@ jobs:
         continue-on-error: true
         run: npx --yes hyperframes@0.9.106 browser ensure
       - name: Render and publish the next episode
+        if: ${{ !inputs.specials }}
         working-directory: scripts
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -118,6 +124,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EPIC: life-of-jesus
           EPIC_EPISODE: ${{ inputs.episode }}
+          # A set of special Shorts (the plan's shortSpecials) instead of the episode's.
+          SHORT_SPECIALS: ${{ inputs.specials }}
           QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           EPISODE_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
           YOUTUBE_CLIENT_ID: ${{ secrets.JESUS_YOUTUBE_CLIENT_ID || secrets.YOUTUBE_CLIENT_ID }}

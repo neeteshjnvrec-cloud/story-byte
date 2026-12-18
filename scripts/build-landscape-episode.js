@@ -458,7 +458,11 @@ function epicPlanPrompt(bible) {
     'dialogue, feeling and detail of the traditional telling.\n' +
     `Characters (use exactly these names):\n${characterBlock(bible)}\n${storySoFarBlock(bible)}\n\n` +
     'Reply with JSON only: {"description": string, "chapters": [string, ...], "parts": [string, ...], ' +
-    '"newCharacters": [{"name": string, "nativeName": string, "role": string, "look": string}]}. ' +
+    '"newCharacters": [{"name": string, "nativeName": string, "role": string, "look": string}]' +
+    (EPIC.questionTitle ? ', "hookTitle": string' : '') + '}. ' +
+    (EPIC.questionTitle ? `"hookTitle" is the episode's mystery question in ${languageName()}, at most 60 characters, ending with "?": a why/how ` +
+      'question about the most surprising true detail of these events that a viewer wants answered (e.g. "Why Did Jesus Make a ' +
+      'Samaritan the Hero?"), never a lie or an event that isn\'t in them. ' : '') +
     `"description" is 1-2 enticing sentences and "chapters" exactly ${PARTS} short chapter titles, both in ${languageName()}. ` +
     `"parts" has exactly ${PARTS} English entries, in order, each a 3-5 sentence summary; together they tell these events ` +
     'from start to end, and the last part ends where these events end. "newCharacters" lists any other figure of the ' +
@@ -490,7 +494,7 @@ async function planEpisode(groq, bible) {
   const plan = KATHA
     ? await groqJson(groq, kathaPlanPrompt(), `Plan the video of this katha now: ${KATHA}`, 5000)
     : EPIC
-      ? { ...await groqJson(groq, epicPlanPrompt(bible), `Plan episode ${episode} now.`, 5000), title: EPIC_EP.title }
+      ? { ...await groqJson(groq, epicPlanPrompt(bible), `Plan episode ${episode} now.`, 6000), title: EPIC_EP.title }
       : await groqJson(groq, system, `Plan season ${season} episode ${episode} now.`, 5000);
   const parts = Array.isArray(plan.parts) ? plan.parts.map((p) => String(p || '').trim()).filter(Boolean) : [];
   if (!plan.title || parts.length < PARTS) throw new Error('episode plan is missing a title or parts');
@@ -502,7 +506,15 @@ async function planEpisode(groq, bible) {
     parts: parts.slice(0, PARTS),
     characters: cleanCharacters(bible ? plan.newCharacters : plan.characters),
     setting: String(plan.setting || '').trim(),
+    // The episode's mystery question (a plan's questionTitle): its YouTube title and its opening.
+    hookTitle: goodQuestion(plan.hookTitle),
   };
+}
+
+/** A usable mystery-question title (ends with "?", asks why/how…, fits), else ''. */
+function goodQuestion(q) {
+  const t = String(q || '').replace(/\s+/g, ' ').trim();
+  return t.length >= 12 && t.length <= 70 && /\?$/.test(t) && /\b(why|how|what|who|which)\b|क्यों|कैसे|क्या|कौन/i.test(t) ? t : '';
 }
 
 // Models sometimes label a continuation ("Part 2:", "भाग 2") despite being
@@ -621,7 +633,7 @@ async function writePart(groq, plan, bible, index, storySoFar, budget) {
     `(at least ${Math.round(budget * 0.8)}, never more than ${Math.round(budget * 1.15)} — the episode must fit 15 minutes of narration). ` +
     'Detailed scenes, natural dialogue, emotional depth. ' +
     (index === 0
-      ? COLD_OPEN
+      ? COLD_OPEN + (plan.hookTitle ? `The opening question is this episode's title: "${plan.hookTitle}" (ask it in the first sentence). ` : '')
       : 'Continue seamlessly from exactly where the story so far stops — never repeat or summarise text that was already written. ') +
     RE_HOOKS +
     (isLast
@@ -1052,7 +1064,9 @@ function epicMetadata({ plan, cues, parts }) {
   const chapters = chapterMarks(cues, parts, plan.chapters);
   const w = EPIC.words;
   // The series' own hashtags in the title too (#Mahabharat #महाभारत), within 100 characters.
-  const videoTitle = titleWithHashtags(EPIC.videoTitle(n, plan.title), EPIC.hashtags);
+  // A series with questionTitle (the Life of Jesus) is titled by its mystery
+  // question: YouTube Studio's own advice for its 2.27% click-through rate.
+  const videoTitle = titleWithHashtags(EPIC.questionTitle && plan.hookTitle ? EPIC.questionTitle(n, plan.hookTitle, plan.title) : EPIC.videoTitle(n, plan.title), EPIC.hashtags);
   const tags = [`${EPIC.seriesName} ${w.episode} ${n}`, `${EPIC.name} episode ${n}`, plan.title, ...EPIC.tags,
     ...(EPIC.storybyte ? ['StoryByte'] : [])];
   const cappedTags = [];

@@ -64,21 +64,33 @@ function chosenEpisode() {
 
 const countWords = (t) => String(t).split(/\s+/).filter(Boolean).length;
 
-/** The Short's narration: { title, hookText, text }, the call to the full episode added at the end. */
-async function writeShort(groq, { n, story, plan }) {
-  const ending = epic.shorts.ending(n);
+/**
+ * The Short's narration: { title, hookText, text }, the closing line added
+ * at the end. `question`: the why the Short must answer (a special, e.g. a
+ * Christmas Short); otherwise the writer picks the episode's most gripping
+ * moment and its question. `ending`: the closing line (default: "the full
+ * story is episode N").
+ */
+async function writeShort(groq, { n, story, plan, question = '', ending = epic.shorts.ending(n) }) {
   const sys = `You write the narration of a YouTube Short (about 50 seconds, ${WORDS.min}-${WORDS.max} words) cut from ` +
-    `episode ${n} of "${epic.seriesName}", a narrated ${epic.genre} series in English. Pick the single most gripping ` +
-    'moment of the episode and build the Short on ONE "why" (or "how") question that moment answers: the first sentence ' +
-    '(at most 12 words) asks it — e.g. "Why did Jesus let a sinful woman touch his feet?" — with no greeting, no "in this ' +
-    'video", no scenery. Then the moment itself (who, what is at stake), in plain spoken sentences a listener follows at ' +
-    'once, building to its turn; the last sentences answer the question, with the words or the sign that resolves it, ' +
-    'quoted closely from the Gospel. Never answer it early, never end without answering it. ' +
+    `episode ${n} of "${epic.seriesName}", a narrated ${epic.genre} series in English. ` +
+    (question
+      ? `The Short answers exactly this question: "${question}". The first sentence asks it (you may tighten its words, at most ` +
+        '12 words), with no greeting, no "in this video", no scenery. '
+      : 'Pick the single most gripping moment of the episode and build the Short on ONE "why" (or "how") question that moment ' +
+        'answers: the first sentence (at most 12 words) asks it, with no greeting, no "in this video", no scenery. ') +
+    // YouTube Studio (Dec 2026): our question Shorts are our best; competitors
+    // go further with a specific curiosity gap ("the detail most people miss").
+    'Make the question name the most surprising SPECIFIC detail, the gap a viewer must close — not "Why did Peter sink?" but ' +
+    '"Why did Peter sink after just a few steps on the water?" — true to the Gospel, never a lie or exaggeration. ' +
+    'Then the moment itself (who, what is at stake), in plain spoken sentences a listener follows at once, building to its ' +
+    'turn; the last sentences answer the question, with the words or the sign that resolves it, quoted closely from the ' +
+    'Gospel. Never answer it early, never end without answering it. ' +
     `Keep strictly to ${epic.source}. Only people the episode names; no invented names or events. ` +
     `Do NOT write the closing line; "${ending}" is added after your text. ` +
     'Also a title: the same why/how question, at most 55 characters, ending with "?", no hashtags, no emoji, no clickbait ' +
-    'lie (the question the Short truly answers); and hookText: that question in at most 30 characters, drawn big on the ' +
-    'first frame. ' +
+    'lie; and hookText for the first frame, at most 30 characters: a curiosity line true to the story, such as "The detail ' +
+    'most people miss" or "What the Gospel really says", or the question itself. ' +
     'Reply with JSON only: {"title": string, "hookText": string, "text": string}.';
   const user = `Episode ${n}: ${plan.title}\nWhat the episode tells: ${plan.events}\n\nThe episode's narration (for its ` +
     `facts and Gospel quotes):\n${String(story.text).slice(0, 14000)}`;
@@ -138,11 +150,120 @@ function publishTime(story) {
   return at.getTime() - Date.now() > 15 * 60e3 ? at.toISOString().replace('.000Z', 'Z') : '';
 }
 
+/**
+ * Writes, voices, renders, checks and (PUBLISH) uploads one Short from
+ * episode `n`, public at `publishAt`. Returns its record ({ title, text,
+ * madeAt, youtube }).
+ */
+async function makeShort({ n, story, plan, question, ending, endText = epic.shorts.endText(n), publishAt, outName = 'short.mp4', label }) {
+  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+  const ask = (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-epic-short-'));
+  const outPath = path.join(seasonDir, `episode-${n}`, outName);
+  try {
+    // Written again (once) if it narrates past the Shorts limit.
+    let script;
+    let audio;
+    for (let attempt = 1; attempt <= 2 && !audio; attempt++) {
+      script = await writeShort(groq, { n, story, plan, question, ...(ending && { ending }) });
+      console.log(`  ✍️  "${script.title}" (${countWords(script.text)} words): ${sentences(script.text)[0]}`);
+      audio = await voice(script.text, dir);
+      if (!audio) console.warn('  Too long for a Short — writing it again');
+    }
+    if (!audio) throw new Error('the narration stays too long for a Short');
+
+    const cast = epic.cast.filter((c) => new RegExp(`\\b${c.name}\\b`).test(`${plan.events} ${script.text}`))
+      .map((c) => `${c.name} (${c.nativeName || c.name})`).join(', ');
+    const render = () => renderExplainerShort({
+      text: script.text, title: script.title, context: `${epic.name}: ${plan.events}`,
+      deityKey: epic.lead || null, cast, language: epic.language, mark: epic.mark || '',
+      endText, endTitle: epic.seriesName, hookText: script.hookText, cues: audio.cues,
+      audioPath: audio.audioPath, totalSec: audio.totalSec, spokenEndSec: audio.spokenSec, outPath, ask,
+    });
+    let video = await render();
+    let q = video ? checkAndImprove(video, { kind: 'short' }) : { ok: false, problems: ['the render failed'] };
+    if (!q.ok) {
+      console.warn(`  🔁 ${q.problems.join('; ')} — rendering it again`);
+      video = await render();
+      q = video ? checkAndImprove(video, { kind: 'short' }) : q;
+    }
+    if (!video) throw new Error('the Short could not be rendered');
+
+    const episodeUrl = story.published?.youtube?.url || '';
+    const title = titleWithHashtags(script.title, epic.hashtags, { end: ['#shorts'] });
+    const description = [
+      `${script.title}. ${ending || epic.shorts.ending(n)}`,
+      episodeUrl ? `▶ Watch the full episode: ${episodeUrl}` : '',
+      epic.words.subscribe,
+      [...epic.hashtags, '#shorts'].join(' '),
+    ].filter(Boolean).join('\n\n');
+    const short = { title, text: script.text, madeAt: new Date().toISOString() };
+    if (!qualityGate(`${epic.name} ${label}`, video, { kind: 'short', title, description, language: epic.language })) {
+      short.youtube = { posted: false, reason: 'quality check' };
+    } else if (PUBLISH) {
+      short.youtube = await uploadEpisodeToYouTube({
+        videoPath: video, title, description, tags: epic.tags, language: epic.language, publishAt,
+      });
+    }
+    console.log(`✅ ${label}: ${short.youtube?.url || outPath}${short.youtube?.publishAt ? ` (public at ${short.youtube.publishAt})` : ''}`);
+    return short;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const saveStory = (n, story) => fs.writeFileSync(path.join(seasonDir, `episode-${n}`, 'story.json'), `${JSON.stringify(story, null, 2)}\n`);
+
+/**
+ * SHORT_SPECIALS=<key>: the plan's `shortSpecials[key]` (e.g. the Christmas
+ * Shorts), each { date, episode, question, ending }, made now and scheduled
+ * for its date at the plan's hour; each saved on its episode's story.json
+ * (`specials[date]`), so a re-run skips the ones already up.
+ */
+async function specials(key) {
+  const list = epic.shortSpecials?.[key] || [];
+  const [h, m] = String(epic.shorts.publishUtc || '17:00').split(':').map(Number);
+  let failed = 0;
+  for (const sp of list) {
+    const at = new Date(`${sp.date}T00:00:00Z`);
+    at.setUTCHours(h, m || 0);
+    if (at.getTime() - Date.now() < 20 * 60e3) {
+      console.log(`⏭️  ${sp.date}: its time has passed`);
+      continue;
+    }
+    const story = readStory(sp.episode);
+    if (!story?.text) {
+      console.warn(`⚠️  ${sp.date}: episode ${sp.episode} isn't here`);
+      continue;
+    }
+    if (story.specials?.[sp.date]?.youtube?.posted) {
+      console.log(`✓ ${sp.date}: already up (${story.specials[sp.date].youtube.url})`);
+      continue;
+    }
+    console.log(`🎄 ${sp.date}: "${sp.question}" from episode ${sp.episode}`);
+    try {
+      const short = await makeShort({
+        n: sp.episode, story, plan: epic.episodes[sp.episode - 1], question: sp.question, ending: sp.ending,
+        publishAt: at.toISOString().replace('.000Z', 'Z'), outName: `short-${sp.date}.mp4`, label: `${key} Short ${sp.date}`,
+      });
+      story.specials = { ...(story.specials || {}), [sp.date]: short };
+      saveStory(sp.episode, story);
+      if (PUBLISH && !short.youtube?.posted) failed += 1;
+    } catch (e) {
+      failed += 1;
+      console.error(`❌ ${sp.date}: ${e.message}`);
+    }
+  }
+  if (failed) throw new Error(`${failed} special Short(s) not posted`);
+}
+
 async function main() {
   if (!epic.shorts) {
     console.log(`${epic.name} has no Shorts in its plan — nothing to do.`);
     return;
   }
+  const special = String(process.env.SHORT_SPECIALS || '').trim();
+  if (special) return specials(special);
   const n = chosenEpisode();
   const story = n && readStory(n);
   if (!story?.text) {
@@ -159,63 +280,10 @@ async function main() {
   }
   const plan = epic.episodes[n - 1];
   console.log(`🎞️  ${epic.name}: a Short from episode ${n} (${plan.title})`);
-  const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-  const ask = (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 });
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-epic-short-'));
-  const outPath = path.join(seasonDir, `episode-${n}`, 'short.mp4');
-  try {
-    // Written again (once) if it narrates past the Shorts limit.
-    let script;
-    let audio;
-    for (let attempt = 1; attempt <= 2 && !audio; attempt++) {
-      script = await writeShort(groq, { n, story, plan });
-      console.log(`  ✍️  "${script.title}" (${countWords(script.text)} words): ${sentences(script.text)[0]}`);
-      audio = await voice(script.text, dir);
-      if (!audio) console.warn('  Too long for a Short — writing it again');
-    }
-    if (!audio) throw new Error('the narration stays too long for a Short');
-
-    const cast = epic.cast.filter((c) => new RegExp(`\\b${c.name}\\b`).test(`${plan.events} ${script.text}`))
-      .map((c) => `${c.name} (${c.nativeName || c.name})`).join(', ');
-    const render = () => renderExplainerShort({
-      text: script.text, title: script.title, context: `${epic.name}: ${plan.events}`,
-      deityKey: epic.lead || null, cast, language: epic.language, mark: epic.mark || '',
-      endText: epic.shorts.endText(n), endTitle: epic.seriesName, hookText: script.hookText, cues: audio.cues,
-      audioPath: audio.audioPath, totalSec: audio.totalSec, spokenEndSec: audio.spokenSec, outPath, ask,
-    });
-    let video = await render();
-    let q = video ? checkAndImprove(video, { kind: 'short' }) : { ok: false, problems: ['the render failed'] };
-    if (!q.ok) {
-      console.warn(`  🔁 ${q.problems.join('; ')} — rendering it again`);
-      video = await render();
-      q = video ? checkAndImprove(video, { kind: 'short' }) : q;
-    }
-    if (!video) throw new Error('the Short could not be rendered');
-
-    const episodeUrl = story.published?.youtube?.url || '';
-    const title = titleWithHashtags(script.title, epic.hashtags, { end: ['#shorts'] });
-    const description = [
-      `${script.title}. ${epic.shorts.ending(n)}`,
-      episodeUrl ? `▶ Watch the full episode: ${episodeUrl}` : '',
-      epic.words.subscribe,
-      [...epic.hashtags, '#shorts'].join(' '),
-    ].filter(Boolean).join('\n\n');
-    const short = { title, text: script.text, madeAt: new Date().toISOString() };
-    if (!qualityGate(`${epic.name} Short (episode ${n})`, video, { kind: 'short', title, description, language: epic.language })) {
-      short.youtube = { posted: false, reason: 'quality check' };
-    } else if (PUBLISH) {
-      const publishAt = publishTime(story);
-      short.youtube = await uploadEpisodeToYouTube({
-        videoPath: video, title, description, tags: epic.tags, language: epic.language, publishAt,
-      });
-    }
-    story.short = short;
-    fs.writeFileSync(path.join(seasonDir, `episode-${n}`, 'story.json'), `${JSON.stringify(story, null, 2)}\n`);
-    if (PUBLISH && !short.youtube?.posted) throw new Error(`the Short wasn't posted (${short.youtube?.reason})`);
-    console.log(`✅ Short: ${short.youtube?.url || outPath}${short.youtube?.publishAt ? ` (public at ${short.youtube.publishAt})` : ''}`);
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
+  const short = await makeShort({ n, story, plan, publishAt: PUBLISH ? publishTime(story) : '', label: `Short (episode ${n})` });
+  story.short = short;
+  saveStory(n, story);
+  if (PUBLISH && !short.youtube?.posted) throw new Error(`the Short wasn't posted (${short.youtube?.reason})`);
 }
 
 main().catch((e) => {
