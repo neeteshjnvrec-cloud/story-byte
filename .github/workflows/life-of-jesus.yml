@@ -88,6 +88,9 @@ jobs:
           # QUALITY_GATE=warn (repo variable) reports without blocking, off skips it.
           QUALITY_GATE: ${{ vars.QUALITY_GATE }}
           EPIC_EPISODE: ${{ inputs.episode }}
+          # The series' days (IST weekdays): a scheduled run GitHub starts late, past
+          # midnight, makes nothing on another day (scripts/epic-episode.js).
+          EPISODE_DAYS: '2,4,6'
           # Scheduled runs go public on YouTube at 18:00 IST; a manual run right away.
           # 22:30 IST = 17:00 UTC (see the schedule above).
           PUBLISH_HOUR_IST: ${{ github.event_name == 'schedule' && '22:30' || '' }}

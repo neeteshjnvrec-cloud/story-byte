@@ -13,7 +13,7 @@
  *
  * Env: everything build-landscape-episode.js takes.
  */
-const { istAt, episodeMadeToday } = require('./lib/posting-plan');
+const { istAt, episodeRunNotNeeded } = require('./lib/posting-plan');
 const { buildEpisodeRemakingOnce } = require('./lib/quality-check');
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -47,8 +47,12 @@ function lastDone() {
 function main() {
   // The backup cron (a second scheduled run hours later) stops when the first
   // one already made today's episode; it only steps in when that one failed.
-  if (process.env.GITHUB_EVENT_NAME === 'schedule' && episodeMadeToday(epic.title)) {
-    console.log('✓ Today\'s episode is already made and on YouTube — nothing to do.');
+  // EPISODE_DAYS (the workflow's, IST weekdays): a run GitHub starts late,
+  // past midnight, must not make an extra episode on another day.
+  const days = String(process.env.EPISODE_DAYS || '').split(',').filter((d) => /^[0-6]$/.test(d.trim())).map(Number);
+  const notNeeded = process.env.GITHUB_EVENT_NAME === 'schedule' && episodeRunNotNeeded(epic.title, { days: days.length ? days : null });
+  if (notNeeded) {
+    console.log(`✓ Nothing to do: ${notNeeded}.`);
     return;
   }
   const chosen = String(process.env.EPIC_EPISODE || '').trim();
