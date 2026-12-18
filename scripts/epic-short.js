@@ -42,7 +42,31 @@ const MODELS = (process.env.GROQ_MODEL ? String(process.env.GROQ_MODEL).replace(
   .concat(['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.3-70b-versatile']);
 const PUBLISH = process.env.EPISODE_PUBLISH === 'true';
 // English narration measured ~175 words a minute: 120-150 words is ~45-55s.
-const WORDS = { min: 110, max: 150 };
+// Three lengths, tested against each other (YouTube Studio, Dec 2026: our
+// 45-65s Shorts kept 45.6% of viewers; the niche's outliers win either tight,
+// 20-45s, or deep, 90-175s). ~175 words a minute.
+const LENGTHS = {
+  tight: { min: 65, max: 100, sec: 'about 30 seconds' },
+  standard: { min: 110, max: 150, sec: 'about 50 seconds' },
+  deep: { min: 250, max: 380, sec: 'about 2 minutes' },
+};
+// Four title and hook styles, from the niche's breakout Shorts (2x-80x their
+// channels' usual): our Shorts all used "Why did…", and only 37.4% of viewers
+// stayed past the start.
+const STYLES = {
+  question: 'a "why/how" question that names a surprising specific detail, ending with "?" (e.g. "Why did Peter sink after just a few steps on the water?")',
+  hidden: 'a little-known detail framed as one: "You probably didn\'t know this about…", "The detail most people miss in…" (e.g. "The detail most people miss when Jesus wept")',
+  contrast: 'a surprising contrast (e.g. "He betrayed Jesus… but he was trusted with the money")',
+  moment: 'the emotional turning point, ending with one fitting emoji (e.g. "The Moment Jesus Touched the Leper 🥹")',
+};
+
+/** Today's style and length: each day a different pair, so every style meets every length within ~16 days. */
+function formatOf(date) {
+  const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86400000);
+  const styles = Object.keys(STYLES);
+  const lengths = ['tight', 'deep', 'tight', 'standard'];
+  return { style: styles[day % styles.length], length: lengths[(day + Math.floor(day / 4)) % lengths.length] };
+}
 
 const readStory = (n) => {
   try {
@@ -72,26 +96,35 @@ const countWords = (t) => String(t).split(/\s+/).filter(Boolean).length;
  * moment and its question. `ending`: the closing line (default: "the full
  * story is episode N").
  */
-async function writeShort(groq, { n, story, plan, question = '', ending = epic.shorts.ending(n) }) {
-  const sys = `You write the narration of a YouTube Short (about 50 seconds, ${WORDS.min}-${WORDS.max} words) cut from ` +
+async function writeShort(groq, { n, story, plan, question = '', ending = epic.shorts.ending(n), style = 'question', length = 'standard' }) {
+  const WORDS = LENGTHS[length] || LENGTHS.standard;
+  const sys = `You write the narration of a YouTube Short (${WORDS.sec}, ${WORDS.min}-${WORDS.max} words) cut from ` +
     `episode ${n} of "${epic.seriesName}", a narrated ${epic.genre} series in English. ` +
-    (question
-      ? `The Short answers exactly this question: "${question}". The first sentence asks it (you may tighten its words, at most ` +
-        '12 words), with no greeting, no "in this video", no scenery. '
-      : 'Pick the single most gripping moment of the episode and build the Short on ONE "why" (or "how") question that moment ' +
-        'answers: the first sentence (at most 12 words) asks it, with no greeting, no "in this video", no scenery. ') +
-    // YouTube Studio (Dec 2026): our question Shorts are our best; competitors
-    // go further with a specific curiosity gap ("the detail most people miss").
-    'Make the question name the most surprising SPECIFIC detail, the gap a viewer must close — not "Why did Peter sink?" but ' +
-    '"Why did Peter sink after just a few steps on the water?" — true to the Gospel, never a lie or exaggeration. ' +
-    'Then the moment itself (who, what is at stake), in plain spoken sentences a listener follows at once, building to its ' +
-    'turn; the last sentences answer the question, with the words or the sign that resolves it, quoted closely from the ' +
-    'Gospel. Never answer it early, never end without answering it. ' +
+    // The first second decides: open on the most surprising line itself.
+    'The very first sentence is the hook, spoken in the first second: the most surprising line of the Short itself — the ' +
+    'question, the little-known detail, the contrast or the moment — never a setup, a greeting or scenery. ' +
+    (length === 'tight' ? 'Tight: one clear point, delivered fast, nothing before it and nothing after the payoff. '
+      : length === 'deep' ? 'Deep: a story-driven Short with rising tension, a turn in the middle, and the payoff at the very end. ' : '') +
+    (style === 'question'
+      ? (question
+        ? `The Short answers exactly this question: "${question}". The first sentence asks it (you may tighten its words, at most 12 words). `
+        : 'Pick the single most gripping moment of the episode and build the Short on ONE "why" (or "how") question that moment ' +
+          'answers: the first sentence (at most 12 words) asks it. ') +
+        'Make the question name the most surprising SPECIFIC detail — not "Why did Peter sink?" but "Why did Peter sink after ' +
+        'just a few steps on the water?". Then the moment itself (who, what is at stake), in plain spoken sentences, building to ' +
+        'its turn; the last sentences answer the question, with the words or the sign that resolves it, quoted closely from ' +
+        'the Gospel. Never answer it early, never end without answering it. '
+      : `Build the Short around ${question ? `this: "${question}" — its surprising detail` : 'the episode\'s most surprising true detail or most moving moment'}, ` +
+        `told in the title's style (${STYLES[style]}): the first sentence (at most 12 words) states it as the hook — the ` +
+        'little-known detail, the contrast or the moment — then the story behind it in plain spoken sentences, building to ' +
+        'its turn, and the last sentences pay it off with the words or the sign from the Gospel. Never give the payoff away ' +
+        'early. ') +
     `Keep strictly to ${epic.source}. Only people the episode names; no invented names or events. ` +
     `Do NOT write the closing line; "${ending}" is added after your text. ` +
-    'Also a title: the same why/how question, at most 55 characters, ending with "?", no hashtags, no emoji, no clickbait ' +
-    'lie; and hookText for the first frame, at most 30 characters: a curiosity line true to the story, such as "The detail ' +
-    'most people miss" or "What the Gospel really says", or the question itself. ' +
+    `Also a title, at most 60 characters, in this style: ${STYLES[style] || STYLES.question}. No hashtags; no clickbait lie — ` +
+    'every "hidden" or "secret" detail must really be in the Gospels or clearly labelled as tradition. And hookText for the ' +
+    'first frame, at most 30 characters: a curiosity line true to the story ("The detail most people miss", "What the ' +
+    'Gospel really says") or the title\'s own words. ' +
     'Reply with JSON only: {"title": string, "hookText": string, "text": string}.';
   const user = `Episode ${n}: ${plan.title}\nWhat the episode tells: ${plan.events}\n\nThe episode's narration (for its ` +
     `facts and Gospel quotes):\n${String(story.text).slice(0, 14000)}`;
@@ -107,10 +140,10 @@ async function writeShort(groq, { n, story, plan, question = '', ending = epic.s
       if (words < WORDS.min * 0.85 || words > WORDS.max * 1.15) throw new Error(`${words} words`);
       if (first > 14) throw new Error(`first sentence is ${first} words`);
       if (title.length < 10) throw new Error('no title');
-      // The why hook: the title is the question the Short answers.
-      if (!/\?\s*$/.test(title) || !/\b(why|how|what|who)\b/i.test(title)) throw new Error(`title isn't a why question: ${title}`);
+      // The question style's title is the question the Short answers.
+      if (style === 'question' && (!/\?\s*$/.test(title) || !/\b(why|how|what|who)\b/i.test(title))) throw new Error(`title isn't a why question: ${title}`);
       text = `${text} ${ending}`;
-      return { title: title.slice(0, 70), hookText, text };
+      return { title: title.slice(0, 70), hookText, text, style, length };
     } catch (e) {
       lastErr = e;
       console.warn(`  Short script attempt ${attempt}: ${e.message}`);
@@ -180,7 +213,7 @@ function shortsSoFar() {
  * episode `n`, public at `publishAt`. Returns its record ({ title, text,
  * madeAt, youtube }).
  */
-async function makeShort({ n, story, plan, question, ending, endText = epic.shorts.endText(n), publishAt, outName = 'short.mp4', label }) {
+async function makeShort({ n, story, plan, question, ending, endText = epic.shorts.endText(n), publishAt, outName = 'short.mp4', label, style, length }) {
   const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
   const ask = (sys, user) => callGroqJson(groq, MODELS, { sys, user, temperature: 0.4, maxTokens: 8000 });
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sb-epic-short-'));
@@ -190,7 +223,7 @@ async function makeShort({ n, story, plan, question, ending, endText = epic.shor
     let script;
     let audio;
     for (let attempt = 1; attempt <= 2 && !audio; attempt++) {
-      script = await writeShort(groq, { n, story, plan, question, ...(ending && { ending }) });
+      script = await writeShort(groq, { n, story, plan, question, ...(ending && { ending }), ...(style && { style }), ...(length && { length }) });
       console.log(`  ✍️  "${script.title}" (${countWords(script.text)} words): ${sentences(script.text)[0]}`);
       audio = await voice(script.text, dir);
       if (!audio) console.warn('  Too long for a Short — writing it again');
@@ -222,7 +255,8 @@ async function makeShort({ n, story, plan, question, ending, endText = epic.shor
       epic.words.subscribe,
       [...epic.hashtags, '#shorts'].join(' '),
     ].filter(Boolean).join('\n\n');
-    const short = { title, text: script.text, madeAt: new Date().toISOString() };
+    // Its style and length, for comparing which hold viewers (the weekly report).
+    const short = { title, text: script.text, style: script.style, length: script.length, madeAt: new Date().toISOString() };
     if (!qualityGate(`${epic.name} ${label}`, video, { kind: 'short', title, description, language: epic.language })) {
       short.youtube = { posted: false, reason: 'quality check' };
     } else if (PUBLISH) {
@@ -343,7 +377,11 @@ async function main() {
   const story = readStory(n);
   const plan = epic.episodes[n - 1];
   console.log(`🎞️  ${epic.name}: the Short for ${slot}, from episode ${n} (${plan.title})`);
-  const short = await makeShort({ n, story, plan, question, publishAt, outName: `short-${slot}.mp4`, label: `Short ${slot} (episode ${n})` });
+  // Today's title style and length (formatOf); the scout's question is used in the question style
+  // and as the detail to open on in the others.
+  const { style, length } = formatOf(slot);
+  console.log(`   style: ${style}, length: ${length}`);
+  const short = await makeShort({ n, story, plan, question, style, length, publishAt, outName: `short-${slot}.mp4`, label: `Short ${slot} (episode ${n})` });
   // Kept by its date on the episode it tells (a re-run skips a posted date).
   story.specials = { ...(story.specials || {}), [slot]: short };
   saveStory(n, story);

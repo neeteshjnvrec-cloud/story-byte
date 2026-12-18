@@ -450,7 +450,38 @@ async function jesusChannel() {
     });
   }
 
-  return { channel, range, countries, weekdays, sources, ages, videos, publishUtc: JESUS_PUBLISH_UTC, suggested: suggestedUtc(countries) };
+  return { channel, range, countries, weekdays, sources, ages, videos, publishUtc: JESUS_PUBLISH_UTC, suggested: suggestedUtc(countries), formats: jesusFormats(videos) };
+}
+
+/**
+ * The daily Shorts' title styles and lengths (epic-short.js records them on
+ * each episode's story.json `specials[date]`), each group's average % watched
+ * and views, to see which hold the channel's viewers.
+ */
+function jesusFormats(videos) {
+  const dir = path.join(ROOT, 'public', 'episodes', 'life-of-jesus', 'season-1');
+  const byTitle = new Map();
+  try {
+    for (const ep of fs.readdirSync(dir)) {
+      try {
+        const st = JSON.parse(fs.readFileSync(path.join(dir, ep, 'story.json'), 'utf8'));
+        for (const sp of Object.values(st.specials || {})) {
+          if (sp.style && sp.youtube?.videoId) byTitle.set(sp.youtube.videoId, { style: sp.style, length: sp.length });
+        }
+      } catch { /* not an episode */ }
+    }
+  } catch { return null; }
+  const groups = {};
+  for (const v of videos) {
+    const f = byTitle.get(v.id);
+    if (!f) continue;
+    for (const key of [`style: ${f.style}`, `length: ${f.length}`]) (groups[key] = groups[key] || []).push(v);
+  }
+  return Object.entries(groups).map(([group, list]) => ({
+    group, shorts: list.length,
+    watched: Math.round(list.reduce((t, v) => t + Math.min(100, v.avgViewPercent || 0), 0) / list.length),
+    views: Math.round(list.reduce((t, v) => t + (v.views || 0), 0) / list.length),
+  })).sort((a, b) => a.group.localeCompare(b.group));
 }
 
 // ---------------------------------------------------------------------------
@@ -618,7 +649,8 @@ function summary(report) {
       `- **Countries:** ${j.countries.slice(0, 8).map((c) => `${c.country} ${c.share}%`).join(', ') || '—'}`,
       `- **Views by weekday (UTC, a day's average):** ${j.weekdays.map((w) => `${w.name} ${w.avg}`).join(', ')}`,
       `- **How they find it:** ${j.sources.slice(0, 6).map((x) => `${x.source} ${x.views}`).join(', ') || '—'}`,
-      `- **Ages:** ${j.ages.slice(0, 4).map((x) => `${x.age} ${x.percent}%`).join(', ') || '—'}`, '');
+      `- **Ages:** ${j.ages.slice(0, 4).map((x) => `${x.age} ${x.percent}%`).join(', ') || '—'}`,
+      `- **Short styles and lengths (avg % watched, views):** ${(j.formats || []).map((f) => `${f.group} ${f.watched}% / ${f.views} (${f.shorts})`).join(' · ') || 'no data yet'}`, '');
     if (j.videos.length) {
       out.push(table(j.videos.slice(0, 15), [['Views', (v) => v.views], ['Watched', (v) => `${v.avgViewPercent}%`],
         ['At 30s', (v) => (v.keptAt30s == null ? '' : `${v.keptAt30s}%`)], ['At half', (v) => (v.keptAtHalf == null ? '' : `${v.keptAtHalf}%`)],
