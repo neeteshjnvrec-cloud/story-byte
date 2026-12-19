@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T19:03:39.456Z",
+  "generatedAt": "2026-12-19T21:39:20.012Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
@@ -9,7 +9,7 @@
         "format": "video",
         "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
         "views": 10,
-        "age": "4 days ago",
+        "age": "5 days ago",
         "length": "10:53",
         "published": "2026-12-14T09:29:08Z",
         "likes": 0
@@ -39,7 +39,7 @@
         "format": "video",
         "title": "Couple Spark: Your Daily Astrology Reading, Free + Play Together #couple #love  #astrology",
         "views": 6,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "0:36",
         "likes": 0,
         "published": "2026-11-28T14:30:36Z"
@@ -269,10 +269,8 @@
         "format": "video",
         "title": "Navratri | Season 1 Episode Day 9: Echoes of the Sacred Flame",
         "views": 4,
-        "age": "1 month ago",
-        "length": "16:55",
-        "likes": 1,
-        "published": "2026-10-19T10:37:39Z"
+        "age": "2 months ago",
+        "length": "16:55"
       },
       {
         "id": "vWpk7MHETHo",
@@ -280,7 +278,9 @@
         "title": "Navratri | Season 1 Episode Day 8: Echoes of the First Sacred Fire",
         "views": 17,
         "age": "2 months ago",
-        "length": "16:28"
+        "length": "16:28",
+        "likes": 0,
+        "published": "2026-10-18T15:16:42Z"
       },
       {
         "id": "ef35oT5oZoE",
@@ -683,10 +683,18 @@
     ],
     "shorts": [
       {
+        "id": "lJA-IaAp3Lc",
+        "format": "short",
+        "title": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥",
+        "views": 2,
+        "published": "2026-12-19T13:00:09Z",
+        "likes": 0
+      },
+      {
         "id": "3k-sf7Her_4",
         "format": "short",
         "title": "भगवान कृष्ण ने गीता क्यों सुनाई? 😱 #GitaJayanti #bhagavadgita #shorts",
-        "views": 3,
+        "views": 4,
         "published": "2026-12-18T13:00:08Z",
         "likes": 1
       },
@@ -694,7 +702,7 @@
         "id": "iX26jsx7nk0",
         "format": "short",
         "title": "हनुमान जी ने पाँच मुख क्यों लिये? 😲 #hanuman #jaishreeram #shorts",
-        "views": 5,
+        "views": 7,
         "published": "2026-12-17T13:00:17Z",
         "likes": 1
       },
@@ -791,8 +799,8 @@
         "format": "short",
         "title": "😱 माँ दुर्गा: अस्‍ठमी को लाल फूल क्यों नहीं? #maadurga #jaimatadi #shorts",
         "views": 7,
-        "published": "2026-12-04T13:00:15Z",
-        "likes": 0
+        "likes": 0,
+        "published": "2026-12-04T13:00:15Z"
       },
       {
         "id": "_voAvDUZmM8",
@@ -1059,12 +1067,22 @@
         "published": "2026-11-07T03:34:36Z"
       },
       {
+        "id": "fWQteJcXP0g",
+        "format": "short",
+        "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
+        "views": 0,
+        "likes": 0,
+        "published": "2026-12-19T19:49:17Z",
+        "length": 127
+      },
+      {
         "id": "-XZYU4EYH40",
         "format": "short",
         "title": "🔥 कृष्ण ने गरुड़ पर नरकासुर को मार गिराया! #shorts",
         "views": 36,
         "likes": 2,
-        "published": "2026-11-06T15:29:11Z"
+        "published": "2026-11-06T15:29:11Z",
+        "length": 144
       },
       {
         "id": "KT9uBwoMO7I",
@@ -1151,7 +1169,7 @@
         "id": "xwE_g2FTepM",
         "format": "short",
         "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
-        "views": 541,
+        "views": 542,
         "likes": 4,
         "published": "2026-10-30T08:00:07Z",
         "length": 43
@@ -1274,6 +1292,15 @@
         "length": 148
       },
       {
+        "id": "xwE_g2FTepM",
+        "format": "short",
+        "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
+        "views": 542,
+        "likes": 4,
+        "published": "2026-10-30T08:00:07Z",
+        "length": 43
+      },
+      {
         "id": "XgXNSq8PoAY",
         "format": "short",
         "title": "😲 माँ सिद्धिदात्री ने कैसे दी शिव को आठ सिद्धियाँ? #shorts",
@@ -1281,15 +1308,6 @@
         "likes": 3,
         "published": "2026-10-19T02:12:11Z",
         "length": 158
-      },
-      {
-        "id": "xwE_g2FTepM",
-        "format": "short",
-        "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
-        "views": 541,
-        "likes": 4,
-        "published": "2026-10-30T08:00:07Z",
-        "length": 43
       },
       {
         "id": "ApZifLZrj_s",
@@ -1709,7 +1727,7 @@
         "id": "emOhHExKnFo",
         "format": "short",
         "title": "🌿 पेड़ की टहनियों से बनी माँ सरस्वती 😱🙏 | Nature Creates Goddess Saraswati | Amazing Wood Art",
-        "views": 8525,
+        "views": 8528,
         "likes": 283,
         "published": "2026-07-15T07:42:18Z",
         "length": 11
@@ -1776,32 +1794,14 @@
         "likes": 55,
         "published": "2026-07-10T11:30:09Z",
         "length": 11
-      },
-      {
-        "id": "cfs7G6SeyDg",
-        "format": "short",
-        "title": "💙 Sacred Marble Orb → Shri Khatu Shyam Ji Mandir | Magical Transformation #shorts #khatushyam",
-        "views": 5541,
-        "likes": 265,
-        "published": "2026-07-10T03:00:26Z",
-        "length": 11
-      },
-      {
-        "id": "buRkVb28oCE",
-        "format": "short",
-        "title": "🛕 दुनिया की सबसे सुंदर संगमरमर महादेव मूर्ति | Murti Making Process #bhakti #mahadev #shorts",
-        "views": 2143,
-        "likes": 35,
-        "published": "2026-07-09T03:25:29Z",
-        "length": 11
       }
     ]
   },
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-19",
-      "endDate": "2026-12-18"
+      "startDate": "2026-09-20",
+      "endDate": "2026-12-19"
     },
     "videos": [
       {
@@ -1894,11 +1894,11 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 893,
-        "avgViewSec": 12,
-        "avgViewPercent": 109,
+        "views": 947,
+        "avgViewSec": 11,
+        "avgViewPercent": 108,
         "keptAt3s": 131,
-        "keptAtHalf": 117
+        "keptAtHalf": 116
       },
       {
         "id": "EE-EhneQsoE",
@@ -1906,7 +1906,7 @@
         "published": "2026-12-09T13:00:37Z",
         "format": "short",
         "length": 57,
-        "views": 860,
+        "views": 862,
         "avgViewSec": 17,
         "avgViewPercent": 31,
         "keptAt3s": 103,
@@ -1930,11 +1930,11 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 657,
-        "avgViewSec": 14,
+        "views": 663,
+        "avgViewSec": 13,
         "avgViewPercent": 127,
-        "keptAt3s": 154,
-        "keptAtHalf": 135
+        "keptAt3s": 153,
+        "keptAtHalf": 134
       },
       {
         "id": "xwE_g2FTepM",
@@ -1961,6 +1961,18 @@
         "keptAtHalf": 100
       },
       {
+        "id": "7RV7WdzdRis",
+        "title": "😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts",
+        "published": "2026-11-17T05:46:49Z",
+        "format": "short",
+        "length": 133,
+        "views": 423,
+        "avgViewSec": 99,
+        "avgViewPercent": 75,
+        "keptAt3s": 125,
+        "keptAtHalf": 75
+      },
+      {
         "id": "PkckhriLzjE",
         "title": "😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts",
         "published": "2026-11-05T16:01:26Z",
@@ -1971,18 +1983,6 @@
         "avgViewPercent": 103,
         "keptAt3s": 156,
         "keptAtHalf": 105
-      },
-      {
-        "id": "7RV7WdzdRis",
-        "title": "😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts",
-        "published": "2026-11-17T05:46:49Z",
-        "format": "short",
-        "length": 133,
-        "views": 419,
-        "avgViewSec": 100,
-        "avgViewPercent": 75,
-        "keptAt3s": 126,
-        "keptAtHalf": 76
       },
       {
         "id": "p4URdGTbTBo",
@@ -2050,7 +2050,7 @@
         "published": "2026-11-19T04:56:38Z",
         "format": "short",
         "length": 132,
-        "views": 307,
+        "views": 308,
         "avgViewSec": 81,
         "avgViewPercent": 62,
         "keptAt3s": 122,
@@ -2086,11 +2086,11 @@
         "published": "2026-06-15T11:45:33Z",
         "format": "short",
         "length": 11,
-        "views": 231,
+        "views": 237,
         "avgViewSec": 14,
-        "avgViewPercent": 135,
-        "keptAt3s": 170,
-        "keptAtHalf": 140
+        "avgViewPercent": 134,
+        "keptAt3s": 168,
+        "keptAtHalf": 139
       },
       {
         "id": "zmEHMFw6WV4",
@@ -2122,11 +2122,11 @@
         "published": "2026-08-19T16:32:47Z",
         "format": "short",
         "length": 10,
-        "views": 178,
-        "avgViewSec": 64,
-        "avgViewPercent": 643,
-        "keptAt3s": 1268,
-        "keptAtHalf": 1259
+        "views": 183,
+        "avgViewSec": 62,
+        "avgViewPercent": 626,
+        "keptAt3s": 1234,
+        "keptAtHalf": 1223
       },
       {
         "id": "51U6w2y8jtU",
@@ -2168,11 +2168,11 @@
     "searchTerms": [
       {
         "term": "hari om har har mahadev shambhu tripurari",
-        "views": 12
+        "views": 11
       },
       {
         "term": "vishnu bhagwan ki murti",
-        "views": 12
+        "views": 10
       },
       {
         "term": "narsingh bhagwan ki murti",
@@ -2183,11 +2183,11 @@
         "views": 8
       },
       {
-        "term": "narsimha ki murti",
-        "views": 7
+        "term": "jack the stranger",
+        "views": 6
       },
       {
-        "term": "jack the stranger",
+        "term": "narsimha ki murti",
         "views": 6
       },
       {
@@ -2239,11 +2239,19 @@
         "views": 1
       },
       {
+        "term": "dashavatar natak",
+        "views": 1
+      },
+      {
         "term": "dilruba dilnasheen bhajan version",
         "views": 1
       },
       {
         "term": "durga ashtami",
+        "views": 1
+      },
+      {
+        "term": "golgappa challenge",
         "views": 1
       },
       {
@@ -2257,14 +2265,6 @@
       {
         "term": "jara paas baitho banke song",
         "views": 1
-      },
-      {
-        "term": "kali ji ka tandav",
-        "views": 1
-      },
-      {
-        "term": "kali karpura stotra",
-        "views": 1
       }
     ]
   },
@@ -2273,10 +2273,25 @@
       "id": "17841411923308355",
       "followers_count": 41,
       "follows_count": 123,
-      "media_count": 84,
+      "media_count": 86,
       "username": "cute_krishna.ai"
     },
     "media": [
+      {
+        "id": "18662357926009675",
+        "caption": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥\n\nक्या मोहीनी ने सच में भस्मासुर को बचाया?\n\n💬 आपको सबसे अधिक कौन सा मोड़ प्रेरित करता है? 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा जो आपको चकित कर देगी।\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#mahadev #harharmahadev #भस्मासुरकथा #storybyte",
+        "comments_count": 0,
+        "like_count": 2,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhIZA_HOQnH/",
+        "timestamp": "2026-12-19T13:03:49+0000",
+        "reach": 3,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 2,
+        "views": 8
+      },
       {
         "id": "18025962107730386",
         "caption": "हनुमान जी ने पाँच मुख क्यों लिये? 😲\n\nपाँच मुखों वाले हनुमान ने अंधकार को कैसे चीर दिया?\n\n💬 आपको हनुमान के पाँच मुखों में से कौन सा रूप सबसे प्रेरणादायक लगा? 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानजीकीकथा #storybyte",
@@ -2331,11 +2346,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Dg5COPLBVYy/",
         "timestamp": "2026-12-13T13:56:12+0000",
-        "reach": 124,
+        "reach": 125,
         "saved": 0,
         "shares": 73,
         "total_interactions": 81,
-        "views": 145
+        "views": 146
       },
       {
         "id": "18173747299476134",
@@ -3423,11 +3438,21 @@
   "facebook": {
     "page": {
       "name": "Littlekrishna.ai",
-      "followers_count": 4184,
-      "fan_count": 4184,
+      "followers_count": 4183,
+      "fan_count": 4183,
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122121617043332133",
+        "message": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥\n\nक्या मोहीनी ने सच में भस्मासुर को बचाया?\n\n🔔 कल सुनिए एक और अनसुनी कथा जो आपको चकित कर देगी।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-c6e3fc\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-19T13:00:08+0000",
+        "permalink_url": "https://www.facebook.com/reel/1402627121801006/",
+        "status_type": "added_video",
+        "reactions": 1,
+        "comments": 1,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122121479757332133",
         "message": "हनुमान जी ने पाँच मुख क्यों लिये? 😲\n\nपाँच मुखों वाले हनुमान ने अंधकार को कैसे चीर दिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-98b633\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -5328,6 +5353,13 @@
     ],
     "videos": [
       {
+        "id": "1402627121801006",
+        "description": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥\n\nक्या मोहीनी ने सच में भस्मासुर को बचाया?\n\n🔔 कल सुनिए एक और अनसुनी कथा जो आपको चकित कर देगी।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-c6e3fc\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-18T19:46:22+0000",
+        "length": 72.733,
+        "permalink_url": "/reel/1402627121801006/"
+      },
+      {
         "id": "1173582185080680",
         "description": "हनुमान जी ने पाँच मुख क्यों लिये? 😲\n\nपाँच मुखों वाले हनुमान ने अंधकार को कैसे चीर दिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-98b633\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
         "created_time": "2026-12-16T19:47:04+0000",
@@ -6684,6 +6716,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6708,6 +6742,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6732,6 +6768,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6756,6 +6794,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6780,6 +6820,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6804,6 +6846,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6828,6 +6872,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6852,6 +6898,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6876,6 +6924,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6900,6 +6950,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6924,6 +6976,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6948,6 +7002,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6972,6 +7028,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -6996,6 +7054,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7020,6 +7080,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7044,6 +7106,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7068,6 +7132,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7092,6 +7158,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7116,6 +7184,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7140,6 +7210,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7164,6 +7236,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7188,6 +7262,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7212,6 +7288,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7236,6 +7314,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7260,6 +7340,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7284,6 +7366,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7308,6 +7392,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7332,6 +7418,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7356,6 +7444,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7380,6 +7470,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7404,6 +7496,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7428,6 +7522,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7452,6 +7548,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7476,6 +7574,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7500,6 +7600,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7524,6 +7626,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7548,6 +7652,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7572,6 +7678,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7596,6 +7704,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7620,6 +7730,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7644,6 +7756,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7668,6 +7782,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7692,6 +7808,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7716,6 +7834,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7740,6 +7860,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7764,6 +7886,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7788,6 +7912,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7812,6 +7938,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7836,6 +7964,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7860,6 +7990,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7884,6 +8016,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7908,6 +8042,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7932,6 +8068,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7956,6 +8094,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -7980,6 +8120,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8004,6 +8146,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8028,6 +8172,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8052,6 +8198,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8076,6 +8224,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8100,6 +8250,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8124,6 +8276,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8148,6 +8302,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8172,6 +8328,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8196,6 +8354,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8220,6 +8380,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8244,6 +8406,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8268,6 +8432,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8292,6 +8458,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8316,6 +8484,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8340,6 +8510,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8364,6 +8536,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8388,6 +8562,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8412,6 +8588,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8436,6 +8614,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8460,6 +8640,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8484,6 +8666,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8508,6 +8692,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8532,6 +8718,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8556,6 +8744,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8580,6 +8770,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8604,6 +8796,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8628,6 +8822,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8652,6 +8848,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8676,6 +8874,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8700,6 +8900,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8724,6 +8926,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8748,6 +8952,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8772,6 +8978,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8796,6 +9004,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8820,6 +9030,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8844,6 +9056,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8868,6 +9082,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8892,6 +9108,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8916,6 +9134,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8940,6 +9160,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8964,6 +9186,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -8988,6 +9212,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9012,6 +9238,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9036,6 +9264,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9060,6 +9290,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9084,6 +9316,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9108,6 +9342,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9132,6 +9368,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9156,6 +9394,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9180,6 +9420,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9204,6 +9446,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9228,6 +9472,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9252,6 +9498,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9276,6 +9524,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9300,6 +9550,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9324,6 +9576,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9348,6 +9602,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9372,6 +9628,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9396,6 +9654,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9420,6 +9680,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9444,6 +9706,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9468,6 +9732,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9492,6 +9758,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9516,6 +9784,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9540,6 +9810,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9564,6 +9836,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9588,6 +9862,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9612,6 +9888,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9636,6 +9914,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9660,6 +9940,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9684,6 +9966,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9708,6 +9992,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9732,6 +10018,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9756,6 +10044,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9780,6 +10070,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9804,6 +10096,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9828,6 +10122,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9852,6 +10148,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9876,6 +10174,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9900,6 +10200,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9924,6 +10226,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9948,6 +10252,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9972,6 +10278,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -9996,6 +10304,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10020,6 +10330,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10044,6 +10356,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10068,6 +10382,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10092,6 +10408,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10116,6 +10434,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10140,6 +10460,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10164,6 +10486,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10188,6 +10512,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10212,6 +10538,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10236,6 +10564,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10260,6 +10590,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10284,6 +10616,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10308,6 +10642,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10332,6 +10668,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10356,6 +10694,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10380,6 +10720,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10404,6 +10746,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10428,6 +10772,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10452,6 +10798,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10476,6 +10824,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10500,6 +10850,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10524,6 +10876,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10548,6 +10902,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10572,6 +10928,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10596,6 +10954,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10620,6 +10980,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10644,6 +11006,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10668,6 +11032,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10692,6 +11058,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10716,6 +11084,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10740,6 +11110,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10764,6 +11136,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10788,6 +11162,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10812,6 +11188,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10836,6 +11214,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10860,6 +11240,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10884,6 +11266,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10908,6 +11292,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10932,6 +11318,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10956,6 +11344,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -10980,6 +11370,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11004,6 +11396,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11028,6 +11422,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11052,6 +11448,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11076,6 +11474,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11100,6 +11500,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11124,6 +11526,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11148,6 +11552,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11172,6 +11578,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11196,6 +11604,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11220,6 +11630,8 @@
         "shortFormat": "fact",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11244,6 +11656,8 @@
         "shortFormat": "katha",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11268,6 +11682,8 @@
         "shortFormat": "fact",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11292,6 +11708,8 @@
         "shortFormat": "fact",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11316,6 +11734,8 @@
         "shortFormat": "katha",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11340,6 +11760,8 @@
         "shortFormat": "fact",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11364,6 +11786,8 @@
         "shortFormat": "katha",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11388,6 +11812,8 @@
         "shortFormat": "katha",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11412,6 +11838,8 @@
         "shortFormat": "fact",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11436,6 +11864,8 @@
         "shortFormat": "katha",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11460,6 +11890,8 @@
         "shortFormat": "fact",
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11484,6 +11916,8 @@
         "shortFormat": "katha",
         "katha": "At Sita's swayamvar in Janakpur, no king can lift Shiva's bow; Ram lifts it, breaks it, and Sita garlands him — the wedding of Ram and Sita on Vivah Panchami",
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": "2026-12-14"
       },
       {
@@ -11515,6 +11949,8 @@
           ],
           "vrat": null
         },
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11546,6 +11982,8 @@
           ],
           "vrat": null
         },
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11577,6 +12015,8 @@
           ],
           "vrat": null
         },
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11608,6 +12048,8 @@
           ],
           "vrat": null
         },
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11637,6 +12079,8 @@
           "signals": [],
           "vrat": null
         },
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11671,7 +12115,77 @@
           ],
           "vrat": null
         },
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": "2026-12-20"
+      },
+      {
+        "id": "2026-12-19_hi_devotional_भस्मासुर-को-मोहीनी-ने-बचाया-क्यों-महादेव",
+        "title": "भस्मासुर को मोहीनी ने बचाया क्यों? | महादेव",
+        "socialTitle": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥",
+        "deity": "shiva",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-19",
+        "duration": 116,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "भस्मासुर ने खुद को क्यों जला दिया?",
+        "shortFormat": "katha",
+        "katha": "Shiva grants Bhasmasura the boon to burn anyone he touches, and Vishnu as Mohini saves him (Puranic and folk tradition)",
+        "scout": {
+          "lesserKnown": true,
+          "score": 6.5,
+          "signals": [
+            "Y4",
+            "O4"
+          ],
+          "vrat": null
+        },
+        "shortLength": "long",
+        "titleStyle": "number",
+        "festivalLead": null
+      },
+      {
+        "id": "2026-12-20_hi_devotional_हनुमान-जी-की-अनसुनी-कथा-सूरज-को-फल-समझ-क",
+        "title": "हनुमान जी की अनसुनी कथा: सूरज को फल समझ कर क्यों निगल गया?",
+        "socialTitle": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
+        "deity": "hanuman",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-20",
+        "duration": 117,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "सूरज को फल समझ कर निगल गए!",
+        "shortFormat": "fact",
+        "katha": "Baby Hanuman leaps to swallow the sun, thinking it is a fruit",
+        "scout": {
+          "lesserKnown": false,
+          "score": 5.5,
+          "signals": [
+            "Y4",
+            "O3"
+          ],
+          "vrat": null
+        },
+        "shortLength": "long",
+        "titleStyle": "question",
+        "festivalLead": null
       },
       {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
@@ -11695,6 +12209,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11719,6 +12235,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11743,6 +12261,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11767,6 +12287,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11791,6 +12313,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11815,6 +12339,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11839,6 +12365,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11863,6 +12391,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11887,6 +12417,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11911,6 +12443,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11935,6 +12469,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11959,6 +12495,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -11983,6 +12521,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12007,6 +12547,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12031,6 +12573,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12055,6 +12599,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12079,6 +12625,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12103,6 +12651,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12127,6 +12677,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12151,6 +12703,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12175,6 +12729,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12199,6 +12755,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12223,6 +12781,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12247,6 +12807,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12271,6 +12833,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12295,6 +12859,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12319,6 +12885,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12343,6 +12911,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12367,6 +12937,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12391,6 +12963,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12415,6 +12989,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12439,6 +13015,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12463,6 +13041,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12487,6 +13067,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12511,6 +13093,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12535,6 +13119,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12559,6 +13145,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12583,6 +13171,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12607,6 +13197,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12631,6 +13223,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12655,6 +13249,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12679,6 +13275,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12703,6 +13301,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12727,6 +13327,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12751,6 +13353,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12775,6 +13379,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12799,6 +13405,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12823,6 +13431,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12847,6 +13457,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12871,6 +13483,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12895,6 +13509,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12919,6 +13535,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12943,6 +13561,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12967,6 +13587,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -12991,6 +13613,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13015,6 +13639,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13039,6 +13665,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13063,6 +13691,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13087,6 +13717,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13111,6 +13743,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13135,6 +13769,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       },
       {
@@ -13159,6 +13795,8 @@
         "shortFormat": null,
         "katha": null,
         "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
         "festivalLead": null
       }
     ]
@@ -13334,45 +13972,64 @@
         "length": 180
       }
     ],
-    "source": "api"
+    "source": "api",
+    "reused": true
   },
   "jesus": {
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 864,
-      "views": 643229,
-      "videos": 46
+      "subscribers": 868,
+      "views": 643358,
+      "videos": 48
     },
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-19",
-      "endDate": "2026-12-18"
+      "startDate": "2026-09-20",
+      "endDate": "2026-12-19"
     },
     "countries": [
       {
         "country": "US",
-        "views": 1040,
-        "minutes": 235,
-        "share": 84
+        "views": 1863,
+        "minutes": 452,
+        "share": 79
       },
       {
         "country": "PH",
-        "views": 113,
-        "minutes": 33,
-        "share": 9
+        "views": 257,
+        "minutes": 65,
+        "share": 11
       },
       {
         "country": "ZA",
-        "views": 54,
-        "minutes": 8,
-        "share": 4
+        "views": 148,
+        "minutes": 39,
+        "share": 6
+      },
+      {
+        "country": "IN",
+        "views": 27,
+        "minutes": 4,
+        "share": 1
       },
       {
         "country": "KE",
         "views": 26,
         "minutes": 9,
-        "share": 2
+        "share": 1
+      },
+      {
+        "country": "GB",
+        "views": 25,
+        "minutes": 3,
+        "share": 1
+      },
+      {
+        "country": "NG",
+        "views": 15,
+        "minutes": 1,
+        "share": 1
       },
       {
         "country": "ET",
@@ -13408,15 +14065,15 @@
       },
       {
         "name": "Wed",
-        "views": 126,
-        "days": 12,
-        "avg": 11
+        "views": 964,
+        "days": 13,
+        "avg": 74
       },
       {
         "name": "Thu",
-        "views": 265,
-        "days": 12,
-        "avg": 22
+        "views": 991,
+        "days": 13,
+        "avg": 76
       },
       {
         "name": "Fri",
@@ -13427,34 +14084,34 @@
       {
         "name": "Sat",
         "views": 304,
-        "days": 13,
-        "avg": 23
+        "days": 12,
+        "avg": 25
       }
     ],
     "sources": [
       {
         "source": "SHORTS",
-        "views": 2281
+        "views": 3730
       },
       {
         "source": "YT_SEARCH",
-        "views": 365
+        "views": 435
       },
       {
         "source": "SUBSCRIBER",
-        "views": 213
+        "views": 214
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 145
+        "views": 153
       },
       {
         "source": "YT_CHANNEL",
-        "views": 45
+        "views": 53
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 27
+        "views": 52
       },
       {
         "source": "PLAYLIST",
@@ -13462,14 +14119,14 @@
       },
       {
         "source": "NOTIFICATION",
-        "views": 13
-      },
-      {
-        "source": "EXT_URL",
-        "views": 3
+        "views": 15
       },
       {
         "source": "SOUND_PAGE",
+        "views": 4
+      },
+      {
+        "source": "EXT_URL",
         "views": 3
       },
       {
@@ -13479,20 +14136,24 @@
     ],
     "ages": [
       {
-        "age": "35-44",
-        "percent": 35
-      },
-      {
         "age": "25-34",
         "percent": 33
       },
       {
+        "age": "35-44",
+        "percent": 30
+      },
+      {
         "age": "45-54",
-        "percent": 18
+        "percent": 16
       },
       {
         "age": "13-17",
         "percent": 14
+      },
+      {
+        "age": "18-24",
+        "percent": 8
       }
     ],
     "videos": [
@@ -13501,19 +14162,31 @@
         "title": "Why did Peter start to sink when he walked on water? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-13T17:00:31Z",
         "length": 47,
-        "views": 1171,
+        "views": 1175,
         "avgViewSec": 23,
-        "avgViewPercent": 51,
+        "avgViewPercent": 50,
         "subscribersGained": 6,
         "keptAt30s": 38,
         "keptAtHalf": 42
+      },
+      {
+        "id": "LRRaF1xvHlA",
+        "title": "Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-16T17:00:14Z",
+        "length": 53,
+        "views": 1034,
+        "avgViewSec": 25,
+        "avgViewPercent": 47,
+        "subscribersGained": 10,
+        "keptAt30s": 37,
+        "keptAtHalf": 39
       },
       {
         "id": "jtClnUdo-Vs",
         "title": "When a Boy’s Loaves Fed Five Thousand #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-11T17:00:14Z",
         "length": 58,
-        "views": 997,
+        "views": 1001,
         "avgViewSec": 19,
         "avgViewPercent": 33,
         "subscribersGained": 8,
@@ -13521,16 +14194,28 @@
         "keptAtHalf": 24
       },
       {
+        "id": "yki_Ukw-yLw",
+        "title": "Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-17T17:00:26Z",
+        "length": 65,
+        "views": 499,
+        "avgViewSec": 28,
+        "avgViewPercent": 44,
+        "subscribersGained": 0,
+        "keptAt30s": 41,
+        "keptAtHalf": 39
+      },
+      {
         "id": "bp-4ftI5dBk",
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 239,
+        "views": 249,
         "avgViewSec": 12,
-        "avgViewPercent": 112,
+        "avgViewPercent": 110,
         "subscribersGained": 1,
-        "keptAt30s": 85,
-        "keptAtHalf": 118
+        "keptAt30s": 84,
+        "keptAtHalf": 117
       },
       {
         "id": "EwUq2Vth_k4",
@@ -13641,6 +14326,18 @@
         "keptAtHalf": 10
       },
       {
+        "id": "sx1KYTTm_aw",
+        "title": "सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ | Amazing Jesus Wood Art | #shorts",
+        "published": "2026-07-16T02:57:44Z",
+        "length": 11,
+        "views": 22,
+        "avgViewSec": 9,
+        "avgViewPercent": 89,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "GGjHcTwjgkk",
         "title": "The Birth of Jesus in Bethlehem | The Life of Jesus, Episode 2",
         "published": "2026-10-29T18:23:29Z",
@@ -13663,18 +14360,6 @@
         "subscribersGained": 0,
         "keptAt30s": 44,
         "keptAtHalf": 17
-      },
-      {
-        "id": "sx1KYTTm_aw",
-        "title": "सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ | Amazing Jesus Wood Art | #shorts",
-        "published": "2026-07-16T02:57:44Z",
-        "length": 11,
-        "views": 20,
-        "avgViewSec": 10,
-        "avgViewPercent": 96,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       },
       {
         "id": "z3ZG7Gwcqjs",
@@ -13785,6 +14470,18 @@
         "keptAtHalf": null
       },
       {
+        "id": "2kmFDHFe1vg",
+        "title": "Faith Like a Mustard Seed | The Life of Jesus, Episode 23 #Jesus #LifeOfJesus",
+        "published": "2026-12-16T17:00:04Z",
+        "length": 979,
+        "views": 8,
+        "avgViewSec": 359,
+        "avgViewPercent": 37,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "7NdJVhxbRt8",
         "title": "Jesus Turns Water into Wine | The Life of Jesus, Episode 8",
         "published": "2026-11-12T15:00:59Z",
@@ -13881,6 +14578,18 @@
         "keptAtHalf": null
       },
       {
+        "id": "Vrtk7A5nwd0",
+        "title": "Peter's Confession and the Transfiguration | The Life of Jesus, Episode 22 #Jesus #LifeOfJesus",
+        "published": "2026-12-15T16:52:31Z",
+        "length": 1080,
+        "views": 3,
+        "avgViewSec": 18,
+        "avgViewPercent": 2,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "YgXl9_jRSMw",
         "title": "Jesus Calms the Storm | The Life of Jesus, Episode 17 #Jesus #LifeOfJesus",
         "published": "2026-12-04T17:00:17Z",
@@ -13917,74 +14626,27 @@
         "keptAtHalf": null
       },
       {
-        "id": "Vrtk7A5nwd0",
-        "title": "Peter's Confession and the Transfiguration | The Life of Jesus, Episode 22 #Jesus #LifeOfJesus",
-        "published": "2026-12-15T16:52:31Z",
-        "length": 1080,
+        "id": "81nekSEIERQ",
+        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
+        "published": "2026-12-17T17:00:13Z",
+        "length": 1056,
         "views": 2,
-        "avgViewSec": 20,
+        "avgViewSec": 23,
         "avgViewPercent": 2,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "tLXLQ2eJOLo",
-        "title": "Feeding the Five Thousand | The Life of Jesus, Episode 20 #Jesus #LifeOfJesus",
-        "published": "2026-12-10T17:00:03Z",
-        "length": 1102,
-        "views": 2,
-        "avgViewSec": 148,
-        "avgViewPercent": 13,
-        "subscribersGained": 1,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "09o0f0I1T-8",
-        "title": "nahi dekha ye isahu k sath #amen #faith #jesus",
-        "published": "2026-06-20T03:54:22Z",
-        "length": 16,
-        "views": 1,
-        "avgViewSec": 0,
-        "avgViewPercent": 0,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "BxjPIwNERsE",
-        "title": "teri yado ki chadar ode #amen #jesus #faith",
-        "published": "2026-06-19T04:30:06Z",
-        "length": 16,
-        "views": 1,
-        "avgViewSec": 0,
-        "avgViewPercent": 0,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "RrHu7JTzfC0",
-        "title": "maa n sath nahi chhoda #amen #faith #jesus",
-        "published": "2026-06-18T13:55:23Z",
-        "length": 56,
-        "views": 1,
-        "avgViewSec": 0,
-        "avgViewPercent": 0,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
       }
     ],
-    "publishUtc": "17:00",
+    "publishUtc": "20:00 (weekends 15:00)",
     "suggested": {
       "utc": "20:00",
       "coveredShare": 100
-    }
+    },
+    "formats": []
   },
   "strategy": {
-    "builtAt": "2026-12-18T19:05:44.304Z",
+    "builtAt": "2026-12-19T21:41:22.152Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -13995,7 +14657,7 @@
       "fact": {
         "count": 2,
         "watched": 31,
-        "views": 502
+        "views": 503
       }
     },
     "deities": [
@@ -14005,14 +14667,14 @@
         "avgViews": 201
       },
       {
-        "deity": "hanuman",
-        "shorts": 10,
-        "avgViews": 181
-      },
-      {
         "deity": "ganesh",
         "shorts": 10,
         "avgViews": 171
+      },
+      {
+        "deity": "hanuman",
+        "shorts": 11,
+        "avgViews": 165
       },
       {
         "deity": "vishnu",
@@ -14021,8 +14683,8 @@
       },
       {
         "deity": "shiva",
-        "shorts": 9,
-        "avgViews": 97
+        "shorts": 10,
+        "avgViews": 87
       },
       {
         "deity": "ram",
@@ -14115,7 +14777,7 @@
     "searchTerms": [
       {
         "term": "hari om har har mahadev shambhu tripurari",
-        "views": 12
+        "views": 11
       },
       {
         "term": "hari om har har mahadev",
@@ -14138,6 +14800,15 @@
         "watched": 65
       }
     },
-    "pacing": ""
-  }
+    "pacing": "",
+    "length": "alternate",
+    "lengths": {},
+    "titleStyles": {},
+    "titleStyle": "rotate"
+  },
+  "changes": [
+    "StoryByte Short length: — → **alternate**",
+    "StoryByte title style: — → **rotate**",
+    "Top deities: surya, hanuman, ganesh → **surya, ganesh, hanuman**"
+  ]
 }
