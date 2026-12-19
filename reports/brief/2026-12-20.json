@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-20",
+  "deity": "hanuman",
+  "deityName": "हनुमान जी",
+  "katha": "Baby Hanuman leaps to swallow the sun, thinking it is a fruit",
+  "lesserKnown": false,
+  "calendar": null,
+  "source": null,
+  "folk": false,
+  "angle": "क्यों बच्चा हनुमान ने सूरज को फल समझ कर निगल लिया?",
+  "titleWords": [
+    "हनुमान"
+  ],
+  "score": 5.5,
+  "why": [
+    "score 5.5: Y4 \"हनुमान जी को चांद पर क्यों बैठना पड़ा? 😱 जानिए रहस्यमयी कथा!#hanuman \" (19680/hour, 620481 views, Factrox); O3 \"हनुमान जी को चांद पर क्यों बैठना पड़ा? 😱 जानिए रहस्यमयी कथा!#hanuman \" (374.5x Factrox's usual)",
+    "bonus 0.5"
+  ],
+  "trendingDeities": [
+    "hanuman 34.5",
+    "shiva 13.5",
+    "krishna 11",
+    "devi 3"
+  ],
+  "calendarDefault": "krishna: Mucukunda, who slept for ages, wakes and his gaze burns the invader Kalayavana whom Krishna led into the cave (Bhagavata Purana)",
+  "genericSignals": [
+    "I2",
+    "I3",
+    "G1"
+  ],
+  "candidates": [
+    {
+      "katha": "Baby Hanuman leaps to swallow the sun, thinking it is a fruit",
+      "score": 5.5,
+      "lesser": false,
+      "signals": [
+        "Y4",
+        "O3"
+      ]
+    },
+    {
+      "katha": "Why Hanuman covers himself in sindoor: he sees Sita's sindoor and wants Ram to live forever (folk tradition)",
+      "score": 5,
+      "lesser": true,
+      "signals": [
+        "O5"
+      ]
+    },
+    {
+      "katha": "The first Pradosh: on the evening of Trayodashi, Shiva drinks the halahala poison and dances to calm the gods (Shiva Purana / Skanda Purana) [Pradosh Vrat tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Chandra, cursed by Daksha to waste away, is saved by Shiva on Pradosh and wears him in his hair (Shiva Purana) [Pradosh Vrat tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "The poor widow and the prince she raises keep the Pradosh vrat and a lost kingdom returns (Skanda Purana, Pradosh vrat katha) [Pradosh Vrat tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Why Nandi is worshipped first at Pradosh: the evening Shiva and Parvati dance between Nandi's horns (Skanda Purana) [Pradosh Vrat tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Ganesha swallows the fire-demon Analasura and only durva grass cools him: why durva is offered (Ganesha Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Tulsi is never offered to Ganesha: the curse Tulsi and Ganesha gave each other (Brahma Vaivarta Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "_1DCaGJ7RNU",
+        "title": "☝🏻ये 3 चीजें गुप्त में रख आना हनुमान जी के मंदिर❤️#premanandjimaharaj #shorts #viral",
+        "channel": "    Premanand Marg",
+        "channelId": "UCZaMZVbb-94ezIfiu5lHQ5Q",
+        "views": 696314,
+        "published": "2026-12-18T15:42:46Z",
+        "length": 33,
+        "perHour": 24933
+      },
+      {
+        "id": "ipnOeRJDNzA",
+        "title": "जगन्नाथ जी ने भक्त के कपड़े क्यों धोए? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 677487,
+        "published": "2026-12-18T13:11:49Z",
+        "length": 28,
+        "perHour": 22254
+      },
+      {
+        "id": "srjbocZWO0k",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "𝑺sRv_mcg ",
+        "channelId": "UC6NZsIFT8RrMsxLaBpaxLsg",
+        "views": 860244,
+        "published": "2026-12-18T02:33:28Z",
+        "length": 6,
+        "perHour": 20939
+      },
+      {
+        "id": "vU_50azncog",
+        "title": "हनुमान जी को चांद पर क्यों बैठना पड़ा? 😱 जानिए रहस्यमयी कथा!#hanuman #chand #history #shorts",
+        "channel": "Factrox",
+        "channelId": "UCidbNmbbTqF_pX8Ncol6sBw",
+        "views": 620481,
+        "published": "2026-12-18T12:06:42Z",
+        "length": 55,
+        "perHour": 19680
+      },
+      {
+        "id": "6SEzmwS_4fU",
+        "title": "आखिर हनुमान जी अयोध्या छोड़कर क्यों नहीं गए? #kumarvishwas #shorts",
+        "channel": "STORY BELL",
+        "channelId": "UClIUMaEHSRvl56pmk2mBTJg",
+        "views": 427103,
+        "published": "2026-12-18T12:57:33Z",
+        "length": 180,
+        "perHour": 13921
+      },
+      {
+        "id": "E3If5KWFaxU",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Bhagat Maurya Mzp",
+        "channelId": "UCatn2ID8bOCH07-JF8ruDUQ",
+        "views": 207059,
+        "published": "2026-12-19T04:05:18Z",
+        "length": 5,
+        "perHour": 13314
+      },
+      {
+        "id": "cz9uw2omm1o",
+        "title": "जलपरी ले गई राधा रानी की पायल 😲 फिर श्रीकृष्ण ने किया अद्भुत चमत्कार! ✨  #Shorts",
+        "channel": "राधे कृष्णा भक्ति सागर ",
+        "channelId": "UC4_htOlvFnkBoUXjYMlm_WQ",
+        "views": 234300,
+        "published": "2026-12-19T00:30:22Z",
+        "length": 19,
+        "perHour": 12245
+      },
+      {
+        "id": "gsztxsXHScw",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Rahul Comedy 2.0",
+        "channelId": "UCfVp7iPWyHAEY3a5NguFp3A",
+        "views": 209808,
+        "published": "2026-12-19T01:14:02Z",
+        "length": 6,
+        "perHour": 11399
+      },
+      {
+        "id": "x6HkB-kr_U8",
+        "title": "एक राम भक्त की कहानी 🙏 🚩 Jay shree ram #shorts #emotional #hearttouching #ytshorts #chandaniyalori",
+        "channel": "cute Bindu vlogs",
+        "channelId": "UC0e52pBuSaFuIIQ47y4c1IA",
+        "views": 576244,
+        "published": "2026-12-17T13:45:32Z",
+        "length": 38,
+        "perHour": 10695
+      },
+      {
+        "id": "T1m8esNct2M",
+        "title": "जब महादेव से उनका गोत्र पूछा गया, तो वीणा के नाद ने उत्तर दिया।",
+        "channel": "Nisha Gopikishan ",
+        "channelId": "UCkjx6Q_1bZpTeiq1TMek1aw",
+        "views": 688865,
+        "published": "2026-12-17T00:31:11Z",
+        "length": 138,
+        "perHour": 10263
+      },
+      {
+        "id": "BOlVc3GXvec",
+        "title": "पिता से शर्मिंदा था बेटा 💔 पिता का अनमोल प्यार #fatherlove #bhagwatkatha #pitakapyar #bhakti #shorts",
+        "channel": "DivyaLok",
+        "channelId": "UC1RSGyloRbQwEVuWODMys3Q",
+        "views": 551621,
+        "published": "2026-12-17T09:30:08Z",
+        "length": 145,
+        "perHour": 9488
+      },
+      {
+        "id": "y5G2l0lvdYU",
+        "title": "महादेव की लीला #shorts #shortvideo #mahadev",
+        "channel": "Ashvin Fact's",
+        "channelId": "UCfDcJgo5FqgAvjjcjDParTw",
+        "views": 262851,
+        "published": "2026-12-18T15:30:02Z",
+        "length": 59,
+        "perHour": 9341
+      }
+    ],
+    "outliers": [
+      {
+        "id": "rUppD8kqLMM",
+        "title": "हनुमान जी की भूख तुलसी के एक पत्ते से कैसे मिटी? 😱 | रहस्यमयी कथा #hanuman #tulsi #mystery #shorts",
+        "channel": "Factrox",
+        "channelId": "UCidbNmbbTqF_pX8Ncol6sBw",
+        "views": 1852933,
+        "published": "2026-12-14T12:07:18Z",
+        "length": 49,
+        "ratio": 1118.2
+      },
+      {
+        "id": "ipnOeRJDNzA",
+        "title": "जगन्नाथ जी ने भक्त के कपड़े क्यों धोए? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 677487,
+        "published": "2026-12-18T13:11:49Z",
+        "length": 28,
+        "ratio": 762.9
+      },
+      {
+        "id": "vU_50azncog",
+        "title": "हनुमान जी को चांद पर क्यों बैठना पड़ा? 😱 जानिए रहस्यमयी कथा!#hanuman #chand #history #shorts",
+        "channel": "Factrox",
+        "channelId": "UCidbNmbbTqF_pX8Ncol6sBw",
+        "views": 620481,
+        "published": "2026-12-18T12:06:42Z",
+        "length": 55,
+        "ratio": 374.5
+      },
+      {
+        "id": "nvoFQl8GTq4",
+        "title": "माँ पार्वती ने महादेव की आँखें ढक दीं, फिर क्या हुआ? 🔱 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 139085,
+        "published": "2026-12-16T03:25:51Z",
+        "length": 28,
+        "ratio": 156.6
+      },
+      {
+        "id": "QCRDBTX59is",
+        "title": "हनुमान जी ने पूरे शरीर पर सिंदूर क्यों लगाया? 🚩 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 28539,
+        "published": "2026-12-19T01:30:02Z",
+        "length": 25,
+        "ratio": 32.1
+      },
+      {
+        "id": "tpjjUE5kJKk",
+        "title": "सोने से पहले ये चौपाई 3 बार जरूर बोलें ,🙏#premanandjimaharaj #shorts #viral",
+        "channel": "    Premanand Marg",
+        "channelId": "UCZaMZVbb-94ezIfiu5lHQ5Q",
+        "views": 2021229,
+        "published": "2026-12-17T13:01:32Z",
+        "length": 30,
+        "ratio": 30.5
+      },
+      {
+        "id": "89eWVlzqLJM",
+        "title": "दूध राधा ने पिया, छाले कृष्ण के चरणों में क्यों? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 20950,
+        "published": "2026-12-17T03:23:30Z",
+        "length": 23,
+        "ratio": 23.6
+      },
+      {
+        "id": "OvGDBCc7Sqs",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "𝑺sRv_mcg ",
+        "channelId": "UC6NZsIFT8RrMsxLaBpaxLsg",
+        "views": 913362,
+        "published": "2026-12-10T02:11:52Z",
+        "length": 6,
+        "ratio": 18.3
+      },
+      {
+        "id": "srjbocZWO0k",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "𝑺sRv_mcg ",
+        "channelId": "UC6NZsIFT8RrMsxLaBpaxLsg",
+        "views": 860244,
+        "published": "2026-12-18T02:33:28Z",
+        "length": 6,
+        "ratio": 17.2
+      },
+      {
+        "id": "_1DCaGJ7RNU",
+        "title": "☝🏻ये 3 चीजें गुप्त में रख आना हनुमान जी के मंदिर❤️#premanandjimaharaj #shorts #viral",
+        "channel": "    Premanand Marg",
+        "channelId": "UCZaMZVbb-94ezIfiu5lHQ5Q",
+        "views": 696314,
+        "published": "2026-12-18T15:42:46Z",
+        "length": 33,
+        "ratio": 10.5
+      }
+    ],
+    "comments": [],
+    "instagram": [
+      {
+        "caption": "Hanuman jiiiiiiiiiiiii 🤗🙏🌸. . . #HanumanArt #artist #art #RamNaam #Bhakti",
+        "likes": 952548,
+        "comments": 1913,
+        "at": "2026-12-09T01:01:39+0000"
+      },
+      {
+        "caption": "हर हर महादेव 🕉️🙇🏻‍♂️🙏 . . #deoghar #photography #jyotirling #sanatandharma #mahadev",
+        "likes": 78069,
+        "comments": 3674,
+        "at": "2026-12-08T17:39:40+0000"
+      },
+      {
+        "caption": "Maa Mahalaxmi aarti #bhakti #sketch #pencil #drawing #artist",
+        "likes": 36892,
+        "comments": 2742,
+        "at": "2026-12-18T02:32:13+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 15 दिसंबर 2026, मार्गशीर्ष शुक्ल षष्ठी - मंगलवार सायं श्रृंगार 122612489 #somnath #mah",
+        "likes": 40855,
+        "comments": 1376,
+        "at": "2026-12-15T13:19:49+0000"
+      },
+      {
+        "caption": "🙏 তোমার চরণেই আমার জীবন, মা… ❤️ তোমার চরণে যেন কাটে আমার প্রতিটি মুহূর্ত, তোমার আশীর্বাদেই যেন পূর্ণতা পায় এই জীবন। মা, তোমার সকল ভক্তকে তুমি তোমার স্নেহের আঁ",
+        "likes": 30581,
+        "comments": 511,
+        "at": "2026-12-14T10:51:04+0000"
+      },
+      {
+        "caption": "ऐसे ही भारत की अखंडता बनाए रखने के लिए, हमेशा सभी सनातनीयो का समर्थन करते रहो! . #kerla #hindudharma #sanatandharma #todaypost #viralpost",
+        "likes": 26610,
+        "comments": 900,
+        "at": "2026-12-12T02:45:03+0000"
+      },
+      {
+        "caption": "आज श्रीमद्भागवत कथा के षष्ठम दिवस पर गोरखपुर की पावन धरा संतों, महात्माओं एवं भक्तों के दिव्य सान्निध्य से धन्य हो उठी। देशभर से अनेक पूज्य संतों का शुभागमन हुआ",
+        "likes": 24154,
+        "comments": 113,
+        "at": "2026-12-09T15:55:40+0000"
+      },
+      {
+        "caption": "🔱 तमिलनाडु में धार्मिक विवाद फिर सुर्खियों में! 🚩 गणेश प्रतिमा गायब होने का दावा, दरगाह की गुफा की तलाशी की मांग तमिलनाडु के मदुरै स्थित तिरुपरनकुंद्रम पहाड़ी",
+        "likes": 22611,
+        "comments": 271,
+        "at": "2026-12-10T04:34:22+0000"
+      }
+    ],
+    "searches": [
+      "श्री कृष्ण की कथा",
+      "श्री कृष्णा",
+      "श्री कृष्ण की कथाएं",
+      "श्री कृष्ण गोविंद हरे मुरारी",
+      "श्री कृष्ण की कथा सुनाते हैं",
+      "श्री कृष्ण लीला",
+      "श्री कृष्ण कथा कुमार विश्वास",
+      "भगवान श्री कृष्ण की कथाएं",
+      "श्री कृष्ण जी की कथाएं",
+      "श्री कृष्ण ठाकुर जी की कथा",
+      "श्री कृष्ण गोविंद",
+      "श्री कृष्ण जी की कथा"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 12
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
