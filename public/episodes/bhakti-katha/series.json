@@ -4,38 +4,44 @@
   "language": "hi",
   "characters": [
     {
-      "name": "Ram",
-      "nativeName": "राम",
-      "role": "Protagonist, avatar of Vishnu",
-      "look": "blue skin, golden crown, bow and quiver of arrows, royal dhoti, serene expression"
+      "name": "Shiva",
+      "nativeName": "शिव",
+      "role": "Destroyer of Tripura, central deity",
+      "look": "ash‑smeared skin, matted hair with crescent moon, third eye, blue throat, trident, tiger skin garment"
     },
     {
-      "name": "Sita",
-      "nativeName": "सीता",
-      "role": "Bride, daughter of Janaka",
-      "look": "golden complexion, ivory sari with red border, lotus necklace, gentle smile"
+      "name": "Tripurasura",
+      "nativeName": "त्रिपुरासुर",
+      "role": "Demon who built the three flying cities",
+      "look": "dark complexion, multiple arms, fierce eyes, crown of spikes, muscular build"
     },
     {
-      "name": "Janaka",
-      "nativeName": "जनक",
-      "role": "Father of the bride, king of Janakpur",
-      "look": "fair skin, regal crown, royal robes, golden sceptre, dignified posture"
+      "name": "Vishnu",
+      "nativeName": "विष्णु",
+      "role": "Divine helper who creates the arrow",
+      "look": "dark blue skin, four arms holding conch, discus, mace, lotus, golden crown"
     },
     {
-      "name": "Vishwamitra",
-      "nativeName": "विष्मित्र",
-      "role": "Sage who guides Ram",
-      "look": "white beard, saffron dhoti, prayer beads, staff, serene eyes"
+      "name": "Brahma",
+      "nativeName": "ब्रह्मा",
+      "role": "Sage who advises Shiva on the method",
+      "look": "four faces, white beard, seated on lotus, holding Vedas and rosary"
+    },
+    {
+      "name": "Vishwakarma",
+      "nativeName": "विश्वकर्मा",
+      "role": "Divine architect who constructs the three cities",
+      "look": "dwarf‑like craftsman, holding hammer and tools, simple robes, radiant aura"
     }
   ],
-  "setting": "Ancient Janakpur, the splendid kingdom of King Janaka, during the auspicious festival of Vivah Panchami.",
+  "setting": "The narrative unfolds across the celestial realms where the three airborne citadels of Tripurasura hover above the earth, culminating in the divine battlefield at the moment of their alignment.",
   "episodes": [
     {
       "season": "2026",
-      "episode": "1214",
-      "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा",
-      "description": "जाने कैसे राम ने शिव के धनु को उठाकर तोड़ दिया और सीता ने उसे मालाओं से सजा दिया, जिससे हुआ उनका पवित्र विवाह। इस कथा में प्रेम, धैर्य और दिव्य शक्ति का अद्भुत संगम दिखाया गया है।",
-      "summary": "The story opens in the golden city of Janakpur, where King Janaka announces a grand swayamvar for his daughter Sita, placing the mighty bow of Shiva as the impossible test. No king or warrior can lift the colossal weapon, and the court trembles with doubt. Amidst this tension, the sage Vishwamitra arrives with his young disciple Ram, hinting at a destiny that could shatter expectations. When Ram steps forward, the crowd gasps as he easily lifts Shiva’s bow, his blue skin glowing with divine resolve. With a single, powerful pull, he not only draws the bow but snaps it cleanly, sending shards of celestial metal scattering—an act that astonishes gods and men alike. Sita, moved by his strength and humility, rushes forward and lovingly places a garland of fragrant flowers around his neck, sealing their bond. The shattered bow becomes a symbol of the triumph of dharma, and Janaka joyfully declares Ram as his son‑in‑law, blessing the couple on the auspicious day of Vivah Panchami. The heavens echo with celestial music as Ram and Sita are united in marriage, promising a reign of righteousness. May this timeless tale inspire devotion, courage, and the belief that true love can break even the mightiest of obstacles."
+      "episode": "1221",
+      "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा",
+      "description": "देखिए कैसे महादेव ने एक ही तीर से त्रिपुर के तीन स्वर्गीय शहरों को नष्ट किया और ब्रह्मांड को बचाया। इस कथा में शक्ति, साहस और दिव्य एकता का अद्भुत संदेश छुपा है।",
+      "summary": "In the age of the three demon brothers, Tripurasura, they commissioned Vishwakarma to build three flying citadels that hovered in the sky and threatened the gods. Their power grew so immense that even Brahma feared the darkness they would cast over the universe, prompting the celestial council to seek a solution. This looming catastrophe sets the stage for the divine drama that follows, capturing the listener’s imagination from the very first breath. Shiva, deep in meditation on Mount Kailash, is approached by Brahma and Vishnu who explain the peril of Tripura. With the counsel of Brahma, Shiva decides that only a single, perfectly timed arrow can destroy all three cities at the moment they align once every thousand years. Vishnu fashions the arrow from the essence of the sun, moon, and fire, while Parvati offers her unwavering support, and together they prepare the cosmic weapon that embodies their combined might and compassion. At the auspicious moment of alignment, Shiva draws the celestial bow and releases the single arrow, which pierces the three airborne fortresses in one swift motion, reducing them to ash. The demons are vanquished, the heavens are restored, and the universe celebrates Shiva’s triumph. The story concludes with a blessing: may we, like Shiva, find focus and divine support to overcome our own towering challenges, and may Mahadev’s grace protect us always."
     }
   ],
   "style": "realistic"

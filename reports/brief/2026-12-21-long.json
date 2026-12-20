@@ -1,0 +1,331 @@
+{
+  "date": "2026-12-21",
+  "long": true,
+  "deity": "shiva",
+  "katha": "Tripurantaka: Shiva destroys the three flying cities of the demons with a single arrow (Shiva Purana / Mahabharata)",
+  "lesserKnown": true,
+  "source": "Shiva Purana / Mahabharata",
+  "folk": false,
+  "angle": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए?",
+  "titleWords": [
+    "महादेव"
+  ],
+  "score": 7.5,
+  "why": [
+    "score 7.5: S1 \"hari om har har mahadev shambhu tripurari\" (11 views came to us searching this); S2 \"hari om har har mahadev\" (2 views came to us searching this); S3 \"hariom har har mahadev shambhu\" (2 views came to us searching this) + seldom-told bonus 1.5"
+  ],
+  "genericSignals": [],
+  "candidates": [
+    {
+      "katha": "Tripurantaka: Shiva destroys the three flying cities of the demons with a single arrow (Shiva Purana / Mahabharata)",
+      "deity": "shiva",
+      "score": 7.5,
+      "lesser": true,
+      "signals": [
+        "S1",
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "katha": "Why Hanuman covers himself in sindoor: he sees Sita's sindoor and wants Ram to live forever (folk tradition)",
+      "deity": "hanuman",
+      "score": 5.5,
+      "lesser": true,
+      "signals": [
+        "O5"
+      ]
+    },
+    {
+      "katha": "Panchmukhi Hanuman: Hanuman takes five faces to blow out five lamps and kill Ahiravan in Patal (Ramayana regional tradition / folk tradition)",
+      "deity": "hanuman",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "deity": "hanuman",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "The sages' curse: why child Hanuman forgot his own powers until Jambavan reminded him (Valmiki Ramayana, Uttara Kanda)",
+      "deity": "hanuman",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "deity": "hanuman",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "deity": "hanuman",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "deity": "hanuman",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "TdhrNDTeYYk",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "channelId": "UC2-sfN2G2oj36THdgWe5yPw",
+        "views": 950295,
+        "published": "2026-12-20T02:00:01Z",
+        "length": 8,
+        "perHour": 44415
+      },
+      {
+        "id": "xcmptJsQrE8",
+        "title": "सरदार जी और गुरु जी के बीच हुई हुई  भयंकर बहस! #aniruddhacharyaji",
+        "channel": "सनातन ज्ञान पथ ",
+        "channelId": "UCs8Etz9kewY88jxCjvm6Blw",
+        "views": 5138093,
+        "published": "2026-12-14T00:30:11Z",
+        "length": 156,
+        "perHour": 30787
+      },
+      {
+        "id": "SGITE9kicfU",
+        "title": "लडडू गोपाल फँस गया 😅😅#laddugopal #shorts #viral #youtubeshorts #trending #bhakti #ytshorts #radha",
+        "channel": "God Wani",
+        "channelId": "UCuoWcbeCW32bh72C5XB91MA",
+        "views": 643800,
+        "published": "2026-12-19T01:40:05Z",
+        "length": 17,
+        "perHour": 14079
+      },
+      {
+        "id": "H4BnmAE8-jw",
+        "title": "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha",
+        "channel": "Divine Bhakti vibes",
+        "channelId": "UC-F9NymSRhi6sw6ALSLVpOQ",
+        "views": 1790292,
+        "published": "2026-12-15T14:40:20Z",
+        "length": 180,
+        "perHour": 13908
+      },
+      {
+        "id": "ipnOeRJDNzA",
+        "title": "जगन्नाथ जी ने भक्त के कपड़े क्यों धोए? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 785774,
+        "published": "2026-12-18T13:11:49Z",
+        "length": 28,
+        "perHour": 13501
+      },
+      {
+        "id": "ZFVibAkCKOE",
+        "title": "गुरु जी मेरी पत्नी घर से बाहर जाने को तैयार नहीं है! II Shri Devkinandan Thakur Ji Maharaj II",
+        "channel": "Sanatan Dharma (सनातन धर्म)",
+        "channelId": "UC7yXqCuQubuNBfUVOZ-xFPA",
+        "views": 710876,
+        "published": "2026-12-18T04:39:30Z",
+        "length": 103,
+        "perHour": 10652
+      },
+      {
+        "id": "_w63dN0lYAA",
+        "title": "हिंदू धर्म अपनाना चाहता हूँ! आखिर क्यों? 😱 | अनिरुद्धाचार्य जी महाराज#shorts",
+        "channel": "Nisha Bhajan- Ram Ram",
+        "channelId": "UC2REPBJUQ0qPS2YxQNbU4Xw",
+        "views": 1694661,
+        "published": "2026-12-14T01:30:45Z",
+        "length": 138,
+        "perHour": 10216
+      },
+      {
+        "id": "VAOAPI5s7HE",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 442302,
+        "published": "2026-12-19T01:33:47Z",
+        "length": 6,
+        "perHour": 9650
+      },
+      {
+        "id": "SuNWviI-YEI",
+        "title": "मुस्लिम, सिख, ईसाई और हिंदू धर्म पर सुनिए ये खास संदेश 🙏#shorts",
+        "channel": "Nisha Bhajan- Ram Ram",
+        "channelId": "UC2REPBJUQ0qPS2YxQNbU4Xw",
+        "views": 1423500,
+        "published": "2026-12-14T14:31:28Z",
+        "length": 139,
+        "perHour": 9312
+      },
+      {
+        "id": "efTqqSWBO60",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 1186725,
+        "published": "2026-12-15T02:30:07Z",
+        "length": 6,
+        "perHour": 8423
+      },
+      {
+        "id": "hUN7kzg31ts",
+        "title": "मोक्षदा एकादशी पर सुनिए विष्णु भगवान के 108 पवित्र नाम | Mokshada Ekadashi 2026",
+        "channel": "jyoti Mishra bhakti ",
+        "channelId": "UCG52iaSA5k99En08w0Ekirw",
+        "views": 270475,
+        "published": "2026-12-19T14:29:10Z",
+        "length": 167,
+        "perHour": 8219
+      },
+      {
+        "id": "4kWKh9nZ81c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 655782,
+        "published": "2026-12-17T15:34:17Z",
+        "length": 6,
+        "perHour": 8215
+      }
+    ],
+    "outliers": [
+      {
+        "id": "H4BnmAE8-jw",
+        "title": "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha",
+        "channel": "Divine Bhakti vibes",
+        "channelId": "UC-F9NymSRhi6sw6ALSLVpOQ",
+        "views": 1790725,
+        "published": "2026-12-15T14:40:20Z",
+        "length": 180,
+        "ratio": 876.5
+      },
+      {
+        "id": "ipnOeRJDNzA",
+        "title": "जगन्नाथ जी ने भक्त के कपड़े क्यों धोए? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 785774,
+        "published": "2026-12-18T13:11:49Z",
+        "length": 28,
+        "ratio": 781.1
+      },
+      {
+        "id": "nvoFQl8GTq4",
+        "title": "माँ पार्वती ने महादेव की आँखें ढक दीं, फिर क्या हुआ? 🔱 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 147626,
+        "published": "2026-12-16T03:25:51Z",
+        "length": 28,
+        "ratio": 146.7
+      },
+      {
+        "id": "ZFVibAkCKOE",
+        "title": "गुरु जी मेरी पत्नी घर से बाहर जाने को तैयार नहीं है! II Shri Devkinandan Thakur Ji Maharaj II",
+        "channel": "Sanatan Dharma (सनातन धर्म)",
+        "channelId": "UC7yXqCuQubuNBfUVOZ-xFPA",
+        "views": 710876,
+        "published": "2026-12-18T04:39:30Z",
+        "length": 103,
+        "ratio": 129.4
+      },
+      {
+        "id": "QCRDBTX59is",
+        "title": "हनुमान जी ने पूरे शरीर पर सिंदूर क्यों लगाया? 🚩 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 41554,
+        "published": "2026-12-19T01:30:02Z",
+        "length": 25,
+        "ratio": 41.3
+      },
+      {
+        "id": "AMJ-HrzxuIs",
+        "title": "क्या दूसरी शादी के बाद नाम जप करना गलत है ? II Shri Devkinandan Thakur Ji Maharaj II",
+        "channel": "Sanatan Dharma (सनातन धर्म)",
+        "channelId": "UC7yXqCuQubuNBfUVOZ-xFPA",
+        "views": 204351,
+        "published": "2026-12-15T04:16:09Z",
+        "length": 94,
+        "ratio": 37.2
+      },
+      {
+        "id": "esHuV257eJc",
+        "title": "एक और सूरदास हुए 😍 किशोरी जी ने बिना मांगे दिए नेत्र | Surdas Ji Ki Katha | Indresh Ji Maharaj",
+        "channel": "Divine Bhakti vibes",
+        "channelId": "UC-F9NymSRhi6sw6ALSLVpOQ",
+        "views": 64297,
+        "published": "2026-12-19T11:00:26Z",
+        "length": 155,
+        "ratio": 31.5
+      },
+      {
+        "id": "xcmptJsQrE8",
+        "title": "सरदार जी और गुरु जी के बीच हुई हुई  भयंकर बहस! #aniruddhacharyaji",
+        "channel": "सनातन ज्ञान पथ ",
+        "channelId": "UCs8Etz9kewY88jxCjvm6Blw",
+        "views": 5138093,
+        "published": "2026-12-14T00:30:11Z",
+        "length": 156,
+        "ratio": 28.5
+      },
+      {
+        "id": "89eWVlzqLJM",
+        "title": "दूध राधा ने पिया, छाले कृष्ण के चरणों में क्यों? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "channelId": "UCrTDh7OuIayEvSIH75zje5w",
+        "views": 23259,
+        "published": "2026-12-17T03:23:30Z",
+        "length": 23,
+        "ratio": 23.1
+      },
+      {
+        "id": "SGITE9kicfU",
+        "title": "लडडू गोपाल फँस गया 😅😅#laddugopal #shorts #viral #youtubeshorts #trending #bhakti #ytshorts #radha",
+        "channel": "God Wani",
+        "channelId": "UCuoWcbeCW32bh72C5XB91MA",
+        "views": 643800,
+        "published": "2026-12-19T01:40:05Z",
+        "length": 17,
+        "ratio": 21.5
+      }
+    ],
+    "comments": [
+      {
+        "text": "Yahi baat Islaam bhi hai..kya fark raha?",
+        "likes": 0,
+        "video": "क्या दूसरी शादी के बाद नाम जप करना गलत है ? II Shri Devkinandan Thakur Ji Maharaj II",
+        "channel": "Sanatan Dharma (सनातन धर्म)"
+      }
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 11
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
