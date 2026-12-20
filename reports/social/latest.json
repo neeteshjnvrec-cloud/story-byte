@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:39:20.012Z",
+  "generatedAt": "2026-12-20T21:54:14.641Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
@@ -9,7 +9,7 @@
         "format": "video",
         "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
         "views": 10,
-        "age": "5 days ago",
+        "age": "6 days ago",
         "length": "10:53",
         "published": "2026-12-14T09:29:08Z",
         "likes": 0
@@ -29,7 +29,7 @@
         "format": "video",
         "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
         "views": 12,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "16:45",
         "likes": 1,
         "published": "2026-11-29T14:32:22Z"
@@ -99,7 +99,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 11: मंथरा और कैकेयी | Ramayan Episode 11",
         "views": 59,
-        "age": "4 weeks ago",
+        "age": "1 month ago",
         "length": "15:50",
         "likes": 0,
         "published": "2026-11-20T12:19:11Z"
@@ -683,10 +683,18 @@
     ],
     "shorts": [
       {
+        "id": "fWQteJcXP0g",
+        "format": "short",
+        "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
+        "views": 630,
+        "published": "2026-12-20T13:00:31Z",
+        "likes": 6
+      },
+      {
         "id": "lJA-IaAp3Lc",
         "format": "short",
         "title": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥",
-        "views": 2,
+        "views": 3,
         "published": "2026-12-19T13:00:09Z",
         "likes": 0
       },
@@ -694,7 +702,7 @@
         "id": "3k-sf7Her_4",
         "format": "short",
         "title": "भगवान कृष्ण ने गीता क्यों सुनाई? 😱 #GitaJayanti #bhagavadgita #shorts",
-        "views": 4,
+        "views": 5,
         "published": "2026-12-18T13:00:08Z",
         "likes": 1
       },
@@ -791,8 +799,8 @@
         "format": "short",
         "title": "😱 हनुमान जी: भीमा की पूँछ उठाने की कोशिश क्यों फेल? #hanuman #jaishreeram #shorts",
         "views": 4,
-        "published": "2026-12-05T07:51:09Z",
-        "likes": 1
+        "likes": 1,
+        "published": "2026-12-05T07:51:09Z"
       },
       {
         "id": "A_t0GjPhBB4",
@@ -1064,16 +1072,8 @@
         "title": "😲 नरक चतुर्दशी: रान्टिदेव को बचाने वाला व्रत #shorts",
         "views": 29,
         "likes": 0,
-        "published": "2026-11-07T03:34:36Z"
-      },
-      {
-        "id": "fWQteJcXP0g",
-        "format": "short",
-        "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
-        "views": 0,
-        "likes": 0,
-        "published": "2026-12-19T19:49:17Z",
-        "length": 127
+        "published": "2026-11-07T03:34:36Z",
+        "length": 161
       },
       {
         "id": "-XZYU4EYH40",
@@ -1619,7 +1619,7 @@
         "id": "u_rgaLHXcm0",
         "format": "short",
         "title": "#youtubeshorts #aiart #art",
-        "views": 204,
+        "views": 205,
         "likes": 4,
         "published": "2026-08-19T16:32:47Z",
         "length": 10
@@ -1727,7 +1727,7 @@
         "id": "emOhHExKnFo",
         "format": "short",
         "title": "🌿 पेड़ की टहनियों से बनी माँ सरस्वती 😱🙏 | Nature Creates Goddess Saraswati | Amazing Wood Art",
-        "views": 8528,
+        "views": 8530,
         "likes": 283,
         "published": "2026-07-15T07:42:18Z",
         "length": 11
@@ -1755,7 +1755,7 @@
         "format": "short",
         "title": "🌿 पेड़ की लकड़ियों से बने महादेव 😱🙏 | Nature Creates Lord Shiva  | #mahadev #shorts",
         "views": 17241,
-        "likes": 540,
+        "likes": 539,
         "published": "2026-07-13T11:30:05Z",
         "length": 11
       },
@@ -1800,8 +1800,8 @@
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-20",
-      "endDate": "2026-12-19"
+      "startDate": "2026-09-21",
+      "endDate": "2026-12-20"
     },
     "videos": [
       {
@@ -1894,11 +1894,11 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 947,
+        "views": 962,
         "avgViewSec": 11,
         "avgViewPercent": 108,
-        "keptAt3s": 131,
-        "keptAtHalf": 116
+        "keptAt3s": 130,
+        "keptAtHalf": 115
       },
       {
         "id": "EE-EhneQsoE",
@@ -1930,11 +1930,11 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 663,
+        "views": 666,
         "avgViewSec": 13,
         "avgViewPercent": 127,
         "keptAt3s": 153,
-        "keptAtHalf": 134
+        "keptAtHalf": 135
       },
       {
         "id": "xwE_g2FTepM",
@@ -1942,7 +1942,7 @@
         "published": "2026-10-30T08:00:07Z",
         "format": "short",
         "length": 43,
-        "views": 541,
+        "views": 542,
         "avgViewSec": 17,
         "avgViewPercent": 41,
         "keptAt3s": 103,
@@ -2050,7 +2050,7 @@
         "published": "2026-11-19T04:56:38Z",
         "format": "short",
         "length": 132,
-        "views": 308,
+        "views": 309,
         "avgViewSec": 81,
         "avgViewPercent": 62,
         "keptAt3s": 122,
@@ -2086,7 +2086,7 @@
         "published": "2026-06-15T11:45:33Z",
         "format": "short",
         "length": 11,
-        "views": 237,
+        "views": 235,
         "avgViewSec": 14,
         "avgViewPercent": 134,
         "keptAt3s": 168,
@@ -2153,26 +2153,22 @@
         "keptAtHalf": 83
       },
       {
-        "id": "_voAvDUZmM8",
-        "title": "😱 गणपति बप्पा: क्यों नहीं खाते प्याज़? #ganpatibappamorya #ganesha #shorts",
-        "published": "2026-12-02T15:58:25Z",
+        "id": "EAz3FOKVz5U",
+        "title": "मिट्टी से प्रकट हुए नंदी महाराज 🔱 | महादेव के प्रिय वाहन की अद्भुत मूर्ति #bhakti #mahadev  #nandi",
+        "published": "2026-06-29T07:30:23Z",
         "format": "short",
-        "length": 57,
-        "views": 143,
-        "avgViewSec": 17,
-        "avgViewPercent": 31,
-        "keptAt3s": 100,
-        "keptAtHalf": 29
+        "length": 11,
+        "views": 150,
+        "avgViewSec": 10,
+        "avgViewPercent": 96,
+        "keptAt3s": 118,
+        "keptAtHalf": 95
       }
     ],
     "searchTerms": [
       {
         "term": "hari om har har mahadev shambhu tripurari",
         "views": 11
-      },
-      {
-        "term": "vishnu bhagwan ki murti",
-        "views": 10
       },
       {
         "term": "narsingh bhagwan ki murti",
@@ -2189,6 +2185,10 @@
       {
         "term": "narsimha ki murti",
         "views": 6
+      },
+      {
+        "term": "vishnu bhagwan ki murti",
+        "views": 5
       },
       {
         "term": "narsingh bhagwan ki murti kaise banaen",
@@ -2273,10 +2273,25 @@
       "id": "17841411923308355",
       "followers_count": 41,
       "follows_count": 123,
-      "media_count": 86,
+      "media_count": 88,
       "username": "cute_krishna.ai"
     },
     "media": [
+      {
+        "id": "18117352109617654",
+        "caption": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n💬 क्या आपको इस अनसुनी कथा ने छू लिया? अपनी भावना शेयर करें 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानकथा #storybyte",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhK9xSbADZV/",
+        "timestamp": "2026-12-20T13:03:36+0000",
+        "reach": 22,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1,
+        "views": 26
+      },
       {
         "id": "18662357926009675",
         "caption": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥\n\nक्या मोहीनी ने सच में भस्मासुर को बचाया?\n\n💬 आपको सबसे अधिक कौन सा मोड़ प्रेरित करता है? 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा जो आपको चकित कर देगी।\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#mahadev #harharmahadev #भस्मासुरकथा #storybyte",
@@ -2286,11 +2301,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DhIZA_HOQnH/",
         "timestamp": "2026-12-19T13:03:49+0000",
-        "reach": 3,
+        "reach": 5,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "views": 8
+        "views": 11
       },
       {
         "id": "18025962107730386",
@@ -2346,11 +2361,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Dg5COPLBVYy/",
         "timestamp": "2026-12-13T13:56:12+0000",
-        "reach": 125,
+        "reach": 126,
         "saved": 0,
         "shares": 73,
         "total_interactions": 81,
-        "views": 146
+        "views": 147
       },
       {
         "id": "18173747299476134",
@@ -3443,6 +3458,16 @@
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122121688101332133",
+        "message": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-6e9418\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-20T13:00:26+0000",
+        "permalink_url": "https://www.facebook.com/reel/1719121579693936/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 1,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122121617043332133",
         "message": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥\n\nक्या मोहीनी ने सच में भस्मासुर को बचाया?\n\n🔔 कल सुनिए एक और अनसुनी कथा जो आपको चकित कर देगी।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-c6e3fc\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -5352,6 +5377,13 @@
       }
     ],
     "videos": [
+      {
+        "id": "1719121579693936",
+        "description": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-6e9418\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-19T19:48:39+0000",
+        "length": 78.4,
+        "permalink_url": "/reel/1719121579693936/"
+      },
       {
         "id": "1402627121801006",
         "description": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥\n\nक्या मोहीनी ने सच में भस्मासुर को बचाया?\n\n🔔 कल सुनिए एक और अनसुनी कथा जो आपको चकित कर देगी।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-c6e3fc\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -12188,6 +12220,39 @@
         "festivalLead": null
       },
       {
+        "id": "2026-12-21_hi_devotional_हनुमान-जी-की-कथा-क्यों-लगा-पूरा-शरीर-पर-",
+        "title": "हनुमान जी की कथा: क्यों लगा पूरा शरीर पर सिंदूर?",
+        "socialTitle": "हनुमान जी की अनसुनी कथा: सिंदूर का रहस्य 🌺",
+        "deity": "hanuman",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-21",
+        "duration": 54,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "हनुमान ने क्यों लगाया सिंदूर?",
+        "shortFormat": "katha",
+        "katha": "Why Hanuman covers himself in sindoor: he sees Sita's sindoor and wants Ram to live forever (folk tradition)",
+        "scout": {
+          "lesserKnown": true,
+          "score": 5,
+          "signals": [
+            "O6"
+          ],
+          "vrat": null
+        },
+        "shortLength": "short",
+        "titleStyle": "untold",
+        "festivalLead": null
+      },
+      {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
         "title": "Sunset Whispers on the Shore",
         "socialTitle": null,
@@ -13812,187 +13877,186 @@
     ],
     "videos": [
       {
-        "id": "hPJLy8h8RnA",
-        "title": "पानी के बीच हनुमान जी का अद्भुत मंदिर! 🚩#shorts",
-        "channel": "Neha Sharma ",
-        "views": 4349149,
-        "perHour": 42397,
-        "length": 38
-      },
-      {
-        "id": "la651G_N_ow",
-        "title": "🙏राजसी सुख नहीं, केवल हरि भजन चाहिए! ❤️#shorts",
-        "channel": "JAI SHREE RADHE",
-        "views": 3904867,
-        "perHour": 30588,
-        "length": 179
-      },
-      {
-        "id": "Iss_DrhqsGg",
-        "title": "आखिर भगवान ने इंसान को कैसे बनाया? 😱 | How Did God Create Humans? 🙏#shorts",
-        "channel": "Katha sarathi",
-        "views": 2788333,
-        "perHour": 20290,
-        "length": 156
-      },
-      {
-        "id": "lqovPLS0YhY",
-        "title": "कृष्ण जी को मिली बांसुरी, शिव जी को त्रिशूल 😍🙏#Krishna #ShivJi #HanumanJi #Bhakti",
-        "channel": "Prem Bhakti Tv",
-        "views": 2082514,
-        "perHour": 13363,
-        "length": 17
-      },
-      {
-        "id": "hZL6LhGEvno",
-        "title": "जानिए हनुमान जी की बुद्धि, भक्ति और प्रभु श्रीराम की महिमा।",
-        "channel": " Sunita  Meena 11",
-        "views": 1660599,
-        "perHour": 12201,
-        "length": 180
+        "id": "QNZWeN-p5Ag",
+        "title": "हनुमान जी ने समुद्र में श्रीराम को चढ़ाया नारियल 🙏 | Divine Bhakti Short",
+        "channel": "Alokik katha",
+        "views": 2901882,
+        "perHour": 19038,
+        "length": 15
       },
       {
         "id": "ppsQeDHY4EM",
         "title": "प्रभु श्रीराम को बचाने के लिए खाई में कूद पड़े हनुमान जी!🚩🙏 #shorts",
         "channel": "सनातन झंकार ",
-        "views": 1637552,
-        "perHour": 18696,
+        "views": 2880773,
+        "perHour": 20810,
         "length": 21
-      },
-      {
-        "id": "E2wo-qH6Z_0",
-        "title": "दस दिशाओं के पति कौन हैं? ब्रह्मा जी के कानों से जन्मी दस कन्याओं का रहस्य क्या है?",
-        "channel": "Hindi Vartalap",
-        "views": 1494283,
-        "perHour": 11531,
-        "length": 148
-      },
-      {
-        "id": "Am-UXDYVHj4",
-        "title": "चुपचाप पढ़ लेना 🙏 हर हर महादेव | #महादेव #हरहरमहादेव #भोलेनाथ #हिन्दीशायरी #बुनकरजी",
-        "channel": "bunkar ji",
-        "views": 1451738,
-        "perHour": 16306,
-        "length": 7
-      },
-      {
-        "id": "g8fs35MbnSM",
-        "title": "पापा अब कभी डांटने नहीं आएंगे! 💔😭 #sanatandharma #bhagavadgita #satsang #bhakti #prabachan #shorts",
-        "channel": "DivyaLok",
-        "views": 1442716,
-        "perHour": 11133,
-        "length": 120
-      },
-      {
-        "id": "QNZWeN-p5Ag",
-        "title": "हनुमान जी ने समुद्र में श्रीराम को चढ़ाया नारियल 🙏 | Divine Bhakti Short",
-        "channel": "Alokik katha",
-        "views": 1440964,
-        "perHour": 14185,
-        "length": 15
       },
       {
         "id": "rUppD8kqLMM",
         "title": "हनुमान जी की भूख तुलसी के एक पत्ते से कैसे मिटी? 😱 | रहस्यमयी कथा #hanuman #tulsi #mystery #shorts",
         "channel": "Factrox",
-        "views": 1346778,
-        "perHour": 13079,
+        "views": 2048706,
+        "perHour": 13319,
         "length": 49
-      },
-      {
-        "id": "_w63dN0lYAA",
-        "title": "हिंदू धर्म अपनाना चाहता हूँ! आखिर क्यों? 😱 | अनिरुद्धाचार्य जी महाराज#shorts",
-        "channel": "Nisha Bhajan- Ram Ram",
-        "views": 1319955,
-        "perHour": 11622,
-        "length": 138
-      },
-      {
-        "id": "efTqqSWBO60",
-        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
-        "channel": "All Funny Deshi",
-        "views": 1185460,
-        "perHour": 13382,
-        "length": 6
-      },
-      {
-        "id": "Yjz6DFrEwhU",
-        "title": "जब एक रहस्यमयी शक्ति ने ब्रह्मांड से महादेव का नाम मिटा दिया 😱🔱 कौन थी वो 'शून्य' शक्ति? | सनातन कथा",
-        "channel": "Sanatan Katha",
-        "views": 1124023,
-        "perHour": 7522,
-        "length": 176
-      },
-      {
-        "id": "iFeCJQTh0TM",
-        "title": "🙏🥀💯#nitinrathour हनुमान जी कुमारे नहीं थे #automobile #nayenawelidulhanparpehledin💯💕🙏🙏",
-        "channel": "Nitin Rathour  सफर वाले 1m",
-        "views": 1122299,
-        "perHour": 9044,
-        "length": 164
       },
       {
         "id": "H4BnmAE8-jw",
         "title": "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha",
         "channel": "Divine Bhakti vibes",
-        "views": 1044834,
-        "perHour": 13672,
+        "views": 1783034,
+        "perHour": 14011,
         "length": 180
       },
       {
-        "id": "9gVmqvUic2A",
-        "title": "सुबह उठते ही यह मंत्र जरूर बोले #shorts #viral #premanandjimaharaj",
-        "channel": "SANT PREM MARG",
-        "views": 1010718,
-        "perHour": 6822,
-        "length": 30
+        "id": "Am-UXDYVHj4",
+        "title": "चुपचाप पढ़ लेना 🙏 हर हर महादेव | #महादेव #हरहरमहादेव #भोलेनाथ #हिन्दीशायरी #बुनकरजी",
+        "channel": "bunkar ji",
+        "views": 1754239,
+        "perHour": 12541,
+        "length": 7
       },
       {
-        "id": "mJ5WKLrkVwU",
-        "title": "सुबह उठते ही महादेव के ये 3 नाम जरूर लो 🙏🏻#premanandjimaharaj #shorts #viral",
+        "id": "_w63dN0lYAA",
+        "title": "हिंदू धर्म अपनाना चाहता हूँ! आखिर क्यों? 😱 | अनिरुद्धाचार्य जी महाराज#shorts",
+        "channel": "Nisha Bhajan- Ram Ram",
+        "views": 1692809,
+        "perHour": 10295,
+        "length": 138
+      },
+      {
+        "id": "tXM6T2jTQkI",
+        "title": "जब महादेव पर आया भस्मासुर का संकट, तब भगवान विष्णु ने मोहिनी रूप धरकर की उनकी रक्षा! #shiv",
+        "channel": "Lord_Shiv",
+        "views": 1347180,
+        "perHour": 13243,
+        "length": 31
+      },
+      {
+        "id": "efTqqSWBO60",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "views": 1186702,
+        "perHour": 8511,
+        "length": 6
+      },
+      {
+        "id": "WWXf04z17Sg",
+        "title": "कृष्णा ज्ञान!पति पत्नी के बीच झगड़ा क्यों होता ह?#motivation #shorts #viral #reels #krishna#youtube",
+        "channel": "Rivi ki duniya🧿😘",
+        "views": 1180015,
+        "perHour": 7781,
+        "length": 41
+      },
+      {
+        "id": "ftbyLUhYbzo",
+        "title": "छोटे बच्चे ने पढ़ा😱🔥 सुंदरकांड दोहा-50⚜️ #sundarkand #ramayan #motivation #gopal #bhakti #bhajan",
+        "channel": "Bachche Ki Ramayan ",
+        "views": 1043276,
+        "perHour": 6850,
+        "length": 55
+      },
+      {
+        "id": "TdhrNDTeYYk",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "views": 944916,
+        "perHour": 47400,
+        "length": 8
+      },
+      {
+        "id": "U5QbXaLI5As",
+        "title": "हनुमान जी के साथ 108 बार बोलो सीताराम 🙏❤️ | Jai Shree Ram #shorts",
+        "channel": "NP StoryVerse",
+        "views": 939413,
+        "perHour": 11225,
+        "length": 109
+      },
+      {
+        "id": "_bJF4d-FP40",
+        "title": "सोने से पहले 11 बार बोलना हनुमान जी की ये चौपाई 🙏🏻🚩#premanandjimaharaj #shorts #viral",
         "channel": "    Premanand Marg",
-        "views": 955019,
-        "perHour": 7232,
-        "length": 30
+        "views": 938926,
+        "perHour": 6142,
+        "length": 38
       },
       {
-        "id": "nVvmaIzjLuo",
-        "title": "नंदी की एक भूल से हम दिन में 3 बार खाना खाते हैं?| Shiva & Nandi Story #Shorts #mythologicalstories",
-        "channel": "The Sacred Echoes ",
-        "views": 944206,
-        "perHour": 7585,
-        "length": 49
+        "id": "T1m8esNct2M",
+        "title": "जब महादेव से उनका गोत्र पूछा गया, तो वीणा के नाद ने उत्तर दिया।",
+        "channel": "Nisha Gopikishan ",
+        "views": 899156,
+        "perHour": 9625,
+        "length": 138
+      },
+      {
+        "id": "hUAA5UGmuvA",
+        "title": "सतगुरु तेरे खेल निराले 🙏#shorts #viral #bhakti",
+        "channel": "Ishwar vani",
+        "views": 896389,
+        "perHour": 5599,
+        "length": 17
       },
       {
         "id": "-24smCPwP28",
         "title": "3 मिनट में हनुमान जी के 108 नाम | मंगलवार विशेष 🚩 #shorts",
         "channel": "Divya Dhara",
-        "views": 862538,
-        "perHour": 9880,
+        "views": 892843,
+        "perHour": 6463,
         "length": 180
+      },
+      {
+        "id": "ipnOeRJDNzA",
+        "title": "जगन्नाथ जी ने भक्त के कपड़े क्यों धोए? 😳🙏 #shorts",
+        "channel": "तीर्थ भजन",
+        "views": 785197,
+        "perHour": 13839,
+        "length": 28
+      },
+      {
+        "id": "vU_50azncog",
+        "title": "हनुमान जी को चांद पर क्यों बैठना पड़ा? 😱 जानिए रहस्यमयी कथा!#hanuman #chand #history #shorts",
+        "channel": "Factrox",
+        "views": 780347,
+        "perHour": 13495,
+        "length": 55
+      },
+      {
+        "id": "wMn7pK6HTLs",
+        "title": "हनुमान मंदिर में चुपचाप दान करें ये 4 चीजें | गुप्त दान का महत्व",
+        "channel": " Raw Talks With Anaya\n",
+        "views": 773014,
+        "perHour": 4812,
+        "length": 70
+      },
+      {
+        "id": "_1DCaGJ7RNU",
+        "title": "☝🏻ये 3 चीजें गुप्त में रख आना हनुमान जी के मंदिर❤️#premanandjimaharaj #shorts #viral",
+        "channel": "    Premanand Marg",
+        "views": 759195,
+        "perHour": 14001,
+        "length": 33
       }
     ],
-    "source": "api",
-    "reused": true
+    "source": "api"
   },
   "jesus": {
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 868,
-      "views": 643358,
-      "videos": 48
+      "subscribers": 882,
+      "views": 644341,
+      "videos": 49
     },
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-20",
-      "endDate": "2026-12-19"
+      "startDate": "2026-09-21",
+      "endDate": "2026-12-20"
     },
     "countries": [
       {
         "country": "US",
-        "views": 1863,
-        "minutes": 452,
+        "views": 1926,
+        "minutes": 471,
         "share": 79
       },
       {
@@ -14048,8 +14112,8 @@
       {
         "name": "Sun",
         "views": 1153,
-        "days": 13,
-        "avg": 89
+        "days": 12,
+        "avg": 96
       },
       {
         "name": "Mon",
@@ -14077,9 +14141,9 @@
       },
       {
         "name": "Fri",
-        "views": 884,
-        "days": 12,
-        "avg": 74
+        "views": 1021,
+        "days": 13,
+        "avg": 79
       },
       {
         "name": "Sat",
@@ -14091,15 +14155,15 @@
     "sources": [
       {
         "source": "SHORTS",
-        "views": 3730
+        "views": 3842
       },
       {
         "source": "YT_SEARCH",
-        "views": 435
+        "views": 451
       },
       {
         "source": "SUBSCRIBER",
-        "views": 214
+        "views": 223
       },
       {
         "source": "RELATED_VIDEO",
@@ -14174,7 +14238,7 @@
         "title": "Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-16T17:00:14Z",
         "length": 53,
-        "views": 1034,
+        "views": 1042,
         "avgViewSec": 25,
         "avgViewPercent": 47,
         "subscribersGained": 10,
@@ -14186,7 +14250,7 @@
         "title": "When a Boy’s Loaves Fed Five Thousand #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-11T17:00:14Z",
         "length": 58,
-        "views": 1001,
+        "views": 1002,
         "avgViewSec": 19,
         "avgViewPercent": 33,
         "subscribersGained": 8,
@@ -14198,10 +14262,10 @@
         "title": "Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-17T17:00:26Z",
         "length": 65,
-        "views": 499,
+        "views": 517,
         "avgViewSec": 28,
         "avgViewPercent": 44,
-        "subscribersGained": 0,
+        "subscribersGained": 1,
         "keptAt30s": 41,
         "keptAtHalf": 39
       },
@@ -14210,7 +14274,7 @@
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 249,
+        "views": 250,
         "avgViewSec": 12,
         "avgViewPercent": 110,
         "subscribersGained": 1,
@@ -14230,6 +14294,18 @@
         "keptAtHalf": 24
       },
       {
+        "id": "ROR6nHPB83E",
+        "title": "Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-18T17:00:34Z",
+        "length": 58,
+        "views": 100,
+        "avgViewSec": 31,
+        "avgViewPercent": 55,
+        "subscribersGained": 0,
+        "keptAt30s": 49,
+        "keptAtHalf": 49
+      },
+      {
         "id": "bbKXLNImDp8",
         "title": "The Angel's Message to Mary | The Life of Jesus, Episode 1",
         "published": "2026-10-28T17:11:00Z",
@@ -14246,12 +14322,12 @@
         "title": "The Shepherds and the Wise Men | The Life of Jesus, Episode 3",
         "published": "2026-10-31T12:30:04Z",
         "length": 939,
-        "views": 66,
-        "avgViewSec": 92,
-        "avgViewPercent": 10,
+        "views": 67,
+        "avgViewSec": 88,
+        "avgViewPercent": 9,
         "subscribersGained": 0,
-        "keptAt30s": 56,
-        "keptAtHalf": 6
+        "keptAt30s": 53,
+        "keptAtHalf": 5
       },
       {
         "id": "UwroF78XpZw",
@@ -14330,7 +14406,7 @@
         "title": "सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ | Amazing Jesus Wood Art | #shorts",
         "published": "2026-07-16T02:57:44Z",
         "length": 11,
-        "views": 22,
+        "views": 23,
         "avgViewSec": 9,
         "avgViewPercent": 89,
         "subscribersGained": 0,
@@ -14474,9 +14550,21 @@
         "title": "Faith Like a Mustard Seed | The Life of Jesus, Episode 23 #Jesus #LifeOfJesus",
         "published": "2026-12-16T17:00:04Z",
         "length": 979,
-        "views": 8,
+        "views": 9,
         "avgViewSec": 359,
         "avgViewPercent": 37,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
+        "id": "81nekSEIERQ",
+        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
+        "published": "2026-12-17T17:00:13Z",
+        "length": 1056,
+        "views": 8,
+        "avgViewSec": 11,
+        "avgViewPercent": 1,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -14612,30 +14700,6 @@
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
-      },
-      {
-        "id": "u_riCKzCG-0",
-        "title": "The Leper and the Man Through the Roof | The Life of Jesus, Episode 11",
-        "published": "2026-11-19T15:56:56Z",
-        "length": 817,
-        "views": 3,
-        "avgViewSec": 59,
-        "avgViewPercent": 7,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "81nekSEIERQ",
-        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
-        "published": "2026-12-17T17:00:13Z",
-        "length": 1056,
-        "views": 2,
-        "avgViewSec": 23,
-        "avgViewPercent": 2,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       }
     ],
     "publishUtc": "20:00 (weekends 15:00)",
@@ -14646,7 +14710,7 @@
     "formats": []
   },
   "strategy": {
-    "builtAt": "2026-12-19T21:41:22.152Z",
+    "builtAt": "2026-12-20T21:56:20.078Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -14655,12 +14719,17 @@
         "views": 815
       },
       "fact": {
-        "count": 2,
+        "count": 1,
         "watched": 31,
-        "views": 503
+        "views": 862
       }
     },
     "deities": [
+      {
+        "deity": "hanuman",
+        "shorts": 11,
+        "avgViews": 222
+      },
       {
         "deity": "surya",
         "shorts": 2,
@@ -14672,11 +14741,6 @@
         "avgViews": 171
       },
       {
-        "deity": "hanuman",
-        "shorts": 11,
-        "avgViews": 165
-      },
-      {
         "deity": "vishnu",
         "shorts": 10,
         "avgViews": 118
@@ -14684,7 +14748,7 @@
       {
         "deity": "shiva",
         "shorts": 10,
-        "avgViews": 87
+        "avgViews": 88
       },
       {
         "deity": "ram",
@@ -14724,54 +14788,54 @@
     ],
     "niche": [
       {
-        "title": "पानी के बीच हनुमान जी का अद्भुत मंदिर! 🚩#shorts",
-        "views": 4349149,
-        "channel": "Neha Sharma "
-      },
-      {
-        "title": "🙏राजसी सुख नहीं, केवल हरि भजन चाहिए! ❤️#shorts",
-        "views": 3904867,
-        "channel": "JAI SHREE RADHE"
-      },
-      {
-        "title": "आखिर भगवान ने इंसान को कैसे बनाया? 😱 | How Did God Create Humans? 🙏#shorts",
-        "views": 2788333,
-        "channel": "Katha sarathi"
-      },
-      {
-        "title": "कृष्ण जी को मिली बांसुरी, शिव जी को त्रिशूल 😍🙏#Krishna #ShivJi #HanumanJi #Bhakti",
-        "views": 2082514,
-        "channel": "Prem Bhakti Tv"
-      },
-      {
-        "title": "जानिए हनुमान जी की बुद्धि, भक्ति और प्रभु श्रीराम की महिमा।",
-        "views": 1660599,
-        "channel": " Sunita  Meena 11"
+        "title": "हनुमान जी ने समुद्र में श्रीराम को चढ़ाया नारियल 🙏 | Divine Bhakti Short",
+        "views": 2901882,
+        "channel": "Alokik katha"
       },
       {
         "title": "प्रभु श्रीराम को बचाने के लिए खाई में कूद पड़े हनुमान जी!🚩🙏 #shorts",
-        "views": 1637552,
+        "views": 2880773,
         "channel": "सनातन झंकार "
       },
       {
-        "title": "दस दिशाओं के पति कौन हैं? ब्रह्मा जी के कानों से जन्मी दस कन्याओं का रहस्य क्या है?",
-        "views": 1494283,
-        "channel": "Hindi Vartalap"
+        "title": "हनुमान जी की भूख तुलसी के एक पत्ते से कैसे मिटी? 😱 | रहस्यमयी कथा #hanuman #tulsi #mystery #shorts",
+        "views": 2048706,
+        "channel": "Factrox"
+      },
+      {
+        "title": "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha",
+        "views": 1783034,
+        "channel": "Divine Bhakti vibes"
       },
       {
         "title": "चुपचाप पढ़ लेना 🙏 हर हर महादेव | #महादेव #हरहरमहादेव #भोलेनाथ #हिन्दीशायरी #बुनकरजी",
-        "views": 1451738,
+        "views": 1754239,
         "channel": "bunkar ji"
       },
       {
-        "title": "पापा अब कभी डांटने नहीं आएंगे! 💔😭 #sanatandharma #bhagavadgita #satsang #bhakti #prabachan #shorts",
-        "views": 1442716,
-        "channel": "DivyaLok"
+        "title": "हिंदू धर्म अपनाना चाहता हूँ! आखिर क्यों? 😱 | अनिरुद्धाचार्य जी महाराज#shorts",
+        "views": 1692809,
+        "channel": "Nisha Bhajan- Ram Ram"
       },
       {
-        "title": "हनुमान जी ने समुद्र में श्रीराम को चढ़ाया नारियल 🙏 | Divine Bhakti Short",
-        "views": 1440964,
-        "channel": "Alokik katha"
+        "title": "जब महादेव पर आया भस्मासुर का संकट, तब भगवान विष्णु ने मोहिनी रूप धरकर की उनकी रक्षा! #shiv",
+        "views": 1347180,
+        "channel": "Lord_Shiv"
+      },
+      {
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "views": 1186702,
+        "channel": "All Funny Deshi"
+      },
+      {
+        "title": "कृष्णा ज्ञान!पति पत्नी के बीच झगड़ा क्यों होता ह?#motivation #shorts #viral #reels #krishna#youtube",
+        "views": 1180015,
+        "channel": "Rivi ki duniya🧿😘"
+      },
+      {
+        "title": "छोटे बच्चे ने पढ़ा😱🔥 सुंदरकांड दोहा-50⚜️ #sundarkand #ramayan #motivation #gopal #bhakti #bhajan",
+        "views": 1043276,
+        "channel": "Bachche Ki Ramayan "
       }
     ],
     "searchTerms": [
@@ -14795,9 +14859,9 @@
         "watched": 0
       },
       "calendar": {
-        "count": 12,
-        "views": 383,
-        "watched": 65
+        "count": 11,
+        "views": 405,
+        "watched": 68
       }
     },
     "pacing": "",
@@ -14807,8 +14871,6 @@
     "titleStyle": "rotate"
   },
   "changes": [
-    "StoryByte Short length: — → **alternate**",
-    "StoryByte title style: — → **rotate**",
-    "Top deities: surya, hanuman, ganesh → **surya, ganesh, hanuman**"
+    "Top deities: surya, ganesh, hanuman → **hanuman, surya, ganesh**"
   ]
 }
