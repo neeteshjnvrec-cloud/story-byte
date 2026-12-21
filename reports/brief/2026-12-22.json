@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-22",
+  "deity": "hanuman",
+  "deityName": "हनुमान जी",
+  "katha": "Hanuman leaps across the ocean to Lanka to find Sita",
+  "lesserKnown": false,
+  "calendar": null,
+  "source": null,
+  "folk": false,
+  "angle": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया?",
+  "titleWords": [
+    "बजरंगबली"
+  ],
+  "score": 9,
+  "why": [
+    "score 9: Y4 \"जय हनुमान ज्ञान गुण सागर 🙏 समुद्र में गिरे प्रभु श्रीराम को बचाने दौड\" (19474/hour, 849970 views, Siba Singh); O2 \"जय हनुमान ज्ञान गुण सागर 🙏 समुद्र में गिरे प्रभु श्रीराम को बचाने दौड\" (529.6x Siba Singh's usual); O5 \"हनुमान जी ने समुद्र में लगाई छलांग और बचाए प्रभु श्रीराम 🙏❤️ | जय बजर\" (11.8x Siba Singh's usual)",
+    "bonus 1"
+  ],
+  "trendingDeities": [
+    "hanuman 44",
+    "shiva 13",
+    "krishna 7",
+    "ganesh 1"
+  ],
+  "calendarDefault": "vishnu: The Satyanarayan katha: the poor Brahmin, the woodcutter and the merchant who forgot his vow (Skanda Purana, Reva Khanda)",
+  "genericSignals": [
+    "Y10",
+    "I1",
+    "I5",
+    "G1",
+    "G3",
+    "G5",
+    "G6"
+  ],
+  "candidates": [
+    {
+      "katha": "Hanuman leaps across the ocean to Lanka to find Sita",
+      "score": 9,
+      "lesser": false,
+      "signals": [
+        "Y4",
+        "O2",
+        "O5"
+      ]
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 5.5,
+      "lesser": true,
+      "signals": [
+        "O10"
+      ]
+    },
+    {
+      "katha": "The Satyanarayan katha: the poor Brahmin, the woodcutter and the merchant who forgot his vow (Skanda Purana, Reva Khanda) [Purnima tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "The merchant Sadhu's ship turns to leaves and creepers when he lies to the god in disguise (Skanda Purana, Satyanarayan katha) [Purnima tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Why the moon is full on Purnima: Chandra's 27 wives and Daksha's curse (Shiva Purana) [Purnima tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Guru Purnima: Ved Vyasa, born on a Purnima on an island in the Yamuna, divides the Vedas (Mahabharata / Vishnu Purana) [Purnima tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "wwI0G5-ktJE",
+        "title": "प्रभु श्रीराम तक कैसे पहुँची हनुमान जी की गदा? 🙏 #Hanuman #Rambhakt #shorts",
+        "channel": "DIYA XORA 🪔",
+        "channelId": "UChjYBAJP6QP1vZGLtBH1LPg",
+        "views": 4180923,
+        "published": "2026-12-20T10:30:25Z",
+        "length": 48,
+        "perHour": 126158
+      },
+      {
+        "id": "1qS6rV2-9gg",
+        "title": "हनुमान जी ने सूर्य को क्यों निगल लिया था?  | Bal Hanuman Ki Kahani",
+        "channel": "Bhagwan._.Tales4",
+        "channelId": "UCOhWy7C_qSHeTFibY3j5dSw",
+        "views": 568540,
+        "published": "2026-12-21T03:30:16Z",
+        "length": 31,
+        "perHour": 35219
+      },
+      {
+        "id": "TdhrNDTeYYk",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "channelId": "UC2-sfN2G2oj36THdgWe5yPw",
+        "views": 1049272,
+        "published": "2026-12-20T02:00:01Z",
+        "length": 8,
+        "perHour": 25194
+      },
+      {
+        "id": "AZc8uzdyFLA",
+        "title": "जय हनुमान ज्ञान गुण सागर 🙏 समुद्र में गिरे प्रभु श्रीराम को बचाने दौड़े बजरंगबली 🚩 | Jai Shri Ram",
+        "channel": "Siba Singh",
+        "channelId": "UC-JD8bgCuzXaAgQiPIgYp3Q",
+        "views": 849970,
+        "published": "2026-12-20T00:00:02Z",
+        "length": 91,
+        "perHour": 19474
+      },
+      {
+        "id": "gcfqfwZvNQQ",
+        "title": "सूरदास जी श्री कृष्ण से क्या शर्त रखी?🤔 #shorts #shortsfeed #vrindavan #radhakrishna #BhaktiSagar99",
+        "channel": "Shreeyank Thakur",
+        "channelId": "UCennRUzW_0cITfRaK3zXxfw",
+        "views": 435096,
+        "published": "2026-12-20T13:30:24Z",
+        "length": 158,
+        "perHour": 14436
+      },
+      {
+        "id": "PTantCVjiKU",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 404912,
+        "published": "2026-12-20T15:17:07Z",
+        "length": 6,
+        "perHour": 14277
+      },
+      {
+        "id": "0hoUSs7PRG0",
+        "title": "एक राम भक्त की कहानी ||Jay Shree Ram ||🙏🏻🚩#shorts #emotional #ytshorts #hearttouching #viralvideo",
+        "channel": "Official Sakshi shorts",
+        "channelId": "UCuwMQe_xEBNjYlz532swpOQ",
+        "views": 518310,
+        "published": "2026-12-20T06:38:10Z",
+        "length": 27,
+        "perHour": 14004
+      },
+      {
+        "id": "EMOXUpRxXHw",
+        "title": "जब महादेव भी बच्चों के साथ बर्फ की लड़ाई करने लगे😂#Shorts",
+        "channel": "Dev Aura Studio ",
+        "channelId": "UCA0KdxPsaxZ6BqJyCmYuqZw",
+        "views": 347555,
+        "published": "2026-12-20T12:11:03Z",
+        "length": 11,
+        "perHour": 11046
+      },
+      {
+        "id": "lY80rC3n5HI",
+        "title": "साल का सबसे बड़ा दिन २० दिसंबर। हर हर महादेव 🔱",
+        "channel": "dev kala lok",
+        "channelId": "UCyXTwYPe35BrDTJgL4vKynQ",
+        "views": 552698,
+        "published": "2026-12-19T12:41:13Z",
+        "length": 145,
+        "perHour": 10056
+      },
+      {
+        "id": "38ErBCIxJPk",
+        "title": "अद्भुत कथा एक बार जरूर सुने।#bhajanmarg #premanandjimaharaj #shorts",
+        "channel": "Shri Harivanshi",
+        "channelId": "UCNsPbkZqKUsPkFjoeCb7Mow",
+        "views": 162042,
+        "published": "2026-12-21T03:30:02Z",
+        "length": 133,
+        "perHour": 10036
+      },
+      {
+        "id": "SGITE9kicfU",
+        "title": "लडडू गोपाल फँस गया 😅😅#laddugopal #shorts #viral #youtubeshorts #trending #bhakti #ytshorts #radha",
+        "channel": "God Wani",
+        "channelId": "UCuoWcbeCW32bh72C5XB91MA",
+        "views": 643903,
+        "published": "2026-12-19T01:40:05Z",
+        "length": 17,
+        "perHour": 9759
+      },
+      {
+        "id": "LIS5T1yl6to",
+        "title": "एक राम भक्त की कहानी 🙏🚩 जय श्री राम #vishal #shorts #viralvideo #shortvideo",
+        "channel": "Vishal Bind",
+        "channelId": "UCYAGX5061hQ_yajeNzBzpgQ",
+        "views": 259797,
+        "published": "2026-12-20T11:36:32Z",
+        "length": 59,
+        "perHour": 8109
+      }
+    ],
+    "outliers": [
+      {
+        "id": "wwI0G5-ktJE",
+        "title": "प्रभु श्रीराम तक कैसे पहुँची हनुमान जी की गदा? 🙏 #Hanuman #Rambhakt #shorts",
+        "channel": "DIYA XORA 🪔",
+        "channelId": "UChjYBAJP6QP1vZGLtBH1LPg",
+        "views": 4180923,
+        "published": "2026-12-20T10:30:25Z",
+        "length": 48,
+        "ratio": 1080.1
+      },
+      {
+        "id": "AZc8uzdyFLA",
+        "title": "जय हनुमान ज्ञान गुण सागर 🙏 समुद्र में गिरे प्रभु श्रीराम को बचाने दौड़े बजरंगबली 🚩 | Jai Shri Ram",
+        "channel": "Siba Singh",
+        "channelId": "UC-JD8bgCuzXaAgQiPIgYp3Q",
+        "views": 849970,
+        "published": "2026-12-20T00:00:02Z",
+        "length": 91,
+        "ratio": 529.6
+      },
+      {
+        "id": "AZcrVgLPSFw",
+        "title": "हनुमान जी की गदा समुद्र में कैसे पहुँची? अंदर मिला प्रभु श्रीराम का मंदिर! 😱 #hanuman #rambhakt #",
+        "channel": "DIYA XORA 🪔",
+        "channelId": "UChjYBAJP6QP1vZGLtBH1LPg",
+        "views": 110047,
+        "published": "2026-12-19T01:00:25Z",
+        "length": 45,
+        "ratio": 28.4
+      },
+      {
+        "id": "gcfqfwZvNQQ",
+        "title": "सूरदास जी श्री कृष्ण से क्या शर्त रखी?🤔 #shorts #shortsfeed #vrindavan #radhakrishna #BhaktiSagar99",
+        "channel": "Shreeyank Thakur",
+        "channelId": "UCennRUzW_0cITfRaK3zXxfw",
+        "views": 435096,
+        "published": "2026-12-20T13:30:24Z",
+        "length": 158,
+        "ratio": 23.8
+      },
+      {
+        "id": "y8Lh5c0SFEw",
+        "title": "हनुमान जी ने समुद्र में लगाई छलांग और बचाए प्रभु श्रीराम 🙏❤️ | जय बजरंगबली #Shorts",
+        "channel": "Siba Singh",
+        "channelId": "UC-JD8bgCuzXaAgQiPIgYp3Q",
+        "views": 18862,
+        "published": "2026-12-19T15:52:28Z",
+        "length": 59,
+        "ratio": 11.8
+      },
+      {
+        "id": "Zm0IwnGj378",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "channelId": "UC2-sfN2G2oj36THdgWe5yPw",
+        "views": 1081293,
+        "published": "2026-12-08T04:01:00Z",
+        "length": 7,
+        "ratio": 10.1
+      },
+      {
+        "id": "TdhrNDTeYYk",
+        "title": "एक राम भक्त कि कहानी 🚩 जय श्री राम 🚩🙏 #shorts #trend #jayshriram #ram #bhakti #viralvideos #trending",
+        "channel": "sk shivaa 77",
+        "channelId": "UC2-sfN2G2oj36THdgWe5yPw",
+        "views": 1049272,
+        "published": "2026-12-20T02:00:01Z",
+        "length": 8,
+        "ratio": 9.8
+      },
+      {
+        "id": "4kWKh9nZ81c",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 786787,
+        "published": "2026-12-17T15:34:17Z",
+        "length": 6,
+        "ratio": 9.1
+      },
+      {
+        "id": "1qS6rV2-9gg",
+        "title": "हनुमान जी ने सूर्य को क्यों निगल लिया था?  | Bal Hanuman Ki Kahani",
+        "channel": "Bhagwan._.Tales4",
+        "channelId": "UCOhWy7C_qSHeTFibY3j5dSw",
+        "views": 568540,
+        "published": "2026-12-21T03:30:16Z",
+        "length": 31,
+        "ratio": 9
+      },
+      {
+        "id": "oD6MrPn10ew",
+        "title": "हनुमान जी का भी एक बेटा था!  | Makardhwaj Ki Kahani",
+        "channel": "Bhagwan._.Tales4",
+        "channelId": "UCOhWy7C_qSHeTFibY3j5dSw",
+        "views": 415242,
+        "published": "2026-12-19T03:30:30Z",
+        "length": 31,
+        "ratio": 6.5
+      }
+    ],
+    "comments": [],
+    "instagram": [
+      {
+        "caption": "हर हर महादेव 🕉️🙇🏻‍♂️🙏 . . #deoghar #photography #jyotirling #sanatandharma #mahadev",
+        "likes": 78177,
+        "comments": 3691,
+        "at": "2026-12-08T17:39:40+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 18 दिसंबर 2026, मार्गशीर्ष शुक्ल नवमी - शुक्रवार सायं श्रृंगार 122612535 #somnath #mah",
+        "likes": 37890,
+        "comments": 1466,
+        "at": "2026-12-18T13:24:50+0000"
+      },
+      {
+        "caption": "ऐसे ही भारत की अखंडता बनाए रखने के लिए, हमेशा सभी सनातनीयो का समर्थन करते रहो! . #kerla #hindudharma #sanatandharma #todaypost #viralpost",
+        "likes": 27515,
+        "comments": 922,
+        "at": "2026-12-12T02:45:03+0000"
+      },
+      {
+        "caption": "🔱 तमिलनाडु में धार्मिक विवाद फिर सुर्खियों में! 🚩 गणेश प्रतिमा गायब होने का दावा, दरगाह की गुफा की तलाशी की मांग तमिलनाडु के मदुरै स्थित तिरुपरनकुंद्रम पहाड़ी",
+        "likes": 23610,
+        "comments": 285,
+        "at": "2026-12-10T04:34:22+0000"
+      },
+      {
+        "caption": "Maa Lakshmi #bhakti #sketch #pencil #drawing #artist",
+        "likes": 16803,
+        "comments": 1511,
+        "at": "2026-12-18T01:42:37+0000"
+      },
+      {
+        "caption": "हर संकट दूर करें बजरंगबली 🚩✨#HanumanJi #ArtGallery #IndianArt #Bhakti #jaishriram🙏",
+        "likes": 18643,
+        "comments": 563,
+        "at": "2026-12-16T03:25:34+0000"
+      },
+      {
+        "caption": "⭕❗⭕ History of Lord Jagannath 🙏🚩 Lord Jagannath, an incarnation of Lord Vishnu (Krishna), is worshipped at the sacred Jagannath Temple in Puri, Odisha, one of",
+        "likes": 10297,
+        "comments": 2754,
+        "at": "2026-12-08T07:19:01+0000"
+      },
+      {
+        "caption": "He doesn't descend. He arrives. 🔱 Eyes of the void, a storm of black ink: Mahadev in motion. Har Har Mahadev 🖤🌙 . . . . Collaboration with digitalartsensei .",
+        "likes": 16575,
+        "comments": 45,
+        "at": "2026-12-12T15:34:23+0000"
+      }
+    ],
+    "searches": [
+      "भगवान विष्णु की कथा",
+      "विष्णु भगवान की कथा छोटी सी",
+      "भगवान विष्णु",
+      "विष्णु भगवान की कथा बृहस्पतिवार",
+      "भगवान विष्णु की कहानी",
+      "भगवान विष्णु का",
+      "विष्णु भगवान की कथा एकादशी",
+      "भगवान विष्णु का मत्स्य अवतार",
+      "विष्णु भगवान की कथा बृहस्पति",
+      "विष्णु भगवान की कथा दिखाइए",
+      "भगवान विष्णु के 108 नाम",
+      "विष्णु भगवान की कथा आ जाए"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 11
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
