@@ -177,6 +177,13 @@
       "title": "The Man Born Blind",
       "description": "Jesus confronts the mystery of a lifelong blindness, turning it into a revelation of his identity as Light and Good Shepherd.",
       "summary": "The disciples ask, “Lord, who sinned, this man or his parents?” and Jesus answers, “Neither… that the works of God might be displayed in him.” He then declares, “I am the light of the world,” and begins the miracle. Jesus gathers earth, makes mud, spreads it on the man’s eyes and says, “Go, wash in the pool of Siloam.” The man obeys, washes, and his sight is restored. He returns, proclaiming, “One thing I know: I was blind, but now I see.” Pharisees interrogate the healed man and his parents, accusing him of sin. Jesus appears later, saying, “I am the good shepherd; the good shepherd lays down his life for the sheep.” The episode closes with the Pharisees muttering that He welcomes sinners and eats with them."
+    },
+    {
+      "season": "1",
+      "episode": "26",
+      "title": "The Lost Sheep and the Prodigal Son",
+      "description": "Jesus teaches the kingdom’s heart with three vivid parables, showing the joy over every sinner who returns. The episode ends with the first news that Lazarus of Bethany has fallen ill.",
+      "summary": "Jesus gathers the crowd and says, “Suppose one of you has a hundred sheep and has lost one of them. Does he not leave the ninety‑nine in the open country and go after the lost one, until he finds it?” He tells how the shepherd joyfully carries the lost sheep home and declares, “Rejoice with me, for I have found my sheep that was lost.” The listeners see God’s relentless love for each lost soul. He continues, “Or what woman, having ten silver coins, if she loses one of them, does not light a lamp, sweep the house, and search carefully until she finds it?” The woman’s diligent search ends in great joy, and she calls her friends and neighbors, saying, “Rejoice with me, for I have found my lost coin.” The parable illustrates the heavenly celebration over one repentant sinner. Jesus then tells, “There was a man who had two sons. The younger said to his father, ‘Give me the share of property that will belong to me.’ He divided his property, went to a far country, squandered it in wild living, and when a famine came he was forced to feed the pigs. ‘I will arise and go to my father, and say to him, “Father, I have sinned against heaven and before you; I am no longer worthy to be called your son; treat me as one of your hired servants.”’ He returned, and while he was still a long way off his father saw him, ran to him, embraced him, and said, “Bring out the best robe, put a ring on his hand, and shoes on his feet; let us feast, for this son of mine was dead and is alive again; he was lost and is found.” The elder brother, hearing the celebration, became angry and refused to join. The father pleaded, “Son, you are always with me, and all that is mine is yours.” And as the crowd reflected on the mercy shown, word came that Lazarus of Bethany was sick."
     }
   ],
   "characters": [
@@ -186,10 +193,9 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Man born blind",
-      "nativeName": "ὁ τυφλὸς",
-      "role": "healed recipient",
-      "look": "A humble man of modest dress, eyes initially covered, later radiant after healing"
+      "name": "Lazarus",
+      "role": "Jesus's friend in Bethany",
+      "look": "Lazarus: a man in his thirties with a short beard in a plain white robe"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
