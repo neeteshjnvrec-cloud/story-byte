@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T00:59:06.868Z",
+  "generatedAt": "2026-12-22T23:31:07.576Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
@@ -9,7 +9,7 @@
         "format": "video",
         "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
         "views": 10,
-        "age": "17 hours ago",
+        "age": "1 day ago",
         "length": "11:10",
         "published": "2026-12-21T07:00:00Z",
         "likes": 0
@@ -19,7 +19,7 @@
         "format": "video",
         "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
         "views": 10,
-        "age": "7 days ago",
+        "age": "8 days ago",
         "length": "10:53",
         "published": "2026-12-14T09:29:08Z",
         "likes": 0
@@ -48,7 +48,7 @@
         "id": "A2Veaxa6H0A",
         "format": "video",
         "title": "Couple Spark: Your Daily Astrology Reading, Free + Play Together #couple #love  #astrology",
-        "views": 6,
+        "views": 7,
         "age": "3 weeks ago",
         "length": "0:36",
         "likes": 0,
@@ -88,7 +88,7 @@
         "id": "Dug5YHRtt3k",
         "format": "video",
         "title": "Couple Spark: games, daily questions and chat for two",
-        "views": 11,
+        "views": 12,
         "age": "3 weeks ago",
         "length": "0:47",
         "likes": 0,
@@ -298,7 +298,7 @@
         "id": "ef35oT5oZoE",
         "format": "video",
         "title": "राम जी की कथा: विजय दशहरा — रावण का विनाश ब्रह्मा बाण से",
-        "views": 27,
+        "views": 28,
         "age": "2 months ago",
         "length": "16:22",
         "likes": 0,
@@ -694,10 +694,18 @@
     ],
     "shorts": [
       {
+        "id": "S7M2Ahsbtcw",
+        "format": "short",
+        "title": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊",
+        "views": 68,
+        "published": "2026-12-22T13:00:14Z",
+        "likes": 3
+      },
+      {
         "id": "fWQteJcXP0g",
         "format": "short",
         "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
-        "views": 632,
+        "views": 637,
         "published": "2026-12-20T13:00:31Z",
         "likes": 6
       },
@@ -794,8 +802,8 @@
         "format": "short",
         "title": "😱 हनुमान जी: संजीवनी पहाड़ उठाना क्यों? #hanuman #jaishreeram #shorts",
         "views": 815,
-        "published": "2026-12-08T13:00:30Z",
-        "likes": 30
+        "likes": 30,
+        "published": "2026-12-08T13:00:30Z"
       },
       {
         "id": "UdFHdeAUQX0",
@@ -1070,21 +1078,22 @@
         "published": "2026-11-08T03:07:38Z"
       },
       {
+        "id": "sAxCeNgRaP4",
+        "format": "short",
+        "title": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥",
+        "views": 0,
+        "likes": 0,
+        "published": "2026-12-22T19:42:57Z",
+        "length": 61
+      },
+      {
         "id": "0beoH2Cm698",
         "format": "short",
         "title": "🪔 राम की दिवाली की कथा: अंधेरे में जगी आशा की रोशनी #shorts",
         "views": 1,
         "likes": 0,
-        "published": "2026-11-07T14:41:22Z"
-      },
-      {
-        "id": "S7M2Ahsbtcw",
-        "format": "short",
-        "title": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊",
-        "views": 0,
-        "likes": 0,
-        "published": "2026-12-21T19:43:22Z",
-        "length": 67
+        "published": "2026-11-07T14:41:22Z",
+        "length": 139
       },
       {
         "id": "gjCU4EBnVuo",
@@ -1285,15 +1294,6 @@
         "length": 176
       },
       {
-        "id": "nhz_XpIQHcY",
-        "format": "short",
-        "title": "🌕 गणपति बप्पा की कड़ी कथा: चाँद ने क्यों हँसा? #shorts",
-        "views": 24,
-        "likes": 1,
-        "published": "2026-10-21T02:23:06Z",
-        "length": 121
-      },
-      {
         "id": "xwE_g2FTepM",
         "format": "short",
         "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
@@ -1301,6 +1301,15 @@
         "likes": 4,
         "published": "2026-10-30T08:00:07Z",
         "length": 43
+      },
+      {
+        "id": "IvT8P9uZD1M",
+        "format": "short",
+        "title": "😱 राम की दुर्गा पूजा में खोया कमल, विजय की कहानी #shorts",
+        "views": 16,
+        "likes": 1,
+        "published": "2026-10-20T02:26:22Z",
+        "length": 133
       },
       {
         "id": "qzCQsVneRTk",
@@ -1778,15 +1787,6 @@
         "likes": 206,
         "published": "2026-07-12T11:00:21Z",
         "length": 11
-      },
-      {
-        "id": "cSImMB26tUM",
-        "format": "short",
-        "title": "Narayan Narayan hare hare #shorts #viral",
-        "views": 1299,
-        "likes": 105,
-        "published": "2026-07-11T09:20:26Z",
-        "length": 16
       }
     ]
   },
@@ -1887,11 +1887,11 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 994,
+        "views": 1011,
         "avgViewSec": 11,
-        "avgViewPercent": 108,
-        "keptAt3s": 130,
-        "keptAtHalf": 116
+        "avgViewPercent": 107,
+        "keptAt3s": 129,
+        "keptAtHalf": 115
       },
       {
         "id": "EE-EhneQsoE",
@@ -1923,11 +1923,23 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 668,
+        "views": 669,
         "avgViewSec": 13,
         "avgViewPercent": 127,
         "keptAt3s": 153,
         "keptAtHalf": 135
+      },
+      {
+        "id": "fWQteJcXP0g",
+        "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
+        "published": "2026-12-20T13:00:31Z",
+        "format": "short",
+        "length": 127,
+        "views": 626,
+        "avgViewSec": 60,
+        "avgViewPercent": 48,
+        "keptAt3s": 117,
+        "keptAtHalf": 44
       },
       {
         "id": "xwE_g2FTepM",
@@ -2067,7 +2079,7 @@
         "published": "2026-06-15T11:45:33Z",
         "format": "short",
         "length": 11,
-        "views": 243,
+        "views": 244,
         "avgViewSec": 14,
         "avgViewPercent": 133,
         "keptAt3s": 168,
@@ -2115,11 +2127,23 @@
         "published": "2026-08-19T16:32:47Z",
         "format": "short",
         "length": 10,
-        "views": 184,
-        "avgViewSec": 62,
-        "avgViewPercent": 626,
-        "keptAt3s": 1234,
-        "keptAtHalf": 1223
+        "views": 186,
+        "avgViewSec": 61,
+        "avgViewPercent": 611,
+        "keptAt3s": 1203,
+        "keptAtHalf": 1192
+      },
+      {
+        "id": "EAz3FOKVz5U",
+        "title": "मिट्टी से प्रकट हुए नंदी महाराज 🔱 | महादेव के प्रिय वाहन की अद्भुत मूर्ति #bhakti #mahadev  #nandi",
+        "published": "2026-06-29T07:30:23Z",
+        "format": "short",
+        "length": 11,
+        "views": 166,
+        "avgViewSec": 10,
+        "avgViewPercent": 96,
+        "keptAt3s": 119,
+        "keptAtHalf": 97
       },
       {
         "id": "51U6w2y8jtU",
@@ -2132,30 +2156,6 @@
         "avgViewPercent": 49,
         "keptAt3s": 110,
         "keptAtHalf": 54
-      },
-      {
-        "id": "EAz3FOKVz5U",
-        "title": "मिट्टी से प्रकट हुए नंदी महाराज 🔱 | महादेव के प्रिय वाहन की अद्भुत मूर्ति #bhakti #mahadev  #nandi",
-        "published": "2026-06-29T07:30:23Z",
-        "format": "short",
-        "length": 11,
-        "views": 162,
-        "avgViewSec": 10,
-        "avgViewPercent": 96,
-        "keptAt3s": 119,
-        "keptAtHalf": 97
-      },
-      {
-        "id": "y1P23HMKlHw",
-        "title": "😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts",
-        "published": "2026-11-19T17:29:30Z",
-        "format": "short",
-        "length": 155,
-        "views": 157,
-        "avgViewSec": 130,
-        "avgViewPercent": 84,
-        "keptAt3s": 129,
-        "keptAtHalf": 83
       }
     ],
     "searchTerms": [
@@ -2200,11 +2200,27 @@
         "views": 3
       },
       {
+        "term": "roamer amit",
+        "views": 3
+      },
+      {
+        "term": "shorts",
+        "views": 3
+      },
+      {
         "term": "aaj tak live news",
         "views": 2
       },
       {
+        "term": "bachna ae haseeno songs",
+        "views": 2
+      },
+      {
         "term": "discipline challenge",
+        "views": 2
+      },
+      {
+        "term": "drawing",
         "views": 2
       },
       {
@@ -2228,35 +2244,19 @@
         "views": 2
       },
       {
+        "term": "mani ladla song",
+        "views": 2
+      },
+      {
         "term": "new song",
         "views": 2
       },
       {
-        "term": "animation",
-        "views": 1
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
       },
       {
-        "term": "dashavatar natak",
-        "views": 1
-      },
-      {
-        "term": "dilruba dilnasheen bhajan version",
-        "views": 1
-      },
-      {
-        "term": "durga ashtami",
-        "views": 1
-      },
-      {
-        "term": "golgappa challenge",
-        "views": 1
-      },
-      {
-        "term": "hari om mahadev",
-        "views": 1
-      },
-      {
-        "term": "hulku",
+        "term": "agar agar powder kya hota hai",
         "views": 1
       }
     ]
@@ -2266,10 +2266,25 @@
       "id": "17841411923308355",
       "followers_count": 41,
       "follows_count": 123,
-      "media_count": 88,
+      "media_count": 89,
       "username": "cute_krishna.ai"
     },
     "media": [
+      {
+        "id": "18169203703427878",
+        "caption": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊\n\nहनुमान ने समुद्र को एक छलांग में कैसे पार किया?\n\n💬 क्या आपको हनुमान की इस अद्भुत छलांग से प्रेरणा मिली? 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानकथा #storybyte",
+        "comments_count": 0,
+        "like_count": 1,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhQHSXsPrGZ/",
+        "timestamp": "2026-12-22T13:02:58+0000",
+        "reach": 4,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 1,
+        "views": 5
+      },
       {
         "id": "18117352109617654",
         "caption": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n💬 क्या आपको इस अनसुनी कथा ने छू लिया? अपनी भावना शेयर करें 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानकथा #storybyte",
@@ -2349,16 +2364,16 @@
         "id": "18652211599043799",
         "caption": "महादेव ने त्रिपुर को एक तीर से क्यों नष्ट किया? 😮\n\nत्रिपुर के तीन नगरों को एक ही बाण में कैसे बँधाया गया?\n\n💬 क्या इस कहानी ने आपके दिल को छू लिया? अपना विचार बताइए 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#mahadev #harharmahadev #महादेवकथा #storybyte",
         "comments_count": 2,
-        "like_count": 6,
+        "like_count": 7,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Dg5COPLBVYy/",
         "timestamp": "2026-12-13T13:56:12+0000",
-        "reach": 127,
+        "reach": 128,
         "saved": 0,
         "shares": 73,
-        "total_interactions": 81,
-        "views": 148
+        "total_interactions": 82,
+        "views": 149
       },
       {
         "id": "18173747299476134",
@@ -3451,6 +3466,16 @@
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122121837963332133",
+        "message": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊\n\nहनुमान ने समुद्र को एक छलांग में कैसे पार किया?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-155d94\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-22T13:00:03+0000",
+        "permalink_url": "https://www.facebook.com/reel/1701862201339661/",
+        "status_type": "added_video",
+        "reactions": 1,
+        "comments": 1,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122121772389332133",
         "message": "देखिए कैसे महादेव ने एक ही तीर से त्रिपुर के तीन स्वर्गीय शहरों को नष्ट किया और ब्रह्मांड को बचाया। इस कथा में शक्ति, साहस और दिव्य एकता का अद्भुत संदेश छुपा है।\n\n⏱️ अध्याय\n0:00 त्रिपुर की निर्मिती और उसकी धमकी\n4:25 शिव की तपस्या और दिव्य सहयोग\n8:04 तीन शहरों का विनाश और शाश्वत शिक्षा\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
@@ -5380,6 +5405,13 @@
       }
     ],
     "videos": [
+      {
+        "id": "1701862201339661",
+        "description": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊\n\nहनुमान ने समुद्र को एक छलांग में कैसे पार किया?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-155d94\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-21T19:42:46+0000",
+        "length": 66.4,
+        "permalink_url": "/reel/1701862201339661/"
+      },
       {
         "id": "1503137342885320",
         "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
@@ -12299,6 +12331,41 @@
         "festivalLead": null
       },
       {
+        "id": "2026-12-23_hi_devotional_हनुमान-की-लंका-में-जलती-पूँछ-7-दिन-की-आग",
+        "title": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥",
+        "socialTitle": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥",
+        "deity": "hanuman",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-23",
+        "duration": 49,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "लंका में हनुमान की पूँछ क्यों जलती?",
+        "shortFormat": "fact",
+        "katha": "Hanuman's burning tail sets Lanka ablaze",
+        "scout": {
+          "lesserKnown": false,
+          "score": 8.5,
+          "signals": [
+            "Y4",
+            "O2",
+            "O6"
+          ],
+          "vrat": null
+        },
+        "shortLength": "short",
+        "titleStyle": "number",
+        "festivalLead": null
+      },
+      {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
         "title": "Sunset Whispers on the Shore",
         "socialTitle": null,
@@ -14116,9 +14183,9 @@
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 892,
-      "views": 645427,
-      "videos": 50
+      "subscribers": 896,
+      "views": 646487,
+      "videos": 52
     },
     "range": {
       "ids": "channel==MINE",
@@ -14128,26 +14195,26 @@
     "countries": [
       {
         "country": "US",
-        "views": 2774,
-        "minutes": 584,
-        "share": 85
+        "views": 3717,
+        "minutes": 791,
+        "share": 87
       },
       {
         "country": "PH",
-        "views": 257,
-        "minutes": 65,
-        "share": 8
+        "views": 307,
+        "minutes": 68,
+        "share": 7
       },
       {
         "country": "ZA",
         "views": 148,
         "minutes": 39,
-        "share": 5
+        "share": 3
       },
       {
         "country": "IN",
-        "views": 27,
-        "minutes": 4,
+        "views": 47,
+        "minutes": 6,
         "share": 1
       },
       {
@@ -14184,9 +14251,9 @@
     "weekdays": [
       {
         "name": "Sun",
-        "views": 1153,
-        "days": 12,
-        "avg": 96
+        "views": 2249,
+        "days": 13,
+        "avg": 173
       },
       {
         "name": "Mon",
@@ -14214,9 +14281,9 @@
       },
       {
         "name": "Fri",
-        "views": 1021,
+        "views": 1020,
         "days": 13,
-        "avg": 79
+        "avg": 78
       },
       {
         "name": "Sat",
@@ -14228,27 +14295,27 @@
     "sources": [
       {
         "source": "SHORTS",
-        "views": 4746
+        "views": 5783
       },
       {
         "source": "YT_SEARCH",
-        "views": 509
+        "views": 559
       },
       {
         "source": "SUBSCRIBER",
-        "views": 225
+        "views": 227
       },
       {
         "source": "RELATED_VIDEO",
         "views": 163
       },
       {
-        "source": "YT_OTHER_PAGE",
-        "views": 55
+        "source": "YT_CHANNEL",
+        "views": 57
       },
       {
-        "source": "YT_CHANNEL",
-        "views": 54
+        "source": "YT_OTHER_PAGE",
+        "views": 57
       },
       {
         "source": "PLAYLIST",
@@ -14263,34 +14330,34 @@
         "views": 4
       },
       {
-        "source": "EXT_URL",
+        "source": "NO_LINK_OTHER",
         "views": 3
       },
       {
-        "source": "NO_LINK_OTHER",
-        "views": 2
+        "source": "EXT_URL",
+        "views": 3
       }
     ],
     "ages": [
-      {
-        "age": "25-34",
-        "percent": 30
-      },
       {
         "age": "35-44",
         "percent": 30
       },
       {
+        "age": "25-34",
+        "percent": 29
+      },
+      {
         "age": "13-17",
-        "percent": 19
+        "percent": 21
       },
       {
         "age": "45-54",
-        "percent": 16
+        "percent": 14
       },
       {
         "age": "18-24",
-        "percent": 6
+        "percent": 7
       }
     ],
     "videos": [
@@ -14311,12 +14378,24 @@
         "title": "Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-16T17:00:14Z",
         "length": 53,
-        "views": 1070,
+        "views": 1089,
         "avgViewSec": 24,
         "avgViewPercent": 47,
         "subscribersGained": 11,
-        "keptAt30s": 37,
+        "keptAt30s": 36,
         "keptAtHalf": 38
+      },
+      {
+        "id": "nwgY2Yhoft0",
+        "title": "Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-19T17:00:38Z",
+        "length": 45,
+        "views": 1010,
+        "avgViewSec": 16,
+        "avgViewPercent": 37,
+        "subscribersGained": 7,
+        "keptAt30s": 23,
+        "keptAtHalf": 26
       },
       {
         "id": "jtClnUdo-Vs",
@@ -14331,23 +14410,23 @@
         "keptAtHalf": 24
       },
       {
-        "id": "nwgY2Yhoft0",
-        "title": "Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-19T17:00:38Z",
-        "length": 45,
-        "views": 914,
-        "avgViewSec": 17,
-        "avgViewPercent": 38,
-        "subscribersGained": 7,
-        "keptAt30s": 24,
-        "keptAtHalf": 28
+        "id": "V-0JBM1RFAw",
+        "title": "When Mud Became Light: He Sees 🙏 #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-20T16:00:36Z",
+        "length": 38,
+        "views": 960,
+        "avgViewSec": 20,
+        "avgViewPercent": 54,
+        "subscribersGained": 17,
+        "keptAt30s": 37,
+        "keptAtHalf": 47
       },
       {
         "id": "yki_Ukw-yLw",
         "title": "Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-17T17:00:26Z",
         "length": 65,
-        "views": 515,
+        "views": 516,
         "avgViewSec": 28,
         "avgViewPercent": 44,
         "subscribersGained": 1,
@@ -14359,12 +14438,12 @@
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 258,
-        "avgViewSec": 11,
-        "avgViewPercent": 109,
+        "views": 271,
+        "avgViewSec": 12,
+        "avgViewPercent": 114,
         "subscribersGained": 1,
-        "keptAt30s": 83,
-        "keptAtHalf": 115
+        "keptAt30s": 88,
+        "keptAtHalf": 122
       },
       {
         "id": "EwUq2Vth_k4",
@@ -14383,12 +14462,12 @@
         "title": "Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-18T17:00:34Z",
         "length": 58,
-        "views": 118,
+        "views": 122,
         "avgViewSec": 31,
         "avgViewPercent": 55,
         "subscribersGained": 0,
-        "keptAt30s": 49,
-        "keptAtHalf": 49
+        "keptAt30s": 50,
+        "keptAtHalf": 50
       },
       {
         "id": "bbKXLNImDp8",
@@ -14407,7 +14486,7 @@
         "title": "The Shepherds and the Wise Men | The Life of Jesus, Episode 3",
         "published": "2026-10-31T12:30:04Z",
         "length": 939,
-        "views": 67,
+        "views": 68,
         "avgViewSec": 88,
         "avgViewPercent": 9,
         "subscribersGained": 0,
@@ -14571,6 +14650,18 @@
         "keptAtHalf": null
       },
       {
+        "id": "81nekSEIERQ",
+        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
+        "published": "2026-12-17T17:00:13Z",
+        "length": 1056,
+        "views": 12,
+        "avgViewSec": 7,
+        "avgViewPercent": 1,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "NPV9pTCPoQg",
         "title": "The Centurion's Faith and the Widow's Son | The Life of Jesus, Episode 15",
         "published": "2026-11-28T15:19:39Z",
@@ -14602,18 +14693,6 @@
         "views": 11,
         "avgViewSec": 11,
         "avgViewPercent": 126,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "81nekSEIERQ",
-        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
-        "published": "2026-12-17T17:00:13Z",
-        "length": 1056,
-        "views": 10,
-        "avgViewSec": 9,
-        "avgViewPercent": 1,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -14761,18 +14840,6 @@
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
-      },
-      {
-        "id": "Vrtk7A5nwd0",
-        "title": "Peter's Confession and the Transfiguration | The Life of Jesus, Episode 22 #Jesus #LifeOfJesus",
-        "published": "2026-12-15T16:52:31Z",
-        "length": 1080,
-        "views": 3,
-        "avgViewSec": 18,
-        "avgViewPercent": 2,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       }
     ],
     "publishUtc": "20:00 (weekends 15:00)",
@@ -14780,10 +14847,23 @@
       "utc": "20:00",
       "coveredShare": 100
     },
-    "formats": []
+    "formats": [
+      {
+        "group": "length: tight",
+        "shorts": 1,
+        "watched": 54,
+        "views": 960
+      },
+      {
+        "group": "style: moment",
+        "shorts": 1,
+        "watched": 54,
+        "views": 960
+      }
+    ]
   },
   "strategy": {
-    "builtAt": "2026-12-22T01:01:03.789Z",
+    "builtAt": "2026-12-22T23:33:03.422Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -14792,26 +14872,26 @@
         "views": 815
       },
       "fact": {
-        "count": 1,
-        "watched": 31,
-        "views": 862
+        "count": 2,
+        "watched": 40,
+        "views": 744
       }
     },
     "deities": [
-      {
-        "deity": "hanuman",
-        "shorts": 12,
-        "avgViews": 204
-      },
       {
         "deity": "surya",
         "shorts": 2,
         "avgViews": 201
       },
       {
+        "deity": "hanuman",
+        "shorts": 13,
+        "avgViews": 194
+      },
+      {
         "deity": "ganesh",
-        "shorts": 10,
-        "avgViews": 171
+        "shorts": 9,
+        "avgViews": 187
       },
       {
         "deity": "vishnu",
@@ -14819,14 +14899,14 @@
         "avgViews": 118
       },
       {
-        "deity": "ram",
-        "shorts": 2,
-        "avgViews": 90
-      },
-      {
         "deity": "shiva",
         "shorts": 10,
         "avgViews": 88
+      },
+      {
+        "deity": "ram",
+        "shorts": 3,
+        "avgViews": 65
       },
       {
         "deity": "shani",
@@ -14923,25 +15003,43 @@
       {
         "term": "hariom har har mahadev shambhu",
         "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
       }
     ],
     "scout": {
       "scout": {
-        "count": 0,
-        "views": 0,
-        "watched": 0
+        "count": 1,
+        "views": 626,
+        "watched": 48
       },
       "calendar": {
-        "count": 11,
-        "views": 405,
-        "watched": 68
+        "count": 10,
+        "views": 430,
+        "watched": 66
       }
     },
     "pacing": "",
     "length": "alternate",
-    "lengths": {},
-    "titleStyles": {},
+    "lengths": {
+      "long": {
+        "count": 1,
+        "views": 626,
+        "watched": 48
+      }
+    },
+    "titleStyles": {
+      "question": {
+        "count": 1,
+        "views": 626,
+        "watched": 48
+      }
+    },
     "titleStyle": "rotate"
   },
-  "changes": []
+  "changes": [
+    "Top deities: hanuman, surya, ganesh → **surya, hanuman, ganesh**"
+  ]
 }
