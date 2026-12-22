@@ -1,15 +1,25 @@
 {
-  "generatedAt": "2026-12-20T21:54:14.641Z",
+  "generatedAt": "2026-12-22T00:59:06.868Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
     "videos": [
       {
+        "id": "Sak4w8NjkFA",
+        "format": "video",
+        "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
+        "views": 10,
+        "age": "17 hours ago",
+        "length": "11:10",
+        "published": "2026-12-21T07:00:00Z",
+        "likes": 0
+      },
+      {
         "id": "nnZKBd2119g",
         "format": "video",
         "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
         "views": 10,
-        "age": "6 days ago",
+        "age": "7 days ago",
         "length": "10:53",
         "published": "2026-12-14T09:29:08Z",
         "likes": 0
@@ -19,7 +29,7 @@
         "format": "video",
         "title": "महाभारत एपिसोड 1: शांतनु और गंगा | Mahabharat Episode 1",
         "views": 7,
-        "age": "2 weeks ago",
+        "age": "3 weeks ago",
         "length": "15:17",
         "likes": 1,
         "published": "2026-11-30T14:16:28Z"
@@ -89,7 +99,7 @@
         "format": "video",
         "title": "रामायण एपिसोड 12: कैकेयी के दो वरदान | Ramayan Episode 12",
         "views": 54,
-        "age": "3 weeks ago",
+        "age": "4 weeks ago",
         "length": "15:49",
         "likes": 0,
         "published": "2026-11-23T12:58:21Z"
@@ -248,7 +258,7 @@
         "id": "M3zXaIIcAZw",
         "format": "video",
         "title": "Ramayan | Season 1 Episode 2: Tataka's Fall",
-        "views": 9,
+        "views": 10,
         "age": "1 month ago",
         "length": "16:14",
         "likes": 0,
@@ -270,7 +280,9 @@
         "title": "Navratri | Season 1 Episode Day 9: Echoes of the Sacred Flame",
         "views": 4,
         "age": "2 months ago",
-        "length": "16:55"
+        "length": "16:55",
+        "likes": 1,
+        "published": "2026-10-19T10:37:39Z"
       },
       {
         "id": "vWpk7MHETHo",
@@ -293,16 +305,6 @@
         "published": "2026-10-18T09:58:29Z"
       },
       {
-        "id": "0v91mLRd33Y",
-        "format": "video",
-        "title": "रेल की खिड़की से झलकता प्यार",
-        "views": 3,
-        "age": "2 months ago",
-        "length": "4:12",
-        "likes": 0,
-        "published": "2026-10-17T19:39:25Z"
-      },
-      {
         "id": "Ww8sdrFZ3bY",
         "format": "video",
         "title": "LatestStories4u is live",
@@ -310,6 +312,15 @@
         "likes": 0,
         "published": "2026-10-27T15:57:23Z",
         "length": 0
+      },
+      {
+        "id": "0v91mLRd33Y",
+        "format": "video",
+        "title": "रेल की खिड़की से झलकता प्यार",
+        "views": 3,
+        "likes": 0,
+        "published": "2026-10-17T19:39:25Z",
+        "length": 252
       },
       {
         "id": "dap9qNOiUEI",
@@ -686,7 +697,7 @@
         "id": "fWQteJcXP0g",
         "format": "short",
         "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
-        "views": 630,
+        "views": 632,
         "published": "2026-12-20T13:00:31Z",
         "likes": 6
       },
@@ -791,8 +802,8 @@
         "format": "short",
         "title": "😱 गणपति बप्पा: सिर्फ एक दाने की चावल क्यों? #ganpatibappamorya #ganesha #shorts",
         "views": 18,
-        "published": "2026-12-06T12:00:22Z",
-        "likes": 1
+        "likes": 1,
+        "published": "2026-12-06T12:00:22Z"
       },
       {
         "id": "wF-JHhdN8Uo",
@@ -1067,6 +1078,15 @@
         "published": "2026-11-07T14:41:22Z"
       },
       {
+        "id": "S7M2Ahsbtcw",
+        "format": "short",
+        "title": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊",
+        "views": 0,
+        "likes": 0,
+        "published": "2026-12-21T19:43:22Z",
+        "length": 67
+      },
+      {
         "id": "gjCU4EBnVuo",
         "format": "short",
         "title": "😲 नरक चतुर्दशी: रान्टिदेव को बचाने वाला व्रत #shorts",
@@ -1274,13 +1294,13 @@
         "length": 121
       },
       {
-        "id": "IvT8P9uZD1M",
+        "id": "xwE_g2FTepM",
         "format": "short",
-        "title": "😱 राम की दुर्गा पूजा में खोया कमल, विजय की कहानी #shorts",
-        "views": 16,
-        "likes": 1,
-        "published": "2026-10-20T02:26:22Z",
-        "length": 133
+        "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
+        "views": 542,
+        "likes": 4,
+        "published": "2026-10-30T08:00:07Z",
+        "length": 43
       },
       {
         "id": "qzCQsVneRTk",
@@ -1290,15 +1310,6 @@
         "likes": 1,
         "published": "2026-10-19T15:02:14Z",
         "length": 148
-      },
-      {
-        "id": "xwE_g2FTepM",
-        "format": "short",
-        "title": "ईमानदार लकड़हारा 🪓 | Stickman Moral Story in Hindi",
-        "views": 542,
-        "likes": 4,
-        "published": "2026-10-30T08:00:07Z",
-        "length": 43
       },
       {
         "id": "XgXNSq8PoAY",
@@ -1619,7 +1630,7 @@
         "id": "u_rgaLHXcm0",
         "format": "short",
         "title": "#youtubeshorts #aiart #art",
-        "views": 205,
+        "views": 209,
         "likes": 4,
         "published": "2026-08-19T16:32:47Z",
         "length": 10
@@ -1776,32 +1787,14 @@
         "likes": 105,
         "published": "2026-07-11T09:20:26Z",
         "length": 16
-      },
-      {
-        "id": "Uxt2SKZhJ-4",
-        "format": "short",
-        "title": "😱 क्या समुद्र के नीचे छिपा था श्रीराम का दिव्य स्वर्ण मंदिर? | Part 1 #shorts #ram",
-        "views": 1292,
-        "likes": 71,
-        "published": "2026-07-10T12:00:14Z",
-        "length": 31
-      },
-      {
-        "id": "PQRER8aise4",
-        "format": "short",
-        "title": "जब सब हँस रहे थे... तब प्रकट हुए माखन चोर बाल कृष्ण 😱🧈 #bhakti #trending #makhanchor #krishna",
-        "views": 3432,
-        "likes": 55,
-        "published": "2026-07-10T11:30:09Z",
-        "length": 11
       }
     ]
   },
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-21",
-      "endDate": "2026-12-20"
+      "startDate": "2026-09-23",
+      "endDate": "2026-12-22"
     },
     "videos": [
       {
@@ -1894,11 +1887,11 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 962,
+        "views": 994,
         "avgViewSec": 11,
         "avgViewPercent": 108,
         "keptAt3s": 130,
-        "keptAtHalf": 115
+        "keptAtHalf": 116
       },
       {
         "id": "EE-EhneQsoE",
@@ -1930,7 +1923,7 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 666,
+        "views": 668,
         "avgViewSec": 13,
         "avgViewPercent": 127,
         "keptAt3s": 153,
@@ -2069,6 +2062,18 @@
         "keptAtHalf": 124
       },
       {
+        "id": "meS7peM0JNA",
+        "title": "मिट्टी से प्रकट हुए श्री हरि विष्णु 🙏 | Divine Vishnu Murti Making | Clay Sculpture Art #bhakti",
+        "published": "2026-06-15T11:45:33Z",
+        "format": "short",
+        "length": 11,
+        "views": 243,
+        "avgViewSec": 14,
+        "avgViewPercent": 133,
+        "keptAt3s": 168,
+        "keptAtHalf": 138
+      },
+      {
         "id": "GtxQIu_025w",
         "title": "मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 | लक्ष्मण–रावण संवाद #shorts #ramayan",
         "published": "2026-11-29T07:55:48Z",
@@ -2079,18 +2084,6 @@
         "avgViewPercent": 54,
         "keptAt3s": 101,
         "keptAtHalf": 54
-      },
-      {
-        "id": "meS7peM0JNA",
-        "title": "मिट्टी से प्रकट हुए श्री हरि विष्णु 🙏 | Divine Vishnu Murti Making | Clay Sculpture Art #bhakti",
-        "published": "2026-06-15T11:45:33Z",
-        "format": "short",
-        "length": 11,
-        "views": 235,
-        "avgViewSec": 14,
-        "avgViewPercent": 134,
-        "keptAt3s": 168,
-        "keptAtHalf": 139
       },
       {
         "id": "zmEHMFw6WV4",
@@ -2122,7 +2115,7 @@
         "published": "2026-08-19T16:32:47Z",
         "format": "short",
         "length": 10,
-        "views": 183,
+        "views": 184,
         "avgViewSec": 62,
         "avgViewPercent": 626,
         "keptAt3s": 1234,
@@ -2141,6 +2134,18 @@
         "keptAtHalf": 54
       },
       {
+        "id": "EAz3FOKVz5U",
+        "title": "मिट्टी से प्रकट हुए नंदी महाराज 🔱 | महादेव के प्रिय वाहन की अद्भुत मूर्ति #bhakti #mahadev  #nandi",
+        "published": "2026-06-29T07:30:23Z",
+        "format": "short",
+        "length": 11,
+        "views": 162,
+        "avgViewSec": 10,
+        "avgViewPercent": 96,
+        "keptAt3s": 119,
+        "keptAtHalf": 97
+      },
+      {
         "id": "y1P23HMKlHw",
         "title": "😱 विष्णु शालिग्राम में बदलते ही धरती काँपी! #shorts",
         "published": "2026-11-19T17:29:30Z",
@@ -2151,18 +2156,6 @@
         "avgViewPercent": 84,
         "keptAt3s": 129,
         "keptAtHalf": 83
-      },
-      {
-        "id": "EAz3FOKVz5U",
-        "title": "मिट्टी से प्रकट हुए नंदी महाराज 🔱 | महादेव के प्रिय वाहन की अद्भुत मूर्ति #bhakti #mahadev  #nandi",
-        "published": "2026-06-29T07:30:23Z",
-        "format": "short",
-        "length": 11,
-        "views": 150,
-        "avgViewSec": 10,
-        "avgViewPercent": 96,
-        "keptAt3s": 118,
-        "keptAtHalf": 95
       }
     ],
     "searchTerms": [
@@ -2187,8 +2180,8 @@
         "views": 6
       },
       {
-        "term": "vishnu bhagwan ki murti",
-        "views": 5
+        "term": "narsimha kaise banate hain",
+        "views": 4
       },
       {
         "term": "narsingh bhagwan ki murti kaise banaen",
@@ -2196,6 +2189,10 @@
       },
       {
         "term": "radha mitti",
+        "views": 4
+      },
+      {
+        "term": "vishnu bhagwan ki murti",
         "views": 4
       },
       {
@@ -2261,10 +2258,6 @@
       {
         "term": "hulku",
         "views": 1
-      },
-      {
-        "term": "jara paas baitho banke song",
-        "views": 1
       }
     ]
   },
@@ -2281,16 +2274,16 @@
         "id": "18117352109617654",
         "caption": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n💬 क्या आपको इस अनसुनी कथा ने छू लिया? अपनी भावना शेयर करें 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानकथा #storybyte",
         "comments_count": 0,
-        "like_count": 1,
+        "like_count": 10,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DhK9xSbADZV/",
         "timestamp": "2026-12-20T13:03:36+0000",
-        "reach": 22,
+        "reach": 113,
         "saved": 0,
         "shares": 0,
-        "total_interactions": 1,
-        "views": 26
+        "total_interactions": 10,
+        "views": 134
       },
       {
         "id": "18662357926009675",
@@ -2361,11 +2354,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/Dg5COPLBVYy/",
         "timestamp": "2026-12-13T13:56:12+0000",
-        "reach": 126,
+        "reach": 127,
         "saved": 0,
         "shares": 73,
         "total_interactions": 81,
-        "views": 147
+        "views": 148
       },
       {
         "id": "18173747299476134",
@@ -3459,6 +3452,16 @@
     },
     "posts": [
       {
+        "id": "1036212629585326_122121772389332133",
+        "message": "देखिए कैसे महादेव ने एक ही तीर से त्रिपुर के तीन स्वर्गीय शहरों को नष्ट किया और ब्रह्मांड को बचाया। इस कथा में शक्ति, साहस और दिव्य एकता का अद्भुत संदेश छुपा है।\n\n⏱️ अध्याय\n0:00 त्रिपुर की निर्मिती और उसकी धमकी\n4:25 शिव की तपस्या और दिव्य सहयोग\n8:04 तीन शहरों का विनाश और शाश्वत शिक्षा\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
+        "created_time": "2026-12-21T07:00:00+0000",
+        "permalink_url": "https://www.facebook.com/reel/1503137342885320/",
+        "status_type": "added_video",
+        "reactions": 2,
+        "comments": 0,
+        "shares": 0
+      },
+      {
         "id": "1036212629585326_122121688101332133",
         "message": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-6e9418\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
         "created_time": "2026-12-20T13:00:26+0000",
@@ -3784,7 +3787,7 @@
         "created_time": "2026-11-23T04:16:37+0000",
         "permalink_url": "https://www.facebook.com/reel/1740478134166357/",
         "status_type": "added_video",
-        "reactions": 7,
+        "reactions": 6,
         "comments": 1,
         "shares": 0
       },
@@ -5377,6 +5380,14 @@
       }
     ],
     "videos": [
+      {
+        "id": "1503137342885320",
+        "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
+        "description": "देखिए कैसे महादेव ने एक ही तीर से त्रिपुर के तीन स्वर्गीय शहरों को नष्ट किया और ब्रह्मांड को बचाया। इस कथा में शक्ति, साहस और दिव्य एकता का अद्भुत संदेश छुपा है।\n\n⏱️ अध्याय\n0:00 त्रिपुर की निर्मिती और उसकी धमकी\n4:25 शिव की तपस्या और दिव्य सहयोग\n8:04 तीन शहरों का विनाश और शाश्वत शिक्षा\n\n🙏 रोज़ एक नई कथा — हमारे Shorts देखें और चैनल सब्सक्राइब करें\n📱 StoryByte ऐप पर सभी कथाएँ मुफ़्त: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dweekly_katha\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#mahadev #harharmahadev #shiva #bholenath #katha #bhaktikatha #hindikahani #viral #trending #bhakti #sanatandharma #hindu #hindistory #mythology #storybyte",
+        "created_time": "2026-12-20T23:55:59+0000",
+        "length": 669,
+        "permalink_url": "/reel/1503137342885320/"
+      },
       {
         "id": "1719121579693936",
         "description": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞\n\nक्या आप जानते हैं क्यों बाल हनुमान ने सूरज को फल समझ कर निगल लिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-6e9418\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -12253,6 +12264,41 @@
         "festivalLead": null
       },
       {
+        "id": "2026-12-22_hi_devotional_हनुमान-ने-समुद्र-को-एक-छलांग-में-कैसे-पा",
+        "title": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊",
+        "socialTitle": "हनुमान ने समुद्र को एक छलांग में कैसे पार किया? 🌊",
+        "deity": "hanuman",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-22",
+        "duration": 55,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "हनुमान ने जल को कैसे पार किया?",
+        "shortFormat": "katha",
+        "katha": "Hanuman leaps across the ocean to Lanka to find Sita",
+        "scout": {
+          "lesserKnown": false,
+          "score": 9,
+          "signals": [
+            "Y4",
+            "O2",
+            "O5"
+          ],
+          "vrat": null
+        },
+        "shortLength": "short",
+        "titleStyle": "untold",
+        "festivalLead": null
+      },
+      {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
         "title": "Sunset Whispers on the Shore",
         "socialTitle": null,
@@ -13293,6 +13339,32 @@
         "festivalLead": null
       },
       {
+        "id": "yt_Sak4w8NjkFA",
+        "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
+        "socialTitle": null,
+        "deity": null,
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": false,
+        "isCommunityStory": false,
+        "status": "video",
+        "generatedDate": null,
+        "duration": 668,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": null,
+        "shortFormat": null,
+        "katha": null,
+        "scout": null,
+        "shortLength": null,
+        "titleStyle": null,
+        "festivalLead": null
+      },
+      {
         "id": "yt_V4iiqZlI878",
         "title": "रामायण एपिसोड 14: अयोध्या से विदाई | Ramayan Episode 14",
         "socialTitle": null,
@@ -14037,39 +14109,40 @@
         "length": 33
       }
     ],
-    "source": "api"
+    "source": "api",
+    "reused": true
   },
   "jesus": {
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 882,
-      "views": 644341,
-      "videos": 49
+      "subscribers": 892,
+      "views": 645427,
+      "videos": 50
     },
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-21",
-      "endDate": "2026-12-20"
+      "startDate": "2026-09-23",
+      "endDate": "2026-12-22"
     },
     "countries": [
       {
         "country": "US",
-        "views": 1926,
-        "minutes": 471,
-        "share": 79
+        "views": 2774,
+        "minutes": 584,
+        "share": 85
       },
       {
         "country": "PH",
         "views": 257,
         "minutes": 65,
-        "share": 11
+        "share": 8
       },
       {
         "country": "ZA",
         "views": 148,
         "minutes": 39,
-        "share": 6
+        "share": 5
       },
       {
         "country": "IN",
@@ -14093,7 +14166,7 @@
         "country": "NG",
         "views": 15,
         "minutes": 1,
-        "share": 1
+        "share": 0
       },
       {
         "country": "ET",
@@ -14118,14 +14191,14 @@
       {
         "name": "Mon",
         "views": 265,
-        "days": 13,
-        "avg": 20
+        "days": 12,
+        "avg": 22
       },
       {
         "name": "Tue",
-        "views": 116,
-        "days": 13,
-        "avg": 9
+        "views": 115,
+        "days": 12,
+        "avg": 10
       },
       {
         "name": "Wed",
@@ -14135,7 +14208,7 @@
       },
       {
         "name": "Thu",
-        "views": 991,
+        "views": 982,
         "days": 13,
         "avg": 76
       },
@@ -14147,35 +14220,35 @@
       },
       {
         "name": "Sat",
-        "views": 304,
-        "days": 12,
-        "avg": 25
+        "views": 1292,
+        "days": 13,
+        "avg": 99
       }
     ],
     "sources": [
       {
         "source": "SHORTS",
-        "views": 3842
+        "views": 4746
       },
       {
         "source": "YT_SEARCH",
-        "views": 451
+        "views": 509
       },
       {
         "source": "SUBSCRIBER",
-        "views": 223
+        "views": 225
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 153
-      },
-      {
-        "source": "YT_CHANNEL",
-        "views": 53
+        "views": 163
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 52
+        "views": 55
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 54
       },
       {
         "source": "PLAYLIST",
@@ -14201,23 +14274,23 @@
     "ages": [
       {
         "age": "25-34",
-        "percent": 33
+        "percent": 30
       },
       {
         "age": "35-44",
         "percent": 30
       },
       {
+        "age": "13-17",
+        "percent": 19
+      },
+      {
         "age": "45-54",
         "percent": 16
       },
       {
-        "age": "13-17",
-        "percent": 14
-      },
-      {
         "age": "18-24",
-        "percent": 8
+        "percent": 6
       }
     ],
     "videos": [
@@ -14238,12 +14311,12 @@
         "title": "Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-16T17:00:14Z",
         "length": 53,
-        "views": 1042,
-        "avgViewSec": 25,
+        "views": 1070,
+        "avgViewSec": 24,
         "avgViewPercent": 47,
-        "subscribersGained": 10,
+        "subscribersGained": 11,
         "keptAt30s": 37,
-        "keptAtHalf": 39
+        "keptAtHalf": 38
       },
       {
         "id": "jtClnUdo-Vs",
@@ -14258,11 +14331,23 @@
         "keptAtHalf": 24
       },
       {
+        "id": "nwgY2Yhoft0",
+        "title": "Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-19T17:00:38Z",
+        "length": 45,
+        "views": 914,
+        "avgViewSec": 17,
+        "avgViewPercent": 38,
+        "subscribersGained": 7,
+        "keptAt30s": 24,
+        "keptAtHalf": 28
+      },
+      {
         "id": "yki_Ukw-yLw",
         "title": "Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-17T17:00:26Z",
         "length": 65,
-        "views": 517,
+        "views": 515,
         "avgViewSec": 28,
         "avgViewPercent": 44,
         "subscribersGained": 1,
@@ -14274,12 +14359,12 @@
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 250,
-        "avgViewSec": 12,
-        "avgViewPercent": 110,
+        "views": 258,
+        "avgViewSec": 11,
+        "avgViewPercent": 109,
         "subscribersGained": 1,
-        "keptAt30s": 84,
-        "keptAtHalf": 117
+        "keptAt30s": 83,
+        "keptAtHalf": 115
       },
       {
         "id": "EwUq2Vth_k4",
@@ -14298,7 +14383,7 @@
         "title": "Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-18T17:00:34Z",
         "length": 58,
-        "views": 100,
+        "views": 118,
         "avgViewSec": 31,
         "avgViewPercent": 55,
         "subscribersGained": 0,
@@ -14358,11 +14443,11 @@
         "title": "The Sermon on the Mount | The Life of Jesus, Episode 13",
         "published": "2026-11-24T17:09:04Z",
         "length": 861,
-        "views": 31,
-        "avgViewSec": 31,
+        "views": 32,
+        "avgViewSec": 30,
         "avgViewPercent": 4,
         "subscribersGained": 0,
-        "keptAt30s": 50,
+        "keptAt30s": 48,
         "keptAtHalf": 5
       },
       {
@@ -14454,12 +14539,12 @@
         "title": "tere jaisa koi nahi #jesus #amen #faith",
         "published": "2026-06-13T06:40:48Z",
         "length": 16,
-        "views": 19,
+        "views": 18,
         "avgViewSec": 8,
         "avgViewPercent": 51,
         "subscribersGained": 0,
-        "keptAt30s": 27,
-        "keptAtHalf": 45
+        "keptAt30s": 30,
+        "keptAtHalf": 40
       },
       {
         "id": "c_XZ80y-GO8",
@@ -14522,6 +14607,18 @@
         "keptAtHalf": null
       },
       {
+        "id": "81nekSEIERQ",
+        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
+        "published": "2026-12-17T17:00:13Z",
+        "length": 1056,
+        "views": 10,
+        "avgViewSec": 9,
+        "avgViewPercent": 1,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "9nvps3F_i9E",
         "title": "How a Jesus Bronze Collectible Sculpture Is Made | Complete Casting Process #jesus #shorts",
         "published": "2026-07-08T06:30:22Z",
@@ -14529,6 +14626,18 @@
         "views": 10,
         "avgViewSec": 8,
         "avgViewPercent": 81,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
+        "id": "JGKfQZKRQ8A",
+        "title": "Why Did Jesus Use Mud to Heal? | The Life of Jesus Ep 25 #Jesus #LifeOfJesus",
+        "published": "2026-12-19T15:00:38Z",
+        "length": 1104,
+        "views": 10,
+        "avgViewSec": 113,
+        "avgViewPercent": 10,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -14553,18 +14662,6 @@
         "views": 9,
         "avgViewSec": 359,
         "avgViewPercent": 37,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "81nekSEIERQ",
-        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
-        "published": "2026-12-17T17:00:13Z",
-        "length": 1056,
-        "views": 8,
-        "avgViewSec": 11,
-        "avgViewPercent": 1,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -14676,30 +14773,6 @@
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
-      },
-      {
-        "id": "YgXl9_jRSMw",
-        "title": "Jesus Calms the Storm | The Life of Jesus, Episode 17 #Jesus #LifeOfJesus",
-        "published": "2026-12-04T17:00:17Z",
-        "length": 1106,
-        "views": 3,
-        "avgViewSec": 42,
-        "avgViewPercent": 4,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "bBrkSVLT8cI",
-        "title": "I Carved Jesus Christ from a 6-Foot Wooden Log ✝️",
-        "published": "2026-06-23T14:24:00Z",
-        "length": 17,
-        "views": 3,
-        "avgViewSec": 13,
-        "avgViewPercent": 80,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       }
     ],
     "publishUtc": "20:00 (weekends 15:00)",
@@ -14710,7 +14783,7 @@
     "formats": []
   },
   "strategy": {
-    "builtAt": "2026-12-20T21:56:20.078Z",
+    "builtAt": "2026-12-22T01:01:03.789Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -14727,8 +14800,8 @@
     "deities": [
       {
         "deity": "hanuman",
-        "shorts": 11,
-        "avgViews": 222
+        "shorts": 12,
+        "avgViews": 204
       },
       {
         "deity": "surya",
@@ -14746,14 +14819,14 @@
         "avgViews": 118
       },
       {
+        "deity": "ram",
+        "shorts": 2,
+        "avgViews": 90
+      },
+      {
         "deity": "shiva",
         "shorts": 10,
         "avgViews": 88
-      },
-      {
-        "deity": "ram",
-        "shorts": 3,
-        "avgViews": 65
       },
       {
         "deity": "shani",
@@ -14870,7 +14943,5 @@
     "titleStyles": {},
     "titleStyle": "rotate"
   },
-  "changes": [
-    "Top deities: surya, ganesh, hanuman → **hanuman, surya, ganesh**"
-  ]
+  "changes": []
 }
