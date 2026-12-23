@@ -1,24 +1,23 @@
-# Social performance snapshot — 2026-12-22
+# Social performance snapshot — 2026-12-23
 
 ## What changed since the last report (self-improving loop)
-- Top deities: hanuman, surya, ganesh → **surya, hanuman, ganesh**
+- No change: the data still points the same way (or there isn't enough yet).
 _History: reports/social/changes.md_
 
 ## Strategy for the next videos (lib/strategy.js, rebuilt daily)
-- **Short format:** taking turns (not enough data yet) · katha: 1 Shorts, 32% watched, 815 views each · fact: 2 Shorts, 40% watched, 744 views each
-- **Deities by views:** surya 201 (2), hanuman 194 (13), ganesh 187 (9), vishnu 118 (10), shiva 88 (10), ram 65 (3), shani 33 (5), devi 28 (18), krishna 18 (10), parvati 18 (2), lakshmi 16 (2), yama 14 (2)
+- **Short format:** taking turns (not enough data yet) · katha: 1 Shorts, 32% watched, 815 views each · fact: 2 Shorts, 40% watched, 746 views each
+- **Deities by views:** surya 201 (2), hanuman 197 (13), ganesh 189 (9), vishnu 118 (10), shiva 88 (10), ram 65 (3), shani 33 (5), devi 28 (17), parvati 18 (2), krishna 17 (11), lakshmi 16 (2), yama 14 (2)
 - **Top in the niche this week:** "हनुमान जी ने समुद्र में श्रीराम को चढ़ाया नारियल 🙏 | Divine Bhakti Short" 2901882 · "प्रभु श्रीराम को बचाने के लिए खाई में कूद पड़े हनुमान जी!🚩🙏 #shorts" 2880773 · "हनुमान जी की भूख तुलसी के एक पत्ते से कैसे मिटी? 😱 | रहस्यमयी कथा #hanuman #tulsi #mystery #shorts" 2048706 · "महादेव ने केवल 5 वर्ष की आयु दी 😱 फिर कैसे दीर्घायु हुए मार्कंडेय ऋषि? | Indresh Ji Maharaj Katha" 1783034 · "चुपचाप पढ़ लेना 🙏 हर हर महादेव | #महादेव #हरहरमहादेव #भोलेनाथ #हिन्दीशायरी #बुनकरजी" 1754239
 - **How people found us (YouTube search, 28 days):** "hari om har har mahadev shambhu tripurari" 11 · "hari om har har mahadev" 2 · "hariom har har mahadev shambhu" 2 · "saraswati saraswati dheere dheere" 2
-- **Trend scout (lib/trend-scout.js):** scout-picked 1 Shorts, 626 views and 48% watched each · calendar-picked 10, 430 views and 66% watched each
-- **Short length (lib/short-style.js):** taking turns · long: 1 Shorts, 48% watched, 626 views each
-- **Title styles:** taking turns · question: 1 Shorts, 48% watched, 626 views each
+- **Trend scout (lib/trend-scout.js):** scout-picked 1 Shorts, 630 views and 48% watched each · calendar-picked 10, 430 views and 66% watched each
+- **Short length (lib/short-style.js):** taking turns · long: 1 Shorts, 48% watched, 630 views each
+- **Title styles:** taking turns · question: 1 Shorts, 48% watched, 630 views each
 
 ## YouTube
-73 videos (931 views), 127 Shorts (96048 views)
+73 videos (936 views), 127 Shorts (67893 views)
 
 | Views | Format | Title |
 | --- | --- | --- |
-| 29383 | short | पेड़ की टहनियों से बने गणपति बप्पा 😱🙏 / Ganesh Ji Natural Art / Amaz |
 | 17241 | short | 🌿 पेड़ की लकड़ियों से बने महादेव 😱🙏 / Nature Creates Lord Shiva / # |
 | 10730 | short | 🌿 पेड़ की लकड़ियों से बने हनुमान जी 😱🚩 / Nature Creates Bajrangbali |
 | 8530 | short | 🌿 पेड़ की टहनियों से बनी माँ सरस्वती 😱🙏 / Nature Creates Goddess Sa |
@@ -29,6 +28,7 @@ _History: reports/social/changes.md_
 | 1233 | short | जगन्नाथ रथ यात्रा 2026 🙏 पुरी की दिव्य यात्रा / भगवान जगन्नाथ, बलभद्र |
 | 1217 | short | Nature lovers #Nature #trending #shorts #viral |
 | 1217 | short | Use this audio #trending #millionviews #shorts |
+| 1196 | short | Maine Tere Hi Bharose Hanuman Sagar M Nya Daal dyi # #hanuman #bhakti  |
 | 1196 | short | Maine Tere Hi Bharose Hanuman Sagar M Nya Daal dyi # #hanuman #bhakti  |
 | 1155 | short | Long drive #comedy #shorts |
 | 1095 | short | 🌿 पेड़ की टहनियों से बने शेषनाग पर विराजमान भगवान विष्णु 😱🙏 / Natur |
@@ -41,7 +41,7 @@ Re-cut a winner: Actions → Remake Short, with its story id.
 | --- | --- | --- | --- | --- | --- |
 | 862 | 24 | ganesh | 0 | 2026-12-09_hi_devotional_गणेश-बप्पा-की-टूटी-दाँत-की-असली-वजह | 😱 गणेश बप्पा की टूटी दाँत: क्यों नहीं लगाते शंख? #ganpatibappamorya # |
 | 815 | 30 | hanuman | 0 | 2026-12-08_hi_devotional_hanuman-जी-संजीवनी-पहाड़-उठाने-की-रहस्य | 😱 हनुमान जी: संजीवनी पहाड़ उठाना क्यों? #hanuman #jaishreeram #shorts |
-| 637 | 6 | hanuman | 0 | 2026-12-20_hi_devotional_हनुमान-जी-की-अनसुनी-कथा-सूरज-को-फल-समझ-क | हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞 |
+| 639 | 6 | hanuman | 0 | 2026-12-20_hi_devotional_हनुमान-जी-की-अनसुनी-कथा-सूरज-को-फल-समझ-क | हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞 |
 | 423 | 15 | hanuman | 0 | 2026-11-17_hi_devotional_हनुमान-जी-की-कथा-किष्किंधा-में-प्रथम-मिल | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
 | 422 | 4 | vishnu | 0 | 2026-11-05_hi_devotional_eve_धनतेरस-की-कथा-यमराज-रुक-गया-क्यों | 😱 धनतेरस की कथा: यमराज रुक गया क्यों? #shorts |
 | 410 | 16 | ganesh | 0 | 2026-10-28_hi_devotional_गणपति-बप्पा-की-कथा-कुबेर-की-दावत-में-सब- | 😱 गणपति बप्पा की कथा: कुबेर की दावत में सब कुछ निगला! #shorts |
@@ -61,7 +61,7 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 - **Katha Shorts (1-3 min):** 100% still watching at 3s, 66% at half, 67% watched on average · with the new hook (9): 100% at 3s, 67% watched
 - **Short clips (under 1 min):** 100% still watching at 3s, 84% at half, 85% watched on average · with the new hook (1): 100% at 3s, 31% watched
 - **Daily Shorts — complete katha (1):** 27% at half, 32% watched on average, 815 views each
-- **Daily Shorts — why / surprising fact (2):** 36% at half, 40% watched on average, 744 views each
+- **Daily Shorts — why / surprising fact (2):** 36% at half, 40% watched on average, 746 views each
 
 | Views | At 3s | At half | Watched | Length | New hook | Title |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -72,11 +72,11 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 1217 | 100%+ | 100%+ | 100%+ | 7s |  | Use this audio #trending #millionviews #shorts |
 | 1196 | 100%+ | 100%+ | 100%+ | 11s |  | Maine Tere Hi Bharose Hanuman Sagar M Nya Daal dyi # #hanuman #bhakti  |
 | 1155 | 100%+ | 100%+ | 100%+ | 15s |  | Long drive #comedy #shorts |
-| 1011 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 / Narasimha Murti Making / Clay  |
+| 1032 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 / Narasimha Murti Making / Clay  |
 | 862 | 100%+ | 27% | 31% | 57s | ✓ | 😱 गणेश बप्पा की टूटी दाँत: क्यों नहीं लगाते शंख? #ganpatibappamorya # |
 | 815 | 100%+ | 27% | 32% | 74s | ✓ | 😱 हनुमान जी: संजीवनी पहाड़ उठाना क्यों? #hanuman #jaishreeram #shorts |
-| 669 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए शेषनाग पर विराजमान भगवान विष्णु 🐚🌊 / Vishnu Murt |
-| 626 | 100%+ | 44% | 48% | 127s | ✓ | हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞 |
+| 670 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए शेषनाग पर विराजमान भगवान विष्णु 🐚🌊 / Vishnu Murt |
+| 630 | 100%+ | 44% | 48% | 127s | ✓ | हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞 |
 | 542 | 100%+ | 28% | 41% | 43s |  | ईमानदार लकड़हारा 🪓 / Stickman Moral Story in Hindi |
 | 437 | 100%+ | 100% | 91% | 16s |  | Bala NeemKaraoli Darshan #trending #shorts #neemkarolibaba |
 | 423 | 100%+ | 75% | 75% | 133s | ✓ | 😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts |
@@ -88,16 +88,16 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 326 | 100%+ | 76% | 76% | 152s |  | 😲 जब शिव ने जटाओं में थामा गंगा का जल, बची पृथ्वी #shorts |
 | 309 | 100%+ | 57% | 62% | 132s | ✓ | 😲 भगवान विष्णु की कथा: मत्स्य अवतार ने बाढ़ में मनु को बचाया #shorts |
 | 286 | 100%+ | 100%+ | 100%+ | 16s |  | Jake sees pr Ganga aur gle me saap #mahadev #trending #shorts |
-| 244 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए श्री हरि विष्णु 🙏 / Divine Vishnu Murti Making /  |
+| 246 | 100%+ | 100%+ | 100%+ | 11s |  | मिट्टी से प्रकट हुए श्री हरि विष्णु 🙏 / Divine Vishnu Murti Making /  |
 | 241 | 100%+ | 54% | 54% | 80s |  | मरते रावण ने लक्ष्मण को दीं 3 सीख 😱 / लक्ष्मण–रावण संवाद #shorts #ram |
 | 212 | 100%+ | 85% | 80% | 147s | ✓ | 😲 गणपति बप्पा की कथा: कावेरी को झुका दिया! #shorts |
 | 200 | 100%+ | 91% | 88% | 13s |  | Do you support me #trending #shorts |
-| 186 | 100%+ | 100%+ | 100%+ | 10s |  | #youtubeshorts #aiart #art |
-| 166 | 100%+ | 97% | 96% | 11s |  | मिट्टी से प्रकट हुए नंदी महाराज 🔱 / महादेव के प्रिय वाहन की अद्भुत मू |
+| 182 | 100%+ | 100%+ | 100%+ | 10s |  | #youtubeshorts #aiart #art |
+| 168 | 100%+ | 97% | 96% | 11s |  | मिट्टी से प्रकट हुए नंदी महाराज 🔱 / महादेव के प्रिय वाहन की अद्भुत मू |
 | 164 | 100%+ | 54% | 49% | 133s | ✓ | 😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts |
 
 ## Instagram
-@cute_krishna.ai: 41 followers, 79 posts
+@cute_krishna.ai: 41 followers, 80 posts
 
 | Likes | Comments | Views | Type | Date | Caption |
 | --- | --- | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ Last 90 days, most-viewed first. "At 3s" is the share still watching after 3 sec
 | 19 | 0 | 290 | REELS | 2026-05-25 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 
 ## Facebook
-Littlekrishna.ai: 4183 followers, 194 posts
+Littlekrishna.ai: 4183 followers, 195 posts
 
 | Reactions | Comments | Shares | Date | Message |
 | --- | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ Littlekrishna.ai: 4183 followers, 194 posts
 | 18 | 0 | 0 | 2026-05-30 | Divine Bal Krishna Childhood Stories / Vrindavan Cinematic . . . . #ha |
 
 ## App (Firestore)
-275 stories, 1115 plays
+276 stories, 1115 plays
 
 | Group | Stories | Plays | Plays/story | Likes |
 | --- | --- | --- | --- | --- |
@@ -162,7 +162,7 @@ Littlekrishna.ai: 4183 followers, 194 posts
 | daily / devotional / en | 11 | 10 | 0.9 | 5 |
 | daily / motivation / hi | 3 | 2 | 0.7 | 1 |
 | daily / motivation / en | 5 | 3 | 0.6 | 0 |
-| daily / devotional / hi | 138 | 80 | 0.6 | 43 |
+| daily / devotional / hi | 139 | 80 | 0.6 | 43 |
 | daily / science / hi | 2 | 1 | 0.5 | 0 |
 | daily / adventure / hi | 3 | 1 | 0.3 | 0 |
 | daily / sleep / hi | 7 | 2 | 0.3 | 0 |
@@ -171,30 +171,30 @@ Littlekrishna.ai: 4183 followers, 194 posts
 | community / mystery / hi | 1 | 0 | 0.0 | 1 |
 
 ## Life of Jesus channel (TheMysteryJesus)
-896 subscribers · 646487 views · 52 videos · last 90 days below
+902 subscribers · 646546 views · 53 videos · last 90 days below
 
 - **Publish time:** now 20:00 (weekends 15:00) UTC · suggested from where viewers are: **20:00 UTC** (4h before a 7 PM local peak, weighted by views; covers 100% of views)
-- **Countries:** US 87%, PH 7%, ZA 3%, IN 1%, KE 1%, GB 1%, NG 0%, ET 0%
-- **Views by weekday (UTC, a day's average):** Sun 173, Mon 22, Tue 10, Wed 74, Thu 76, Fri 78, Sat 99
-- **How they find it:** SHORTS 5783, YT_SEARCH 559, SUBSCRIBER 227, RELATED_VIDEO 163, YT_CHANNEL 57, YT_OTHER_PAGE 57
-- **Ages:** 35-44 30%, 25-34 29%, 13-17 21%, 45-54 14%
-- **Short styles and lengths (avg % watched, views):** length: tight 54% / 960 (1) · style: moment 54% / 960 (1)
+- **Countries:** US 88%, PH 7%, ZA 3%, IN 1%, KE 1%, GB 0%, NG 0%, ET 0%
+- **Views by weekday (UTC, a day's average):** Sun 173, Mon 102, Tue 10, Wed 80, Thu 76, Fri 78, Sat 98
+- **How they find it:** SHORTS 6777, YT_SEARCH 593, SUBSCRIBER 227, RELATED_VIDEO 163, YT_OTHER_PAGE 68, YT_CHANNEL 64
+- **Ages:** 35-44 30%, 25-34 29%, 13-17 20%, 45-54 14%
+- **Short styles and lengths (avg % watched, views):** length: tight 54% / 1013 (1) · style: moment 54% / 1013 (1)
 
 | Views | Watched | At 30s | At half | Subs | Length | Title |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1175 | 50% | 38% | 42% | 6 | 1 min | Why did Peter start to sink when he walked on water? #Jesus #LifeOfJes |
-| 1089 | 47% | 36% | 38% | 11 | 1 min | Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus |
-| 1010 | 37% | 23% | 26% | 7 | 1 min | Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shor |
+| 1088 | 47% | 36% | 38% | 11 | 1 min | Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus |
+| 1015 | 37% | 23% | 26% | 7 | 1 min | Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shor |
+| 1013 | 54% | 37% | 46% | 18 | 1 min | When Mud Became Light: He Sees 🙏 #Jesus #LifeOfJesus #shorts |
 | 1002 | 33% | 24% | 24% | 8 | 1 min | When a Boy’s Loaves Fed Five Thousand #Jesus #LifeOfJesus #shorts |
-| 960 | 54% | 37% | 47% | 17 | 1 min | When Mud Became Light: He Sees 🙏 #Jesus #LifeOfJesus #shorts |
-| 516 | 44% | 41% | 39% | 1 | 1 min | Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #short |
-| 271 | 114% | 88% | 122% | 1 | 0 min | ✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #tr |
+| 983 | 42% | 33% | 34% | 14 | 1 min | Why did angels tell shepherds first, not kings? #Jesus #LifeOfJesus #s |
+| 517 | 44% | 41% | 39% | 1 | 1 min | Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #short |
+| 272 | 114% | 88% | 122% | 1 | 0 min | ✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #tr |
 | 136 | 33% | 19% | 24% | 3 | 1 min | Simon’s Judgment Shattered by a Woman’s Love #Jesus #LifeOfJesus #shor |
-| 122 | 55% | 50% | 50% | 0 | 1 min | Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus  |
+| 122 | 54% | 50% | 50% | 0 | 1 min | Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus  |
 | 69 | 8% | 54% | 4% | 0 | 11 min | The Angel's Message to Mary / The Life of Jesus, Episode 1 |
 | 68 | 9% | 53% | 5% | 0 | 16 min | The Shepherds and the Wise Men / The Life of Jesus, Episode 3 |
 | 46 | 10% | 50% | 9% | 0 | 15 min | John the Baptist and the Baptism of Jesus / The Life of Jesus, Episode |
 | 43 | 5% | 38% | 8% | 0 | 14 min | Matthew Called and the Twelve Chosen / The Life of Jesus, Episode 12 |
 | 32 | 4% | 48% | 5% | 0 | 14 min | The Sermon on the Mount / The Life of Jesus, Episode 13 |
-| 30 | 45% |  |  | 0 | 0 min | travel in the bhimashankar #art #nature #trending |
 
