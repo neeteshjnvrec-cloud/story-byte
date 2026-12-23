@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-24",
+  "deity": "krishna",
+  "deityName": "श्री कृष्ण",
+  "katha": "The demoness Putana comes as a nurse and baby Krishna defeats her",
+  "lesserKnown": false,
+  "calendar": null,
+  "source": null,
+  "folk": false,
+  "angle": "पुतना नर्स क्यों आई? कृष्ण ने कैसे उसकी जान ली?",
+  "titleWords": [
+    "श्री कृष्ण",
+    "पूतना वध"
+  ],
+  "score": 8,
+  "why": [
+    "score 8: Y5 \"श्री कृष्ण पूतना वध झांकी vrindavan 😮🙏\" (23618/hour, 934621 views, Sourav Vrindavan 🦚); O1 \"श्री कृष्ण पूतना वध झांकी vrindavan 😮🙏\" (166.6x Sourav Vrindavan 🦚's usual); O7 \"श्री कृष्ण भयानक पूतना वध 😮😱\" (24.3x Sourav Vrindavan 🦚's usual)",
+    "bonus 0"
+  ],
+  "trendingDeities": [
+    "hanuman 22",
+    "krishna 21",
+    "shiva 9.5",
+    "devi 8"
+  ],
+  "calendarDefault": null,
+  "genericSignals": [
+    "Y8",
+    "Y11",
+    "G1",
+    "G5"
+  ],
+  "candidates": [
+    {
+      "katha": "The demoness Putana comes as a nurse and baby Krishna defeats her",
+      "score": 8,
+      "lesser": false,
+      "signals": [
+        "Y5",
+        "O1",
+        "O7"
+      ]
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Sampati, Jatayu's elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Urmila slept through Lakshmana's fourteen years of exile (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "mIQ7HwDr9w4",
+        "title": "एक हनुमान भक्त की कहानी 🚩जय हनुमान #shorts #trend #hanuman #jaihanuman #bhakti #viralvideo #trending",
+        "channel": "Bind Kanha",
+        "channelId": "UCwrmY-a6Ac7Sx9LfKEJjWWA",
+        "views": 815381,
+        "published": "2026-12-23T02:31:24Z",
+        "length": 8,
+        "perHour": 47652
+      },
+      {
+        "id": "t59tGEHFjj4",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "chandankumar098",
+        "channelId": "UCt0znjLbJbqxw3iNkQKuedg",
+        "views": 429925,
+        "published": "2026-12-23T04:34:46Z",
+        "length": 6,
+        "perHour": 28557
+      },
+      {
+        "id": "J4493hTC0_Y",
+        "title": "आप जेल क्यों चले गये थे #shorts #viral #devotional #motivation #bhakti #aniruddhacharyaji",
+        "channel": "RAMNAAM ",
+        "channelId": "UCHvQvQoLshLsnM0tGmd6C0Q",
+        "views": 481014,
+        "published": "2026-12-23T01:30:15Z",
+        "length": 128,
+        "perHour": 26531
+      },
+      {
+        "id": "5x55GaVE4M8",
+        "title": "ठाकुर जी ने लगाया भोग 🤣indresh Maharaj katha | Bhagwat katha #krishnaleela #ai #bhaktipath #funny",
+        "channel": "RadhaKrishn AI Verse",
+        "channelId": "UC9Cj_6Q3pCG_p6pjsrDO6dw",
+        "views": 829704,
+        "published": "2026-12-22T10:55:45Z",
+        "length": 74,
+        "perHour": 25369
+      },
+      {
+        "id": "CXnCFWLmbHU",
+        "title": "श्री कृष्ण पूतना वध झांकी vrindavan 😮🙏",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 934621,
+        "published": "2026-12-22T04:03:41Z",
+        "length": 8,
+        "perHour": 23618
+      },
+      {
+        "id": "EIm327LJTIM",
+        "title": "20 फुट के लेटे हुए हनुमान जी का रहस्य! 😱 | प्रयागराज मंदिर की अद्भुत कथा #shorts #facts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 666492,
+        "published": "2026-12-22T15:13:16Z",
+        "length": 178,
+        "perHour": 23457
+      },
+      {
+        "id": "8vd2bXbCY8E",
+        "title": "राम का बाण रावण को छू भी नहीं पाया! आखिर माँ दुर्गा क्यों कर रही थीं रावण की रक्षा? 😱",
+        "channel": " Raw Talks With Anaya\n",
+        "channelId": "UCypM0aiIUC17DzPpB4o6K-Q",
+        "views": 1312758,
+        "published": "2026-12-21T06:35:02Z",
+        "length": 123,
+        "perHour": 21503
+      },
+      {
+        "id": "jPaaebApAK4",
+        "title": "गीता ज्ञान 🤞#ज्ञान #ytshort #short #feed #lokgeet #shortsfeed #krishn",
+        "channel": "Kumkum tiwari official ",
+        "channelId": "UCFuq1a2xsVvGAHAvVeK-Gig",
+        "views": 1010487,
+        "published": "2026-12-21T08:13:10Z",
+        "length": 50,
+        "perHour": 17007
+      },
+      {
+        "id": "px8tUzI4DkU",
+        "title": "😂🔱 भूतगण बन बैठे कैलाश के नए महादेव! असली भोलेनाथ ने पकड़ा रंगे हाथों!",
+        "channel": "Shiv parvati ki stories ",
+        "channelId": "UC2bM-pUyLzozGdYBFFy08Ow",
+        "views": 249442,
+        "published": "2026-12-23T04:24:09Z",
+        "length": 75,
+        "perHour": 16376
+      },
+      {
+        "id": "tdKc73S2UEA",
+        "title": "जब कान्हा ने तोड़ दी हनुमान जी की गदा! 😱🙏 | अद्भुत कृष्ण लीला #viral #trending #shorts 🪔🔱🔱🚩",
+        "channel": "Happy life Happy life",
+        "channelId": "UC8ZW2AtD0hxPJyE_pNRbOSA",
+        "views": 436237,
+        "published": "2026-12-22T13:37:31Z",
+        "length": 31,
+        "perHour": 14537
+      },
+      {
+        "id": "KQ5O0rGFGbY",
+        "title": "पंचदेव रक्षा मंत्र 🙏 सदा भवानी दाहिनी | Panch Dev Raksha Mantra #shorts #trendingshorts",
+        "channel": "GYAN KA AMRIT",
+        "channelId": "UCI662F-gOD8kJaXKplqZbvg",
+        "views": 492910,
+        "published": "2026-12-22T08:09:39Z",
+        "length": 37,
+        "perHour": 13895
+      },
+      {
+        "id": "JP2yO64nZyk",
+        "title": "श्री कृष्ण जी ने अपनी बाँसुरी से प्रकट कियाँ था ये कुहा 🦚💗",
+        "channel": "Yogendra Vrindavan 🌸",
+        "channelId": "UCHoo-JrmpFHkQyGwMdyLwEg",
+        "views": 169132,
+        "published": "2026-12-23T04:11:41Z",
+        "length": 7,
+        "perHour": 10954
+      }
+    ],
+    "outliers": [
+      {
+        "id": "CXnCFWLmbHU",
+        "title": "श्री कृष्ण पूतना वध झांकी vrindavan 😮🙏",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 934621,
+        "published": "2026-12-22T04:03:41Z",
+        "length": 8,
+        "ratio": 166.6
+      },
+      {
+        "id": "J4493hTC0_Y",
+        "title": "आप जेल क्यों चले गये थे #shorts #viral #devotional #motivation #bhakti #aniruddhacharyaji",
+        "channel": "RAMNAAM ",
+        "channelId": "UCHvQvQoLshLsnM0tGmd6C0Q",
+        "views": 481014,
+        "published": "2026-12-23T01:30:15Z",
+        "length": 128,
+        "ratio": 137.5
+      },
+      {
+        "id": "EIm327LJTIM",
+        "title": "20 फुट के लेटे हुए हनुमान जी का रहस्य! 😱 | प्रयागराज मंदिर की अद्भुत कथा #shorts #facts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 666492,
+        "published": "2026-12-22T15:13:16Z",
+        "length": 178,
+        "ratio": 90.2
+      },
+      {
+        "id": "u7hDBPEnVAg",
+        "title": "दक्षिणेश्वर काली मंदिर का रहस्य 😱 | रामकृष्ण परमहंस को कैसे हुए माँ काली के दर्शन? 🙏 #Shorts #facts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 464521,
+        "published": "2026-12-10T13:51:51Z",
+        "length": 178,
+        "ratio": 62.9
+      },
+      {
+        "id": "smi9TLqe2Io",
+        "title": "दो घरवालियों की परेशानी है #shorts #viral #devotional #motivation #bhakti #aniruddhacharyaji",
+        "channel": "RAMNAAM ",
+        "channelId": "UCHvQvQoLshLsnM0tGmd6C0Q",
+        "views": 179160,
+        "published": "2026-12-22T13:30:25Z",
+        "length": 153,
+        "ratio": 51.2
+      },
+      {
+        "id": "KNd3xy-TfGU",
+        "title": "माँ धारी देवी दिन में 3 बार रूप बदलती हैं? 😱 | धारी देवी मंदिर का रहस्य | Dhari Devi Mystery #Shorts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 276047,
+        "published": "2026-12-15T13:03:24Z",
+        "length": 178,
+        "ratio": 37.4
+      },
+      {
+        "id": "9LXwggByzpA",
+        "title": "श्री कृष्ण भयानक पूतना वध 😮😱",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 136527,
+        "published": "2026-12-23T04:40:18Z",
+        "length": 8,
+        "ratio": 24.3
+      },
+      {
+        "id": "5x55GaVE4M8",
+        "title": "ठाकुर जी ने लगाया भोग 🤣indresh Maharaj katha | Bhagwat katha #krishnaleela #ai #bhaktipath #funny",
+        "channel": "RadhaKrishn AI Verse",
+        "channelId": "UC9Cj_6Q3pCG_p6pjsrDO6dw",
+        "views": 829704,
+        "published": "2026-12-22T10:55:45Z",
+        "length": 74,
+        "ratio": 18.5
+      },
+      {
+        "id": "mIQ7HwDr9w4",
+        "title": "एक हनुमान भक्त की कहानी 🚩जय हनुमान #shorts #trend #hanuman #jaihanuman #bhakti #viralvideo #trending",
+        "channel": "Bind Kanha",
+        "channelId": "UCwrmY-a6Ac7Sx9LfKEJjWWA",
+        "views": 815381,
+        "published": "2026-12-23T02:31:24Z",
+        "length": 8,
+        "ratio": 17.1
+      },
+      {
+        "id": "iXLlTC6-tPk",
+        "title": "श्री कृष्ण नगरी प्रेम मंदिर Vrindavan 🦚💗",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 71840,
+        "published": "2026-12-22T04:02:51Z",
+        "length": 15,
+        "ratio": 12.8
+      }
+    ],
+    "comments": [
+      {
+        "text": "अरे बाबा जी 🙏🙏🙏 इसी भारत मे ललितपुर में एक तिवारी जी 20...22 साल जेल मे सड़े फिर वो निर्दोष पाये गए तो बाहर आये इसी बीच घर जमीन बिक गए परिवार के सब लोग मर गए इसकी जिम्मेदारी निक्कमा कानून लेगा क्या",
+        "likes": 51,
+        "video": "आप जेल क्यों चले गये थे #shorts #viral #devotional #motivation #bhakti #aniruddhacharyaji",
+        "channel": "RAMNAAM "
+      },
+      {
+        "text": "कैसे kaise log h duniya me",
+        "likes": 0,
+        "video": "दो घरवालियों की परेशानी है #shorts #viral #devotional #motivation #bhakti #aniruddhacharyaji",
+        "channel": "RAMNAAM "
+      }
+    ],
+    "instagram": [
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 18 दिसंबर 2026, मार्गशीर्ष शुक्ल नवमी - शुक्रवार सायं श्रृंगार 122612535 #somnath #mah",
+        "likes": 41400,
+        "comments": 1513,
+        "at": "2026-12-18T13:24:50+0000"
+      },
+      {
+        "caption": "ऐसे ही भारत की अखंडता बनाए रखने के लिए, हमेशा सभी सनातनीयो का समर्थन करते रहो! . #kerla #hindudharma #sanatandharma #todaypost #viralpost",
+        "likes": 28230,
+        "comments": 936,
+        "at": "2026-12-12T02:45:03+0000"
+      },
+      {
+        "caption": "Premanand Ji Maharaj is one of the most respected spiritual voices, known for his deep wisdom, simple teachings, and powerful words about life, love, and devoti",
+        "likes": 25934,
+        "comments": 48,
+        "at": "2026-12-22T09:23:18+0000"
+      },
+      {
+        "caption": "हर संकट दूर करें बजरंगबली 🚩✨#HanumanJi #ArtGallery #IndianArt #Bhakti #jaishriram🙏",
+        "likes": 23020,
+        "comments": 696,
+        "at": "2026-12-16T03:25:34+0000"
+      },
+      {
+        "caption": "हनुमंत सदा सहायते . . . #bhakti #viral #art #explorepage #hanuman 🙏 Daily Bhakti Darshan ke liye Follow jarur karein sainkeyartistt ✨",
+        "likes": 18777,
+        "comments": 292,
+        "at": "2026-12-17T16:00:06+0000"
+      },
+      {
+        "caption": "He doesn't descend. He arrives. 🔱 Eyes of the void, a storm of black ink: Mahadev in motion. Har Har Mahadev 🖤🌙 . . . . Collaboration with digitalartsensei .",
+        "likes": 18246,
+        "comments": 49,
+        "at": "2026-12-12T15:34:23+0000"
+      },
+      {
+        "caption": "Something that genuinely surprises me is that, after so many years of sharing my life in India, my spiritual practices, devotion, traditional lifestyle and jour",
+        "likes": 17162,
+        "comments": 283,
+        "at": "2026-12-22T04:06:48+0000"
+      },
+      {
+        "caption": "Premanand Ji Maharaj is one of the most respected spiritual voices, known for his deep wisdom, simple teachings, and powerful words about life, love, and devoti",
+        "likes": 17330,
+        "comments": 34,
+        "at": "2026-12-22T08:44:58+0000"
+      }
+    ],
+    "searches": [
+      "christmas drawing",
+      "christmas",
+      "christmas tree",
+      "christmas dance",
+      "christmas tree drawing",
+      "christmas tree craft",
+      "christmas card",
+      "christmas gana"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 11
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
