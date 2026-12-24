@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:29:15.919Z",
+  "generatedAt": "2026-12-24T23:13:49.643Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
@@ -9,7 +9,7 @@
         "format": "video",
         "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
         "views": 12,
-        "age": "2 days ago",
+        "age": "3 days ago",
         "length": "11:10",
         "published": "2026-12-21T07:00:00Z",
         "likes": 0
@@ -19,7 +19,7 @@
         "format": "video",
         "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
         "views": 11,
-        "age": "9 days ago",
+        "age": "10 days ago",
         "length": "10:53",
         "published": "2026-12-14T09:29:08Z",
         "likes": 0
@@ -88,7 +88,7 @@
         "id": "Dug5YHRtt3k",
         "format": "video",
         "title": "Couple Spark: games, daily questions and chat for two",
-        "views": 12,
+        "views": 13,
         "age": "4 weeks ago",
         "length": "0:47",
         "likes": 0,
@@ -259,7 +259,7 @@
         "format": "video",
         "title": "Ramayan | Season 1 Episode 2: Tataka's Fall",
         "views": 10,
-        "age": "1 month ago",
+        "age": "2 months ago",
         "length": "16:14",
         "likes": 0,
         "published": "2026-10-24T12:35:54Z"
@@ -270,9 +270,7 @@
         "title": "Ramayan | Season 1 Episode 1: Divine Call: Rama's Forest Journey",
         "views": 11,
         "age": "2 months ago",
-        "length": "16:46",
-        "likes": 0,
-        "published": "2026-10-23T15:05:12Z"
+        "length": "16:46"
       },
       {
         "id": "f1fMZy6_1es",
@@ -694,10 +692,18 @@
     ],
     "shorts": [
       {
+        "id": "tV-Qi_GLY2c",
+        "format": "short",
+        "title": "श्री कृष्ण ने पुतना नर्स क्यों ली? 😱",
+        "views": 1,
+        "published": "2026-12-24T13:00:01Z",
+        "likes": 1
+      },
+      {
         "id": "sAxCeNgRaP4",
         "format": "short",
         "title": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥",
-        "views": 34,
+        "views": 35,
         "published": "2026-12-23T13:00:07Z",
         "likes": 3
       },
@@ -713,7 +719,7 @@
         "id": "fWQteJcXP0g",
         "format": "short",
         "title": "हनुमान क्यों सूरज को फल समझ कर निगल गया? 🌞",
-        "views": 639,
+        "views": 641,
         "published": "2026-12-20T13:00:31Z",
         "likes": 6
       },
@@ -721,9 +727,9 @@
         "id": "lJA-IaAp3Lc",
         "format": "short",
         "title": "भस्मासुर को मोहीनी ने बचाया क्योंकि उसने खुद को जलाया 🔥",
-        "views": 3,
+        "views": 4,
         "published": "2026-12-19T13:00:09Z",
-        "likes": 0
+        "likes": 1
       },
       {
         "id": "3k-sf7Her_4",
@@ -794,8 +800,8 @@
         "format": "short",
         "title": "😱 गणेश बप्पा की टूटी दाँत: क्यों नहीं लगाते शंख? #ganpatibappamorya #ganesha #shorts",
         "views": 862,
-        "published": "2026-12-09T13:00:37Z",
-        "likes": 24
+        "likes": 24,
+        "published": "2026-12-09T13:00:37Z"
       },
       {
         "id": "6RZT0XU5mhA",
@@ -1070,21 +1076,22 @@
         "published": "2026-11-09T03:38:59Z"
       },
       {
+        "id": "Do8uEDPuzSQ",
+        "format": "short",
+        "title": "गणपति बप्पा का चंद्रमा शाप रहस्य 🌙",
+        "views": 0,
+        "likes": 0,
+        "published": "2026-12-24T19:48:12Z",
+        "length": 119
+      },
+      {
         "id": "vvQuAxMUkd4",
         "format": "short",
         "title": "Ram ayenge #Ramenge #ram #depawali #dipawali #shorts",
         "views": 397,
         "likes": 8,
-        "published": "2026-11-08T10:21:59Z"
-      },
-      {
-        "id": "tV-Qi_GLY2c",
-        "format": "short",
-        "title": "श्री कृष्ण ने पुतना नर्स क्यों ली? 😱",
-        "views": 0,
-        "likes": 0,
-        "published": "2026-12-23T19:47:11Z",
-        "length": 134
+        "published": "2026-11-08T10:21:59Z",
+        "length": 21
       },
       {
         "id": "qeSweFa3Wps",
@@ -1301,6 +1308,15 @@
         "likes": 4,
         "published": "2026-10-30T08:00:07Z",
         "length": 43
+      },
+      {
+        "id": "rib-8gULExE",
+        "format": "short",
+        "title": "😲 माँ दुर्गा: दिवाली रात माँ लक्ष्मी ने किया चमत्कार #shorts",
+        "views": 19,
+        "likes": 1,
+        "published": "2026-10-23T12:22:48Z",
+        "length": 176
       },
       {
         "id": "nhz_XpIQHcY",
@@ -1573,13 +1589,13 @@
         "length": 11
       },
       {
-        "id": "3TIWby74QIs",
+        "id": "glAyZh64HI8",
         "format": "short",
-        "title": "Maine Tere Hi Bharose Hanuman Sagar M Nya Daal dyi # #hanuman #bhakti #trending",
-        "views": 1196,
-        "likes": 143,
-        "published": "2026-10-01T11:30:31Z",
-        "length": 11
+        "title": "🐘 जब माँ पार्वती ने बनाया गणेश, मिला हाथी का सिर? #shorts",
+        "views": 9,
+        "likes": 1,
+        "published": "2026-09-30T16:51:55Z",
+        "length": 59
       },
       {
         "id": "tweif8lz7bo",
@@ -1648,7 +1664,7 @@
         "id": "u_rgaLHXcm0",
         "format": "short",
         "title": "#youtubeshorts #aiart #art",
-        "views": 209,
+        "views": 211,
         "likes": 4,
         "published": "2026-08-19T16:32:47Z",
         "length": 10
@@ -1778,23 +1794,14 @@
         "likes": 28,
         "published": "2026-07-13T15:32:10Z",
         "length": 11
-      },
-      {
-        "id": "IquYwcgaS8o",
-        "format": "short",
-        "title": "🌿 पेड़ की लकड़ियों से बने महादेव 😱🙏 | Nature Creates Lord Shiva  | #mahadev #shorts",
-        "views": 17241,
-        "likes": 539,
-        "published": "2026-07-13T11:30:05Z",
-        "length": 11
       }
     ]
   },
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-24",
-      "endDate": "2026-12-23"
+      "startDate": "2026-09-25",
+      "endDate": "2026-12-24"
     },
     "videos": [
       {
@@ -1887,11 +1894,11 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 1032,
+        "views": 1055,
         "avgViewSec": 11,
         "avgViewPercent": 106,
-        "keptAt3s": 128,
-        "keptAtHalf": 114
+        "keptAt3s": 126,
+        "keptAtHalf": 113
       },
       {
         "id": "EE-EhneQsoE",
@@ -1923,10 +1930,10 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 670,
+        "views": 668,
         "avgViewSec": 13,
         "avgViewPercent": 126,
-        "keptAt3s": 153,
+        "keptAt3s": 152,
         "keptAtHalf": 134
       },
       {
@@ -1935,11 +1942,11 @@
         "published": "2026-12-20T13:00:31Z",
         "format": "short",
         "length": 127,
-        "views": 630,
+        "views": 637,
         "avgViewSec": 60,
         "avgViewPercent": 48,
         "keptAt3s": 117,
-        "keptAtHalf": 44
+        "keptAtHalf": 43
       },
       {
         "id": "xwE_g2FTepM",
@@ -2079,7 +2086,7 @@
         "published": "2026-06-15T11:45:33Z",
         "format": "short",
         "length": 11,
-        "views": 246,
+        "views": 247,
         "avgViewSec": 14,
         "avgViewPercent": 131,
         "keptAt3s": 165,
@@ -2127,11 +2134,23 @@
         "published": "2026-08-19T16:32:47Z",
         "format": "short",
         "length": 10,
-        "views": 182,
+        "views": 176,
         "avgViewSec": 61,
         "avgViewPercent": 611,
         "keptAt3s": 1203,
         "keptAtHalf": 1192
+      },
+      {
+        "id": "PeJGgx49ksQ",
+        "title": "मिट्टी से प्रकट हुई माँ सरस्वती 🎼🪷 | वीणा वादिनी की अद्भुत मूर्ति निर्माण प्रक्रिया #bhakti",
+        "published": "2026-06-25T00:05:08Z",
+        "format": "short",
+        "length": 11,
+        "views": 167,
+        "avgViewSec": 13,
+        "avgViewPercent": 121,
+        "keptAt3s": 152,
+        "keptAtHalf": 126
       },
       {
         "id": "EAz3FOKVz5U",
@@ -2139,23 +2158,11 @@
         "published": "2026-06-29T07:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 168,
+        "views": 166,
         "avgViewSec": 10,
-        "avgViewPercent": 96,
-        "keptAt3s": 118,
-        "keptAtHalf": 97
-      },
-      {
-        "id": "51U6w2y8jtU",
-        "title": "😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts",
-        "published": "2026-11-09T03:38:59Z",
-        "format": "short",
-        "length": 133,
-        "views": 164,
-        "avgViewSec": 65,
-        "avgViewPercent": 49,
-        "keptAt3s": 110,
-        "keptAtHalf": 54
+        "avgViewPercent": 98,
+        "keptAt3s": 119,
+        "keptAtHalf": 100
       }
     ],
     "searchTerms": [
@@ -2264,12 +2271,27 @@
   "instagram": {
     "account": {
       "id": "17841411923308355",
-      "followers_count": 41,
+      "followers_count": 38,
       "follows_count": 122,
-      "media_count": 90,
+      "media_count": 91,
       "username": "cute_krishna.ai"
     },
     "media": [
+      {
+        "id": "18094748219251553",
+        "caption": "श्री कृष्ण ने पुतना नर्स क्यों ली? 😱\n\nक्या पुतना की दुष्ट योजना कृष्ण की नर्म हाथों में टूट जाएगी?\n\n💬 आपको पुतना की इस अनोखी योजना में सबसे अधिक कौन सा मोड़ लगा? 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी।\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#krishna #radhekrishna #श्रीकृष्णकीकथा #storybyte",
+        "comments_count": 0,
+        "like_count": 5,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhVQ36QhkP5/",
+        "timestamp": "2026-12-24T13:02:56+0000",
+        "reach": 98,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 5,
+        "views": 109
+      },
       {
         "id": "18017912060767116",
         "caption": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥\n\nक्या हनुमान की जलती पूँछ ने लंका को सात दिन अंधकार में डुबो दिया?\n\n💬 क्या इस जलती पूँछ की कथा ने आपको प्रेरित किया? अपनी भावनाएँ बताइए 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी!\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानकथा #storybyte",
@@ -2279,11 +2301,11 @@
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DhSsGhuBoIl/",
         "timestamp": "2026-12-23T13:03:12+0000",
-        "reach": 2,
+        "reach": 3,
         "saved": 0,
         "shares": 0,
         "total_interactions": 2,
-        "views": 3
+        "views": 4
       },
       {
         "id": "18169203703427878",
@@ -2388,7 +2410,7 @@
         "saved": 0,
         "shares": 73,
         "total_interactions": 82,
-        "views": 149
+        "views": 150
       },
       {
         "id": "18173747299476134",
@@ -3481,6 +3503,16 @@
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122122023915332133",
+        "message": "श्री कृष्ण ने पुतना नर्स क्यों ली? 😱\n\nक्या पुतना की दुष्ट योजना कृष्ण की नर्म हाथों में टूट जाएगी?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-aa5b3a\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#krishna #radhekrishna #jaishreekrishna #balkrishna #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-24T13:00:02+0000",
+        "permalink_url": "https://www.facebook.com/reel/2033168054016924/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 1,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122121944175332133",
         "message": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥\n\nक्या हनुमान की जलती पूँछ ने लंका को सात दिन अंधकार में डुबो दिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/7-e7fd61\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -5430,6 +5462,13 @@
       }
     ],
     "videos": [
+      {
+        "id": "2033168054016924",
+        "description": "श्री कृष्ण ने पुतना नर्स क्यों ली? 😱\n\nक्या पुतना की दुष्ट योजना कृष्ण की नर्म हाथों में टूट जाएगी?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी।\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-aa5b3a\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#krishna #radhekrishna #jaishreekrishna #balkrishna #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-23T19:46:34+0000",
+        "length": 68.766,
+        "permalink_url": "/reel/2033168054016924/"
+      },
       {
         "id": "1172821445458265",
         "description": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥\n\nक्या हनुमान की जलती पूँछ ने लंका को सात दिन अंधकार में डुबो दिया?\n\n🔔 कल सुनिए एक और अनसुनी कथा, जो आपके दिल को छू लेगी!\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/7-e7fd61\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
@@ -12433,6 +12472,39 @@
         "festivalLead": null
       },
       {
+        "id": "2026-12-25_hi_devotional_गणपति-बप्पा-की-अनसुनी-कथा-चंद्रमा-को-शाप",
+        "title": "गणपति बप्पा की अनसुनी कथा: चंद्रमा को शाप क्यों मिला?",
+        "socialTitle": "गणपति बप्पा का चंद्रमा शाप रहस्य 🌙",
+        "deity": "ganesh",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-25",
+        "duration": 109,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "चंद्रमा को शाप क्यों मिला?",
+        "shortFormat": "fact",
+        "katha": "The moon laughs at Ganesha after Kubera's feast and is cursed; the moon at Sankashti is the curse lifted (Ganesha Purana)",
+        "scout": {
+          "lesserKnown": false,
+          "score": 5.5,
+          "signals": [
+            "O10"
+          ],
+          "vrat": "sankashti"
+        },
+        "shortLength": "long",
+        "titleStyle": "untold",
+        "festivalLead": null
+      },
+      {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
         "title": "Sunset Whispers on the Shore",
         "socialTitle": null,
@@ -14250,20 +14322,20 @@
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 902,
-      "views": 646546,
-      "videos": 53
+      "subscribers": 908,
+      "views": 647475,
+      "videos": 55
     },
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-24",
-      "endDate": "2026-12-23"
+      "startDate": "2026-09-25",
+      "endDate": "2026-12-24"
     },
     "countries": [
       {
         "country": "US",
-        "views": 4418,
-        "minutes": 942,
+        "views": 4443,
+        "minutes": 946,
         "share": 88
       },
       {
@@ -14318,9 +14390,9 @@
     "weekdays": [
       {
         "name": "Sun",
-        "views": 2249,
+        "views": 2238,
         "days": 13,
-        "avg": 173
+        "avg": 172
       },
       {
         "name": "Mon",
@@ -14330,9 +14402,9 @@
       },
       {
         "name": "Tue",
-        "views": 115,
-        "days": 12,
-        "avg": 10
+        "views": 187,
+        "days": 13,
+        "avg": 14
       },
       {
         "name": "Wed",
@@ -14343,8 +14415,8 @@
       {
         "name": "Thu",
         "views": 982,
-        "days": 13,
-        "avg": 76
+        "days": 12,
+        "avg": 82
       },
       {
         "name": "Fri",
@@ -14362,23 +14434,23 @@
     "sources": [
       {
         "source": "SHORTS",
-        "views": 6777
+        "views": 6822
       },
       {
         "source": "YT_SEARCH",
-        "views": 593
+        "views": 605
       },
       {
         "source": "SUBSCRIBER",
-        "views": 227
+        "views": 228
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 163
+        "views": 165
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 68
+        "views": 69
       },
       {
         "source": "YT_CHANNEL",
@@ -14453,11 +14525,23 @@
         "keptAtHalf": 38
       },
       {
+        "id": "GeOGOMLe9e8",
+        "title": "Why did angels tell shepherds first, not kings? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-21T17:00:18Z",
+        "length": 54,
+        "views": 1023,
+        "avgViewSec": 22,
+        "avgViewPercent": 41,
+        "subscribersGained": 15,
+        "keptAt30s": 33,
+        "keptAtHalf": 34
+      },
+      {
         "id": "nwgY2Yhoft0",
         "title": "Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-19T17:00:38Z",
         "length": 45,
-        "views": 1015,
+        "views": 1016,
         "avgViewSec": 16,
         "avgViewPercent": 37,
         "subscribersGained": 7,
@@ -14469,10 +14553,10 @@
         "title": "When Mud Became Light: He Sees 🙏 #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-20T16:00:36Z",
         "length": 38,
-        "views": 1013,
+        "views": 1007,
         "avgViewSec": 20,
         "avgViewPercent": 54,
-        "subscribersGained": 18,
+        "subscribersGained": 17,
         "keptAt30s": 37,
         "keptAtHalf": 46
       },
@@ -14487,18 +14571,6 @@
         "subscribersGained": 8,
         "keptAt30s": 24,
         "keptAtHalf": 24
-      },
-      {
-        "id": "GeOGOMLe9e8",
-        "title": "Why did angels tell shepherds first, not kings? #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-21T17:00:18Z",
-        "length": 54,
-        "views": 983,
-        "avgViewSec": 22,
-        "avgViewPercent": 42,
-        "subscribersGained": 14,
-        "keptAt30s": 33,
-        "keptAtHalf": 34
       },
       {
         "id": "yki_Ukw-yLw",
@@ -14517,11 +14589,11 @@
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 272,
+        "views": 274,
         "avgViewSec": 12,
         "avgViewPercent": 114,
         "subscribersGained": 1,
-        "keptAt30s": 88,
+        "keptAt30s": 87,
         "keptAtHalf": 122
       },
       {
@@ -14541,7 +14613,7 @@
         "title": "Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-18T17:00:34Z",
         "length": 58,
-        "views": 122,
+        "views": 123,
         "avgViewSec": 31,
         "avgViewPercent": 54,
         "subscribersGained": 0,
@@ -14633,6 +14705,18 @@
         "keptAtHalf": 8
       },
       {
+        "id": "sx1KYTTm_aw",
+        "title": "सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ | Amazing Jesus Wood Art | #shorts",
+        "published": "2026-07-16T02:57:44Z",
+        "length": 11,
+        "views": 24,
+        "avgViewSec": 9,
+        "avgViewPercent": 89,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "xqb1aLnHnoU",
         "title": "When Death Met Faith: Jairus’s Daughter Rises #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-06T17:00:05Z",
@@ -14643,18 +14727,6 @@
         "subscribersGained": 0,
         "keptAt30s": 10,
         "keptAtHalf": 10
-      },
-      {
-        "id": "sx1KYTTm_aw",
-        "title": "सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ | Amazing Jesus Wood Art | #shorts",
-        "published": "2026-07-16T02:57:44Z",
-        "length": 11,
-        "views": 23,
-        "avgViewSec": 9,
-        "avgViewPercent": 89,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       },
       {
         "id": "GGjHcTwjgkk",
@@ -14693,6 +14765,18 @@
         "keptAtHalf": 9
       },
       {
+        "id": "x-yp71KUVss",
+        "title": "Why did the Magi follow a star to find the king? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-22T17:00:04Z",
+        "length": 53,
+        "views": 18,
+        "avgViewSec": 20,
+        "avgViewPercent": 38,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "zX3KYc792lo",
         "title": "tere jaisa koi nahi #jesus #amen #faith",
         "published": "2026-06-13T06:40:48Z",
@@ -14705,6 +14789,18 @@
         "keptAtHalf": 40
       },
       {
+        "id": "81nekSEIERQ",
+        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
+        "published": "2026-12-17T17:00:13Z",
+        "length": 1056,
+        "views": 15,
+        "avgViewSec": 7,
+        "avgViewPercent": 1,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "c_XZ80y-GO8",
         "title": "Nicodemus and the Woman at the Well | The Life of Jesus, Episode 9",
         "published": "2026-11-14T13:11:11Z",
@@ -14715,18 +14811,6 @@
         "subscribersGained": 0,
         "keptAt30s": 46,
         "keptAtHalf": 23
-      },
-      {
-        "id": "81nekSEIERQ",
-        "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
-        "published": "2026-12-17T17:00:13Z",
-        "length": 1056,
-        "views": 14,
-        "avgViewSec": 7,
-        "avgViewPercent": 1,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       },
       {
         "id": "gWH8ySNR9xU",
@@ -14861,6 +14945,18 @@
         "keptAtHalf": null
       },
       {
+        "id": "YgXl9_jRSMw",
+        "title": "Jesus Calms the Storm | The Life of Jesus, Episode 17 #Jesus #LifeOfJesus",
+        "published": "2026-12-04T17:00:17Z",
+        "length": 1106,
+        "views": 4,
+        "avgViewSec": 29,
+        "avgViewPercent": 3,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
         "id": "tevAd3Ujk-c",
         "title": "Rejected in Nazareth | The Life of Jesus, Episode 10",
         "published": "2026-11-17T15:39:22Z",
@@ -14883,30 +14979,6 @@
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
-      },
-      {
-        "id": "AB3uEDQ05os",
-        "title": "Jesus Walks on Water | The Life of Jesus, Episode 21 #Jesus #LifeOfJesus",
-        "published": "2026-12-12T17:00:01Z",
-        "length": 885,
-        "views": 3,
-        "avgViewSec": 582,
-        "avgViewPercent": 66,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "B00YnpvSQk0",
-        "title": "When the Sea Stilled at His Command #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-05T17:00:34Z",
-        "length": 56,
-        "views": 3,
-        "avgViewSec": 23,
-        "avgViewPercent": 41,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       }
     ],
     "publishUtc": "20:00 (weekends 15:00)",
@@ -14919,18 +14991,18 @@
         "group": "length: tight",
         "shorts": 1,
         "watched": 54,
-        "views": 1013
+        "views": 1007
       },
       {
         "group": "style: moment",
         "shorts": 1,
         "watched": 54,
-        "views": 1013
+        "views": 1007
       }
     ]
   },
   "strategy": {
-    "builtAt": "2026-12-23T23:31:18.807Z",
+    "builtAt": "2026-12-24T23:15:27.495Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -14941,7 +15013,7 @@
       "fact": {
         "count": 2,
         "watched": 40,
-        "views": 746
+        "views": 750
       }
     },
     "deities": [
@@ -14957,8 +15029,8 @@
       },
       {
         "deity": "ganesh",
-        "shorts": 9,
-        "avgViews": 189
+        "shorts": 11,
+        "avgViews": 155
       },
       {
         "deity": "vishnu",
@@ -14982,7 +15054,7 @@
       },
       {
         "deity": "devi",
-        "shorts": 17,
+        "shorts": 18,
         "avgViews": 28
       },
       {
@@ -15079,13 +15151,13 @@
     "scout": {
       "scout": {
         "count": 1,
-        "views": 630,
+        "views": 637,
         "watched": 48
       },
       "calendar": {
-        "count": 10,
-        "views": 430,
-        "watched": 66
+        "count": 9,
+        "views": 459,
+        "watched": 68
       }
     },
     "pacing": "",
@@ -15093,14 +15165,14 @@
     "lengths": {
       "long": {
         "count": 1,
-        "views": 630,
+        "views": 637,
         "watched": 48
       }
     },
     "titleStyles": {
       "question": {
         "count": 1,
-        "views": 630,
+        "views": 637,
         "watched": 48
       }
     },
