@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-25",
+  "deity": "ganesh",
+  "deityName": "गणपति बप्पा",
+  "katha": "The moon laughs at Ganesha after Kubera's feast and is cursed; the moon at Sankashti is the curse lifted (Ganesha Purana)",
+  "lesserKnown": false,
+  "calendar": "Sankashti Chaturthi tomorrow",
+  "source": "Ganesha Purana",
+  "folk": false,
+  "angle": "चंद्रमा को शाप क्यों मिला? सांकष्टी में कैसे मुक्त हुआ?",
+  "titleWords": [],
+  "score": 5.5,
+  "why": [
+    "score 5.5: O10 \"सोम प्रदोष 21 दिसंबर | चंद्रमा को श्राप क्यों मिला? | Som Pradosh 2026\" (15.2x Chandrabhav's usual)",
+    "bonus 2.5 (Sankashti Chaturthi tomorrow)"
+  ],
+  "trendingDeities": [
+    "hanuman 20.5",
+    "shiva 15.5",
+    "krishna 11",
+    "devi 4"
+  ],
+  "calendarDefault": null,
+  "genericSignals": [
+    "G2",
+    "G4"
+  ],
+  "candidates": [
+    {
+      "katha": "The moon laughs at Ganesha after Kubera's feast and is cursed; the moon at Sankashti is the curse lifted (Ganesha Purana) [Sankashti Chaturthi tomorrow]",
+      "score": 5.5,
+      "lesser": false,
+      "signals": [
+        "O10"
+      ]
+    },
+    {
+      "katha": "Annapurna: Shiva calls food an illusion, Parvati disappears, and the world starves until Shiva begs from her (folk tradition / Annapurna katha)",
+      "score": 5,
+      "lesser": true,
+      "signals": [
+        "O4"
+      ]
+    },
+    {
+      "katha": "Parvati keeps the Sankashti fast to bring back Kartikeya, and Ganesha unites the family (Ganesha Purana / Sankashti vrat katha) [Sankashti Chaturthi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "King Harishchandra's potter and the oven that would not bake until Sankashti was kept (Sankashti vrat katha, folk tradition) [Sankashti Chaturthi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Ganesha swallows the fire-demon Analasura and only durva grass cools him (Ganesha Purana) [Sankashti Chaturthi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "IA30wSK4KjA",
+        "title": "हनुमान जी की भूख एक तुलसी के पत्ते से कैसे मिटी? | Hanuman and the Tulsi Leaf #Shorts",
+        "channel": "Chandrabhav",
+        "channelId": "UCaXHF_FR07umhCuD-ym3Klg",
+        "views": 3097867,
+        "published": "2026-12-24T00:30:38Z",
+        "length": 93,
+        "perHour": 161964
+      },
+      {
+        "id": "6lgSXL_iBuM",
+        "title": "क्या मरने के बाद जानवर और पक्षी भी भूत बनते हैं? 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 1334361,
+        "published": "2026-12-23T12:58:36Z",
+        "length": 147,
+        "perHour": 43520
+      },
+      {
+        "id": "5x55GaVE4M8",
+        "title": "ठाकुर जी ने लगाया भोग 🤣indresh Maharaj katha | Bhagwat katha #krishnaleela #ai #bhaktipath #funny",
+        "channel": "RadhaKrishn AI Verse",
+        "channelId": "UC9Cj_6Q3pCG_p6pjsrDO6dw",
+        "views": 1178023,
+        "published": "2026-12-22T10:55:45Z",
+        "length": 74,
+        "perHour": 20773
+      },
+      {
+        "id": "mIQ7HwDr9w4",
+        "title": "एक हनुमान भक्त की कहानी 🚩जय हनुमान #shorts #trend #hanuman #jaihanuman #bhakti #viralvideo #trending",
+        "channel": "Bind Kanha",
+        "channelId": "UCwrmY-a6Ac7Sx9LfKEJjWWA",
+        "views": 835748,
+        "published": "2026-12-23T02:31:24Z",
+        "length": 8,
+        "perHour": 20328
+      },
+      {
+        "id": "CXnCFWLmbHU",
+        "title": "श्री कृष्ण पूतना वध झांकी vrindavan 😮🙏",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 1269678,
+        "published": "2026-12-22T04:03:41Z",
+        "length": 8,
+        "perHour": 19971
+      },
+      {
+        "id": "px8tUzI4DkU",
+        "title": "😂🔱 भूतगण बन बैठे कैलाश के नए महादेव! असली भोलेनाथ ने पकड़ा रंगे हाथों!",
+        "channel": "Shiv parvati ki stories ",
+        "channelId": "UC2bM-pUyLzozGdYBFFy08Ow",
+        "views": 691663,
+        "published": "2026-12-23T04:24:09Z",
+        "length": 75,
+        "perHour": 17629
+      },
+      {
+        "id": "EIm327LJTIM",
+        "title": "20 फुट के लेटे हुए हनुमान जी का रहस्य! 😱 | प्रयागराज मंदिर की अद्भुत कथा #shorts #facts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 908701,
+        "published": "2026-12-22T15:13:16Z",
+        "length": 178,
+        "perHour": 17336
+      },
+      {
+        "id": "J4493hTC0_Y",
+        "title": "आप जेल क्यों चले गये थे #shorts #viral #devotional #motivation #bhakti #aniruddhacharyaji",
+        "channel": "RAMNAAM ",
+        "channelId": "UCHvQvQoLshLsnM0tGmd6C0Q",
+        "views": 729591,
+        "published": "2026-12-23T01:30:15Z",
+        "length": 128,
+        "perHour": 17316
+      },
+      {
+        "id": "vWm1F4rnNSs",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 280647,
+        "published": "2026-12-24T01:44:26Z",
+        "length": 6,
+        "perHour": 15681
+      },
+      {
+        "id": "K5vm0dsGIgY",
+        "title": "रविदास जी की गाय का चमत्कार! ✨ अद्भुत कथा 🙏 #Shorts #Ravidas",
+        "channel": "ArthAurAtma ",
+        "channelId": "UCOfO1Z_p1aKQ17ND8v7IibQ",
+        "views": 414007,
+        "published": "2026-12-23T14:28:59Z",
+        "length": 162,
+        "perHour": 14201
+      },
+      {
+        "id": "t59tGEHFjj4",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "chandankumar098",
+        "channelId": "UCt0znjLbJbqxw3iNkQKuedg",
+        "views": 524640,
+        "published": "2026-12-23T04:34:46Z",
+        "length": 6,
+        "perHour": 13432
+      },
+      {
+        "id": "kEvrmBAYKus",
+        "title": "नागराज ने पहचान ली असली पार्वती🐍❤️🔱#mahadev#shorts#viral#harharmahadev#1million#trending#bhakti",
+        "channel": "Raj Singh Bhakti Sansar",
+        "channelId": "UCZq-XaY4oiDBSNNWz4UlcPA",
+        "views": 179010,
+        "published": "2026-12-24T04:03:27Z",
+        "length": 10,
+        "perHour": 11490
+      }
+    ],
+    "outliers": [
+      {
+        "id": "px8tUzI4DkU",
+        "title": "😂🔱 भूतगण बन बैठे कैलाश के नए महादेव! असली भोलेनाथ ने पकड़ा रंगे हाथों!",
+        "channel": "Shiv parvati ki stories ",
+        "channelId": "UC2bM-pUyLzozGdYBFFy08Ow",
+        "views": 691663,
+        "published": "2026-12-23T04:24:09Z",
+        "length": 75,
+        "ratio": 886.7
+      },
+      {
+        "id": "EIm327LJTIM",
+        "title": "20 फुट के लेटे हुए हनुमान जी का रहस्य! 😱 | प्रयागराज मंदिर की अद्भुत कथा #shorts #facts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 908701,
+        "published": "2026-12-22T15:13:16Z",
+        "length": 178,
+        "ratio": 108.2
+      },
+      {
+        "id": "5x55GaVE4M8",
+        "title": "ठाकुर जी ने लगाया भोग 🤣indresh Maharaj katha | Bhagwat katha #krishnaleela #ai #bhaktipath #funny",
+        "channel": "RadhaKrishn AI Verse",
+        "channelId": "UC9Cj_6Q3pCG_p6pjsrDO6dw",
+        "views": 1178023,
+        "published": "2026-12-22T10:55:45Z",
+        "length": 74,
+        "ratio": 43.2
+      },
+      {
+        "id": "OkczuNK2-Nc",
+        "title": "दत्तात्रेय और अन्नपूर्णा जयंती 23 दिसंबर | पहली रोटी किसे दें? | Datta Jayanti 2026",
+        "channel": "Chandrabhav",
+        "channelId": "UCaXHF_FR07umhCuD-ym3Klg",
+        "views": 4470526,
+        "published": "2026-12-22T00:30:25Z",
+        "length": 101,
+        "ratio": 40.8
+      },
+      {
+        "id": "KNd3xy-TfGU",
+        "title": "माँ धारी देवी दिन में 3 बार रूप बदलती हैं? 😱 | धारी देवी मंदिर का रहस्य | Dhari Devi Mystery #Shorts",
+        "channel": "AI Bhakti001",
+        "channelId": "UCmLLYVmc76wS5rrrXUUzKsA",
+        "views": 276683,
+        "published": "2026-12-15T13:03:24Z",
+        "length": 178,
+        "ratio": 32.9
+      },
+      {
+        "id": "IA30wSK4KjA",
+        "title": "हनुमान जी की भूख एक तुलसी के पत्ते से कैसे मिटी? | Hanuman and the Tulsi Leaf #Shorts",
+        "channel": "Chandrabhav",
+        "channelId": "UCaXHF_FR07umhCuD-ym3Klg",
+        "views": 3097867,
+        "published": "2026-12-24T00:30:38Z",
+        "length": 93,
+        "ratio": 28.3
+      },
+      {
+        "id": "9LXwggByzpA",
+        "title": "श्री कृष्ण भयानक पूतना वध 😮😱",
+        "channel": "Sourav Vrindavan 🦚",
+        "channelId": "UCag7f1aYlBHYDVvYYclf36w",
+        "views": 145196,
+        "published": "2026-12-23T04:40:18Z",
+        "length": 8,
+        "ratio": 20.1
+      },
+      {
+        "id": "mIQ7HwDr9w4",
+        "title": "एक हनुमान भक्त की कहानी 🚩जय हनुमान #shorts #trend #hanuman #jaihanuman #bhakti #viralvideo #trending",
+        "channel": "Bind Kanha",
+        "channelId": "UCwrmY-a6Ac7Sx9LfKEJjWWA",
+        "views": 835748,
+        "published": "2026-12-23T02:31:24Z",
+        "length": 8,
+        "ratio": 16.9
+      },
+      {
+        "id": "vl8K8UTom_g",
+        "title": "किशोरी जी ने ठाकुर जी को बनाया बंदर 😂🤣indresh Maharaj katha | Bhagwat katha #ai #bhaktipath #funny",
+        "channel": "RadhaKrishn AI Verse",
+        "channelId": "UC9Cj_6Q3pCG_p6pjsrDO6dw",
+        "views": 446552,
+        "published": "2026-12-16T11:59:48Z",
+        "length": 85,
+        "ratio": 16.4
+      },
+      {
+        "id": "-S9D2IapxrI",
+        "title": "सोम प्रदोष 21 दिसंबर | चंद्रमा को श्राप क्यों मिला? | Som Pradosh 2026",
+        "channel": "Chandrabhav",
+        "channelId": "UCaXHF_FR07umhCuD-ym3Klg",
+        "views": 1662106,
+        "published": "2026-12-20T00:30:34Z",
+        "length": 103,
+        "ratio": 15.2
+      }
+    ],
+    "comments": [
+      {
+        "text": "Jai shree Ram ji Jai shree ram ram ji 🙏 please",
+        "likes": 1,
+        "video": "हनुमान जी की भूख एक तुलसी के पत्ते से कैसे मिटी? | Hanuman and the Tulsi Leaf #Shorts",
+        "channel": "Chandrabhav"
+      }
+    ],
+    "instagram": [
+      {
+        "caption": "🙏 श्री बांके बिहारी जी, वृंदावन धाम लगभग 100 साल पुरानी ऐतिहासिक शैली में मंदिर के गर्भगृह और ठाकुर जी के दर्शन की तस्वीर सौ साल पुरानी आस्था, अनंत प्रेम और ठा",
+        "likes": 136726,
+        "comments": 3786,
+        "at": "2026-12-21T14:53:23+0000"
+      },
+      {
+        "caption": "Premanand Ji Maharaj is one of the most respected spiritual voices, known for his deep wisdom, simple teachings, and powerful words about life, love, and devoti",
+        "likes": 69767,
+        "comments": 106,
+        "at": "2026-12-22T09:23:18+0000"
+      },
+      {
+        "caption": "Humble heart , fearless soul - SHIVA♥️ #bholenath #bhakti #shiva #cosmic",
+        "likes": 46319,
+        "comments": 28,
+        "at": "2026-12-12T14:30:04+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 20 दिसंबर 2026, मार्गशीर्ष शुक्ल एकादशी - रविवार प्रातः श्रृंगार 122612554 #somnath #m",
+        "likes": 37927,
+        "comments": 1980,
+        "at": "2026-12-20T02:09:02+0000"
+      },
+      {
+        "caption": "ऐसे ही भारत की अखंडता बनाए रखने के लिए, हमेशा सभी सनातनीयो का समर्थन करते रहो! . #kerla #hindudharma #sanatandharma #todaypost #viralpost",
+        "likes": 28518,
+        "comments": 943,
+        "at": "2026-12-12T02:45:03+0000"
+      },
+      {
+        "caption": "हर संकट दूर करें बजरंगबली 🚩✨#HanumanJi #ArtGallery #IndianArt #Bhakti #jaishriram🙏",
+        "likes": 23271,
+        "comments": 713,
+        "at": "2026-12-16T03:25:34+0000"
+      },
+      {
+        "caption": "Something that genuinely surprises me is that, after so many years of sharing my life in India, my spiritual practices, devotion, traditional lifestyle and jour",
+        "likes": 19277,
+        "comments": 322,
+        "at": "2026-12-22T04:06:48+0000"
+      },
+      {
+        "caption": "He doesn't descend. He arrives. 🔱 Eyes of the void, a storm of black ink: Mahadev in motion. Har Har Mahadev 🖤🌙 . . . . Collaboration with digitalartsensei .",
+        "likes": 18924,
+        "comments": 49,
+        "at": "2026-12-12T15:34:23+0000"
+      }
+    ],
+    "searches": [
+      "christmas",
+      "christmas drawing",
+      "christmas tree",
+      "christmas tree drawing",
+      "christmas dance",
+      "christmas gana",
+      "christmas card",
+      "christmas music",
+      "christmas tree craft"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 11
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
