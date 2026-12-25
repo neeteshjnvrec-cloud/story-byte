@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-26",
+  "deity": "hanuman",
+  "deityName": "हनुमान जी",
+  "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "folk tradition",
+  "folk": true,
+  "angle": "",
+  "titleWords": [],
+  "score": 2.5,
+  "why": [
+    "score 2.5: no direct signal + seldom-told bonus 1.5",
+    "bonus 2.5"
+  ],
+  "trendingDeities": [
+    "krishna 24",
+    "shiva 21.5",
+    "hanuman 21",
+    "ganesh 11"
+  ],
+  "calendarDefault": "hanuman: Hanuman leaps across the ocean to Lanka to find Sita",
+  "genericSignals": [
+    "Y3",
+    "I3",
+    "I4",
+    "I7",
+    "G1",
+    "G2",
+    "G3",
+    "G6"
+  ],
+  "candidates": [
+    {
+      "katha": "Hanuman meets his son Makardhwaj guarding the gates of Patal (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Sampati, Jatayu's elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Urmila slept through Lakshmana's fourteen years of exile (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Bharat vows to enter the fire if Ram does not return on the very day the fourteen years end, and Hanuman races to tell him (Valmiki Ramayana, Yuddha Kanda / Ramcharitmanas)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "Ak3l33A3Tsw",
+        "title": "पंडित ने मज़ाक में दिया पत्थर, रोटी खाने आ गए स्वयं श्रीकृष्ण 😭🙏 | भक्त धन्ना जाट #Shorts",
+        "channel": "Know With Ai",
+        "channelId": "UC4CyUMimS9GMfXNlZcxY6xQ",
+        "views": 2517850,
+        "published": "2026-12-24T12:14:06Z",
+        "length": 96,
+        "perHour": 80190
+      },
+      {
+        "id": "IA30wSK4KjA",
+        "title": "हनुमान जी की भूख एक तुलसी के पत्ते से कैसे मिटी? | Hanuman and the Tulsi Leaf #Shorts",
+        "channel": "Chandrabhav",
+        "channelId": "UCaXHF_FR07umhCuD-ym3Klg",
+        "views": 3237021,
+        "published": "2026-12-24T00:30:38Z",
+        "length": 93,
+        "perHour": 75065
+      },
+      {
+        "id": "bx_8duaCwjA",
+        "title": "अटल जी की जयंती पर मैथिली ठाकुर का भजन #atalbiharivajpayee #maithilithakur #shorts",
+        "channel": "IndiaTV",
+        "channelId": "UCttspZesZIDEwwpVIgoZtWQ",
+        "views": 466591,
+        "published": "2026-12-25T06:36:37Z",
+        "length": 16,
+        "perHour": 35828
+      },
+      {
+        "id": "RxLxOSEtiaM",
+        "title": "एक दिन हनुमान जी अपने ही भक्त से भागे थे। उस दिन उनका चेहरा, दाढ़ी-मूँछ वाला आज भी राजस्थान में है 🙏",
+        "channel": "Do Terrace Gardening",
+        "channelId": "UCG1DGG5BuY6DoFgwzGGlkPw",
+        "views": 1307960,
+        "published": "2026-12-24T07:00:25Z",
+        "length": 163,
+        "perHour": 35711
+      },
+      {
+        "id": "37L0rAPL960",
+        "title": "Bal Ganesh ने जादू से ऐसे जीती स्की रेस! 😍🙏 महादेव का रिएक्शन देखो | Majha Morya Deva #shorts #viral",
+        "channel": "Majha Morya Deva",
+        "channelId": "UCyFkt_sGXFqwQNuNCkI4MQQ",
+        "views": 600756,
+        "published": "2026-12-25T02:30:35Z",
+        "length": 11,
+        "perHour": 35083
+      },
+      {
+        "id": "FjD-YkTrBMs",
+        "title": "भगवान श्रीकृष्ण अपने सोने के मुकुट पर मोरपंख क्यों धारण करते हैं? 🦚 | #shreekrishna #shreeram",
+        "channel": "BhajanLok",
+        "channelId": "UC2WUyeIVnusZskKRTVS7gJw",
+        "views": 1076986,
+        "published": "2026-12-24T12:15:35Z",
+        "length": 86,
+        "perHour": 34328
+      },
+      {
+        "id": "6lgSXL_iBuM",
+        "title": "क्या मरने के बाद जानवर और पक्षी भी भूत बनते हैं? 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 1416098,
+        "published": "2026-12-23T12:58:36Z",
+        "length": 147,
+        "perHour": 25909
+      },
+      {
+        "id": "CdnRc0grUYs",
+        "title": "जब शक्ति ने छुआ महादेव का त्रिशूल, तो पूरी सृष्टि ने देखी शिवशक्ति की महिमा! 🙏 #shorts",
+        "channel": "गीत भक्ति धारा",
+        "channelId": "UCa-VIXHsNlQQ1JlUImCGsqw",
+        "views": 840790,
+        "published": "2026-12-24T05:07:02Z",
+        "length": 25,
+        "perHour": 21830
+      },
+      {
+        "id": "0dmWOvcI4x4",
+        "title": "#jay Shri Radhe Krishna #🙏🥰 jayShriRadhe Krishna#aniruddh Aacharya #Katha",
+        "channel": "Prakriti Vlog-63",
+        "channelId": "UCVbXCAK8f5WtlTgTCSWyt_A",
+        "views": 1277906,
+        "published": "2026-12-23T05:51:52Z",
+        "length": 10,
+        "perHour": 20688
+      },
+      {
+        "id": "ewGxtyWvryA",
+        "title": "पुंडरीक की माता पिता के प्रति अपार भक्ति  जब स्वयं भगवान श्रीकृष्ण पधारे उनके द्वार! 🙏  #सनातनधर्म",
+        "channel": "JAI SHREE RADHE",
+        "channelId": "UC5Z-30P8j5kCxiU_9nwWsmQ",
+        "views": 180391,
+        "published": "2026-12-25T09:56:39Z",
+        "length": 180,
+        "perHour": 18618
+      },
+      {
+        "id": "vaIGQ0XU-kE",
+        "title": "भगवान का मित्र चोर है? 😭 जगन्नाथ भक्त बंधु मोहंती की दर्दभरी कहानी 🔥🙏 #shorts",
+        "channel": "Know With Ai",
+        "channelId": "UC4CyUMimS9GMfXNlZcxY6xQ",
+        "views": 1040060,
+        "published": "2026-12-23T10:42:07Z",
+        "length": 121,
+        "perHour": 18269
+      },
+      {
+        "id": "av5NbMD5MKg",
+        "title": "तुलसी पत्ते पर राम | Tulsi Pujan Diwas 2026 Hanuman Katha",
+        "channel": "Vrindavan Naad",
+        "channelId": "UCBsvFqdKXjfJgI9P09iJdQg",
+        "views": 578730,
+        "published": "2026-12-24T10:31:10Z",
+        "length": 81,
+        "perHour": 17477
+      }
+    ],
+    "outliers": [
+      {
+        "id": "9Hw2eL9DabQ",
+        "title": "1 जनवरी 2027 की सुबह, वो मिनट लौट रहा है जो 9 साल में सिर्फ़ एक बार आता है। ☀️#suryadev #jaishreeram",
+        "channel": "Do Terrace Gardening",
+        "channelId": "UCG1DGG5BuY6DoFgwzGGlkPw",
+        "views": 2041397,
+        "published": "2026-12-23T15:02:04Z",
+        "length": 134,
+        "ratio": 1800.2
+      },
+      {
+        "id": "37L0rAPL960",
+        "title": "Bal Ganesh ने जादू से ऐसे जीती स्की रेस! 😍🙏 महादेव का रिएक्शन देखो | Majha Morya Deva #shorts #viral",
+        "channel": "Majha Morya Deva",
+        "channelId": "UCyFkt_sGXFqwQNuNCkI4MQQ",
+        "views": 600756,
+        "published": "2026-12-25T02:30:35Z",
+        "length": 11,
+        "ratio": 1272.8
+      },
+      {
+        "id": "RxLxOSEtiaM",
+        "title": "एक दिन हनुमान जी अपने ही भक्त से भागे थे। उस दिन उनका चेहरा, दाढ़ी-मूँछ वाला आज भी राजस्थान में है 🙏",
+        "channel": "Do Terrace Gardening",
+        "channelId": "UCG1DGG5BuY6DoFgwzGGlkPw",
+        "views": 1307960,
+        "published": "2026-12-24T07:00:25Z",
+        "length": 163,
+        "ratio": 1153.4
+      },
+      {
+        "id": "VVccVt29mNk",
+        "title": "बरसाना में राधा रानी के चरण पूरे साल ढके रहते हैं। दर्शन बस एक दिन मिलते हैं, राधाष्टमी को। 🙏 #radha",
+        "channel": "Do Terrace Gardening",
+        "channelId": "UCG1DGG5BuY6DoFgwzGGlkPw",
+        "views": 607790,
+        "published": "2026-12-24T16:45:08Z",
+        "length": 144,
+        "ratio": 536
+      },
+      {
+        "id": "JecYQkytVuQ",
+        "title": "आसमान से कूदे महादेव और बाल गणेश! 🪂🔥 माता पार्वती ने ऐसे किया स्वागत 🙏✨ |  #ytshorts #bappa",
+        "channel": "Majha Morya Deva",
+        "channelId": "UCyFkt_sGXFqwQNuNCkI4MQQ",
+        "views": 52731,
+        "published": "2026-12-21T02:30:36Z",
+        "length": 11,
+        "ratio": 111.7
+      },
+      {
+        "id": "Ak3l33A3Tsw",
+        "title": "पंडित ने मज़ाक में दिया पत्थर, रोटी खाने आ गए स्वयं श्रीकृष्ण 😭🙏 | भक्त धन्ना जाट #Shorts",
+        "channel": "Know With Ai",
+        "channelId": "UC4CyUMimS9GMfXNlZcxY6xQ",
+        "views": 2517850,
+        "published": "2026-12-24T12:14:06Z",
+        "length": 96,
+        "ratio": 76.2
+      },
+      {
+        "id": "R5nnX3qw_pY",
+        "title": "महादेव ने कराई बप्पा और हनुमान जी की रेस! ⚡😱 आगे क्या हुआ? Majha Morya Deva #shorts #hanuman #ganesh",
+        "channel": "Majha Morya Deva",
+        "channelId": "UCyFkt_sGXFqwQNuNCkI4MQQ",
+        "views": 34929,
+        "published": "2026-12-23T02:30:01Z",
+        "length": 11,
+        "ratio": 74
+      },
+      {
+        "id": "bOgdBYaze2s",
+        "title": "वो माँ जिसके लिए रो पड़े भगवान जगन्नाथ 🥺🙏 | कर्माबाई की खिचड़ी #Shorts",
+        "channel": "Know With Ai",
+        "channelId": "UC4CyUMimS9GMfXNlZcxY6xQ",
+        "views": 2050305,
+        "published": "2026-12-22T09:02:31Z",
+        "length": 129,
+        "ratio": 62.1
+      },
+      {
+        "id": "3cplcme49xA",
+        "title": "सुबह एक छोटी बच्ची, दोपहर में एक युवती और शाम को एक बूढ़ी माँ। ये हैं उत्तराखंड की धारी देवी🙏#bhakti",
+        "channel": "Do Terrace Gardening",
+        "channelId": "UCG1DGG5BuY6DoFgwzGGlkPw",
+        "views": 61349,
+        "published": "2026-12-23T06:26:43Z",
+        "length": 130,
+        "ratio": 54.1
+      },
+      {
+        "id": "FjD-YkTrBMs",
+        "title": "भगवान श्रीकृष्ण अपने सोने के मुकुट पर मोरपंख क्यों धारण करते हैं? 🦚 | #shreekrishna #shreeram",
+        "channel": "BhajanLok",
+        "channelId": "UC2WUyeIVnusZskKRTVS7gJw",
+        "views": 1076986,
+        "published": "2026-12-24T12:15:35Z",
+        "length": 86,
+        "ratio": 49.9
+      }
+    ],
+    "comments": [
+      {
+        "text": "Pr us time bolna kya hai 11 .11 pr suraj ki trf dekhkr Plsss tell??",
+        "likes": 158,
+        "video": "1 जनवरी 2027 की सुबह, वो मिनट लौट रहा है जो 9 साल में सिर्फ़ एक बार आता है। ☀️#suryadev #jaishreeram",
+        "channel": "Do Terrace Gardening"
+      },
+      {
+        "text": "Is it only for those who's mulank or bhagyank is 1 or evryone can do?",
+        "likes": 0,
+        "video": "1 जनवरी 2027 की सुबह, वो मिनट लौट रहा है जो 9 साल में सिर्फ़ एक बार आता है। ☀️#suryadev #jaishreeram",
+        "channel": "Do Terrace Gardening"
+      }
+    ],
+    "instagram": [
+      {
+        "caption": "🙏 श्री बांके बिहारी जी, वृंदावन धाम लगभग 100 साल पुरानी ऐतिहासिक शैली में मंदिर के गर्भगृह और ठाकुर जी के दर्शन की तस्वीर सौ साल पुरानी आस्था, अनंत प्रेम और ठा",
+        "likes": 268867,
+        "comments": 6657,
+        "at": "2026-12-21T14:53:23+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 24 दिसंबर 2026, मार्गशीर्ष कृष्ण प्रतिपदा - गुरूवार सायं श्रृंगार 122612626 #somnath #",
+        "likes": 35673,
+        "comments": 1403,
+        "at": "2026-12-24T13:23:15+0000"
+      },
+      {
+        "caption": "🌿🪔 Happy Tulsi Pujan 🪔🌿 Tulsi is purity, Krishna is grace, May happiness always live in your place. Where Mother Tulsi is worshipped with love, Lord Krishna",
+        "likes": 32401,
+        "comments": 91,
+        "at": "2026-12-24T17:53:01+0000"
+      },
+      {
+        "caption": "🌿🪔 Happy Tulsi Pujan 🪔🌿 Tulsi is purity, Krishna is grace, May happiness always live in your place. Where Mother Tulsi is worshipped with love, Lord Krishna",
+        "likes": 32401,
+        "comments": 91,
+        "at": "2026-12-24T17:53:01+0000"
+      },
+      {
+        "caption": "हर संकट दूर करें बजरंगबली 🚩✨#HanumanJi #ArtGallery #IndianArt #Bhakti #jaishriram🙏",
+        "likes": 23370,
+        "comments": 721,
+        "at": "2026-12-16T03:25:34+0000"
+      },
+      {
+        "caption": "Something that genuinely surprises me is that, after so many years of sharing my life in India, my spiritual practices, devotion, traditional lifestyle and jour",
+        "likes": 21064,
+        "comments": 343,
+        "at": "2026-12-22T04:06:48+0000"
+      },
+      {
+        "caption": "Shree LaxmiNarayan #bhakti #sketch #pencil #drawing #artist",
+        "likes": 15126,
+        "comments": 1640,
+        "at": "2026-12-24T01:05:24+0000"
+      },
+      {
+        "caption": "He doesn't descend. He arrives. 🔱 Eyes of the void, a storm of black ink: Mahadev in motion. Har Har Mahadev 🖤🌙 . . . . Collaboration with digitalartsensei .",
+        "likes": 19808,
+        "comments": 51,
+        "at": "2026-12-12T15:34:23+0000"
+      }
+    ],
+    "searches": [
+      "हनुमान जी की कथा",
+      "हनुमान जी की कथा सुनाइए",
+      "हनुमान जी",
+      "हनुमान जी की कथाएं",
+      "हनुमान जी की कथा सुनाते हैं",
+      "हनुमान जी की कथा बताइए",
+      "हनुमान जी की कथा दीजिए",
+      "हनुमान जी की कथा बागेश्वर धाम",
+      "हनुमान जी वाला",
+      "हनुमान जी की कथा वीडियो",
+      "हनुमान जी की कथा रामायण",
+      "हनुमान जी की कथा भाग 1"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 11
+      },
+      {
+        "term": "hari om har har mahadev",
+        "views": 2
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
