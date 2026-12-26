@@ -271,10 +271,14 @@ async function generateText(groq, slot) {
   // The whole katha is the Short, so it has to grip from the first line and
   // be complete — a real run posted only its first minute, cut off mid-story.
   const hookInstruction = slot.genre === 'devotional'
-    ? ` The first two sentences must be a gripping hook — ${slot.look?.hook || 'the most astonishing moment or question of the story'} — ` +
-      'because the first seconds decide whether a Shorts viewer keeps watching. Never open with slow scene-setting ' +
-      '(एक समय की बात है, बहुत समय पहले, एक बार…): the first sentence, at most 12 words, already holds the conflict, ' +
-      'the question or the astonishing moment.' +
+    // A curiosity teaser before the story (Dec 2026): the climax first, then
+    // the question, then the story from its beginning.
+    ? ' Open with a curiosity teaser of exactly two sentences, before the story itself: (1) the most astonishing moment of ' +
+      'this katha — its climax or its strangest detail — told as if it is happening right now, at most 10 words (e.g. ' +
+      '"हनुमान जी ने पूरा पर्वत ही उखाड़ लिया!"); (2) the question it raises, with a promise of the answer (e.g. "पर क्यों? ' +
+      'आख़िर ऐसा क्या हुआ था? जानिए इस कथा में।"). Then the third sentence starts the story from its beginning (e.g. "यह ' +
+      'कहानी शुरू होती है…"). Never open with slow scene-setting (एक समय की बात है, बहुत समय पहले, एक बार…). ' +
+      `The teaser's style: ${slot.look?.hook || 'the most astonishing moment or question of the story'}.` +
       // Viewers stay through a katha Short when it is a mystery they need
       // solved, and leave halfway through a famous story told straight
       // (reports/social: 80-100% watched vs 50-60%).
