@@ -1,0 +1,58 @@
+name: Life of Jesus Community Posts
+
+# The week's YouTube community posts for TheMysteryJesus (scripts/jesus-community.js):
+# for each coming episode (Tue/Thu/Sat), an image post for the evening before
+# (the episode's moment and its mystery question, 1080x1080) and a post sharing
+# the episode once it is out. YouTube's API can't create community posts, so
+# they land in reports/community/<date>/README.md to schedule by hand in Studio.
+on:
+  schedule:
+    # Sunday 06:17 UTC (11:47 IST): the first post is Monday evening.
+    - cron: '17 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jesus-community
+  cancel-in-progress: false
+
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fonts for the post images
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-core fonts-dejavu-core
+      - name: Install pipeline dependencies
+        working-directory: scripts
+        run: npm install
+      - name: Write the week's posts and images
+        working-directory: scripts
+        env:
+          EPIC: life-of-jesus
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNTS: ${{ secrets.CLOUDFLARE_ACCOUNTS }}
+          PUBLISH_UTC: '20:00'
+          PUBLISH_UTC_WEEKEND: '15:00'
+        run: node jesus-community.js
+      - name: Save the posts
+        run: |
+          git config user.name "storybyte-life-of-jesus"
+          git config user.email "bot@storybyte.app"
+          git add reports/community
+          git commit -m "chore: Life of Jesus community posts $(date -u +%F)" || echo "nothing to commit"
+          for delay in 2 4 8 16; do
+            git pull --rebase --autostash || true
+            git push && exit 0
+            sleep "$delay"
+          done
+          exit 1
