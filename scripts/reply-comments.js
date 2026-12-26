@@ -216,10 +216,67 @@ async function sendInstagramDM(commentId, text) {
   }
 }
 
+/**
+ * The Life of Jesus Shorts' first comment: "▶ The full story: Episode N" with
+ * its link, on each Short public in the last 3 days that doesn't have one yet.
+ * YouTube's API can't set a Short's "Related video" link (Studio only) or pin
+ * a comment, so this is the nearest: the channel's own comment usually shows
+ * near the top. The Shorts and their episodes come from the episodes'
+ * story.json (`specials[date]`, written by epic-short.js). One run posts at
+ * most 3 (50 quota units each).
+ */
+async function episodeLinkComments(yt, me) {
+  const fs = require('fs');
+  const path = require('path');
+  const dir = path.join(__dirname, '..', 'public', 'episodes', 'life-of-jesus', 'season-1');
+  if (!fs.existsSync(dir)) return;
+  const now = Date.now();
+  const shorts = [];
+  for (const ep of fs.readdirSync(dir)) {
+    const n = Number((ep.match(/^episode-(\d+)$/) || [])[1]);
+    if (!n) continue;
+    let story;
+    try {
+      story = JSON.parse(fs.readFileSync(path.join(dir, ep, 'story.json'), 'utf8'));
+    } catch {
+      continue;
+    }
+    const url = story.published?.youtube?.url;
+    if (!url) continue;
+    for (const sp of [story.short, ...Object.values(story.specials || {})].filter(Boolean)) {
+      const id = sp.youtube?.videoId;
+      const at = Date.parse(sp.youtube?.publishAt || sp.madeAt || 0);
+      if (id && at <= now && now - at < 3 * 86400e3) shorts.push({ id, n, url });
+    }
+  }
+  let posted = 0;
+  for (const s of shorts) {
+    if (posted >= 3) break;
+    try {
+      const res = await yt.commentThreads.list({ part: ['snippet'], videoId: s.id, maxResults: 50, order: 'time' });
+      const ours = (res.data.items || []).some((t) => t.snippet?.topLevelComment?.snippet?.authorChannelId?.value === me &&
+        /episode/i.test(t.snippet.topLevelComment.snippet.textOriginal || ''));
+      if (ours) continue;
+      const text = `▶ The full story: Episode ${s.n} of The Life of Jesus — ${s.url}\n🙏 Subscribe to follow the whole life of Jesus, episode by episode.`;
+      if (DRY) {
+        console.log(`  📝 [youtube] first comment on ${s.id}: ${text.split('\n')[0]}`);
+        continue;
+      }
+      await yt.commentThreads.insert({ part: ['snippet'], requestBody: { snippet: { videoId: s.id, topLevelComment: { snippet: { textOriginal: text } } } } });
+      posted += 1;
+      console.log(`  🔗 First comment on ${s.id}: episode ${s.n}`);
+    } catch (e) {
+      console.warn(`  ⚠️  First comment on ${s.id} failed: ${String(e.message).slice(0, 120)}`);
+    }
+  }
+}
+
 async function main() {
   const yt = youtubeClient();
   const errors = [];
   const youtube = yt ? await youtubeComments(yt).catch((e) => { errors.push(`YouTube: ${e.message}`); return { list: [] }; }) : { list: [] };
+  // The Life of Jesus Shorts: a first comment linking each to its episode.
+  if (JESUS && yt && youtube.me) await episodeLinkComments(yt, youtube.me).catch((e) => errors.push(`Episode links: ${e.message}`));
   const insta = JESUS ? [] : await instagramComments().catch((e) => { errors.push(`Instagram: ${e.message}`); return []; });
   errors.forEach((e) => console.warn(`⚠️  ${e}`));
   // Taking turns between the two, newest first, up to the cap.
