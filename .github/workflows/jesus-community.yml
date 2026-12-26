@@ -15,8 +15,12 @@ on:
         description: 'Only remake this episode''s picture, 3 versions (e.g. 29); empty = the whole week'
         required: false
         default: ''
+      send:
+        description: 'Only send the week''s saved posts to Telegram again (needs date)'
+        type: boolean
+        default: false
       date:
-        description: 'The week folder for a redo (reports/community/<date>, e.g. 2026-12-26)'
+        description: 'The week folder for a redo or a resend (reports/community/<date>, e.g. 2026-12-26)'
         required: false
         default: ''
 
@@ -54,6 +58,10 @@ jobs:
           PUBLISH_UTC_WEEKEND: '15:00'
           COMMUNITY_REDO: ${{ inputs.redo }}
           COMMUNITY_DATE: ${{ inputs.date }}
+          COMMUNITY_SEND: ${{ inputs.send && '1' || '' }}
+          # The owner's own chat with the bot (never StoryByte's public channel).
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OWNER_CHAT: ${{ secrets.TELEGRAM_OWNER_CHAT }}
         run: node jesus-community.js
       - name: Save the posts
         run: |

@@ -81,7 +81,7 @@ Watch and tell us what moved you.
 
 ```
 Why did Jesus wash Peter’s feet in the upper room?
-It challenges our pride and invites us to humble service.
+Peter refused at first. What changed his mind?
 Episode 31 comes out tomorrow.
 What do you think? Answer in the comments 👇
 ```
