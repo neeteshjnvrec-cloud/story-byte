@@ -32,6 +32,15 @@ on:
         description: 'Test run: make a story + Short even if today has one, post and save nothing, download the video from this run'
         type: boolean
         default: false
+      visual_test:
+        description: 'Visual Short test: make one ~16s visual deity Short (scripts/visual-short.js) and nothing else; post and save nothing, download it from this run'
+        type: boolean
+        default: false
+      visual_theme:
+        description: 'Visual test theme (blank = saraswati-twigs; also lakshmi-diyas)'
+        required: false
+        default: ''
+        type: string
       test_date:
         description: 'Test run only: the India date to make it for (YYYY-MM-DD; blank = today), e.g. to try the trend scout on a plain day'
         required: false
@@ -114,8 +123,29 @@ jobs:
         continue-on-error: true
         run: npx --yes hyperframes@0.9.106 browser ensure
 
+      - name: Visual Short test
+        if: inputs.visual_test
+        working-directory: scripts
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNTS: ${{ secrets.CLOUDFLARE_ACCOUNTS }}
+          VISUAL_THEME: ${{ inputs.visual_theme }}
+          VISUAL_OUT: ${{ github.workspace }}/visual-test
+        run: |
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f >/dev/null
+          node visual-short.js
+      - name: Visual Short output
+        if: always() && inputs.visual_test
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-short
+          path: visual-test/
+          retention-days: 3
+          if-no-files-found: ignore
+
       - name: Generate + host stories
-        if: steps.eve.outputs.skip != 'true'
+        if: steps.eve.outputs.skip != 'true' && !inputs.visual_test
         working-directory: scripts
         env:
           FESTIVAL_EVE: ${{ steps.eve.outputs.mode == 'eve' && '1' || '' }}
@@ -204,7 +234,7 @@ jobs:
       # the generate step failed partway. A Hosting deploy serves only what a
       # fresh checkout contains, so an uncommitted mp3 becomes a 404 later.
       - name: Test run output
-        if: always() && inputs.test_run
+        if: always() && inputs.test_run && !inputs.visual_test
         uses: actions/upload-artifact@v4
         with:
           name: test-short
@@ -212,7 +242,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Persist generated audio + covers
-        if: always() && steps.eve.outputs.skip != 'true' && !inputs.test_run
+        if: always() && steps.eve.outputs.skip != 'true' && !inputs.test_run && !inputs.visual_test
         run: |
           git config user.name "storybyte-bot"
           git config user.email "bot@storybyte.app"

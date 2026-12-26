@@ -3,8 +3,9 @@
  * accounts (YouTube, Instagram, Facebook, Telegram), so each post gets its
  * audience instead of the accounts flooding:
  *
- *   Mon  the weekly long "why" video on a trending topic (weekly-katha.yml; the Mahabharat is paused)
- *   Tue–Sun  the daily Short
+ *   Tue, Sat  the Short (the only StoryByte posts since Dec 26 2026: daily
+ *             Shorts weren't growing the channel; both are Hanuman days,
+ *             our best-viewed deity). The Monday long video is paused.
  *
  * Shorts most days because that's where a small channel's viewers come from:
  * our katha Shorts' top ones drew 300-420 views, the 15-minute episodes a
@@ -23,7 +24,7 @@
  * can't be scheduled, are posted by the Scheduled Posts workflow
  * (scheduled-posts.yml) at that time.
  */
-const SHORT_DAYS = String(process.env.SHORT_DAYS || '0,2,3,4,5,6').split(',').map((d) => Number(d.trim())).filter((d) => d >= 0 && d <= 6);
+const SHORT_DAYS = String(process.env.SHORT_DAYS || '2,6').split(',').map((d) => Number(d.trim())).filter((d) => d >= 0 && d <= 6);
 
 const weekdayOf = (date) => new Date(`${date}T00:00:00Z`).getUTCDay();
 

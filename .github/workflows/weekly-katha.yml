@@ -6,13 +6,14 @@ name: Weekly Long Katha
 # asking the question it answers. Published to YouTube and Facebook at 12:30
 # IST. In place of the Mahabharat series (mahabharat.yml, paused) while the
 # channel grows; Shorts stay daily Tue–Sun.
+#
+# PAUSED (Dec 26 2026): StoryByte posts only two Shorts a week (Tue, Sat). To
+# resume, put back (Monday 01:37 IST, backup 05:07, public 12:30):
+#   schedule:
+#     - cron: '7 20 * * 0'
+#     - cron: '37 23 * * 0'
+# A manual run still works.
 on:
-  schedule:
-    # Monday 01:37 IST (20:07 UTC Sunday), public at 12:30 (the weekday lunch
-    # peak); 05:07 IST is the backup run, which stops if it's already made.
-    # The 12:37 Monday run in scheduled-posts.yml sends its Telegram post.
-    - cron: '7 20 * * 0'
-    - cron: '37 23 * * 0'
   workflow_dispatch:
     inputs:
       deity:

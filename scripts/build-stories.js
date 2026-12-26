@@ -44,7 +44,7 @@ const { kathaOfDay, nextKatha, eveKathaOf, festivalPlan, describeKatha, istDate,
 const { appendSpokenTeaser, fallbackTeaser, endingCandidates } = require('./lib/teaser');
 const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
-const { slowOpening, sharpenOpening, hookTextOf } = require('./lib/hooks');
+const { slowOpening, sharpenOpening, hookTextOf, withoutRepeats } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
 const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
 const { qualityGate, checkAndImprove } = require('./lib/quality-check');
@@ -197,6 +197,43 @@ async function markSlotSuccess(slot) {
   }
 }
 
+/**
+ * The Short's narration and titles, proofread before they're spoken: wrong or
+ * misspelled Hindi words (a test said "कालीया के घोंघे", snails, for the
+ * hood: फन), stray Latin words inside Hindi ("श Shiva"), doubled words
+ * ("फिर फिर") and repeated sentences — a viewer wrote "there are some
+ * repetition of words". Meaning, facts and length stay the same; a rewrite
+ * that changes the length by more than 15% is not used.
+ */
+async function proofread(groq, slot, content) {
+  if (slot.genre !== 'devotional' || slot.language !== 'hi' || !content?.text) return content;
+  let text = withoutRepeats(content.text).text;
+  try {
+    const sys = 'You proofread Hindi devotional narration that will be spoken aloud. Reply with JSON only.';
+    const user = 'Fix only: wrong or misspelled Hindi words (use the right word for what is meant, e.g. a serpent\'s hood is फन), ' +
+      'English or Latin words inside the Hindi (write them in Hindi), words said twice in a row, a sentence or phrase said ' +
+      'twice, and broken grammar. Do not change the meaning, the facts, the order or the length; do not add anything. Also ' +
+      'fix the same in the title and socialTitle. JSON: {"text": string, "title": string, "socialTitle": string, "fixes": [string]}\n\n' +
+      JSON.stringify({ title: content.title, socialTitle: content.socialTitle || '', text });
+    const r = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.1, maxTokens: 7000 }));
+    const fixed = String(r.text || '').trim();
+    const ratio = fixed.length / Math.max(1, text.length);
+    if (fixed && ratio > 0.85 && ratio < 1.15) {
+      text = withoutRepeats(fixed).text;
+      if ((r.fixes || []).length) console.log(`  ✏️  Proofread: ${r.fixes.slice(0, 6).join(' · ')}`);
+      return {
+        ...content, text,
+        title: String(r.title || '').trim() || content.title,
+        socialTitle: String(r.socialTitle || '').trim() || content.socialTitle,
+      };
+    }
+    console.warn(`  ⚠️  Proofread changed the length too much (${Math.round(ratio * 100)}%) — kept the original`);
+  } catch (e) {
+    console.warn(`  ⚠️  Proofread failed (${String(e.message).slice(0, 100)}) — kept the original`);
+  }
+  return { ...content, text };
+}
+
 /** Whether tomorrow's topic is left to tomorrow's trend scout (it picks the deity and the katha). */
 function nextChosenLater() {
   return scoutEnabled();
@@ -271,10 +308,14 @@ async function generateText(groq, slot) {
   // The whole katha is the Short, so it has to grip from the first line and
   // be complete — a real run posted only its first minute, cut off mid-story.
   const hookInstruction = slot.genre === 'devotional'
-    ? ` The first two sentences must be a gripping hook — ${slot.look?.hook || 'the most astonishing moment or question of the story'} — ` +
-      'because the first seconds decide whether a Shorts viewer keeps watching. Never open with slow scene-setting ' +
-      '(एक समय की बात है, बहुत समय पहले, एक बार…): the first sentence, at most 12 words, already holds the conflict, ' +
-      'the question or the astonishing moment.' +
+    // A curiosity teaser before the story (Dec 2026): the climax first, then
+    // the question, then the story from its beginning.
+    ? ' Open with a curiosity teaser of exactly two sentences, before the story itself: (1) the most astonishing moment of ' +
+      'this katha — its climax or its strangest detail — told as if it is happening right now, at most 10 words (e.g. ' +
+      '"हनुमान जी ने पूरा पर्वत ही उखाड़ लिया!"); (2) the question it raises, with a promise of the answer (e.g. "पर क्यों? ' +
+      'आख़िर ऐसा क्या हुआ था? जानिए इस कथा में।"). Then the third sentence starts the story from its beginning (e.g. "यह ' +
+      'कहानी शुरू होती है…"). Never open with slow scene-setting (एक समय की बात है, बहुत समय पहले, एक बार…). ' +
+      `The teaser's style: ${slot.look?.hook || 'the most astonishing moment or question of the story'}.` +
       // Viewers stay through a katha Short when it is a mystery they need
       // solved, and leave halfway through a famous story told straight
       // (reports/social: 80-100% watched vs 50-60%).
@@ -732,7 +773,7 @@ async function run() {
 
       try {
         // Step 1: Generate text
-        let content = await withSharpHook(groq, slot, await generateText(groq, slot));
+        let content = await proofread(groq, slot, await withSharpHook(groq, slot, await generateText(groq, slot)));
         if (slot.next && !content.nextTeaser) content.nextTeaser = scoutEnabled() ? 'कल सुनिए — एक और अनसुनी कथा 🙏' : fallbackTeaser(slot.next);
         const id = `${DATE}_${slot.language}_${slot.genre}_${EVE ? 'eve_' : ''}${slug(content.title)}`;
         const existing = await db.collection('stories').doc(id).get();
@@ -790,7 +831,7 @@ async function run() {
         if (slot.genre === 'devotional' && (!fitShort(exactDuration(audio)).fits || exactDuration(audio) > aim)) {
           console.log(`  ✂️  ${Math.round(exactDuration(audio))}s is longer than today's ${slot.length} Short (${aim}s) — rewriting it shorter`);
           try {
-            const shorter = await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.length === 'short' ? (slot.format === 'fact' ? 160 : 175) : (slot.format === 'fact' ? 360 : 400) }));
+            const shorter = await proofread(groq, slot, await withSharpHook(groq, slot, await generateText(groq, { ...slot, maxWords: slot.length === 'short' ? (slot.format === 'fact' ? 160 : 175) : (slot.format === 'fact' ? 360 : 400) })));
             content = { ...content, text: shorter.text };
             synthResult = await narrate();
           } catch (e) {

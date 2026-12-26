@@ -155,9 +155,17 @@ function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait, mark = 'STORYBYTE',
   // Long beats cut in halfway: a quick push toward the first character, so
   // the picture changes every few seconds like the reference reels.
   const punch = d > 6 && b.chars.length && !b.end;
-  tw.push(`tl.fromTo("#${id}-zoom",{scale:1},{scale:1.05,duration:${r2(punch ? d / 2 : d)},ease:"none",transformOrigin:"50% 70%"},0);`);
+  tw.push(idx === 0
+    ? `tl.fromTo("#${id}-zoom",{scale:1.18},{scale:1.04,duration:${r2(Math.min(d, 1.2))},ease:"power2.out",transformOrigin:"50% 60%"},0);`
+    : `tl.fromTo("#${id}-zoom",{scale:1},{scale:1.05,duration:${r2(punch ? d / 2 : d)},ease:"none",transformOrigin:"50% 70%"},0);`);
   if (b.bg === 'sunburst') tw.push(`tl.fromTo("#${id}-rays",{rotation:0},{rotation:25,svgOrigin:"${o.raysOrigin}",duration:${r2(d)},ease:"none"},0);`);
-  if (title) tw.push(`tl.fromTo("#${id}-ttl",{scale:0.3,opacity:0},{scale:1,opacity:1,duration:0.32,ease:"back.out(2)"},0.3);`);
+  if (title && idx === 0) {
+    // The teaser's first frames: a flash, a punch-in on the climax scene, the
+    // hook slamming in at once and pulsing, so the scroll stops on frame one.
+    tw.push(`tl.fromTo("#${id}-flash",{opacity:0.45},{opacity:0,duration:0.25,ease:"power2.out"},0);`);
+    tw.push(`tl.fromTo("#${id}-ttl",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:0.22,ease:"power3.out"},0.02);`);
+    tw.push(`tl.to("#${id}-ttl",{scale:1.08,duration:0.35,ease:"sine.inOut",yoyo:true,repeat:${Math.max(1, Math.floor(Math.max(1, d - 0.6) / 0.35)) - 1}},0.3);`);
+  } else if (title) tw.push(`tl.fromTo("#${id}-ttl",{scale:0.3,opacity:0},{scale:1,opacity:1,duration:0.32,ease:"back.out(2)"},0.3);`);
   (b.chips || []).forEach((c, i) => tw.push(`tl.fromTo("#${id}-chip${i}",{y:40,opacity:0},{y:0,opacity:1,duration:0.3,ease:"power2.out"},${r2(0.6 + i * (Math.max(1, b.spoken) * 0.6 / b.chips.length))});`));
   if (b.end) {
     if (!endText) tw.push(`tl.fromTo("#${id}-icon",{scale:0.2,opacity:0},{scale:1,opacity:1,duration:0.4,ease:"back.out(2)"},0.2);`);
@@ -181,7 +189,9 @@ function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait, mark = 'STORYBYTE',
   const chars = b.chars.map((c, i) => {
     const cid = `${id}-c${i}`;
     const svg = characterSVG(c.key, c.pose, { mouth: `${cid}-mouth`, arm: `${cid}-arm` });
-    tw.push(`tl.fromTo("#${cid}-body",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power2.out"},${0.05 + i * 0.12});`);
+    // The teaser (first beat) shows its scene complete on frame one: no fade-in.
+    if (idx === 0) tw.push(`tl.set("#${cid}-body",{opacity:1,y:0},0);`);
+    else tw.push(`tl.fromTo("#${cid}-body",{opacity:0,y:30},{opacity:1,y:0,duration:0.45,ease:"power2.out"},${0.05 + i * 0.12});`);
     if (c.pose === 'talk' || c.pose === 'bless') {
       const talk = Math.max(0.5, b.spoken - 0.4);
       tw.push(`tl.fromTo("#${cid}-bob",{y:0,rotation:0},{y:-14,rotation:-1,duration:0.45,ease:"sine.inOut",repeat:${Math.max(1, Math.floor(talk / 0.45)) - 1},yoyo:true,transformOrigin:"50% 100%"},0.4);`);
@@ -197,7 +207,8 @@ function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait, mark = 'STORYBYTE',
   const propHTML = (layer) => (b.props || []).filter((k) => PROPS[k] && PROPS[k].layer === layer).map((k) => {
     const p = PROPS[k];
     const pid = `${id}-p-${k}`;
-    tw.push(`tl.fromTo("#${pid}",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.15);`);
+    if (idx === 0) tw.push(`tl.set("#${pid}",{opacity:1,y:0},0);`);
+    else tw.push(`tl.fromTo("#${pid}",{opacity:0,y:30},{opacity:1,y:0,duration:0.5,ease:"power2.out"},0.15);`);
     const reps = (sec) => Math.max(1, Math.floor(Math.max(0.6, d - 0.6) / sec)) - 1;
     if (p.motion === 'float') tw.push(`tl.fromTo("#${pid}-in",{y:0},{y:-18,duration:0.9,ease:"sine.inOut",repeat:${reps(0.9)},yoyo:true},0.6);`);
     if (p.motion === 'glow') tw.push(`tl.fromTo("#${pid}-in",{scale:1},{scale:1.04,duration:0.6,ease:"sine.inOut",repeat:${reps(0.6)},yoyo:true,transformOrigin:"50% 100%"},0.6);`);
@@ -259,6 +270,7 @@ function sceneHTML(b, idx, { hookText, o = LAYOUTS.portrait, mark = 'STORYBYTE',
       ${b.end && !endText ? `<div id="${id}-play">▶ Google Play से StoryByte ऐप</div><img id="${id}-icon" src="assets/app-icon.png" alt="StoryByte">` : ''}
     </div>
     ${mark ? `<div class="wm" data-layout-allow-caption-zone><i></i>${esc(mark)}</div>` : ''}
+    ${idx === 0 ? `<div id="${id}-flash" style="position:absolute;inset:0;background:#fff;opacity:0;z-index:9;pointer-events:none" data-layout-ignore></div>` : ''}
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });

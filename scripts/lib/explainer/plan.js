@@ -148,7 +148,9 @@ function prompt(sentences, { title, context, first = true, last = true, cast: ca
       language === 'en'
         ? 'Use the generic keys (bible_man, bible_woman, child, shepherd, roman_soldier, pharisee) only for people without their own key — a named character always keeps their own key in every beat, so they look the same throughout. Never the Indian figures (sage, king, queen, devotee, devotee_woman, demon).'
         : 'Use the generic keys (sage, king, queen, devotee, devotee_woman, child, demon) only for people without their own key — a named character always keeps their own key in every beat, so they look the same throughout.',
-      ...(first ? ['The first beat is the hook: a dramatic backdrop (glow or night).'] : ['These sentences continue a longer story; keep its setting and characters consistent.']),
+      ...(first ? ['The first beat is the curiosity teaser (the first one or two sentences): show the story\'s CLIMAX there — the ' +
+        'characters, pose and props of its most astonishing later moment, not its beginning — on a dramatic backdrop (glow or ' +
+        'night), with a 2-4 word gold title naming the mystery. The story itself starts in the next beat.'] : ['These sentences continue a longer story; keep its setting and characters consistent.']),
       'The story is told as a mystery: the beat where its opening question is finally answered gets a gold title naming the answer, and a turn in the story (लेकिन तभी…) gets a new backdrop or pose, so the picture changes with the story.',
       ...(last ? ['The last beat ends warm (sunburst or heaven).'] : []),
       ...(castList ? [`This story's own characters, in order of preference: ${castList}.`] : []),
