@@ -79,16 +79,20 @@ function comingEpisodes(today) {
   return out;
 }
 
-/** The post's words and the picture's prompt, from the episode's plan. */
-async function writePost(groq, { n, plan }) {
-  // How the people named in the episode look (the plan's cast), Jesus first.
+/** How the people named in `text` (default: the episode's events) look, from the plan's cast, Jesus first. */
+function looksOf(plan, text = plan.events) {
   // A name, or its last word ("Apostle John" → John) when no one else's name has it ("Mother Mary" ≠ Mary of Bethany).
-  const has = (w) => new RegExp(`\\b${w}\\b`, 'i').test(plan.events);
+  const has = (w) => new RegExp(`\\b${w}\\b`, 'i').test(text);
   const named = (c) => has(c.name) || (() => {
     const last = String(c.name).split(/\s+/).pop();
     return last !== c.name && has(last) && !(epic.cast || []).some((o) => o !== c && new RegExp(`\\b${last}\\b`).test(o.name));
   })();
-  const cast = (epic.cast || []).filter((c) => c.look && named(c)).slice(0, 4).map((c) => c.look);
+  return (epic.cast || []).filter((c) => c.look && named(c)).slice(0, 4).map((c) => c.look);
+}
+
+/** The post's words and the picture's prompt, from the episode's plan. */
+async function writePost(groq, { n, plan }) {
+  const cast = looksOf(plan);
   const sys = 'You write YouTube community posts for "The Life of Jesus", a narrated series told from the four Gospels. Reply with JSON only.';
   const user = `Tomorrow is episode ${n}: "${plan.title}". What it tells: ${plan.events}\n\n` +
     'Write the post that goes out the evening before:\n' +
@@ -122,9 +126,12 @@ async function writePost(groq, { n, plan }) {
 }
 
 /** The picture: the moment, photoreal in the series' look, square. */
-async function picture(scene) {
+async function picture(scene, looks = []) {
   const style = String(epic.artStyle || '').replace(/widescreen 16:9 composition/i, 'square composition with the subject in the upper two thirds');
-  const prompt = `${scene}. ${style}. Leave the bottom third calm and darker (sky, ground or shadow) for a caption.`;
+  // The people's looks word for word, and their ages: a test drew Jesus at
+  // fifty with a grey beard and Mary of Bethany as a child.
+  const prompt = `${scene}. ${looks.length ? `The people, exactly as described: ${looks.join('; ')}. Everyone is an adult; Jesus is about thirty, never grey or old. ` : ''}` +
+    `${style}. Leave the bottom third calm and darker (sky, ground or shadow) for a caption.`;
   return fetchCloudflareHQImage(prompt, { width: SIZE, height: SIZE });
 }
 
@@ -160,8 +167,32 @@ async function postImage(art, { n, question, when }) {
   return sharp(base).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 90, mozjpeg: true }).toBuffer();
 }
 
+/**
+ * COMMUNITY_REDO=29: a new picture for that episode's post, from its saved
+ * scene and question (reports/community/<COMMUNITY_DATE>/episode-29.json),
+ * in 3 versions: episode-29.jpg, episode-29-2.jpg, episode-29-3.jpg.
+ */
+async function redo(dir, n) {
+  const saved = JSON.parse(fs.readFileSync(path.join(dir, `episode-${n}.json`), 'utf8'));
+  const plan = epic.episodes[n - 1];
+  const when = `${DAYS[weekday(saved.date)]} ${eastern(saved.date, weekday(saved.date) === 6 ? EPISODE_UTC.saturday : EPISODE_UTC.weekday)}`;
+  let made = 0;
+  for (let v = 1; v <= 3; v++) {
+    try {
+      const file = path.join(dir, v === 1 ? `episode-${n}.jpg` : `episode-${n}-${v}.jpg`);
+      fs.writeFileSync(file, await postImage(await picture(saved.scene, looksOf(plan, saved.question)), { n, question: saved.question, when }));
+      console.log(`🖼️  ${path.relative(ROOT, file)}`);
+      made++;
+    } catch (e) {
+      console.warn(`   ⚠️  Version ${v}: ${String(e.message).slice(0, 120)}`);
+    }
+  }
+  if (!made) throw new Error('no picture made');
+}
+
 async function main() {
   const today = process.env.COMMUNITY_DATE || new Date().toISOString().slice(0, 10);
+  if (process.env.COMMUNITY_REDO) return redo(path.join(ROOT, 'reports', 'community', today), Number(process.env.COMMUNITY_REDO));
   const coming = comingEpisodes(today);
   if (!coming.length) return console.log('No episodes in the coming week.');
   const outDir = path.join(ROOT, 'reports', 'community', today);
@@ -181,7 +212,7 @@ async function main() {
     console.log(`   ❓ ${post.question}`);
     const file = `episode-${ep.n}.jpg`;
     try {
-      fs.writeFileSync(path.join(outDir, file), await postImage(await picture(post.scene), { n: ep.n, question: post.question, when }));
+      fs.writeFileSync(path.join(outDir, file), await postImage(await picture(post.scene, looksOf(ep.plan, post.question)), { n: ep.n, question: post.question, when }));
     } catch (e) {
       console.warn(`   ⚠️  No picture (${String(e.message).slice(0, 120)}): post it as a text poll`);
     }

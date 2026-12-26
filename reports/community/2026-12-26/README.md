@@ -9,6 +9,8 @@ Episode numbers assume every episode before them came out on time: check against
 
 ![Episode 29](episode-29.jpg)
 
+Other versions: [2](episode-29-2.jpg) · [3](episode-29-3.jpg)
+
 **Image post text:**
 
 ```
