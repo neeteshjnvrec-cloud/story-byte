@@ -191,6 +191,13 @@
       "title": "Lazarus, Come Out!",
       "description": "Jesus confronts death in Bethany, raising Lazarus after four days and sealing his destiny toward Jerusalem. The miracle stirs awe and deadly plots against the Messiah.",
       "summary": "Jesus remains where He is for two days after hearing that Lazarus is sick, then departs for Bethany, arriving after Lazarus has lain in the tomb for four days. He is greeted by Martha, who pours out her grief and hope, while the crowd watches his approach. The scene sets the stage for a confrontation with death itself. Jesus comforts Martha, declaring, “I am the resurrection and the life,” and promises that Lazarus will rise. Mary arrives, weeping at Jesus’ feet, and He is moved to weep as well. He proceeds to the tomb, has the stone rolled away, and kneels in prayer, preparing to call the dead man forth. With a loud voice, Jesus commands, “Lazarus, come out!” and the man emerges, still wrapped in burial cloths. The miracle draws many believers, but also the high priest Caiaphas and the Sanhedrin, who resolve to put Jesus to death. The episode ends as Jesus turns his face toward Jerusalem, the city of his final journey."
+    },
+    {
+      "season": "1",
+      "episode": "28",
+      "title": "The Children, the Rich Young Man and Zacchaeus",
+      "description": "Jesus welcomes the humble, challenges the wealthy, and heals the blind on the road to Jerusalem, revealing the kingdom’s true values. From children to a rich young man, a desperate beggar, and a tax collector, each encounter reshapes lives before He reaches Bethany.",
+      "summary": "The disciples try to shoo away children, but Jesus stops them, saying, “Let the little children come to me, and do not hinder them, for the kingdom of heaven belongs to such as these.” While the crowd watches, a rich young man asks, “Good Teacher, what must I do to inherit eternal life?” Jesus answers, “If you want to be perfect, sell what you you have, give to the poor, and come, follow me,” then adds, “It is easier for a camel to go through the eye of a needle than for a rich man to enter the kingdom of God.” The young man leaves sorrowful, unable to part with his wealth. Near Jericho a blind beggar named Bartimaeus cries, “Son of David, have mercy on me!” Jesus calls him forward, asks what he desires, and Bartimaeus replies, “Lord, that I may receive my sight.” Jesus says, “Go, your faith has healed you,” and Bartimaeus immediately receives his sight and follows Jesus with gratitude. In Jericho, the short tax collector Zacchaeus climbs a sycamore tree to see Jesus. Jesus looks up, calls, “Zacchaeus, come down quickly, for I must stay at your house today,” and spends the evening there. Moved, Zacchaeus declares he will give half his possessions to the poor and repay fourfold anyone he has wronged, prompting Jesus to proclaim, “Today salvation has come to this house.” The episode closes as Jesus arrives in Bethany, six days before Passover, ready for the final days ahead."
     }
   ],
   "characters": [
@@ -200,24 +207,20 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Martha",
-      "role": "sister of Lazarus in Bethany",
-      "look": "Martha: a busy, warm woman in her thirties in a brown robe and head covering"
+      "name": "Zacchaeus",
+      "role": "a rich, short tax collector of Jericho",
+      "look": "Zacchaeus: a short man with a round face and a trimmed beard in an expensive purple robe"
     },
     {
-      "name": "Mary of Bethany",
-      "role": "sister of Martha and Lazarus",
-      "look": "Mary of Bethany: a quiet young woman with long dark hair in a soft green robe"
+      "name": "Bartimaeus",
+      "role": "a blind beggar of Jericho",
+      "look": "Bartimaeus: a thin blind beggar in a worn cloak sitting by the roadside"
     },
     {
-      "name": "Lazarus",
-      "role": "Jesus's friend in Bethany",
-      "look": "Lazarus: a man in his thirties with a short beard in a plain white robe"
-    },
-    {
-      "name": "Caiaphas",
-      "role": "the high priest",
-      "look": "Caiaphas: a stern high priest with a black beard, a tall turban and an ornate breastplate over blue robes"
+      "name": "Rich Young Man",
+      "nativeName": "Νεανίας πλούσιος",
+      "role": "Seeker of eternal life",
+      "look": "A well-dressed young man of about twenty, with neat hair and a confident bearing"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
