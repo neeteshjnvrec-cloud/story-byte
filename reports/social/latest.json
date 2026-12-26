@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:10:57.703Z",
+  "generatedAt": "2026-12-26T13:44:04.646Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
@@ -9,7 +9,7 @@
         "format": "video",
         "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
         "views": 12,
-        "age": "4 days ago",
+        "age": "5 days ago",
         "length": "11:10",
         "published": "2026-12-21T07:00:00Z",
         "likes": 0
@@ -19,7 +19,7 @@
         "format": "video",
         "title": "श्री राम को क्यों तोड़ना पड़ा शिव का धनु? | विवाह पंचमी की कथा #vivahpanchami #siyaram",
         "views": 11,
-        "age": "11 days ago",
+        "age": "12 days ago",
         "length": "10:53",
         "published": "2026-12-14T09:29:08Z",
         "likes": 0
@@ -685,10 +685,18 @@
     ],
     "shorts": [
       {
+        "id": "XlEMNANY4Zw",
+        "format": "short",
+        "title": "हनुमान जी का पाताल में 1 पुत्र 🤯",
+        "views": 2,
+        "published": "2026-12-26T13:00:21Z",
+        "likes": 0
+      },
+      {
         "id": "rDdz4x1auaQ",
         "format": "short",
         "title": "आज तुलसी पूजन — दुल्हन पौधा, दूल्हा पत्थर क्यों? 🌿 #shorts #bhakti",
-        "views": 149,
+        "views": 152,
         "published": "2026-12-25T12:39:17Z",
         "likes": 11
       },
@@ -704,7 +712,7 @@
         "id": "tV-Qi_GLY2c",
         "format": "short",
         "title": "श्री कृष्ण ने पुतना नर्स क्यों ली? 😱",
-        "views": 2,
+        "views": 3,
         "published": "2026-12-24T13:00:01Z",
         "likes": 1
       },
@@ -712,7 +720,7 @@
         "id": "sAxCeNgRaP4",
         "format": "short",
         "title": "हनुमान की लंका में जलती पूँछ: 7 दिन की आग 🔥",
-        "views": 41,
+        "views": 42,
         "published": "2026-12-23T13:00:07Z",
         "likes": 4
       },
@@ -785,8 +793,8 @@
         "format": "short",
         "title": "शिव का धनुष क्यों नहीं उठ पाया कोई, राम ने कैसे तोड़ा? 😲 #VivahPanchami #siyaram #shorts",
         "views": 132,
-        "published": "2026-12-12T12:00:34Z",
-        "likes": 5
+        "likes": 5,
+        "published": "2026-12-12T12:00:34Z"
       },
       {
         "id": "ZifecVwhUfU",
@@ -1066,16 +1074,8 @@
         "title": "😲 गोवर्धन पूजा: बाल कृष्ण ने उठाया पहाड़, अन्नकूट का चमत्कार #shorts",
         "views": 28,
         "likes": 1,
-        "published": "2026-11-10T05:00:13Z"
-      },
-      {
-        "id": "XlEMNANY4Zw",
-        "format": "short",
-        "title": "हनुमान जी का पाताल में 1 पुत्र 🤯",
-        "views": 0,
-        "likes": 0,
-        "published": "2026-12-25T19:43:17Z",
-        "length": 65
+        "published": "2026-11-10T05:00:13Z",
+        "length": 139
       },
       {
         "id": "UdtSL48R7Xc",
@@ -1793,8 +1793,8 @@
   "retention": {
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-26",
-      "endDate": "2026-12-25"
+      "startDate": "2026-09-27",
+      "endDate": "2026-12-26"
     },
     "videos": [
       {
@@ -1887,7 +1887,7 @@
         "published": "2026-06-20T07:30:24Z",
         "format": "short",
         "length": 11,
-        "views": 1098,
+        "views": 1095,
         "avgViewSec": 11,
         "avgViewPercent": 105,
         "keptAt3s": 126,
@@ -2134,18 +2134,6 @@
         "keptAtHalf": 126
       },
       {
-        "id": "u_rgaLHXcm0",
-        "title": "#youtubeshorts #aiart #art",
-        "published": "2026-08-19T16:32:47Z",
-        "format": "short",
-        "length": 10,
-        "views": 170,
-        "avgViewSec": 64,
-        "avgViewPercent": 642,
-        "keptAt3s": 1268,
-        "keptAtHalf": 1256
-      },
-      {
         "id": "EAz3FOKVz5U",
         "title": "मिट्टी से प्रकट हुए नंदी महाराज 🔱 | महादेव के प्रिय वाहन की अद्भुत मूर्ति #bhakti #mahadev  #nandi",
         "published": "2026-06-29T07:30:23Z",
@@ -2156,6 +2144,18 @@
         "avgViewPercent": 98,
         "keptAt3s": 119,
         "keptAtHalf": 100
+      },
+      {
+        "id": "51U6w2y8jtU",
+        "title": "😲 महादेव की कथा: रावण ने उठाई किलास, क्या हुआ? #shorts",
+        "published": "2026-11-09T03:38:59Z",
+        "format": "short",
+        "length": 133,
+        "views": 164,
+        "avgViewSec": 65,
+        "avgViewPercent": 49,
+        "keptAt3s": 110,
+        "keptAtHalf": 54
       }
     ],
     "searchTerms": [
@@ -2266,24 +2266,39 @@
       "id": "17841411923308355",
       "followers_count": 38,
       "follows_count": 122,
-      "media_count": 42,
+      "media_count": 43,
       "username": "story___byte"
     },
     "media": [
       {
+        "id": "18004283909825785",
+        "caption": "हनुमान जी का पाताल में 1 पुत्र 🤯\n\nक्या हनुमान ने पाताल के अंधेरे में अपने अज्ञात पुत्र को पहचाना?\n\n💬 क्या आपको लगा कि हनुमान ने मकरध्वज को पहचानने का कारण अचरज था? अपने विचार बताइए 🙏\n🔖 सेव करें और उन्हें भेजें जिन्हें यह कथा सुननी चाहिए 🙏\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n🎧 ऐसी सारी कथाएँ ऑडियो में, मुफ़्त — लिंक बायो में\n\n#hanuman #jaishreeram #हनुमानकथा #storybyte",
+        "comments_count": 0,
+        "like_count": 0,
+        "media_product_type": "REELS",
+        "media_type": "VIDEO",
+        "permalink": "https://www.instagram.com/reel/DhaabVGB9HQ/",
+        "timestamp": "2026-12-26T13:02:40+0000",
+        "reach": 0,
+        "saved": 0,
+        "shares": 0,
+        "total_interactions": 0,
+        "views": 0
+      },
+      {
         "id": "17960818671027353",
         "caption": "14 साल साथ रहे, फिर भी लक्ष्मण ने गहने क्यों नहीं पहचाने? 🙏 जवाब पायल में छिपा है। उस भाई को भेजो जो हमेशा साथ खड़ा रहा 📩 रोज़ शाम 6:30 एक Hindi katha, follow करो ❤️ जय श्री राम 🙏 #ramayan #lakshman #jaishreeram #hindikatha #bhakti",
         "comments_count": 0,
-        "like_count": 10,
+        "like_count": 13,
         "media_product_type": "REELS",
         "media_type": "VIDEO",
         "permalink": "https://www.instagram.com/reel/DhXndc2PDsk/",
         "timestamp": "2026-12-25T10:58:34+0000",
-        "reach": 199,
+        "reach": 260,
         "saved": 2,
         "shares": 0,
-        "total_interactions": 13,
-        "views": 218
+        "total_interactions": 17,
+        "views": 284
       },
       {
         "id": "18094748219251553",
@@ -2761,6 +2776,16 @@
       "id": "1036212629585326"
     },
     "posts": [
+      {
+        "id": "1036212629585326_122122214661332133",
+        "message": "हनुमान जी का पाताल में 1 पुत्र 🤯\n\nक्या हनुमान ने पाताल के अंधेरे में अपने अज्ञात पुत्र को पहचाना?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-90ed9f\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-26T13:00:16+0000",
+        "permalink_url": "https://www.facebook.com/reel/1940434767131983/",
+        "status_type": "added_video",
+        "reactions": 0,
+        "comments": 1,
+        "shares": 0
+      },
       {
         "id": "1036212629585326_122122113903332133",
         "message": "गणपति बप्पा का चंद्रमा शाप रहस्य 🌙\n\nक्या चंद्रमा के शाप को तोड़ने वाला था गणेश का आधी‑रात का नजर?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-858243\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#sankashtichaturthi #ganpatibappamorya #ganesha #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #गणपतिबप्पाकथा #storybyte",
@@ -4730,6 +4755,13 @@
       }
     ],
     "videos": [
+      {
+        "id": "1940434767131983",
+        "description": "हनुमान जी का पाताल में 1 पुत्र 🤯\n\nक्या हनुमान ने पाताल के अंधेरे में अपने अज्ञात पुत्र को पहचाना?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-90ed9f\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#hanuman #jaishreeram #bajrangbali #hanumanji #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #storybyte",
+        "created_time": "2026-12-25T19:42:46+0000",
+        "length": 64,
+        "permalink_url": "/reel/1940434767131983/"
+      },
       {
         "id": "2416972329136178",
         "description": "गणपति बप्पा का चंद्रमा शाप रहस्य 🌙\n\nक्या चंद्रमा के शाप को तोड़ने वाला था गणेश का आधी‑रात का नजर?\n\n🔔 कल सुनिए एक और अनसुनी कथा\n\n▶️ Listen free — full story, fully narrated: https://storybyte-76716.web.app/s/devotional-858243\n\n📱 Get the app: https://play.google.com/store/apps/details?id=com.storybyte.app&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Ddaily_short\n💬 रोज़ नई कथा WhatsApp पर: https://whatsapp.com/channel/0029VbEOIuxAojZ0Wgg11J2l\n✈️ Telegram पर: https://t.me/storybytes\n\n#sankashtichaturthi #ganpatibappamorya #ganesha #bhakti #sanatandharma #hindu #reels #fbreels #viral #trending #गणपतिबप्पाकथा #storybyte",
@@ -9118,7 +9150,7 @@
         "status": "published",
         "generatedDate": "2026-09-27",
         "duration": 203,
-        "plays": 3,
+        "plays": 4,
         "likes": 1,
         "shares": 0,
         "rating": 0,
@@ -12369,7 +12401,7 @@
         "status": "published",
         "generatedDate": null,
         "duration": 286,
-        "plays": 0,
+        "plays": 1,
         "likes": 0,
         "shares": 0,
         "rating": 0,
@@ -12473,7 +12505,7 @@
         "status": "published",
         "generatedDate": null,
         "duration": 289,
-        "plays": 0,
+        "plays": 3,
         "likes": 0,
         "shares": 0,
         "rating": 0,
@@ -12863,7 +12895,7 @@
         "status": "video",
         "generatedDate": null,
         "duration": 668,
-        "plays": 0,
+        "plays": 1,
         "likes": 0,
         "shares": 0,
         "rating": 0,
@@ -13628,14 +13660,14 @@
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 910,
-      "views": 648016,
+      "subscribers": 912,
+      "views": 648063,
       "videos": 56
     },
     "range": {
       "ids": "channel==MINE",
-      "startDate": "2026-09-26",
-      "endDate": "2026-12-25"
+      "startDate": "2026-09-27",
+      "endDate": "2026-12-26"
     },
     "countries": [
       {
@@ -13733,8 +13765,8 @@
       {
         "name": "Sat",
         "views": 1280,
-        "days": 13,
-        "avg": 98
+        "days": 12,
+        "avg": 107
       }
     ],
     "sources": [
@@ -14314,7 +14346,7 @@
     ]
   },
   "strategy": {
-    "builtAt": "2026-12-25T23:12:24.306Z",
+    "builtAt": "2026-12-26T13:45:17.778Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -14337,7 +14369,7 @@
       {
         "deity": "hanuman",
         "shorts": 14,
-        "avgViews": 183
+        "avgViews": 184
       },
       {
         "deity": "ganesh",
@@ -14463,9 +14495,9 @@
         "watched": 47
       },
       "calendar": {
-        "count": 9,
-        "views": 459,
-        "watched": 68
+        "count": 10,
+        "views": 430,
+        "watched": 66
       }
     },
     "pacing": "",
