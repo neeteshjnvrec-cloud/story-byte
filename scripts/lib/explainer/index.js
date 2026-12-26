@@ -122,7 +122,12 @@ function timeBeats({ beats, sentences, words, spokenEndSec, totalSec, endTitle =
   const timed = beats.map((b, i) => ({ ...b, start: i === 0 ? 0 : at(sentenceStart[b.from]) }));
   const kathaEnd = extra > 3 ? words[textTotal].start : spokenEndSec;
   if (extra > 3) {
-    timed.push({ from: -1, to: -1, title: 'कल सुनिए', chips: [], bg: 'sunburst', chars: [], gold: [], teaser: true, start: kathaEnd });
+    // The card's title is the ending's own opening ("कल सुनिए", "शनिवार को
+    // सुनिए"): Shorts are Tue/Sat, so the next one isn't always tomorrow.
+    const tail = words.slice(textTotal).map((w) => String(w.text || '').replace(/[—–\-,।.!?🙏]/gu, '')).filter(Boolean);
+    const upto = tail.findIndex((w) => w === 'सुनिए');
+    const cardTitle = upto >= 0 && upto <= 3 ? tail.slice(0, upto + 1).join(' ') : 'आगे सुनिए';
+    timed.push({ from: -1, to: -1, title: cardTitle, chips: [], bg: 'sunburst', chars: [], gold: [], teaser: true, start: kathaEnd });
   }
   timed.push({ end: true, start: spokenEndSec, bg: 'night', chars: [], chips: [], title: endTitle, gold: [] });
   for (let i = 0; i < timed.length; i++) {
