@@ -112,6 +112,12 @@ async function writeShort(groq, { n, story, plan, question = '', ending = epic.s
     // The first second decides: open on the most surprising line itself.
     'The very first sentence is the hook, spoken in the first second: the most surprising line of the Short itself — the ' +
     'question, the little-known detail, the contrast or the moment — never a setup, a greeting or scenery. ' +
+    // The curiosity teaser (as on StoryByte, Dec 2026): the climax or the
+    // strangest detail first, then the question with a promise, then the
+    // story from its beginning.
+    (length === 'tight' ? '' : 'Open with a curiosity teaser of two sentences before the story: that hook (the climax or the strangest true ' +
+      'detail, told as if happening now), then the question it raises with a promise of the answer (e.g. "But why? Watch what ' +
+      'happened."); then the third sentence starts the story from its beginning (e.g. "It all began when…"). ') +
     (length === 'tight' ? 'Tight: one clear point, delivered fast, nothing before it and nothing after the payoff. '
       : length === 'deep' ? 'Deep: a story-driven Short with rising tension, a turn in the middle, and the payoff at the very end. ' : '') +
     (style === 'question'
