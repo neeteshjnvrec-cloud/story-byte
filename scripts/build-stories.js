@@ -44,7 +44,7 @@ const { kathaOfDay, nextKatha, eveKathaOf, festivalPlan, describeKatha, istDate,
 const { appendSpokenTeaser, fallbackTeaser, endingCandidates } = require('./lib/teaser');
 const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
-const { slowOpening, sharpenOpening, hookTextOf, withoutRepeats } = require('./lib/hooks');
+const { slowOpening, sharpenOpening, hookTextOf, withoutRepeats, sentences, repeatsTitle } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
 const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
 const { qualityGate, checkAndImprove } = require('./lib/quality-check');
@@ -210,22 +210,33 @@ async function proofread(groq, slot, content) {
   let text = withoutRepeats(content.text).text;
   try {
     const sys = 'You proofread Hindi devotional narration that will be spoken aloud. Reply with JSON only.';
+    // The first frame's hook is a second hook only when it says what the
+    // title and the spoken first line don't (lib/hooks.js repeatsTitle).
+    const rehook = repeatsTitle(content.hookText, content.socialTitle || content.title, sentences(text)[0]);
     const user = 'Fix only: wrong or misspelled Hindi words (use the right word for what is meant, e.g. a serpent\'s hood is फन), ' +
       'English or Latin words inside the Hindi (write them in Hindi), words said twice in a row, a sentence or phrase said ' +
       'twice, and broken grammar. Do not change the meaning, the facts, the order or the length; do not add anything. Also ' +
-      'fix the same in the title and socialTitle. JSON: {"text": string, "title": string, "socialTitle": string, "fixes": [string]}\n\n' +
-      JSON.stringify({ title: content.title, socialTitle: content.socialTitle || '', text });
+      'fix the same in the title and socialTitle. ' +
+      (rehook ? 'hookText (the big text on the first frame) repeats the title or the first sentence: rewrite it, at most 30 ' +
+        'characters, no emoji, as a second hook in different words — the startling image or claim of this katha (e.g. ' +
+        '"सूरज को फल समझकर निगल गए!") when the title asks the question, a question when the title states the claim. ' : '') +
+      `JSON: {"text": string, "title": string, "socialTitle": string, ${rehook ? '"hookText": string, ' : ''}"fixes": [string]}\n\n` +
+      JSON.stringify({ title: content.title, socialTitle: content.socialTitle || '', ...(rehook && { hookText: content.hookText }), text });
     const r = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.1, maxTokens: 7000 }));
     const fixed = String(r.text || '').trim();
     const ratio = fixed.length / Math.max(1, text.length);
     if (fixed && ratio > 0.85 && ratio < 1.15) {
       text = withoutRepeats(fixed).text;
       if ((r.fixes || []).length) console.log(`  ✏️  Proofread: ${r.fixes.slice(0, 6).join(' · ')}`);
-      return {
-        ...content, text,
-        title: String(r.title || '').trim() || content.title,
-        socialTitle: String(r.socialTitle || '').trim() || content.socialTitle,
-      };
+      const title = String(r.title || '').trim() || content.title;
+      const socialTitle = String(r.socialTitle || '').trim() || content.socialTitle;
+      let hookText = content.hookText;
+      const newHook = rehook && String(r.hookText || '').replace(/^["']|["']$/g, '').trim().slice(0, 60);
+      if (newHook && !repeatsTitle(newHook, socialTitle || title, sentences(text)[0])) {
+        console.log(`  🪝 First-frame hook: "${content.hookText}" → "${newHook}" (it repeated the title)`);
+        hookText = newHook;
+      }
+      return { ...content, text, title, socialTitle, hookText };
     }
     console.warn(`  ⚠️  Proofread changed the length too much (${Math.round(ratio * 100)}%) — kept the original`);
   } catch (e) {
@@ -320,18 +331,22 @@ async function generateText(groq, slot) {
       // solved, and leave halfway through a famous story told straight
       // (reports/social: 80-100% watched vs 50-60%).
       ' Build it as a mystery around ONE "why" (क्यों / कैसे) question: the very first sentence asks it — the same question ' +
-      'as socialTitle and hookText, about the most surprising thing in this story — and the Short answers it only in its last ' +
+      'as socialTitle, about the most surprising thing in this story — and the Short answers it only in its last ' +
       'few sentences; never give the answer away early, and never end without answering it. Every 3-4 sentences, a turn: a new obstacle, a ' +
       'surprise, higher stakes (लेकिन तभी…, किसी को अंदाज़ा नहीं था कि…, और फिर हुआ कुछ ऐसा…); no sentence just ' +
       'summarises. If the katha is famous, open with its least-known detail or the question people never ask, not the ' +
-      'part everyone knows. After the reveal, one line of its lesson or blessing.' + whatWorks() + nicheHints() + searchTermHints()
+      'part everyone knows. After the reveal, one closing line of its lesson or blessing that loops back to the opening: it ' +
+      'echoes the teaser\'s first image or words (e.g. opened on "हनुमान जी ने पूरा पर्वत ही उखाड़ लिया!", it ends "…और इसीलिए ' +
+      'उस रात हनुमान जी को पूरा पर्वत उठाना पड़ा।"), so a viewer whose Short replays hears the story begin again naturally.' + whatWorks() + nicheHints() + searchTermHints()
     : '';
   const socialTitleSpec = slot.genre === 'devotional'
     ? `,"socialTitle":"Hindi curiosity hook for YouTube Shorts/Reels, at most 60 characters, no hashtags: the deity\'s name (the word people search) and ${TITLE_STYLE_SPEC[slot.titleStyle] || TITLE_STYLE_SPEC.question}, ending with one fitting emoji; never a generic \\"…का रहस्य\\" or \\"अद्भुत कथा\\", never a number or claim the katha doesn\'t have",` +
       '"commentQuestion":"one warm Hindi question inviting viewers to reply in the comments about this katha, max 120 chars, ' +
       'ending with 🙏 — e.g. which moment moved them, or which katha they want next",' +
-      '"hookText":"the on-screen hook drawn big over the first 3 seconds: Hindi, at most 30 characters, a question ' +
-      'or a startling claim from this katha that stops a scrolling viewer, no emoji — e.g. \\"सूरज को फल समझकर निगल गए!\\"",' +
+      '"hookText":"the on-screen hook drawn big over the first 3 seconds: Hindi, at most 30 characters, no emoji, a second ' +
+      'hook in DIFFERENT words from socialTitle and from the first sentence (viewers read it while they hear the first ' +
+      'sentence and see the title, so repeating either wastes it) — the startling image or claim when the title asks the ' +
+      'question (e.g. \\"सूरज को फल समझकर निगल गए!\\"), a question when the title states the claim",' +
       '"searchTags":["8-12 short YouTube search tags for this katha, Hindi and Hinglish, e.g. the deity\'s name + कथा"]' +
       (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
         `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers` +

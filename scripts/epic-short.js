@@ -29,7 +29,8 @@ const { synthBackup } = require('./lib/backup-voice');
 const { parseSrt } = require('./lib/subtitles');
 const { renderExplainerShort } = require('./lib/explainer');
 const { fitShort } = require('./lib/short-style');
-const { withoutRepeats, sentences } = require('./lib/hooks');
+const { withoutRepeats, sentences, repeatsTitle } = require('./lib/hooks');
+const { rankHooks, scoreHook } = require('./lib/hook-score');
 const { checkAndImprove, qualityGate } = require('./lib/quality-check');
 const { uploadEpisodeToYouTube } = require('./lib/youtube');
 const { titleWithHashtags } = require('./lib/hashtags');
@@ -135,12 +136,20 @@ async function writeShort(groq, { n, story, plan, question = '', ending = epic.s
         'its turn, and the last sentences pay it off with the words or the sign from the Gospel. Never give the payoff away ' +
         'early. ') +
     `Keep strictly to ${epic.source}. Only people the episode names; no invented names or events. ` +
+    // A loop: the last story line echoes the first, so a replay flows on.
+    'The last sentence of your text closes the loop: it echoes the first sentence\'s image or words (opened on "Peter is ' +
+    'sinking.", it ends "…and that is why Peter sank."), so when the Short replays, its first sentence follows naturally. ' +
     `Do NOT write the closing line; "${ending}" is added after your text. ` +
     `Also a title, at most 60 characters, in this style: ${STYLES[style] || STYLES.question}. No hashtags; no clickbait lie — ` +
     'every "hidden" or "secret" detail must really be in the Gospels or clearly labelled as tradition. And hookText for the ' +
-    'first frame, at most 30 characters: a curiosity line true to the story ("The detail most people miss", "What the ' +
-    'Gospel really says") or the title\'s own words. ' +
-    'Reply with JSON only: {"title": string, "hookText": string, "text": string}.';
+    'first frame, at most 30 characters: a second hook in DIFFERENT words from the title and the first sentence (viewers ' +
+    'read it while they see the title and hear the first sentence) — the startling image when the title asks the question ' +
+    '("He walked on water — then sank"), the question when the title states the detail. ' +
+    // hookscore (lib/hook-score.js) picks the strongest opening.
+    'Also "hooks": 4 more first sentences, each able to replace your first sentence word for word (the second sentence ' +
+    'must still follow), each a different hook formula (a specific number or name, a contrast, the moment itself, a ' +
+    'question nobody asks), each at most 12 words and true to the Gospel. ' +
+    'Reply with JSON only: {"title": string, "hookText": string, "hooks": [string], "text": string}.';
   const user = `Episode ${n}: ${plan.title}\nWhat the episode tells: ${plan.events}\n\nThe episode's narration (for its ` +
     `facts and Gospel quotes):\n${String(story.text).slice(0, 14000)}`;
   let lastErr;
@@ -149,7 +158,14 @@ async function writeShort(groq, { n, story, plan, question = '', ending = epic.s
       const reply = extractJson(await callGroqJson(groq, MODELS, { sys, user, temperature: 0.6, maxTokens: 6000 }));
       let text = withoutRepeats(String(reply.text || '').replace(/\s+/g, ' ').trim()).text;
       const title = String(reply.title || '').replace(/#\S+/g, '').trim();
-      const hookText = String(reply.hookText || '').trim().slice(0, 34);
+      let hookText = String(reply.hookText || '').trim().slice(0, 34);
+      text = bestHook(text, reply.hooks);
+      // The first frame repeating the title wastes it: blank it, and the
+      // first beat shows its own scene title instead.
+      if (repeatsTitle(hookText, title, sentences(text)[0])) {
+        console.log(`  🪝 hookText "${hookText}" repeats the title or first line — dropped`);
+        hookText = '';
+      }
       const words = countWords(text);
       const first = countWords(sentences(text)[0] || '');
       if (words < WORDS.min * 0.85 || words > WORDS.max * 1.15) throw new Error(`${words} words`);
@@ -165,6 +181,31 @@ async function writeShort(groq, { n, story, plan, question = '', ending = epic.s
     }
   }
   throw new Error(`couldn't write the Short (${lastErr?.message})`);
+}
+
+/**
+ * The Short's text with its strongest opening: the writer's first sentence
+ * against its alternative hooks, scored by lib/hook-score.js. An
+ * alternative replaces the first sentence only when it scores at least 8
+ * points higher (the score is a heuristic: small gaps mean nothing), and
+ * only by the same kind of sentence: a question for a question (the title
+ * asks it), a statement for a statement (the teaser's "But why?" follows it).
+ */
+function bestHook(text, hooks) {
+  const asks = (t) => /\?\s*$/.test(t);
+  const all = sentences(text);
+  const first = all[0] || '';
+  if (!first || !Array.isArray(hooks) || !hooks.length) return text;
+  const own = scoreHook(first).verdict;
+  const options = rankHooks(hooks.map((h) => String(h).replace(/\s+/g, ' ').trim()))
+    .filter((h) => h.hook.split(/\s+/).length <= 14 && asks(h.hook) === asks(first));
+  const best = options[0];
+  if (!best || best.verdict < own + 8) {
+    console.log(`  🪝 Hook kept (${own}): ${first}`);
+    return text;
+  }
+  console.log(`  🪝 Hook ${own} → ${best.verdict}: "${first}" → "${best.hook}"`);
+  return `${best.hook} ${text.slice(text.indexOf(first) + first.length).trim()}`;
 }
 
 const durationOf = (file) => Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString().trim()) || 0;

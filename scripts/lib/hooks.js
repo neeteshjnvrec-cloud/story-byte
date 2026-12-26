@@ -110,4 +110,36 @@ function hookTextOf(content) {
   return `${cut.slice(0, cut.lastIndexOf(' ') > 12 ? cut.lastIndexOf(' ') : MAX_HOOK_TEXT).trim()}…`;
 }
 
-module.exports = { slowOpening, sharpenOpening, hookTextOf, sentences, withoutRepeats };
+// Words that carry no meaning of their own, in Hindi and English: two lines
+// sharing only these don't say the same thing.
+const STOP_WORDS = new Set(('का की के है हैं था थी थे में से को ने और पर यह वह ये वो ही भी तो क्या क्यों कैसे कौन जी एक इस उस ' +
+  'जब तब ना न नहीं हुआ हुई गए गया गई दिया लिया कर करना करते कि आखिर आख़िर ' +
+  'the a an of for to in on and or is are was were be with your you my i this that it its how what why who did does do ' +
+  'his her he she they them him at by from as but not just after before').split(/\s+/));
+
+/** The meaningful words of a line, lower-cased (Hindi matras kept). */
+const keyWords = (t) => new Set((String(t || '').toLowerCase().match(/[\p{L}\p{M}\p{N}']+/gu) || [])
+  .filter((w) => w.length > 1 && !STOP_WORDS.has(w)));
+
+/**
+ * How much of the shorter line the longer one repeats, 0-1. The on-screen
+ * hook is a second hook only when it says something the title and the
+ * spoken first line don't (the title/thumbnail pairing rule of
+ * github.com/jakeschincariol/youtube-agent-skill's yt-package).
+ */
+function overlap(a, b) {
+  const x = keyWords(a), y = keyWords(b);
+  if (!x.size || !y.size) return 0;
+  let shared = 0;
+  for (const w of x) if (y.has(w)) shared++;
+  return shared / Math.min(x.size, y.size);
+}
+
+/**
+ * Whether the first frame's hook text repeats the title or the spoken first
+ * sentence: more than half its meaningful words in either.
+ */
+const repeatsTitle = (hookText, title, firstSentence) =>
+  !!hookText && (overlap(hookText, title) > 0.5 || overlap(hookText, firstSentence) > 0.5);
+
+module.exports = { slowOpening, sharpenOpening, hookTextOf, sentences, withoutRepeats, overlap, repeatsTitle };
