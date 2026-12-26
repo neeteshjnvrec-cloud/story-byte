@@ -46,7 +46,7 @@ const { withCloseUps, shortSceneCount } = require('./lib/close-ups');
 const { devotionalTrends } = require('./lib/trends');
 const { slowOpening, sharpenOpening, hookTextOf, withoutRepeats, sentences, repeatsTitle } = require('./lib/hooks');
 const { whatWorks } = require('./lib/what-works');
-const { postsShort, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
+const { postsShort, nextShortDay, scheduleAt, SHORT_TIME } = require('./lib/posting-plan');
 const { qualityGate, checkAndImprove } = require('./lib/quality-check');
 const { queueDuePost } = require('./lib/due-posts');
 const { nicheHints, searchTermHints } = require('./lib/strategy');
@@ -348,11 +348,12 @@ async function generateText(groq, slot) {
       'sentence and see the title, so repeating either wastes it) — the startling image or claim when the title asks the ' +
       'question (e.g. \\"सूरज को फल समझकर निगल गए!\\"), a question when the title states the claim",' +
       '"searchTags":["8-12 short YouTube search tags for this katha, Hindi and Hinglish, e.g. the deity\'s name + कथा"]' +
-      (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with कल सुनिए, that makes viewers want to come back ` +
-        `tomorrow for the next katha — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")} — a curiosity hook, no spoilers` +
-        // Tomorrow's katha is chosen tomorrow by the trend scout: promising a
+      // The next Short is on the next Short day (Tue/Sat), not always tomorrow.
+      (slot.next ? `,"nextTeaser":"one Hindi line, max 90 chars, starting with ${slot.nextWhen.hi} सुनिए, that makes viewers want to come back ` +
+        `${slot.nextWhen.en} for the next katha${slot.nextWhen.tomorrow ? ` — ${describeKatha(slot.next, { chosenLater: scoutEnabled() }).replace(/"/g, "'")}` : ''} — a curiosity hook, no spoilers` +
+        // The next katha is chosen that day by the trend scout: promising a
         // particular event could be broken (a test teased "a sadhu who shook the earth").
-        (nextChosenLater() ? '. Tomorrow\'s katha is chosen tomorrow from what is trending, so promise only "एक और अनसुनी कथा" — never a deity, event, person or place' : '') + '"' : '')
+        (nextChosenLater() || !slot.nextWhen.tomorrow ? '. The next katha is chosen on its day from what is trending, so promise only "एक और अनसुनी कथा" — never a deity, event, person or place' : '') + '"' : '')
     : '';
   // Devotional: the complete katha is the Short, in one of two lengths
   // tested side by side (lib/short-style.js shortLength): 'long' ~2-2.5
@@ -696,6 +697,9 @@ async function run() {
   const occasion = slot.occasion;
   // Tomorrow's katha, teased at the end of today's Short (lib/teaser.js).
   slot.next = nextKatha(DATE, { isShortDay: postsShort });
+  // When that next Short comes: on a Short day the next one is days away
+  // (Tue → Sat, Sat → Tue); on an app-only day the app's story is tomorrow.
+  slot.nextWhen = postsShort(DATE) ? nextShortDay(DATE) : { hi: 'कल', en: 'tomorrow', tomorrow: true };
   // The day's look: camera moves, colour grade, captions, hook style, music.
   slot.look = styleOfDay(DATE);
   // Full katha one day, a ~70s "why / surprising fact" explainer the next
@@ -711,7 +715,7 @@ async function run() {
   console.log(`📐 Format: ${slot.format === 'fact' ? 'why / surprising fact (~70s)' : 'complete katha'}`);
   if (slot.deity) console.log(`🙏 Today's katha: ${slot.deity.name} — ${slot.deity.katha}`);
   if (slot.occasion) console.log(`🎉 ${EVE ? 'Tomorrow' : 'Today'}'s occasion: ${occasion.name}`);
-  console.log(`🔔 Tomorrow: ${describeKatha(slot.next, { chosenLater: scoutEnabled() })}`);
+  console.log(`🔔 Next (${slot.nextWhen.en}): ${slot.nextWhen.tomorrow ? describeKatha(slot.next, { chosenLater: scoutEnabled() }) : 'एक और अनसुनी कथा'}`);
   // What India is searching for about today's deity/festival right now, so
   // the title, hook and tags use viewers' own words (lib/trends.js).
   // Hindi seeds only: an English deity name autocompletes to unrelated
@@ -789,7 +793,7 @@ async function run() {
       try {
         // Step 1: Generate text
         let content = await proofread(groq, slot, await withSharpHook(groq, slot, await generateText(groq, slot)));
-        if (slot.next && !content.nextTeaser) content.nextTeaser = scoutEnabled() ? 'कल सुनिए — एक और अनसुनी कथा 🙏' : fallbackTeaser(slot.next);
+        if (slot.next && !content.nextTeaser) content.nextTeaser = scoutEnabled() ? `${slot.nextWhen.hi} सुनिए — एक और अनसुनी कथा 🙏` : fallbackTeaser(slot.next, slot.nextWhen.hi);
         const id = `${DATE}_${slot.language}_${slot.genre}_${EVE ? 'eve_' : ''}${slug(content.title)}`;
         const existing = await db.collection('stories').doc(id).get();
         if (!TEST_RUN && existing.exists && existing.data().audioUrl) {
