@@ -110,4 +110,24 @@ function episodeMadeToday(series) {
   return Boolean(episodeRunNotNeeded(series));
 }
 
-module.exports = { episodeMadeToday, episodeRunNotNeeded, postsShort, shortIndex, istAt, scheduleAt, SHORT_DAYS, SHORT_TIME };
+const HINDI_DAYS = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
+const ENGLISH_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+/**
+ * When the next Short after `date` (IST) comes, for the line at the end of
+ * today's Short: { date, hi: 'कल' | 'शनिवार को' …, en: 'tomorrow' | 'on
+ * Saturday', tomorrow }. With two Shorts a week, "कल सुनिए" would promise a
+ * Short that doesn't come.
+ */
+function nextShortDay(date) {
+  for (let k = 1; k <= 7; k++) {
+    const d = new Date(Date.parse(`${date}T00:00:00Z`) + k * 86400000).toISOString().slice(0, 10);
+    if (!postsShort(d)) continue;
+    const w = weekdayOf(d);
+    return k === 1 ? { date: d, hi: 'कल', en: 'tomorrow', tomorrow: true }
+      : { date: d, hi: `${HINDI_DAYS[w]} को`, en: `on ${ENGLISH_DAYS[w]}`, tomorrow: false };
+  }
+  return { date: null, hi: 'कल', en: 'tomorrow', tomorrow: true };
+}
+
+module.exports = { nextShortDay, episodeMadeToday, episodeRunNotNeeded, postsShort, shortIndex, istAt, scheduleAt, SHORT_DAYS, SHORT_TIME };

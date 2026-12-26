@@ -29,8 +29,13 @@ function endingCandidates(teaser) {
   return [...new Set([withApp, teaser].filter(Boolean))];
 }
 
-/** The teaser line when the writer didn't supply one. */
-function fallbackTeaser(next) {
+/**
+ * The teaser line when the writer didn't supply one. `when`: when the next
+ * Short comes ('कल', 'शनिवार को'; lib/posting-plan.js nextShortDay); only
+ * tomorrow's katha is known, so a later day names no deity.
+ */
+function fallbackTeaser(next, when = 'कल') {
+  if (when !== 'कल') return `${when} सुनिए — एक और अनसुनी कथा 🙏`;
   const who = next?.deity?.hindi || next?.occasion?.name;
   return who ? `कल सुनिए — ${who} की एक और अद्भुत कथा 🙏` : null;
 }
