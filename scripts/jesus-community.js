@@ -193,6 +193,8 @@ async function redo(dir, n) {
 async function main() {
   const today = process.env.COMMUNITY_DATE || new Date().toISOString().slice(0, 10);
   if (process.env.COMMUNITY_REDO) return redo(path.join(ROOT, 'reports', 'community', today), Number(process.env.COMMUNITY_REDO));
+  // COMMUNITY_SEND=1: send that week's saved posts to Telegram again, nothing new made.
+  if (process.env.COMMUNITY_SEND) return sendToTelegram(path.join(ROOT, 'reports', 'community', today));
   const coming = comingEpisodes(today);
   if (!coming.length) return console.log('No episodes in the coming week.');
   const outDir = path.join(ROOT, 'reports', 'community', today);
@@ -216,7 +218,7 @@ async function main() {
     } catch (e) {
       console.warn(`   ⚠️  No picture (${String(e.message).slice(0, 120)}): post it as a text poll`);
     }
-    fs.writeFileSync(path.join(outDir, `episode-${ep.n}.json`), JSON.stringify({ ...ep, plan: undefined, title: ep.plan.title, ...post, postAtUtc: `${eve}T${POST_UTC}:00Z` }, null, 2));
+    fs.writeFileSync(path.join(outDir, `episode-${ep.n}.json`), JSON.stringify({ ...ep, plan: undefined, title: ep.plan.title, ...post, postAtUtc: `${eve}T${POST_UTC}:00Z`, afterAtUtc: `${afterAt.replace(' ', 'T')}:00Z`, when }, null, 2));
     md.push(`## Episode ${ep.n}: ${ep.plan.title}`, '',
       `**Schedule for:** ${DAYS[weekday(eve)]} ${eve}, ${POST_UTC} UTC (${eastern(eve, POST_UTC)}). The episode is out ${when}.`, '',
       ...(fs.existsSync(path.join(outDir, file)) ? [`![Episode ${ep.n}](${file})`, ''] : []),
@@ -227,9 +229,74 @@ async function main() {
   }
   fs.writeFileSync(path.join(outDir, 'README.md'), md.join('\n'));
   console.log(`✅ ${coming.length} posts in reports/community/${today}/`);
+  await sendToTelegram(outDir);
 }
 
-module.exports = { comingEpisodes, postImage, eastern };
+/** "Mon 28 Dec, 22:00 UTC · 3:30 AM IST (Tue)" for an ISO time. */
+function bothTimes(iso) {
+  const t = new Date(iso);
+  const utc = t.toLocaleString('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const ist = t.toLocaleString('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  return `${utc} UTC · ${ist} IST`;
+}
+
+const html = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * Sends the week's posts to the owner's own Telegram chat (TELEGRAM_BOT_TOKEN
+ * + TELEGRAM_OWNER_CHAT, a private chat id — never StoryByte's public
+ * channel: the Life of Jesus stays off StoryByte): each episode's picture
+ * with its post text, then its poll and its "it's out" text. The texts are
+ * in <code> blocks, so a tap copies them. Unset, it lists the chats that
+ * have messaged the bot (to find the id) and skips; never throws.
+ */
+async function sendToTelegram(dir) {
+  const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  const chat = (process.env.TELEGRAM_OWNER_CHAT || '').trim();
+  if (!token) return console.log('📵 Telegram: no TELEGRAM_BOT_TOKEN, not sent');
+  const call = async (method, body) => {
+    const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, { method: 'POST', body });
+    const json = await res.json().catch(() => ({}));
+    if (!json.ok) throw new Error(json.description || `HTTP ${res.status}`);
+    return json.result;
+  };
+  try {
+    if (!chat) {
+      // Setup help: who has messaged the bot privately (send it /start first).
+      const updates = await call('getUpdates', new URLSearchParams({ limit: '50' }));
+      const people = [...new Map(updates.map((u) => u.message?.chat).filter((c) => c?.type === 'private')
+        .map((c) => [c.id, `${c.id} (${c.first_name || ''}${c.username ? ` @${c.username}` : ''})`])).values()];
+      return console.log(`📵 Telegram: set the TELEGRAM_OWNER_CHAT secret to your chat id. Private chats with the bot: ${people.join(', ') || 'none — send the bot /start first'}`);
+    }
+    const posts = fs.readdirSync(dir).filter((f) => /^episode-\d+\.json$/.test(f))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).sort((a, b) => a.n - b.n);
+    if (!posts.length) return console.log('📵 Telegram: no posts to send');
+    const say = (text) => call('sendMessage', new URLSearchParams({ chat_id: chat, text, parse_mode: 'HTML', disable_web_page_preview: 'true' }));
+    await say(`🕊️ <b>The Life of Jesus — this week's community posts</b>\n\nYouTube Studio → Create → Post on TheMysteryJesus. ` +
+      `Add the picture, paste the text, then <b>Schedule</b> for the time shown. Check the episode numbers against the channel.`);
+    for (const p of posts) {
+      const caption = `<b>Episode ${p.n}: ${html(p.title)}</b>\n📅 Schedule: ${bothTimes(p.postAtUtc)}\n(episode out ${html(p.when || p.date)})\n\n<code>${html(p.text)}</code>`;
+      const img = path.join(dir, `episode-${p.n}.jpg`);
+      if (fs.existsSync(img)) {
+        const form = new FormData();
+        form.append('chat_id', chat);
+        form.append('parse_mode', 'HTML');
+        form.append('caption', caption.slice(0, 1024));
+        form.append('photo', new Blob([fs.readFileSync(img)], { type: 'image/jpeg' }), `episode-${p.n}.jpg`);
+        await call('sendPhoto', form);
+      } else {
+        await say(caption);
+      }
+      await say(`<b>Episode ${p.n} — or as a poll</b> (no picture):\n<code>${html([p.question, ...(p.poll || []).map((o) => `○ ${o}`)].join('\n'))}</code>\n\n` +
+        `<b>After it's out</b> — Create → Post → Video → Episode ${p.n}${p.afterAtUtc ? `, ${bothTimes(p.afterAtUtc)}` : ''}:\n<code>${html(p.after || '')}</code>`);
+    }
+    console.log(`📨 Telegram: ${posts.length} posts sent`);
+  } catch (e) {
+    console.warn(`⚠️  Telegram: ${String(e.message).slice(0, 160)}`);
+  }
+}
+
+module.exports = { comingEpisodes, postImage, eastern, bothTimes, sendToTelegram };
 
 if (require.main === module) {
   main().catch((e) => {
