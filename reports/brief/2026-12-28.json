@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-28",
+  "deity": "krishna",
+  "deityName": "श्री कृष्ण",
+  "katha": "Why Jagannath's wooden forms are replaced every twelve years and the sacred 'Brahma padartha' is moved in darkness (Nabakalebara, Jagannath temple tradition)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "Nabakalebara, Jagannath temple tradition",
+  "folk": false,
+  "angle": "क्यों जगन्नाथ के लकड़ी के स्वरूप बारह साल में बदलते हैं?",
+  "titleWords": [
+    "कर्माबाई",
+    "खिचड़ी",
+    "जगन्नाथ"
+  ],
+  "score": 4.5,
+  "why": [
+    "score 4.5: O9 \"कर्माबाई की खिचड़ी के लिए क्यों तरसे भगवान जगन्नाथ?#Jagannath#shorts\" (11.2x  Dev Aagman's usual) + seldom-told bonus 1.5",
+    "bonus 1.5"
+  ],
+  "trendingDeities": [
+    "krishna 32",
+    "hanuman 18",
+    "shiva 5",
+    "shani 3"
+  ],
+  "calendarDefault": "shiva: Shiva appears as an endless pillar of light before Brahma and Vishnu (Jyotirlinga)",
+  "genericSignals": [
+    "Y7",
+    "Y9",
+    "O10",
+    "I2",
+    "I6",
+    "G1",
+    "G2",
+    "G3",
+    "G5"
+  ],
+  "candidates": [
+    {
+      "katha": "Why Jagannath's wooden forms are replaced every twelve years and the sacred 'Brahma padartha' is moved in darkness (Nabakalebara, Jagannath temple tradition)",
+      "score": 4.5,
+      "lesser": true,
+      "signals": [
+        "O9"
+      ]
+    },
+    {
+      "katha": "Makhan chor — baby Krishna stealing butter and Yashoda catching him",
+      "score": 3,
+      "lesser": false,
+      "signals": [
+        "O3"
+      ]
+    },
+    {
+      "katha": "Yashoda sees the whole universe inside little Krishna's mouth",
+      "score": 3,
+      "lesser": false,
+      "signals": [
+        "O7"
+      ]
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Sampati, Jatayu's elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)",
+      "score": 2,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "Ni0DdpkwQDw",
+        "title": "जब बाली ने हनुमान जी को ललकारा! 😱🚩 | Bali vs Hanuman",
+        "channel": " Dev Aagman",
+        "channelId": "UC3LhSUv9LpBhC9wXHE1fq4g",
+        "views": 1556540,
+        "published": "2026-12-25T04:25:05Z",
+        "length": 150,
+        "perHour": 24622
+      },
+      {
+        "id": "girfPJpMd5w",
+        "title": "कालिया के फन पर कान्हा | krishna leela | krishna | kanha | #shorts",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 1070891,
+        "published": "2026-12-26T00:00:20Z",
+        "length": 41,
+        "perHour": 24544
+      },
+      {
+        "id": "10DT9p5UXCc",
+        "title": "🍓 कान्हा की नटखट अदाएँ और राधा रानी का प्यारा साथ ❤️✨ #radhakrishna #radha #krishna #love #shorts",
+        "channel": "Bhakti.era2002",
+        "channelId": "UC_IY3ODFy9P4O2CMEGCEmDA",
+        "views": 916910,
+        "published": "2026-12-25T17:32:52Z",
+        "length": 13,
+        "perHour": 18306
+      },
+      {
+        "id": "FNaR87j5C7g",
+        "title": "एक राम भक्त की कहानी 🚩🙏 जय श्री राम 🚩🙏#shorts #jayshreeram #ram #bhakti #viralvideo  #trending",
+        "channel": "Aayush Maurya12x",
+        "channelId": "UCruhUQuBD3IFlkc00-hg6Pg",
+        "views": 255568,
+        "published": "2026-12-27T04:56:22Z",
+        "length": 6,
+        "perHour": 17389
+      },
+      {
+        "id": "v3vo4197eFw",
+        "title": "कर्ण के बल को मान गए ठाकुर जी  अर्जुन का रथ क्यों जल गया? #shortsfeed #shorts #anirudh #ytshorts #yt",
+        "channel": "BhaktiSagar53",
+        "channelId": "UCAeDb-ERWymc6nzDJbxnj9g",
+        "views": 712761,
+        "published": "2026-12-26T01:59:07Z",
+        "length": 180,
+        "perHour": 17113
+      },
+      {
+        "id": "BtDdL38O-Yg",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Sonu ff vlog",
+        "channelId": "UC5347cFbIsq47SZ2cE-S6ZA",
+        "views": 282300,
+        "published": "2026-12-27T02:30:24Z",
+        "length": 6,
+        "perHour": 16480
+      },
+      {
+        "id": "CYKLX6Ajt3Y",
+        "title": "🌺 अच्युतम केशवं कृष्ण दामोदरं 🙏❤️ | श्री कृष्ण भजन l #krishnastatus  #vrindavan #krishnabhajan",
+        "channel": "Anandi",
+        "channelId": "UCiA7twQ3Y4RcGXBD0F98p5Q",
+        "views": 938715,
+        "published": "2026-12-25T08:21:34Z",
+        "length": 11,
+        "perHour": 15836
+      },
+      {
+        "id": "e3wTpUb8xwg",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Pahuche Brijbhushan Sharan Singh #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 183787,
+        "published": "2026-12-27T07:21:46Z",
+        "length": 34,
+        "perHour": 14974
+      },
+      {
+        "id": "86Y7ck67nak",
+        "title": "सोने से पहले हनुमान जी की ये चोपाई 3 बार बोले🙏#हनुमानजी #हनुमानचालीसा #सोनेसेपहले #भक्ति #चौपाई",
+        "channel": "Divyansh Dhaka",
+        "channelId": "UCdBWSXKdl1VH38Uopbbn35w",
+        "views": 452372,
+        "published": "2026-12-26T11:16:30Z",
+        "length": 28,
+        "perHour": 13979
+      },
+      {
+        "id": "2j_2cqAFPuE",
+        "title": "कर्ण का आखिरी दान देखकर रो पड़े भगवान कृष्ण! 😢🙏 #radhakrishna #premanandiipravachan #reels #short",
+        "channel": "AY Shreeji  0014",
+        "channelId": "UCAq60-ntJDMx-bvz-RohXtw",
+        "views": 521365,
+        "published": "2026-12-26T02:09:25Z",
+        "length": 50,
+        "perHour": 12569
+      },
+      {
+        "id": "x2kMPnVk6SE",
+        "title": "5 शनिवार का संकल्प 🔱 हनुमान जी के आगे चौमुखी दीपक जलाएं #shorts #hanuman #shanivaar #upay",
+        "channel": "Life with Shilpi ",
+        "channelId": "UC1zqcHL9xEPU4ubLXfO9STA",
+        "views": 621323,
+        "published": "2026-12-25T15:29:24Z",
+        "length": 58,
+        "perHour": 11915
+      },
+      {
+        "id": "Q01b4S_4fMk",
+        "title": "पिप्पलाद ने शनि को क्यों जलाया था 😱 | Pippalad Shani Katha",
+        "channel": "Savayra 2.0",
+        "channelId": "UCxoo6J18Zt2uYGtnVz4eK5A",
+        "views": 431389,
+        "published": "2026-12-26T07:11:17Z",
+        "length": 135,
+        "perHour": 11836
+      }
+    ],
+    "outliers": [
+      {
+        "id": "Ni0DdpkwQDw",
+        "title": "जब बाली ने हनुमान जी को ललकारा! 😱🚩 | Bali vs Hanuman",
+        "channel": " Dev Aagman",
+        "channelId": "UC3LhSUv9LpBhC9wXHE1fq4g",
+        "views": 1556540,
+        "published": "2026-12-25T04:25:05Z",
+        "length": 150,
+        "ratio": 1157.3
+      },
+      {
+        "id": "girfPJpMd5w",
+        "title": "कालिया के फन पर कान्हा | krishna leela | krishna | kanha | #shorts",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 1070891,
+        "published": "2026-12-26T00:00:20Z",
+        "length": 41,
+        "ratio": 951.1
+      },
+      {
+        "id": "daK3DhOyi9M",
+        "title": "नन्हे कान्हा की माखन चोरी | बाल कृष्ण की सबसे प्यारी लीला! #krishna #krishnacartoon",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 110103,
+        "published": "2026-12-17T00:00:17Z",
+        "length": 32,
+        "ratio": 97.8
+      },
+      {
+        "id": "XcDFRvdUB3E",
+        "title": "सबसे विशाल कौन था? 😱 भीम से श्रीकृष्ण तक #Shorts",
+        "channel": " Dev Aagman",
+        "channelId": "UC3LhSUv9LpBhC9wXHE1fq4g",
+        "views": 76578,
+        "published": "2026-12-26T04:15:22Z",
+        "length": 166,
+        "ratio": 56.9
+      },
+      {
+        "id": "v3vo4197eFw",
+        "title": "कर्ण के बल को मान गए ठाकुर जी  अर्जुन का रथ क्यों जल गया? #shortsfeed #shorts #anirudh #ytshorts #yt",
+        "channel": "BhaktiSagar53",
+        "channelId": "UCAeDb-ERWymc6nzDJbxnj9g",
+        "views": 712761,
+        "published": "2026-12-26T01:59:07Z",
+        "length": 180,
+        "ratio": 27.4
+      },
+      {
+        "id": "10DT9p5UXCc",
+        "title": "🍓 कान्हा की नटखट अदाएँ और राधा रानी का प्यारा साथ ❤️✨ #radhakrishna #radha #krishna #love #shorts",
+        "channel": "Bhakti.era2002",
+        "channelId": "UC_IY3ODFy9P4O2CMEGCEmDA",
+        "views": 916910,
+        "published": "2026-12-25T17:32:52Z",
+        "length": 13,
+        "ratio": 20.3
+      },
+      {
+        "id": "ALcqyp8ZdWA",
+        "title": "कान्हा का विराट रूप एक पल में | krishna leela | कृष्णा लीला | #shorts #krishna",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 14595,
+        "published": "2026-12-19T02:37:05Z",
+        "length": 35,
+        "ratio": 13
+      },
+      {
+        "id": "kteQxdem_HI",
+        "title": "🌧️ पीली छतरी लेकर बारिश में निकले नन्हे लड्डू गोपाल 😍💛🙏 #shorts #radhakrishna #krishna #love",
+        "channel": "Bhakti.era2002",
+        "channelId": "UC_IY3ODFy9P4O2CMEGCEmDA",
+        "views": 575559,
+        "published": "2026-12-25T12:22:05Z",
+        "length": 13,
+        "ratio": 12.7
+      },
+      {
+        "id": "xToksCFtePs",
+        "title": "कर्माबाई की खिचड़ी के लिए क्यों तरसे भगवान जगन्नाथ?#Jagannath#shorts",
+        "channel": " Dev Aagman",
+        "channelId": "UC3LhSUv9LpBhC9wXHE1fq4g",
+        "views": 15011,
+        "published": "2026-12-25T12:30:46Z",
+        "length": 163,
+        "ratio": 11.2
+      },
+      {
+        "id": "5pSd51gMkjw",
+        "title": "जनक जी दसरथ जी को निमंत्रण क्यों नहीं दिया#anirudh #shorts #shortsfeed #viral #aniruddhacharyaji #yt",
+        "channel": "BhaktiSagar53",
+        "channelId": "UCAeDb-ERWymc6nzDJbxnj9g",
+        "views": 285337,
+        "published": "2026-12-23T07:53:28Z",
+        "length": 90,
+        "ratio": 11
+      }
+    ],
+    "comments": [],
+    "instagram": [
+      {
+        "caption": "बालाजी महाराज की कृपा होने वाली है, जो चाहते हो वो सब मिलने वाला है #bhakti #ram #bajrangbali #hanumanji #viral",
+        "likes": 43977,
+        "comments": 3074,
+        "at": "2026-12-23T15:02:01+0000"
+      },
+      {
+        "caption": "Lakshmi maa #bhakti #sketch #pencil #drawing #artist",
+        "likes": 38189,
+        "comments": 4319,
+        "at": "2026-12-25T02:35:17+0000"
+      },
+      {
+        "caption": "गुरुदेव 🚩🙇‍♂️ #today #jaishreeram #feedfeed #bhakti #like",
+        "likes": 45645,
+        "comments": 990,
+        "at": "2026-12-25T00:15:24+0000"
+      },
+      {
+        "caption": "श्री सोमनाथ महादेव मंदिर, प्रथम ज्योतिर्लिंग - गुजरात (सौराष्ट्र) दिनांक: 26 दिसंबर 2026, मार्गशीर्ष कृष्ण तृतीया युक्त चतुर्थी - शनिवार सायं श्रृंगार 122612653",
+        "likes": 40968,
+        "comments": 1397,
+        "at": "2026-12-26T13:25:09+0000"
+      },
+      {
+        "caption": "Premanand Ji Maharaj is one of the most respected spiritual voices, known for his deep wisdom, simple teachings, and powerful words about life, love, and devoti",
+        "likes": 33571,
+        "comments": 60,
+        "at": "2026-12-23T04:28:38+0000"
+      },
+      {
+        "caption": "🌿🪔 Happy Tulsi Pujan 🪔🌿 Tulsi is purity, Krishna is grace, May happiness always live in your place. Where Mother Tulsi is worshipped with love, Lord Krishna",
+        "likes": 32623,
+        "comments": 92,
+        "at": "2026-12-24T17:53:01+0000"
+      },
+      {
+        "caption": "Something that genuinely surprises me is that, after so many years of sharing my life in India, my spiritual practices, devotion, traditional lifestyle and jour",
+        "likes": 24739,
+        "comments": 377,
+        "at": "2026-12-22T04:06:48+0000"
+      },
+      {
+        "caption": "हर संकट दूर करें बजरंगबली 🚩✨#HanumanJi #ArtGallery #IndianArt #Bhakti #jaishriram🙏",
+        "likes": 23386,
+        "comments": 752,
+        "at": "2026-12-16T03:25:34+0000"
+      }
+    ],
+    "searches": [
+      "महादेव की कथा",
+      "महादेव",
+      "महादेव की कथा सुनाइए",
+      "महादेव की कथा सोमवार",
+      "महादेव की कथा बताइए",
+      "महादेव की कथाएं",
+      "महादेव की कथा सुनाओ",
+      "महादेव की कथा वार्ता",
+      "महादेव की कथा वागड़ी में",
+      "महादेव की कथा बताएं",
+      "महादेव की कथा कहानी",
+      "महादेव सोंग"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 10
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
+      }
+    ]
+  },
+  "errors": []
+}
