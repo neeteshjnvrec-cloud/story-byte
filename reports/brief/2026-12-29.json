@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-29",
+  "deity": "hanuman",
+  "deityName": "हनुमान जी",
+  "katha": "Bharat vows to enter the fire if Ram does not return on the very day the fourteen years end, and Hanuman races to tell him (Valmiki Ramayana, Yuddha Kanda / Ramcharitmanas)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "Valmiki Ramayana, Yuddha Kanda / Ramcharitmanas",
+  "folk": false,
+  "angle": "क्यों भरत ने राम न लौटें तो आग में कसम खाई?",
+  "titleWords": [
+    "राम भक्त"
+  ],
+  "score": 11.5,
+  "why": [
+    "score 11.5: Y2 \"एक राम भक्त की कहानी 🙏 🚩 Jay shree ram #shorts #emotional #hearttouc\" (27045/hour, 346096 views, BP Shorts); Y3 \"Dhanjay Singh Ke Yaha Ram Katha Me Dusre Din Bhi Lakho Log  Pahuche #d\" (18697/hour, 237606 views, Thakur Nanku ); Y4 \"एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #r\" (17901/hour, 502469 views, Simaran ffy); Y10 \"एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #r\" (13077/hour, 224015 views, All Funny Deshi) + seldom-told bonus 1.5",
+    "bonus 2.5"
+  ],
+  "trendingDeities": [
+    "hanuman 18",
+    "krishna 10",
+    "shiva 9",
+    "shani 3"
+  ],
+  "calendarDefault": "hanuman: Hanuman is reminded of his forgotten powers by Jambavan",
+  "genericSignals": [
+    "Y5",
+    "Y7",
+    "O1",
+    "O7",
+    "O9",
+    "O10",
+    "G1",
+    "G2",
+    "G5",
+    "G6",
+    "S3"
+  ],
+  "candidates": [
+    {
+      "katha": "Bharat vows to enter the fire if Ram does not return on the very day the fourteen years end, and Hanuman races to tell him (Valmiki Ramayana, Yuddha Kanda / Ramcharitmanas)",
+      "score": 11.5,
+      "lesser": true,
+      "signals": [
+        "Y2",
+        "Y3",
+        "Y4",
+        "Y10"
+      ]
+    },
+    {
+      "katha": "Hanuman carries the whole Sanjeevani mountain to save Lakshmana",
+      "score": 7,
+      "lesser": false,
+      "signals": [
+        "G3",
+        "G4",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ]
+    },
+    {
+      "katha": "Krishna fights Shiva himself to free his grandson Aniruddha from Banasura (Bhagavata Purana)",
+      "score": 5.5,
+      "lesser": true,
+      "signals": [
+        "Y1",
+        "Y11"
+      ]
+    },
+    {
+      "katha": "Mucukunda, who slept for ages, wakes and his gaze burns the invader Kalayavana whom Krishna led into the cave (Bhagavata Purana)",
+      "score": 3.5,
+      "lesser": true,
+      "signals": [
+        "Y8"
+      ]
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "QuFa-pXWKXQ",
+        "title": "#jay​ Shri Radhe Krishna #🙏🥰jayShriRadheKrishna#aniruddh​ Aacharya #Katha",
+        "channel": "Sarita Devi comedy",
+        "channelId": "UCJqSQjUpCTFNxkSvEPlFNow",
+        "views": 198311,
+        "published": "2026-12-28T12:55:01Z",
+        "length": 13,
+        "perHour": 29520
+      },
+      {
+        "id": "J0_9IdIyMJM",
+        "title": "एक राम भक्त की कहानी 🙏 🚩 Jay shree ram #shorts #emotional #hearttouching #ytshorts #chandaniyalori",
+        "channel": "BP Shorts",
+        "channelId": "UCuTOd36OI7TrEmyT73xXdBw",
+        "views": 346096,
+        "published": "2026-12-28T06:50:16Z",
+        "length": 36,
+        "perHour": 27045
+      },
+      {
+        "id": "1q9UxCHrc_k",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Dusre Din Bhi Lakho Log  Pahuche #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 237606,
+        "published": "2026-12-28T06:55:36Z",
+        "length": 30,
+        "perHour": 18697
+      },
+      {
+        "id": "mg0Gbv0ctUU",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 502469,
+        "published": "2026-12-27T15:33:54Z",
+        "length": 6,
+        "perHour": 17901
+      },
+      {
+        "id": "NSpPjkyC8Qc",
+        "title": "सुबह उठते ही महादेव का यह मंत्र सुन लिया तो आपकी काया पलट जाएगी 🔱🧿🤞🏻 #shorts #mahadev",
+        "channel": "Abhay Chaturvedi Jii Shorts {ACJS}",
+        "channelId": "UCYHkJUvd5-gxvmMuqcNnttQ",
+        "views": 681077,
+        "published": "2026-12-27T02:32:19Z",
+        "length": 60,
+        "perHour": 16573
+      },
+      {
+        "id": "gWsGcNjaegA",
+        "title": "Pick a husband. You only see the FEET",
+        "channel": "mitsi",
+        "channelId": "UCNxFqMXo82ZW4n0dI3bSPvg",
+        "views": 545429,
+        "published": "2026-12-27T10:35:52Z",
+        "length": 91,
+        "perHour": 16510
+      },
+      {
+        "id": "nNyFsGBJxf8",
+        "title": "Shri Krishnaपति और पत्नी के बीच कभी झगड़ा नहीं होगा😱😱#short #video #viral #trending  #bhajan",
+        "channel": "virender virender5315",
+        "channelId": "UCFMNoSEP5BTceWKtRnnYgkg",
+        "views": 544199,
+        "published": "2026-12-27T10:11:34Z",
+        "length": 41,
+        "perHour": 16273
+      },
+      {
+        "id": "girfPJpMd5w",
+        "title": "कालिया के फन पर कान्हा | krishna leela | krishna | kanha | #shorts",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 1071985,
+        "published": "2026-12-26T00:00:20Z",
+        "length": 41,
+        "perHour": 15851
+      },
+      {
+        "id": "zJ7hfFQOSys",
+        "title": "Jagannath Ji ne kathal🍐 ki chori ki😱 #shorts #shortsfeed #vrindavan #indreshji",
+        "channel": "Shreeyank Thakur",
+        "channelId": "UCennRUzW_0cITfRaK3zXxfw",
+        "views": 470958,
+        "published": "2026-12-27T13:30:20Z",
+        "length": 151,
+        "perHour": 15631
+      },
+      {
+        "id": "NTy84IrUB28",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "All Funny Deshi",
+        "channelId": "UC8f8HRi0ScsA09RjQCaOwaQ",
+        "views": 224015,
+        "published": "2026-12-28T02:30:18Z",
+        "length": 6,
+        "perHour": 13077
+      },
+      {
+        "id": "SLw9kSkqrEE",
+        "title": "#jay Shri Radhe Krishna #🙏🥰 jayShriRadheKrishna#aniruddh Aacharya #Katha",
+        "channel": "Pooja Goa Wali Comedy ",
+        "channelId": "UCZC2vriyoNjoFK6lOkPtRdQ",
+        "views": 436677,
+        "published": "2026-12-27T06:34:21Z",
+        "length": 61,
+        "perHour": 11782
+      },
+      {
+        "id": "2j_2cqAFPuE",
+        "title": "कर्ण का आखिरी दान देखकर रो पड़े भगवान कृष्ण! 😢🙏 #radhakrishna #premanandiipravachan #reels #short",
+        "channel": "AY Shreeji  0014",
+        "channelId": "UCAq60-ntJDMx-bvz-RohXtw",
+        "views": 771244,
+        "published": "2026-12-26T02:09:25Z",
+        "length": 50,
+        "perHour": 11779
+      }
+    ],
+    "outliers": [
+      {
+        "id": "NSpPjkyC8Qc",
+        "title": "सुबह उठते ही महादेव का यह मंत्र सुन लिया तो आपकी काया पलट जाएगी 🔱🧿🤞🏻 #shorts #mahadev",
+        "channel": "Abhay Chaturvedi Jii Shorts {ACJS}",
+        "channelId": "UCYHkJUvd5-gxvmMuqcNnttQ",
+        "views": 681077,
+        "published": "2026-12-27T02:32:19Z",
+        "length": 60,
+        "ratio": 193.8
+      },
+      {
+        "id": "gWsGcNjaegA",
+        "title": "Pick a husband. You only see the FEET",
+        "channel": "mitsi",
+        "channelId": "UCNxFqMXo82ZW4n0dI3bSPvg",
+        "views": 545429,
+        "published": "2026-12-27T10:35:52Z",
+        "length": 91,
+        "ratio": 158.2
+      },
+      {
+        "id": "e3wTpUb8xwg",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Pahuche Brijbhushan Sharan Singh #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 296526,
+        "published": "2026-12-27T07:21:46Z",
+        "length": 34,
+        "ratio": 76.7
+      },
+      {
+        "id": "1q9UxCHrc_k",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Dusre Din Bhi Lakho Log  Pahuche #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 237606,
+        "published": "2026-12-28T06:55:36Z",
+        "length": 30,
+        "ratio": 61.5
+      },
+      {
+        "id": "oXwa0RCaQBg",
+        "title": "Pawan Singh Ke Bhai Dhanjay Singh Ne Karvaya Ram Katha #pawansingh #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 186268,
+        "published": "2026-12-26T06:39:31Z",
+        "length": 34,
+        "ratio": 48.2
+      },
+      {
+        "id": "JohisoEHLns",
+        "title": "She was BANNED from giving birth on any day of the year",
+        "channel": "mitsi",
+        "channelId": "UCNxFqMXo82ZW4n0dI3bSPvg",
+        "views": 132795,
+        "published": "2026-12-25T22:53:35Z",
+        "length": 84,
+        "ratio": 38.5
+      },
+      {
+        "id": "kKb62jzwMTA",
+        "title": "🧿",
+        "channel": "Abhay Chaturvedi Jii Shorts {ACJS}",
+        "channelId": "UCYHkJUvd5-gxvmMuqcNnttQ",
+        "views": 125524,
+        "published": "2026-12-27T17:42:30Z",
+        "length": 118,
+        "ratio": 35.7
+      },
+      {
+        "id": "vs9vuHYdVVA",
+        "title": "जब सूर्यदेव को अपने रथ में जोतने पड़े दो साधारण गधे! 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 3588916,
+        "published": "2026-12-27T13:51:04Z",
+        "length": 140,
+        "ratio": 18.3
+      },
+      {
+        "id": "qHjfxPCymbg",
+        "title": "26 दिसम्बर 2026 साल के आखिरी शनिवार को इस मंत्र को 11 बार सुनिए और शनिदेव को प्रसन्न कीजिए 🧿 #shorts",
+        "channel": "Abhay Chaturvedi Jii Shorts {ACJS}",
+        "channelId": "UCYHkJUvd5-gxvmMuqcNnttQ",
+        "views": 44101,
+        "published": "2026-12-26T01:30:39Z",
+        "length": 51,
+        "ratio": 12.6
+      },
+      {
+        "id": "ga2ljMmKL5Q",
+        "title": "अकाल मृत्यु को काट देता है यह मंत्र #shorts",
+        "channel": "Abhay Chaturvedi Jii Shorts {ACJS}",
+        "channelId": "UCYHkJUvd5-gxvmMuqcNnttQ",
+        "views": 38699,
+        "published": "2026-12-28T03:33:37Z",
+        "length": 65,
+        "ratio": 11
+      }
+    ],
+    "comments": [
+      {
+        "text": "I want Loki…………….please…",
+        "likes": 1,
+        "video": "Pick a husband. You only see the FEET",
+        "channel": "mitsi"
+      },
+      {
+        "text": "3 but where did loik put it?",
+        "likes": 0,
+        "video": "Pick a husband. You only see the FEET",
+        "channel": "mitsi"
+      },
+      {
+        "text": "What about the 6 days?",
+        "likes": 0,
+        "video": "She was BANNED from giving birth on any day of the year",
+        "channel": "mitsi"
+      },
+      {
+        "text": "Lesbian story?",
+        "likes": 0,
+        "video": "She was BANNED from giving birth on any day of the year",
+        "channel": "mitsi"
+      }
+    ],
+    "instagram": [],
+    "searches": [
+      "हनुमान जी की कथा",
+      "हनुमान जी की कथा सुनाइए",
+      "हनुमान जी की कथाएं",
+      "हनुमान जी की कथा सुनाते हैं",
+      "हनुमान जी",
+      "हनुमान जी की कथा बताइए",
+      "हनुमान जी की कथा दीजिए",
+      "हनुमान जी की कथा बागेश्वर धाम",
+      "हनुमान जी की कथा रामायण",
+      "हनुमान जी वाला",
+      "हनुमान जी की कथा वीडियो",
+      "हनुमान जी की कथा भाग 1"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 8
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "lakshmi narayan ki katha",
+        "views": 2
+      }
+    ]
+  },
+  "errors": [
+    "Instagram #bhakti: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session ",
+    "Instagram #sanatandharma: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session "
+  ]
+}
