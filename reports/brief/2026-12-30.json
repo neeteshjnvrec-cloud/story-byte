@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-30",
+  "deity": "ganesh",
+  "deityName": "गणपति बप्पा",
+  "katha": "Why Ganesha's idol is immersed in water after Ganesh Chaturthi (Ganesha Purana / living tradition)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "Ganesha Purana / living tradition",
+  "folk": false,
+  "angle": "गणपति बप्पा का विसर्जन क्यों किया जाता है?",
+  "titleWords": [
+    "गणपति बप्पा"
+  ],
+  "score": 3.5,
+  "why": [
+    "score 3.5: G9 \"गणपति बप्पा की बात\" (a YouTube search suggestion) + seldom-told bonus 1.5",
+    "bonus 2.5"
+  ],
+  "trendingDeities": [
+    "hanuman 21",
+    "shiva 18",
+    "krishna 15",
+    "devi 9"
+  ],
+  "calendarDefault": "ganesh: How the mouse Mooshak became Ganesha's vahana",
+  "genericSignals": [
+    "Y3",
+    "Y12",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G10",
+    "S2"
+  ],
+  "candidates": [
+    {
+      "katha": "Why Ganesha's idol is immersed in water after Ganesh Chaturthi (Ganesha Purana / living tradition)",
+      "score": 3.5,
+      "lesser": true,
+      "signals": [
+        "G9"
+      ]
+    },
+    {
+      "katha": "Ganesha swallows the fire-demon Analasura and only durva grass cools him: why durva is offered (Ganesha Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Tulsi is never offered to Ganesha: the curse Tulsi and Ganesha gave each other (Brahma Vaivarta Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Ravana carries Shiva's Atmalinga, and Ganesha as a cowherd boy sets it down at Gokarna (Shiva Purana / folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Ganesha as Vakratunda defeats the demon of jealousy, Matsarasura (Mudgala Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Parashurama's axe breaks Ganesha's tusk at Kailash and he becomes Ekadanta (Brahmanda Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Ganesha's marriage to Riddhi and Siddhi, and why he kept stopping everyone else's weddings (Shiva Purana / folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "The demon Gajamukhasura, struck by Ganesha's broken tusk, becomes his mouse Mooshak (Ganesha Purana)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "zw92HoMAhiM",
+        "title": "पार्वती ने पूछा, ये खोपड़ियाँ किसकी हैं? महादेव बोले, तुम्हारी 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 2887464,
+        "published": "2026-12-28T07:30:28Z",
+        "length": 148,
+        "perHour": 79929
+      },
+      {
+        "id": "Db0O8_O7YQA",
+        "title": "Nishkalank Mahadev: रोज़ समुद्र में डूब जाता है ये शिव मंदिर 😱🔱 5 शिवलिंग #shorts",
+        "channel": "DW ACADEMY",
+        "channelId": "UCWDmFPPo_twSWrCe6ZAqbuw",
+        "views": 1428790,
+        "published": "2026-12-28T10:52:47Z",
+        "length": 156,
+        "perHour": 43623
+      },
+      {
+        "id": "Ti-1VgW5fu0",
+        "title": "🙏 आखिर किसे मिला हनुमान जी का आशीर्वाद? 😱 चांदी की मूर्ति या सच्ची श्रद्धा 🚩 #HanumanJi #Shorts#ai",
+        "channel": "Satyam Ai video ",
+        "channelId": "UC3YJ5Dn7dl43YCbOip_y8sg",
+        "views": 1317864,
+        "published": "2026-12-28T12:31:15Z",
+        "length": 118,
+        "perHour": 42358
+      },
+      {
+        "id": "IJycUZCKaEg",
+        "title": "कान्हा की एक लात! 💥Shakatasura Vadh | krishna leela | krishna | #shorts",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 563297,
+        "published": "2026-12-29T00:00:12Z",
+        "length": 40,
+        "perHour": 28696
+      },
+      {
+        "id": "rPMuxE913po",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Teesre Din Pahuche Awadh Ojha Sir #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 340896,
+        "published": "2026-12-29T07:17:49Z",
+        "length": 34,
+        "perHour": 27634
+      },
+      {
+        "id": "Szh3QO2Ej7A",
+        "title": "Meera Bai Pichle Janam Mein Kaun Thi? 😳 माधवी गोपी की कथा | Krishna Leela #shorts",
+        "channel": "Abraa Kaa Dabra Show",
+        "channelId": "UC_-h6zsPJjqxa-Rb0k60Mxw",
+        "views": 334436,
+        "published": "2026-12-29T06:10:28Z",
+        "length": 179,
+        "perHour": 24849
+      },
+      {
+        "id": "ZvyBdZ-jtXE",
+        "title": "सोने से पहले यह काम जरुर करें #shorts #viral #premanandjimaharaj",
+        "channel": "SANT PREM MARG",
+        "channelId": "UCvZHCEoKYJ_vDbZRjeUAzCQ",
+        "views": 203917,
+        "published": "2026-12-29T11:02:59Z",
+        "length": 31,
+        "perHour": 23758
+      },
+      {
+        "id": "MW9ZVuRpnaw",
+        "title": "पूर्व सांसद धनंजय सिंह जी की 'मेरे राम मेरे कृष्ण' कथा के समापन पर विदा होतीं जया किशोरी जी🙏🏻❤️",
+        "channel": "Rulers in Purvanchal",
+        "channelId": "UCv-LAOmS64Xcn3i7xMQMHFA",
+        "views": 143250,
+        "published": "2026-12-29T11:32:25Z",
+        "length": 21,
+        "perHour": 17701
+      },
+      {
+        "id": "mg0Gbv0ctUU",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Simaran ffy",
+        "channelId": "UCckOMbzqDWgSuC9RehtOpqw",
+        "views": 906426,
+        "published": "2026-12-27T15:33:54Z",
+        "length": 6,
+        "perHour": 17409
+      },
+      {
+        "id": "1vQIdjnM5DA",
+        "title": "महादेव के नाम पर भीख मांग रहा था लड़का, फिर जो हुआ 😱 #mahadev #parvati #nandi #shorts #bholenath",
+        "channel": "Krishna Marg",
+        "channelId": "UCqg9_pXnLbu6_rMmS4iL1dA",
+        "views": 487897,
+        "published": "2026-12-28T11:30:02Z",
+        "length": 30,
+        "perHour": 15184
+      },
+      {
+        "id": "FqG4XBcE83k",
+        "title": "एक राम भक्त की कहानी 🚩 जय श्री राम🚩🙏 #shorts #trend #jaishreeram #ram #bhakti #viralvideo #trending",
+        "channel": "Sonu ff vlog",
+        "channelId": "UC5347cFbIsq47SZ2cE-S6ZA",
+        "views": 255892,
+        "published": "2026-12-29T02:30:11Z",
+        "length": 6,
+        "perHour": 14938
+      },
+      {
+        "id": "NSpPjkyC8Qc",
+        "title": "सुबह उठते ही महादेव का यह मंत्र सुन लिया तो आपकी काया पलट जाएगी 🔱🧿🤞🏻 #shorts #mahadev",
+        "channel": "Abhay Chaturvedi Jii Shorts {ACJS}",
+        "channelId": "UCYHkJUvd5-gxvmMuqcNnttQ",
+        "views": 822469,
+        "published": "2026-12-27T02:32:19Z",
+        "length": 60,
+        "perHour": 12635
+      }
+    ],
+    "outliers": [
+      {
+        "id": "zw92HoMAhiM",
+        "title": "पार्वती ने पूछा, ये खोपड़ियाँ किसकी हैं? महादेव बोले, तुम्हारी 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 2887464,
+        "published": "2026-12-28T07:30:28Z",
+        "length": 148,
+        "ratio": 610.6
+      },
+      {
+        "id": "Db0O8_O7YQA",
+        "title": "Nishkalank Mahadev: रोज़ समुद्र में डूब जाता है ये शिव मंदिर 😱🔱 5 शिवलिंग #shorts",
+        "channel": "DW ACADEMY",
+        "channelId": "UCWDmFPPo_twSWrCe6ZAqbuw",
+        "views": 1428790,
+        "published": "2026-12-28T10:52:47Z",
+        "length": 156,
+        "ratio": 511.6
+      },
+      {
+        "id": "girfPJpMd5w",
+        "title": "कालिया के फन पर कान्हा | krishna leela | krishna | kanha | #shorts",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 1072881,
+        "published": "2026-12-26T00:00:20Z",
+        "length": 41,
+        "ratio": 295
+      },
+      {
+        "id": "IJycUZCKaEg",
+        "title": "कान्हा की एक लात! 💥Shakatasura Vadh | krishna leela | krishna | #shorts",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 563297,
+        "published": "2026-12-29T00:00:12Z",
+        "length": 40,
+        "ratio": 154.9
+      },
+      {
+        "id": "e3wTpUb8xwg",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Pahuche Brijbhushan Sharan Singh #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 372379,
+        "published": "2026-12-27T07:21:46Z",
+        "length": 34,
+        "ratio": 93.3
+      },
+      {
+        "id": "rPMuxE913po",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Teesre Din Pahuche Awadh Ojha Sir #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 340896,
+        "published": "2026-12-29T07:17:49Z",
+        "length": 34,
+        "ratio": 85.4
+      },
+      {
+        "id": "1q9UxCHrc_k",
+        "title": "Dhanjay Singh Ke Yaha Ram Katha Me Dusre Din Bhi Lakho Log  Pahuche #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 321159,
+        "published": "2026-12-28T06:55:36Z",
+        "length": 30,
+        "ratio": 80.5
+      },
+      {
+        "id": "oXwa0RCaQBg",
+        "title": "Pawan Singh Ke Bhai Dhanjay Singh Ne Karvaya Ram Katha #pawansingh #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku ",
+        "channelId": "UCe144Opg9xYYdnmGuyE647Q",
+        "views": 216951,
+        "published": "2026-12-26T06:39:31Z",
+        "length": 34,
+        "ratio": 54.4
+      },
+      {
+        "id": "daK3DhOyi9M",
+        "title": "नन्हे कान्हा की माखन चोरी | बाल कृष्ण की सबसे प्यारी लीला! #krishna #krishnacartoon",
+        "channel": "Bhagwan ki Leela",
+        "channelId": "UC8FwaQB2Pm8WeCPkxevfG0g",
+        "views": 110565,
+        "published": "2026-12-17T00:00:17Z",
+        "length": 32,
+        "ratio": 30.4
+      },
+      {
+        "id": "vs9vuHYdVVA",
+        "title": "जब सूर्यदेव को अपने रथ में जोतने पड़े दो साधारण गधे! 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 4651253,
+        "published": "2026-12-27T13:51:04Z",
+        "length": 140,
+        "ratio": 23.6
+      }
+    ],
+    "comments": [
+      {
+        "text": "🔔 हर नया रहस्य सबसे पहले पाने के लिए bell दबाइए और All चुनिए। क्या आप समुद्र के अंदर पैदल चलकर निष्कलंक महादेव के दर्शन करना चाहेंगे? किसके साथ जाएँगे? 👇",
+        "likes": 142,
+        "video": "Nishkalank Mahadev: रोज़ समुद्र में डूब जाता है ये शिव मंदिर 😱🔱 5 शिवलिंग #shorts",
+        "channel": "DW ACADEMY"
+      },
+      {
+        "text": "ये अमरनाथ की प्रचलित अमर कथा है (लोक मान्यता)। आप में से किसने गुफा में कबूतर का जोड़ा देखा है?",
+        "likes": 108,
+        "video": "पार्वती ने पूछा, ये खोपड़ियाँ किसकी हैं? महादेव बोले, तुम्हारी 😳",
+        "channel": "Secret Side Facts"
+      },
+      {
+        "text": "कथा कहने वाले और करवाने वाले दोनों पैसे वाले हैं इसमें दोनों का भला होने वाला नहीं है क्योंकि दोनों ही दिखावा करने वाले लोग हैं",
+        "likes": 1,
+        "video": "Dhanjay Singh Ke Yaha Ram Katha Me Teesre Din Pahuche Awadh Ojha Sir #dhananjaysingh #shorts #short",
+        "channel": "Thakur Nanku "
+      }
+    ],
+    "instagram": [],
+    "searches": [
+      "गणपति बप्पा की कथा",
+      "गणपति बप्पा",
+      "गणपति बप्पा कथा",
+      "गणपति बप्पा मोरया",
+      "ganpati bappa कथा",
+      "गणपति बप्पा की मूर्ति",
+      "गणपति बाबा की कथा",
+      "गणपति जी की कथा",
+      "गणपति बप्पा की बात",
+      "गणपति बप्पा मोरया मंगल मूर्ति मोरया",
+      "गणपति बप्पा की वीडियो",
+      "गणपति बप्पा कैसे बनाते हैं"
+    ],
+    "ours": [
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "lakshmi narayan ki katha",
+        "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
+      }
+    ]
+  },
+  "errors": [
+    "Instagram #bhakti: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session ",
+    "Instagram #sanatandharma: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session "
+  ]
+}
