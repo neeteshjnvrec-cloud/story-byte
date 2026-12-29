@@ -198,6 +198,13 @@
       "title": "The Children, the Rich Young Man and Zacchaeus",
       "description": "Jesus welcomes the humble, challenges the wealthy, and heals the blind on the road to Jerusalem, revealing the kingdom’s true values. From children to a rich young man, a desperate beggar, and a tax collector, each encounter reshapes lives before He reaches Bethany.",
       "summary": "The disciples try to shoo away children, but Jesus stops them, saying, “Let the little children come to me, and do not hinder them, for the kingdom of heaven belongs to such as these.” While the crowd watches, a rich young man asks, “Good Teacher, what must I do to inherit eternal life?” Jesus answers, “If you want to be perfect, sell what you you have, give to the poor, and come, follow me,” then adds, “It is easier for a camel to go through the eye of a needle than for a rich man to enter the kingdom of God.” The young man leaves sorrowful, unable to part with his wealth. Near Jericho a blind beggar named Bartimaeus cries, “Son of David, have mercy on me!” Jesus calls him forward, asks what he desires, and Bartimaeus replies, “Lord, that I may receive my sight.” Jesus says, “Go, your faith has healed you,” and Bartimaeus immediately receives his sight and follows Jesus with gratitude. In Jericho, the short tax collector Zacchaeus climbs a sycamore tree to see Jesus. Jesus looks up, calls, “Zacchaeus, come down quickly, for I must stay at your house today,” and spends the evening there. Moved, Zacchaeus declares he will give half his possessions to the poor and repay fourfold anyone he has wronged, prompting Jesus to proclaim, “Today salvation has come to this house.” The episode closes as Jesus arrives in Bethany, six days before Passover, ready for the final days ahead."
+    },
+    {
+      "season": "1",
+      "episode": "29",
+      "title": "Palm Sunday: Jesus Enters Jerusalem",
+      "description": "In Bethany, a fragrant act of devotion prepares Jesus for his destiny, and in Jerusalem crowds proclaim Him king as He rides on a humble donkey, only to weep over the city’s fate and cleanse its temple.",
+      "summary": "At a dinner in Bethany, Mary takes a jar of costly perfume and pours it over Jesus' feet, anointing them. Judas objects, saying the perfume could have been sold, but Jesus replies, “She has done what she could; she has prepared my body for burial.” The scene sets a poignant contrast between devotion and betrayal. The next day Jesus rides into Jerusalem on a colt, fulfilling prophecy. The people spread their cloaks and palm branches on the road and shout, “Hosanna! Blessed is he who comes in the name of the Lord!” Their jubilant cries echo the royal welcome foretold in Scripture. Seeing the city, Jesus weeps, saying, “Jerusalem, Jerusalem, how often I have longed to gather your children together, as a hen gathers her chicks under her wings.” He then enters the temple and drives out the money changers, declaring, “It is written, ‘My house shall be a house of prayer,’ but you have made it a den of thieves.” As the crowds disperse, the chief priests begin seeking a way to put Him to death."
     }
   ],
   "characters": [
@@ -207,20 +214,14 @@
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
     },
     {
-      "name": "Zacchaeus",
-      "role": "a rich, short tax collector of Jericho",
-      "look": "Zacchaeus: a short man with a round face and a trimmed beard in an expensive purple robe"
+      "name": "Judas",
+      "role": "Judas Iscariot, the disciple who betrays Jesus",
+      "look": "Judas Iscariot: a man with a dark beard, a guarded face and a dark red robe, a money bag at his belt"
     },
     {
-      "name": "Bartimaeus",
-      "role": "a blind beggar of Jericho",
-      "look": "Bartimaeus: a thin blind beggar in a worn cloak sitting by the roadside"
-    },
-    {
-      "name": "Rich Young Man",
-      "nativeName": "Νεανίας πλούσιος",
-      "role": "Seeker of eternal life",
-      "look": "A well-dressed young man of about twenty, with neat hair and a confident bearing"
+      "name": "Mary of Bethany",
+      "role": "sister of Martha and Lazarus",
+      "look": "Mary of Bethany: a quiet young woman with long dark hair in a soft green robe"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
