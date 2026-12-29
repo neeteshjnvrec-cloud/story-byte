@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:04:19.883Z",
+  "generatedAt": "2026-12-29T23:54:40.808Z",
   "youtube": {
     "handle": "@LatestStories4u",
     "channelId": "UCV2KpSzvpHxLpDOMaj07Vhw",
@@ -8,8 +8,8 @@
         "id": "Sak4w8NjkFA",
         "format": "video",
         "title": "त्रिपुरारी ने क्यों एक तीर से तीन शहर नष्ट किए? | महादेव की कथा #mahadev #harharmahadev",
-        "views": 12,
-        "age": "7 days ago",
+        "views": 13,
+        "age": "8 days ago",
         "length": "11:10",
         "published": "2026-12-21T07:00:00Z",
         "likes": 0
@@ -21,8 +21,8 @@
         "views": 11,
         "age": "2 weeks ago",
         "length": "10:53",
-        "published": "2026-12-14T09:29:08Z",
-        "likes": 0
+        "likes": 0,
+        "published": "2026-12-14T09:29:08Z"
       },
       {
         "id": "r82OIsO0ueA",
@@ -39,7 +39,7 @@
         "format": "video",
         "title": "महादेव की कथा: अनंत प्रकाश स्तम्भ में प्रकट हुए",
         "views": 12,
-        "age": "4 weeks ago",
+        "age": "1 month ago",
         "length": "16:45",
         "likes": 1,
         "published": "2026-11-29T14:32:22Z"
@@ -229,7 +229,7 @@
         "format": "video",
         "title": "The Friendship Files: Modi, Adani and the Rise of an Empire | Viral Documentary | Must Watch",
         "views": 93,
-        "age": "1 month ago",
+        "age": "2 months ago",
         "length": "36:10",
         "likes": 6,
         "published": "2026-10-29T16:17:12Z"
@@ -694,10 +694,18 @@
     ],
     "shorts": [
       {
+        "id": "2pcZZogsEBw",
+        "format": "short",
+        "title": "हनुमान जी और भरत की अग्नि का रहस्य",
+        "views": 2165,
+        "published": "2026-12-29T13:00:29Z",
+        "likes": 17
+      },
+      {
         "id": "ZX_tDGodInQ",
         "format": "short",
         "title": "Happy New Year 2027 #2027 #new",
-        "views": 2,
+        "views": 11,
         "published": "2026-12-28T18:33:29Z",
         "likes": 0
       },
@@ -713,7 +721,7 @@
         "id": "rDdz4x1auaQ",
         "format": "short",
         "title": "आज तुलसी पूजन — दुल्हन पौधा, दूल्हा पत्थर क्यों? 🌿 #shorts #bhakti",
-        "views": 152,
+        "views": 153,
         "published": "2026-12-25T12:39:17Z",
         "likes": 11
       },
@@ -1017,7 +1025,7 @@
         "id": "7RV7WdzdRis",
         "format": "short",
         "title": "😲 हनुमान जी: किष्किंधा में पहली बार राम से मिलेंगे? #shorts",
-        "views": 423,
+        "views": 424,
         "likes": 15,
         "published": "2026-11-17T05:46:49Z"
       },
@@ -1075,16 +1083,8 @@
         "title": "😊 कृष्ण: भाई दूज पर अनकही तिलक की कहानी #shorts",
         "views": 7,
         "likes": 0,
-        "published": "2026-11-11T03:38:56Z"
-      },
-      {
-        "id": "2pcZZogsEBw",
-        "format": "short",
-        "title": "हनुमान जी और भरत की अग्नि का रहस्य",
-        "views": 0,
-        "likes": 0,
-        "published": "2026-12-28T19:47:38Z",
-        "length": 126
+        "published": "2026-11-11T03:38:56Z",
+        "length": 114
       },
       {
         "id": "HNyN4Lf1W3I",
@@ -1822,6 +1822,18 @@
         "keptAtHalf": 59
       },
       {
+        "id": "DlkSf1QC2H0",
+        "title": "मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 | Narasimha Murti Making | Clay Sculpture #bhakti #shorts",
+        "published": "2026-06-20T07:30:24Z",
+        "format": "short",
+        "length": 11,
+        "views": 1231,
+        "avgViewSec": 11,
+        "avgViewPercent": 104,
+        "keptAt3s": 124,
+        "keptAtHalf": 111
+      },
+      {
         "id": "hNIGyEOiDnI",
         "title": "Nature lovers #Nature #trending #shorts #viral",
         "published": "2026-10-04T07:30:30Z",
@@ -1844,18 +1856,6 @@
         "avgViewPercent": 117,
         "keptAt3s": 133,
         "keptAtHalf": 132
-      },
-      {
-        "id": "DlkSf1QC2H0",
-        "title": "मिट्टी से प्रकट हुए भगवान नरसिंह 🦁🔥 | Narasimha Murti Making | Clay Sculpture #bhakti #shorts",
-        "published": "2026-06-20T07:30:24Z",
-        "format": "short",
-        "length": 11,
-        "views": 1206,
-        "avgViewSec": 11,
-        "avgViewPercent": 104,
-        "keptAt3s": 124,
-        "keptAtHalf": 111
       },
       {
         "id": "3TIWby74QIs",
@@ -1911,11 +1911,11 @@
         "published": "2026-06-23T11:30:23Z",
         "format": "short",
         "length": 11,
-        "views": 668,
+        "views": 674,
         "avgViewSec": 13,
-        "avgViewPercent": 125,
-        "keptAt3s": 151,
-        "keptAtHalf": 133
+        "avgViewPercent": 124,
+        "keptAt3s": 150,
+        "keptAtHalf": 131
       },
       {
         "id": "fWQteJcXP0g",
@@ -1923,7 +1923,7 @@
         "published": "2026-12-20T13:00:31Z",
         "format": "short",
         "length": 127,
-        "views": 641,
+        "views": 642,
         "avgViewSec": 59,
         "avgViewPercent": 47,
         "keptAt3s": 117,
@@ -2067,10 +2067,10 @@
         "published": "2026-06-15T11:45:33Z",
         "format": "short",
         "length": 11,
-        "views": 255,
+        "views": 258,
         "avgViewSec": 14,
-        "avgViewPercent": 132,
-        "keptAt3s": 166,
+        "avgViewPercent": 131,
+        "keptAt3s": 165,
         "keptAtHalf": 136
       },
       {
@@ -2091,11 +2091,11 @@
         "published": "2026-11-18T05:08:37Z",
         "format": "short",
         "length": 147,
-        "views": 212,
-        "avgViewSec": 117,
+        "views": 213,
+        "avgViewSec": 116,
         "avgViewPercent": 80,
         "keptAt3s": 124,
-        "keptAtHalf": 85
+        "keptAtHalf": 84
       },
       {
         "id": "ZXDZ1t5srmU",
@@ -2115,11 +2115,11 @@
         "published": "2026-06-25T00:05:08Z",
         "format": "short",
         "length": 11,
-        "views": 193,
+        "views": 196,
         "avgViewSec": 13,
         "avgViewPercent": 120,
         "keptAt3s": 151,
-        "keptAtHalf": 126
+        "keptAtHalf": 125
       },
       {
         "id": "EAz3FOKVz5U",
@@ -2161,7 +2161,7 @@
     "searchTerms": [
       {
         "term": "narsimha kaise banate hain",
-        "views": 9
+        "views": 11
       },
       {
         "term": "narsingh bhagwan ki murti",
@@ -8070,6 +8070,39 @@
         "festivalLead": null
       },
       {
+        "id": "2026-12-30_hi_devotional_गणपति-बप्पा-की-11-दिन-की-यात्रा-क्यों-डु",
+        "title": "गणपति बप्पा की 11‑दिन की यात्रा, क्यों डुबाते हैं? 🌊",
+        "socialTitle": "गणपति बप्पा के 11 दिन के प्रवास का रहस्य 🌊",
+        "deity": "ganesh",
+        "genre": "devotional",
+        "language": "hi",
+        "occasion": null,
+        "isDaily": true,
+        "isCommunityStory": false,
+        "status": "published",
+        "generatedDate": "2026-12-30",
+        "duration": 61,
+        "plays": 0,
+        "likes": 0,
+        "shares": 0,
+        "rating": 0,
+        "ratingCount": 0,
+        "hookText": "विसर्जन का अजब कारण!",
+        "shortFormat": "katha",
+        "katha": "Why Ganesha's idol is immersed in water after Ganesh Chaturthi (Ganesha Purana / living tradition)",
+        "scout": {
+          "lesserKnown": true,
+          "score": 3.5,
+          "signals": [
+            "G9"
+          ],
+          "vrat": null
+        },
+        "shortLength": "short",
+        "titleStyle": "number",
+        "festivalLead": null
+      },
+      {
         "id": "community_1787177365112_SrMquZMWUfdPcegQ4oRvQqW7pRr2",
         "title": "Sunset Whispers on the Shore",
         "socialTitle": null,
@@ -9887,9 +9920,9 @@
     "channel": {
       "id": "UCVAOB3qVcF_xeW0yuPEr5Pg",
       "title": "TheMysteryJesus",
-      "subscribers": 928,
-      "views": 649950,
-      "videos": 60
+      "subscribers": 931,
+      "views": 650081,
+      "videos": 62
     },
     "range": {
       "ids": "channel==MINE",
@@ -9899,21 +9932,21 @@
     "countries": [
       {
         "country": "US",
-        "views": 6081,
-        "minutes": 1260,
-        "share": 83
+        "views": 6155,
+        "minutes": 1292,
+        "share": 82
       },
       {
         "country": "PH",
-        "views": 650,
-        "minutes": 118,
-        "share": 9
+        "views": 736,
+        "minutes": 130,
+        "share": 10
       },
       {
         "country": "IN",
-        "views": 242,
-        "minutes": 30,
-        "share": 3
+        "views": 285,
+        "minutes": 36,
+        "share": 4
       },
       {
         "country": "ZA",
@@ -9955,9 +9988,9 @@
     "weekdays": [
       {
         "name": "Sun",
-        "views": 2236,
-        "days": 12,
-        "avg": 186
+        "views": 2513,
+        "days": 13,
+        "avg": 193
       },
       {
         "name": "Mon",
@@ -9985,9 +10018,9 @@
       },
       {
         "name": "Fri",
-        "views": 1478,
+        "views": 1469,
         "days": 13,
-        "avg": 114
+        "avg": 113
       },
       {
         "name": "Sat",
@@ -9999,35 +10032,35 @@
     "sources": [
       {
         "source": "SHORTS",
-        "views": 9643
+        "views": 9831
       },
       {
         "source": "YT_SEARCH",
-        "views": 784
+        "views": 814
       },
       {
         "source": "SUBSCRIBER",
-        "views": 253
+        "views": 257
+      },
+      {
+        "source": "YT_CHANNEL",
+        "views": 180
       },
       {
         "source": "RELATED_VIDEO",
         "views": 166
       },
       {
-        "source": "YT_CHANNEL",
-        "views": 140
-      },
-      {
         "source": "YT_OTHER_PAGE",
-        "views": 96
+        "views": 99
       },
       {
         "source": "PLAYLIST",
-        "views": 18
+        "views": 19
       },
       {
         "source": "NOTIFICATION",
-        "views": 15
+        "views": 16
       },
       {
         "source": "SOUND_PAGE",
@@ -10035,7 +10068,7 @@
       },
       {
         "source": "SHORTS_CONTENT_LINKS",
-        "views": 5
+        "views": 6
       },
       {
         "source": "NO_LINK_OTHER",
@@ -10074,7 +10107,7 @@
         "title": "Why did Peter start to sink when he walked on water? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-13T17:00:31Z",
         "length": 47,
-        "views": 1178,
+        "views": 1182,
         "avgViewSec": 23,
         "avgViewPercent": 51,
         "subscribersGained": 6,
@@ -10086,10 +10119,10 @@
         "title": "Why did a voice from heaven say, “This is my Son”? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-16T17:00:14Z",
         "length": 53,
-        "views": 1091,
+        "views": 1093,
         "avgViewSec": 24,
         "avgViewPercent": 47,
-        "subscribersGained": 11,
+        "subscribersGained": 12,
         "keptAt30s": 36,
         "keptAtHalf": 38
       },
@@ -10098,11 +10131,11 @@
         "title": "He baptizes sinless Jesus… but he hesitates #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-23T21:00:29Z",
         "length": 41,
-        "views": 1056,
+        "views": 1060,
         "avgViewSec": 48,
         "avgViewPercent": 119,
         "subscribersGained": 12,
-        "keptAt30s": 105,
+        "keptAt30s": 104,
         "keptAtHalf": 112
       },
       {
@@ -10110,7 +10143,7 @@
         "title": "Why did angels tell shepherds first, not kings? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-21T17:00:18Z",
         "length": 54,
-        "views": 1032,
+        "views": 1035,
         "avgViewSec": 22,
         "avgViewPercent": 41,
         "subscribersGained": 15,
@@ -10122,7 +10155,7 @@
         "title": "Why was Jesus born in a manger, not a house? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-19T17:00:38Z",
         "length": 45,
-        "views": 1026,
+        "views": 1029,
         "avgViewSec": 16,
         "avgViewPercent": 37,
         "subscribersGained": 7,
@@ -10134,7 +10167,7 @@
         "title": "When Mud Became Light: He Sees 🙏 #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-20T16:00:36Z",
         "length": 38,
-        "views": 1018,
+        "views": 1021,
         "avgViewSec": 20,
         "avgViewPercent": 54,
         "subscribersGained": 17,
@@ -10146,22 +10179,22 @@
         "title": "When a Boy’s Loaves Fed Five Thousand #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-11T17:00:14Z",
         "length": 58,
-        "views": 1003,
+        "views": 1006,
         "avgViewSec": 19,
-        "avgViewPercent": 33,
+        "avgViewPercent": 34,
         "subscribersGained": 8,
         "keptAt30s": 24,
-        "keptAtHalf": 24
+        "keptAtHalf": 25
       },
       {
         "id": "GkQG-95vRcY",
         "title": "The detail most people miss in Jesus' flight to Egypt #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-26T16:00:04Z",
         "length": 36,
-        "views": 860,
+        "views": 990,
         "avgViewSec": 13,
         "avgViewPercent": 39,
-        "subscribersGained": 9,
+        "subscribersGained": 10,
         "keptAt30s": 20,
         "keptAtHalf": 27
       },
@@ -10170,7 +10203,7 @@
         "title": "Why was there no room for baby Jesus in Bethlehem? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-25T21:00:08Z",
         "length": 56,
-        "views": 670,
+        "views": 729,
         "avgViewSec": 21,
         "avgViewPercent": 39,
         "subscribersGained": 5,
@@ -10182,7 +10215,7 @@
         "title": "Why does a trembling faith move a mountain? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-17T17:00:26Z",
         "length": 65,
-        "views": 518,
+        "views": 521,
         "avgViewSec": 28,
         "avgViewPercent": 44,
         "subscribersGained": 1,
@@ -10194,11 +10227,11 @@
         "title": "Why was Jesus born in Bethlehem, far from Nazareth? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-24T17:00:30Z",
         "length": 54,
-        "views": 425,
+        "views": 438,
         "avgViewSec": 31,
         "avgViewPercent": 58,
-        "subscribersGained": 4,
-        "keptAt30s": 49,
+        "subscribersGained": 5,
+        "keptAt30s": 50,
         "keptAtHalf": 51
       },
       {
@@ -10206,12 +10239,12 @@
         "title": "✝️ World's Cutest Miniature Jesus Christ Statue! 😍🙏 #amen #jesus #trending #shorts",
         "published": "2026-07-04T07:30:11Z",
         "length": 11,
-        "views": 301,
+        "views": 305,
         "avgViewSec": 13,
-        "avgViewPercent": 121,
+        "avgViewPercent": 120,
         "subscribersGained": 1,
-        "keptAt30s": 85,
-        "keptAtHalf": 130
+        "keptAt30s": 84,
+        "keptAtHalf": 129
       },
       {
         "id": "EwUq2Vth_k4",
@@ -10230,7 +10263,7 @@
         "title": "Why did Jesus call the Samaritan a true neighbor? #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-18T17:00:34Z",
         "length": 58,
-        "views": 126,
+        "views": 129,
         "avgViewSec": 31,
         "avgViewPercent": 54,
         "subscribersGained": 0,
@@ -10286,6 +10319,18 @@
         "keptAtHalf": 8
       },
       {
+        "id": "x-yp71KUVss",
+        "title": "Why did the Magi follow a star to find the king? #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-22T17:00:04Z",
+        "length": 53,
+        "views": 33,
+        "avgViewSec": 20,
+        "avgViewPercent": 39,
+        "subscribersGained": 0,
+        "keptAt30s": 25,
+        "keptAtHalf": 25
+      },
+      {
         "id": "_WtcN213ykE",
         "title": "The Sermon on the Mount | The Life of Jesus, Episode 13",
         "published": "2026-11-24T17:09:04Z",
@@ -10310,18 +10355,6 @@
         "keptAtHalf": null
       },
       {
-        "id": "x-yp71KUVss",
-        "title": "Why did the Magi follow a star to find the king? #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-22T17:00:04Z",
-        "length": 53,
-        "views": 30,
-        "avgViewSec": 19,
-        "avgViewPercent": 36,
-        "subscribersGained": 0,
-        "keptAt30s": 21,
-        "keptAtHalf": 21
-      },
-      {
         "id": "sx1KYTTm_aw",
         "title": "सिर्फ छोटी लकड़ियों से बना प्रभु यीशु का अद्भुत चेहरा 😍✝️ | Amazing Jesus Wood Art | #shorts",
         "published": "2026-07-16T02:57:44Z",
@@ -10332,6 +10365,18 @@
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
+      },
+      {
+        "id": "3V08wirTGLU",
+        "title": "He shooed children… but dined with a short tax collector #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-27T16:00:33Z",
+        "length": 125,
+        "views": 26,
+        "avgViewSec": 59,
+        "avgViewPercent": 48,
+        "subscribersGained": 0,
+        "keptAt30s": 47,
+        "keptAtHalf": 41
       },
       {
         "id": "7zlKWKfHGzA",
@@ -10350,12 +10395,24 @@
         "title": "When Death Met Faith: Jairus’s Daughter Rises #Jesus #LifeOfJesus #shorts",
         "published": "2026-12-06T17:00:05Z",
         "length": 60,
-        "views": 25,
+        "views": 26,
         "avgViewSec": 8,
-        "avgViewPercent": 15,
+        "avgViewPercent": 14,
         "subscribersGained": 0,
-        "keptAt30s": 9,
-        "keptAtHalf": 9
+        "keptAt30s": 8,
+        "keptAtHalf": 8
+      },
+      {
+        "id": "zX3KYc792lo",
+        "title": "tere jaisa koi nahi #jesus #amen #faith",
+        "published": "2026-06-13T06:40:48Z",
+        "length": 16,
+        "views": 26,
+        "avgViewSec": 10,
+        "avgViewPercent": 65,
+        "subscribersGained": 0,
+        "keptAt30s": 36,
+        "keptAtHalf": 57
       },
       {
         "id": "GGjHcTwjgkk",
@@ -10368,18 +10425,6 @@
         "subscribersGained": 0,
         "keptAt30s": 40,
         "keptAtHalf": 10
-      },
-      {
-        "id": "zX3KYc792lo",
-        "title": "tere jaisa koi nahi #jesus #amen #faith",
-        "published": "2026-06-13T06:40:48Z",
-        "length": 16,
-        "views": 22,
-        "avgViewSec": 9,
-        "avgViewPercent": 60,
-        "subscribersGained": 0,
-        "keptAt30s": 42,
-        "keptAtHalf": 50
       },
       {
         "id": "Hrde0OaQFJg",
@@ -10410,7 +10455,7 @@
         "title": "Why Did Jesus Weep Before Raising Lazarus? | The Life of Jesus Ep 27 #Jesus #LifeOfJesus",
         "published": "2026-12-24T20:00:01Z",
         "length": 965,
-        "views": 17,
+        "views": 18,
         "avgViewSec": 14,
         "avgViewPercent": 2,
         "subscribersGained": 0,
@@ -10422,12 +10467,24 @@
         "title": "The Good Samaritan | The Life of Jesus, Episode 24 #Jesus #LifeOfJesus",
         "published": "2026-12-17T17:00:13Z",
         "length": 1056,
-        "views": 16,
+        "views": 17,
         "avgViewSec": 6,
         "avgViewPercent": 1,
         "subscribersGained": 0,
         "keptAt30s": 10,
         "keptAtHalf": 10
+      },
+      {
+        "id": "gWH8ySNR9xU",
+        "title": "Herod’s Banquet: The Demand for John’s Head #Jesus #LifeOfJesus #shorts",
+        "published": "2026-12-09T17:00:15Z",
+        "length": 52,
+        "views": 16,
+        "avgViewSec": 35,
+        "avgViewPercent": 68,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
       },
       {
         "id": "c_XZ80y-GO8",
@@ -10442,13 +10499,13 @@
         "keptAtHalf": 23
       },
       {
-        "id": "gWH8ySNR9xU",
-        "title": "Herod’s Banquet: The Demand for John’s Head #Jesus #LifeOfJesus #shorts",
-        "published": "2026-12-09T17:00:15Z",
-        "length": 52,
-        "views": 14,
-        "avgViewSec": 24,
-        "avgViewPercent": 48,
+        "id": "2kmFDHFe1vg",
+        "title": "Faith Like a Mustard Seed | The Life of Jesus, Episode 23 #Jesus #LifeOfJesus",
+        "published": "2026-12-16T17:00:04Z",
+        "length": 979,
+        "views": 12,
+        "avgViewSec": 270,
+        "avgViewPercent": 28,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -10490,18 +10547,6 @@
         "keptAtHalf": null
       },
       {
-        "id": "2kmFDHFe1vg",
-        "title": "Faith Like a Mustard Seed | The Life of Jesus, Episode 23 #Jesus #LifeOfJesus",
-        "published": "2026-12-16T17:00:04Z",
-        "length": 979,
-        "views": 11,
-        "avgViewSec": 270,
-        "avgViewPercent": 28,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
         "id": "JGKfQZKRQ8A",
         "title": "Why Did Jesus Use Mud to Heal? | The Life of Jesus Ep 25 #Jesus #LifeOfJesus",
         "published": "2026-12-19T15:00:38Z",
@@ -10509,6 +10554,18 @@
         "views": 11,
         "avgViewSec": 99,
         "avgViewPercent": 9,
+        "subscribersGained": 0,
+        "keptAt30s": null,
+        "keptAtHalf": null
+      },
+      {
+        "id": "9nvps3F_i9E",
+        "title": "How a Jesus Bronze Collectible Sculpture Is Made | Complete Casting Process #jesus #shorts",
+        "published": "2026-07-08T06:30:22Z",
+        "length": 11,
+        "views": 10,
+        "avgViewSec": 8,
+        "avgViewPercent": 76,
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
@@ -10524,30 +10581,6 @@
         "subscribersGained": 0,
         "keptAt30s": null,
         "keptAtHalf": null
-      },
-      {
-        "id": "yCznCSaPgdU",
-        "title": "Why Did Jesus Use Three Different Lost Things? | The Life of Jesus Ep 26 #Jesus #LifeOfJesus",
-        "published": "2026-12-22T20:00:36Z",
-        "length": 1070,
-        "views": 9,
-        "avgViewSec": 14,
-        "avgViewPercent": 1,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
-      },
-      {
-        "id": "9nvps3F_i9E",
-        "title": "How a Jesus Bronze Collectible Sculpture Is Made | Complete Casting Process #jesus #shorts",
-        "published": "2026-07-08T06:30:22Z",
-        "length": 11,
-        "views": 8,
-        "avgViewSec": 8,
-        "avgViewPercent": 76,
-        "subscribersGained": 0,
-        "keptAt30s": null,
-        "keptAtHalf": null
       }
     ],
     "publishUtc": "20:00 (weekends 15:00)",
@@ -10557,45 +10590,51 @@
     },
     "formats": [
       {
+        "group": "length: deep",
+        "shorts": 1,
+        "watched": 48,
+        "views": 26
+      },
+      {
         "group": "length: standard",
         "shorts": 1,
         "watched": 39,
-        "views": 670
+        "views": 729
       },
       {
         "group": "length: tight",
         "shorts": 3,
         "watched": 64,
-        "views": 978
+        "views": 1024
       },
       {
         "group": "style: contrast",
-        "shorts": 1,
-        "watched": 100,
-        "views": 1056
+        "shorts": 2,
+        "watched": 74,
+        "views": 543
       },
       {
         "group": "style: hidden",
         "shorts": 1,
         "watched": 39,
-        "views": 860
+        "views": 990
       },
       {
         "group": "style: moment",
         "shorts": 1,
         "watched": 54,
-        "views": 1018
+        "views": 1021
       },
       {
         "group": "style: question",
         "shorts": 1,
         "watched": 39,
-        "views": 670
+        "views": 729
       }
     ]
   },
   "strategy": {
-    "builtAt": "2026-12-29T02:04:47.831Z",
+    "builtAt": "2026-12-29T23:55:01.221Z",
     "format": "alternate",
     "formats": {
       "katha": {
@@ -10611,14 +10650,14 @@
     },
     "deities": [
       {
+        "deity": "hanuman",
+        "shorts": 15,
+        "avgViews": 316
+      },
+      {
         "deity": "surya",
         "shorts": 2,
         "avgViews": 201
-      },
-      {
-        "deity": "hanuman",
-        "shorts": 15,
-        "avgViews": 172
       },
       {
         "deity": "ganesh",
@@ -10740,7 +10779,7 @@
     "scout": {
       "scout": {
         "count": 1,
-        "views": 641,
+        "views": 642,
         "watched": 47
       },
       "calendar": {
@@ -10754,18 +10793,20 @@
     "lengths": {
       "long": {
         "count": 1,
-        "views": 641,
+        "views": 642,
         "watched": 47
       }
     },
     "titleStyles": {
       "question": {
         "count": 1,
-        "views": 641,
+        "views": 642,
         "watched": 47
       }
     },
     "titleStyle": "rotate"
   },
-  "changes": []
+  "changes": [
+    "Top deities: surya, hanuman, ganesh → **hanuman, surya, ganesh**"
+  ]
 }

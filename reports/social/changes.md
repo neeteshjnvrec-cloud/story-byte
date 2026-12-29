@@ -1,6 +1,9 @@
 # What the self-improving loop changed
 
 ## 2026-12-29
+- Top deities: surya, hanuman, ganesh → **hanuman, surya, ganesh**
+
+## 2026-12-29
 - No change: the data still points the same way (or there isn't enough yet).
 
 ## 2026-12-27
