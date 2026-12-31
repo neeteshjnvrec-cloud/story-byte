@@ -1,0 +1,362 @@
+{
+  "date": "2027-01-01",
+  "deity": "shiva",
+  "deityName": "महादेव",
+  "katha": "Parvati's tapasya to win Shiva as her husband",
+  "lesserKnown": false,
+  "calendar": null,
+  "source": null,
+  "folk": false,
+  "angle": "परवती ने तपस्या क्यों की शिव को पाने के लिए?",
+  "titleWords": [
+    "Shiv",
+    "Parvati"
+  ],
+  "score": 11,
+  "why": [
+    "score 11: Y6 \"Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #\" (25158/hour, 254695 views, Katha Rasa Studios); O3 \"Mahadev Ke Chand Mein Parvati Maa Ka Shringar 🌙 #ShivParvati #mahadev\" (639.6x Katha Rasa Studios's usual); O6 \"Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #\" (144.1x Katha Rasa Studios's usual); O7 \"Tum Chalo, Main Sununga 🙏 Mahadev Parvati Ka Pyar #shorts\" (48.4x Katha Rasa Studios's usual)",
+    "bonus 0"
+  ],
+  "trendingDeities": [
+    "devi 26.5",
+    "shiva 24.5",
+    "krishna 16",
+    "hanuman 8"
+  ],
+  "calendarDefault": "vishnu: King Mandhata's kingdom suffers three years of drought until he keeps the Ekadashi fast (Padma Purana)",
+  "genericSignals": [
+    "G1",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G8",
+    "S2"
+  ],
+  "candidates": [
+    {
+      "katha": "Parvati's tapasya to win Shiva as her husband",
+      "score": 11,
+      "lesser": false,
+      "signals": [
+        "Y6",
+        "O3",
+        "O6",
+        "O7"
+      ]
+    },
+    {
+      "katha": "How Ekadashi was born: the goddess Ekadashi emerges from sleeping Vishnu and slays the demon Mura (Padma Purana) [Ekadashi tomorrow]",
+      "score": 3.5,
+      "lesser": false,
+      "signals": [
+        "G9"
+      ]
+    },
+    {
+      "katha": "Nandi's devotion — how Nandi became Shiva's vahana and gatekeeper",
+      "score": 3,
+      "lesser": false,
+      "signals": [
+        "O9"
+      ]
+    },
+    {
+      "katha": "King Ambarisha keeps the Ekadashi vow and Vishnu's Sudarshan chakra protects him from Durvasa's curse (Bhagavata Purana) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Bhima cannot fast and Vyasa tells him of Nirjala Ekadashi, one fast for all twenty-four (Padma Purana / folk tradition) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "King Rukmangada will not break his Ekadashi vow even when Mohini demands his son's life (Narada Purana) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "King Mandhata's kingdom suffers three years of drought until he keeps the Ekadashi fast (Padma Purana) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    },
+    {
+      "katha": "Why rice is not eaten on Ekadashi: the sweat of Brahma and the demon who lives in grain (folk tradition) [Ekadashi tomorrow]",
+      "score": 2.5,
+      "lesser": false,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "_h5AIo4nucc",
+        "title": "विशाल हनुमान जी के कंधे से श्रीराम ने किया राक्षस का अंत! 🔥 जय श्री राम 🚩 | Ram Hanuman",
+        "channel": "🪔 “भक्ति धुनि” — Bhakti Dhuni",
+        "channelId": "UCLNFIb0wTUkM_9RZvWzbwYw",
+        "views": 3834810,
+        "published": "2026-12-29T01:09:15Z",
+        "length": 21,
+        "perHour": 57684
+      },
+      {
+        "id": "dOp583RBWzQ",
+        "title": "#jay Shri Radhe Krishna #🙏🥰 jayShriRadheKrishna#aniruddhAacharya #Katha",
+        "channel": "Pooja Goa Wali Comedy ",
+        "channelId": "UCZC2vriyoNjoFK6lOkPtRdQ",
+        "views": 1950162,
+        "published": "2026-12-30T07:53:08Z",
+        "length": 17,
+        "perHour": 54552
+      },
+      {
+        "id": "1iMUVXcq8VU",
+        "title": "🔥पापियों के पाप धोने से गंगा माता पापी क्यों नहीं होतीं? #shorts",
+        "channel": "Unic rahul sir",
+        "channelId": "UCJk7lBmt6fbt8GUSnT4h-TA",
+        "views": 1267433,
+        "published": "2026-12-30T14:35:29Z",
+        "length": 170,
+        "perHour": 43640
+      },
+      {
+        "id": "kioh6HEMxuk",
+        "title": "पार्वती ने पूछा ये खोपड़ी किसकी हैं महादेव ने कहा तुम्हारी | #mythologicalstories #viralvideo",
+        "channel": "Kathalok ",
+        "channelId": "UCqLCsQoGGecRY_lCeIFQDIg",
+        "views": 1774784,
+        "published": "2026-12-29T04:21:51Z",
+        "length": 148,
+        "perHour": 28051
+      },
+      {
+        "id": "JK5SBzKxTs4",
+        "title": "जिस कान्हा से घूँघट किया, उसी के लिए जन्मभर रोईं मीरा 😢| मीरा बाई की कथा 🙏माधवी से मीरा 😢",
+        "channel": "Sanskari Vibes",
+        "channelId": "UCiGDyGX9yCU73py5RCRgawg",
+        "views": 1108940,
+        "published": "2026-12-30T00:16:19Z",
+        "length": 159,
+        "perHour": 25574
+      },
+      {
+        "id": "zDsVQ9GJrMQ",
+        "title": "Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #shivparvati",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 254695,
+        "published": "2026-12-31T09:30:38Z",
+        "length": 26,
+        "perHour": 25158
+      },
+      {
+        "id": "MvJnBO97Cac",
+        "title": "दुनिया का इकलौता मंदिर जहाँ हनुमान जी की दाढ़ी और मूँछें हैं! 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 628090,
+        "published": "2026-12-30T12:58:41Z",
+        "length": 157,
+        "perHour": 20488
+      },
+      {
+        "id": "Szh3QO2Ej7A",
+        "title": "Meera Bai Pichle Janam Mein Kaun Thi? 😳 माधवी गोपी की कथा | Krishna Leela #shorts",
+        "channel": "Abraa Kaa Dabra Show",
+        "channelId": "UC_-h6zsPJjqxa-Rb0k60Mxw",
+        "views": 1248309,
+        "published": "2026-12-29T06:10:28Z",
+        "length": 179,
+        "perHour": 20311
+      },
+      {
+        "id": "2PpUtMtUUbM",
+        "title": "🎁 कैलाश पर आया 2027 का रहस्यमयी गिफ्ट! 😱✨ | Baby Mahadev & Krishna #Shorts",
+        "channel": "RaoVerse 🌎 ",
+        "channelId": "UCjCApRB2n6dnRXpsXHJ8LbQ",
+        "views": 584568,
+        "published": "2026-12-30T14:30:04Z",
+        "length": 19,
+        "perHour": 20065
+      },
+      {
+        "id": "Fseh9g7EdgA",
+        "title": "#jay Shri Radhe Krishna #🙏🥰 jayShriRadhe Krishna#aniruddh Aacharya #Katha",
+        "channel": "Anamika comedy 136",
+        "channelId": "UCxPVC4VTQxQSSJSgjtH2n1w",
+        "views": 712412,
+        "published": "2026-12-30T05:21:03Z",
+        "length": 11,
+        "perHour": 18609
+      },
+      {
+        "id": "ZDXENfl5Ooo",
+        "title": "#jay Shri Radhe Krishna #🙏🥰 jayShriRadheKrishna#aniruddh Aacharya #Katha",
+        "channel": "Pooja Goa Wali Comedy ",
+        "channelId": "UCZC2vriyoNjoFK6lOkPtRdQ",
+        "views": 1099764,
+        "published": "2026-12-29T07:34:03Z",
+        "length": 14,
+        "perHour": 18309
+      },
+      {
+        "id": "_Uujb69lu6A",
+        "title": "पार्वती जी ने महादेव के गले की एक खोपड़ी छूकर पूछा,ये किसकी है? #devotional #trending #youtube",
+        "channel": "Sarita Singh",
+        "channelId": "UCBlzReHThfahrx1KSOwtNiw",
+        "views": 427323,
+        "published": "2026-12-30T19:38:47Z",
+        "length": 148,
+        "perHour": 17814
+      }
+    ],
+    "outliers": [
+      {
+        "id": "JK5SBzKxTs4",
+        "title": "जिस कान्हा से घूँघट किया, उसी के लिए जन्मभर रोईं मीरा 😢| मीरा बाई की कथा 🙏माधवी से मीरा 😢",
+        "channel": "Sanskari Vibes",
+        "channelId": "UCiGDyGX9yCU73py5RCRgawg",
+        "views": 1108940,
+        "published": "2026-12-30T00:16:19Z",
+        "length": 159,
+        "ratio": 951.1
+      },
+      {
+        "id": "_h5AIo4nucc",
+        "title": "विशाल हनुमान जी के कंधे से श्रीराम ने किया राक्षस का अंत! 🔥 जय श्री राम 🚩 | Ram Hanuman",
+        "channel": "🪔 “भक्ति धुनि” — Bhakti Dhuni",
+        "channelId": "UCLNFIb0wTUkM_9RZvWzbwYw",
+        "views": 3834810,
+        "published": "2026-12-29T01:09:15Z",
+        "length": 21,
+        "ratio": 775.8
+      },
+      {
+        "id": "GZzxsspN9go",
+        "title": "Mahadev Ke Chand Mein Parvati Maa Ka Shringar 🌙 #ShivParvati #mahadev",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 1130144,
+        "published": "2026-12-26T11:30:02Z",
+        "length": 26,
+        "ratio": 639.6
+      },
+      {
+        "id": "1iMUVXcq8VU",
+        "title": "🔥पापियों के पाप धोने से गंगा माता पापी क्यों नहीं होतीं? #shorts",
+        "channel": "Unic rahul sir",
+        "channelId": "UCJk7lBmt6fbt8GUSnT4h-TA",
+        "views": 1267433,
+        "published": "2026-12-30T14:35:29Z",
+        "length": 170,
+        "ratio": 624.7
+      },
+      {
+        "id": "kioh6HEMxuk",
+        "title": "पार्वती ने पूछा ये खोपड़ी किसकी हैं महादेव ने कहा तुम्हारी | #mythologicalstories #viralvideo",
+        "channel": "Kathalok ",
+        "channelId": "UCqLCsQoGGecRY_lCeIFQDIg",
+        "views": 1774784,
+        "published": "2026-12-29T04:21:51Z",
+        "length": 148,
+        "ratio": 283
+      },
+      {
+        "id": "zDsVQ9GJrMQ",
+        "title": "Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #shivparvati",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 254695,
+        "published": "2026-12-31T09:30:38Z",
+        "length": 26,
+        "ratio": 144.1
+      },
+      {
+        "id": "ZI_RTJ6dXa0",
+        "title": "Tum Chalo, Main Sununga 🙏 Mahadev Parvati Ka Pyar #shorts",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 85578,
+        "published": "2026-12-29T01:30:33Z",
+        "length": 25,
+        "ratio": 48.4
+      },
+      {
+        "id": "dOp583RBWzQ",
+        "title": "#jay Shri Radhe Krishna #🙏🥰 jayShriRadheKrishna#aniruddhAacharya #Katha",
+        "channel": "Pooja Goa Wali Comedy ",
+        "channelId": "UCZC2vriyoNjoFK6lOkPtRdQ",
+        "views": 1950162,
+        "published": "2026-12-30T07:53:08Z",
+        "length": 17,
+        "ratio": 37.8
+      },
+      {
+        "id": "8gdZORFpoNs",
+        "title": "महादेव विशाल नंदी पर कैसे विराजमान हुए? 🔱 अद्भुत कैलाश लीला | Mahadev & Nandi",
+        "channel": "🪔 “भक्ति धुनि” — Bhakti Dhuni",
+        "channelId": "UCLNFIb0wTUkM_9RZvWzbwYw",
+        "views": 126761,
+        "published": "2026-12-28T01:09:27Z",
+        "length": 15,
+        "ratio": 25.6
+      },
+      {
+        "id": "vs9vuHYdVVA",
+        "title": "जब सूर्यदेव को अपने रथ में जोतने पड़े दो साधारण गधे! 😱 #facts",
+        "channel": "Priyansh Shukla",
+        "channelId": "UCdefYfRohqSQt6EI4DVC_9w",
+        "views": 5738600,
+        "published": "2026-12-27T13:51:04Z",
+        "length": 140,
+        "ratio": 24.2
+      }
+    ],
+    "comments": [
+      {
+        "text": "Ky ap mujhe bata skte h ki koi koi ye bol te h ki mahakali maa Mahadev ki beti h or mine ye bhi suna h ki vo un ki patni h please batai na 😢❤",
+        "likes": 3,
+        "video": "Mahadev Ke Chand Mein Parvati Maa Ka Shringar 🌙 #ShivParvati #mahadev",
+        "channel": "Katha Rasa Studios"
+      }
+    ],
+    "instagram": [],
+    "searches": [
+      "भगवान विष्णु की कथा",
+      "विष्णु भगवान की कथा छोटी सी",
+      "भगवान विष्णु",
+      "विष्णु भगवान की कथा सुनाइए",
+      "भगवान विष्णु की कहानी",
+      "भगवान विष्णु कथा",
+      "विष्णु भगवान की कथा सुनाते हैं",
+      "भगवान विष्णु का",
+      "विष्णु भगवान की कथा एकादशी",
+      "विष्णु भगवान की कथा बृहस्पतिवार",
+      "भगवान विष्णु का मत्स्य अवतार",
+      "विष्णु भगवान की कथा बृहस्पति"
+    ],
+    "ours": [
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 2
+      },
+      {
+        "term": "lakshmi narayan ki katha",
+        "views": 2
+      },
+      {
+        "term": "saraswati saraswati dheere dheere",
+        "views": 2
+      }
+    ]
+  },
+  "errors": [
+    "Instagram #sanatandharma: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session ",
+    "Instagram #bhakti: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session "
+  ]
+}
