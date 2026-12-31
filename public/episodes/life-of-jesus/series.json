@@ -205,6 +205,13 @@
       "title": "Palm Sunday: Jesus Enters Jerusalem",
       "description": "In Bethany, a fragrant act of devotion prepares Jesus for his destiny, and in Jerusalem crowds proclaim Him king as He rides on a humble donkey, only to weep over the city’s fate and cleanse its temple.",
       "summary": "At a dinner in Bethany, Mary takes a jar of costly perfume and pours it over Jesus' feet, anointing them. Judas objects, saying the perfume could have been sold, but Jesus replies, “She has done what she could; she has prepared my body for burial.” The scene sets a poignant contrast between devotion and betrayal. The next day Jesus rides into Jerusalem on a colt, fulfilling prophecy. The people spread their cloaks and palm branches on the road and shout, “Hosanna! Blessed is he who comes in the name of the Lord!” Their jubilant cries echo the royal welcome foretold in Scripture. Seeing the city, Jesus weeps, saying, “Jerusalem, Jerusalem, how often I have longed to gather your children together, as a hen gathers her chicks under her wings.” He then enters the temple and drives out the money changers, declaring, “It is written, ‘My house shall be a house of prayer,’ but you have made it a den of thieves.” As the crowds disperse, the chief priests begin seeking a way to put Him to death."
+    },
+    {
+      "season": "1",
+      "episode": "30",
+      "title": "Questions in the Temple",
+      "description": "Jesus faces cunning traps in the temple, reveals the true heart of the law, honors a humble widow’s gift, and foretells the temple’s ruin, while Judas seals his betrayal.",
+      "summary": "In the temple courts the chief priests and elders confront Jesus, asking whether it is lawful to pay tribute to Caesar. Jesus replies, “Render to Caesar the things that are Caesar's, and to God the things that are God’s.” The crowd murmurs, realizing He has answered without falling into their snare. Next they press Him for the greatest commandment. He answers, “‘You shall love the Lord your God with all your heart, with all your soul, and with all your mind.’ This is the first and great commandment. And the second is like it: ‘You shall love your neighbor as yourself.’” As He teaches, a poor widow drops two small coins, “all she had,” and Jesus declares, “Truly I say to you, this poor widow has put in more than all the others.” Leaving the temple, Jesus ascends the Mount of Olives and looks toward Jerusalem, saying, “Truly I say to you, there will not be left here one stone upon another that will not be thrown down.” Meanwhile, Judas slips away, meets the chief priests, and agrees to betray the Messiah for thirty pieces of silver, sealing his treachery."
     }
   ],
   "characters": [
@@ -217,11 +224,6 @@
       "name": "Judas",
       "role": "Judas Iscariot, the disciple who betrays Jesus",
       "look": "Judas Iscariot: a man with a dark beard, a guarded face and a dark red robe, a money bag at his belt"
-    },
-    {
-      "name": "Mary of Bethany",
-      "role": "sister of Martha and Lazarus",
-      "look": "Mary of Bethany: a quiet young woman with long dark hair in a soft green robe"
     }
   ],
   "setting": "First-century Judea and Galilee under Roman rule: the village of Nazareth, Bethlehem, the shores and fishing boats of the Sea of Galilee, the Jordan river, the desert wilderness and Jerusalem with its great temple.",
