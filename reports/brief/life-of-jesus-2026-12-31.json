@@ -1,0 +1,301 @@
+{
+  "date": "2026-12-31",
+  "series": "life-of-jesus",
+  "episode": 27,
+  "katha": "Episode 27: Lazarus, Come Out! — Jesus waits two days, then goes to Bethany; Lazarus has been in the tomb four days. Martha meets him, and Jesus says \"I am the resurrection and the life\"; Mary of Bethany weeps at his feet, and Jesus weeps. At the tomb he has the stone roll",
+  "question": "How did Jesus bring Lazarus back after four days dead?",
+  "score": 6.5,
+  "why": [
+    "score 6.5: Y2 \"When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel\" (39853/hour, 1327984 views, KallVive); O1 \"When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel\" (1061.5x KallVive's usual)"
+  ],
+  "genericSignals": [
+    "Y3",
+    "O2"
+  ],
+  "candidates": [
+    {
+      "katha": "Episode 27: Lazarus, Come Out! — Jesus waits two days, then goes to Bethany; Lazarus has been in the tomb four days. Martha meets him, and Jesus says \"I am the resurrection and the life\"; Mary of Bethany weeps at his feet, and Jesus weeps. At the tomb he has the stone roll",
+      "score": 6.5,
+      "signals": [
+        "Y2",
+        "O1"
+      ]
+    },
+    {
+      "katha": "Episode 2: The Birth of Jesus in Bethlehem — Joseph, troubled, plans to quietly end the engagement, but an angel tells him in a dream to take Mary as his wife. Caesar Augustus orders a census, and Joseph and Mother Mary travel from Nazareth to Bethlehem. There is no room at the inn, a",
+      "score": 6,
+      "signals": [
+        "O6",
+        "O7",
+        "O10"
+      ]
+    },
+    {
+      "katha": "Episode 30: Questions in the Temple — In the temple the leaders try to trap Jesus: asked about paying taxes, he says \"Give back to Caesar what is Caesar's, and to God what is God's\"; asked for the greatest commandment, he answers to love God with all your heart and your neighbo",
+      "score": 1.5,
+      "signals": []
+    },
+    {
+      "katha": "Episode 1: The Angel's Message to Mary — In the temple the angel Gabriel tells the old priest Zechariah that his wife Elizabeth will have a son, John; Zechariah doubts and is struck mute. Six months later Gabriel comes to Mother Mary, a young woman of Nazareth engaged to Joseph, a",
+      "score": 0.5,
+      "signals": []
+    },
+    {
+      "katha": "Episode 11: The Leper and the Man Through the Roof — The leper says \"If you are willing, you can make me clean\"; Jesus touches him: \"I am willing. Be clean\", and he is healed. In a packed house in Capernaum, four friends lower a paralysed man through the roof; Jesus says \"Your sins are forgiv",
+      "score": 0.5,
+      "signals": []
+    },
+    {
+      "katha": "Episode 12: Matthew Called and the Twelve Chosen — Jesus says \"Follow me\" and Matthew leaves his tax booth and holds a feast with tax collectors and sinners; when the Pharisees object, Jesus says he came to call sinners, not the righteous. On the Sabbath he heals a man's withered hand in th",
+      "score": 0.5,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "d2FiAKH5rEg",
+        "title": "POWER OF JESUS#jesus#powerofjesus#jesuschrist#christian#christianquotes#godsplan#faith#grace",
+        "channel": "Explainmastarporo",
+        "channelId": "UCjIvuXCNpst5-VGVgK03Bvg",
+        "views": 5577760,
+        "published": "2026-12-29T05:30:27Z",
+        "length": 23,
+        "perHour": 106604
+      },
+      {
+        "id": "1jbs3gvXFvg",
+        "title": "When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel",
+        "channel": "KallVive",
+        "channelId": "UC2sksbD65CW5SRYqch0Sjtw",
+        "views": 1327984,
+        "published": "2026-12-30T00:30:28Z",
+        "length": 10,
+        "perHour": 39853
+      },
+      {
+        "id": "Ow-320WAdgY",
+        "title": "☁️ 🕊️ holy holy lord ❤️❤️🎄| #angelic #christmas #christian #blessings #shorts",
+        "channel": "Kingscryptonite Labs",
+        "channelId": "UC7-Kv3FP2dwSr9WdQ75YaXQ",
+        "views": 1218217,
+        "published": "2026-12-28T18:51:34Z",
+        "length": 10,
+        "perHour": 19346
+      },
+      {
+        "id": "5dqNfsbEzuw",
+        "title": "Where Is Heaven? This Astronaut Said God Doesn't Exist #shorts",
+        "channel": "Jesse Speaks",
+        "channelId": "UCZmQzLMA_mr70dWAbgKYjMA",
+        "views": 503945,
+        "published": "2026-12-30T04:08:43Z",
+        "length": 106,
+        "perHour": 16977
+      },
+      {
+        "id": "nSs8-gYDwX4",
+        "title": "She Ran Into the Arms of Jesus ❤️ Imagine That Moment… #shorts",
+        "channel": "My Portuguese Culture",
+        "channelId": "UCmfcg12oVCA1C3r3f4SvX7A",
+        "views": 912099,
+        "published": "2026-12-29T03:02:35Z",
+        "length": 11,
+        "perHour": 16648
+      },
+      {
+        "id": "mY-nJQzkt6k",
+        "title": "What if you met Jesus on the street today? 🧣",
+        "channel": "Be Blessed Daily",
+        "channelId": "UCY0u4ELR_0wo1jqIJybl7Ag",
+        "views": 968643,
+        "published": "2026-12-28T12:20:38Z",
+        "length": 45,
+        "perHour": 13940
+      },
+      {
+        "id": "m6KIVRnPlCI",
+        "title": "GOD IS GREAT 👑 #God #christian #jesus #faith #gift #shorts#holyspirit #fyp",
+        "channel": "PrayWithMrZee ",
+        "channelId": "UCP9XnW21UQjiq2bGsneiK_Q",
+        "views": 314231,
+        "published": "2026-12-30T10:46:40Z",
+        "length": 15,
+        "perHour": 13631
+      },
+      {
+        "id": "hUxlVpzaW8A",
+        "title": "Jesus Loves us all❤️ #shorts #christian #trend",
+        "channel": "Welatu",
+        "channelId": "UC2w90vNhW7YEUM4GQLb79yQ",
+        "views": 741643,
+        "published": "2026-12-29T02:50:13Z",
+        "length": 16,
+        "perHour": 13486
+      },
+      {
+        "id": "tnq6aOz1Th4",
+        "title": "diciembre 27, 2026",
+        "channel": "Rafael Perez",
+        "channelId": "UCiKiOciR3cxRm2TSwjMLATQ",
+        "views": 837042,
+        "published": "2026-12-28T14:00:21Z",
+        "length": 168,
+        "perHour": 12341
+      },
+      {
+        "id": "JfodFlyNuis",
+        "title": "Biriyani , Cake Kudukka Christian Friend illa 🥺‼️ | Naane Senjiten 😋#poojaskitchen #shorts",
+        "channel": "Pooja's Kitchen",
+        "channelId": "UCEAFMWbv_4NedJ4-GBfRwWw",
+        "views": 542729,
+        "published": "2026-12-29T13:30:06Z",
+        "length": 69,
+        "perHour": 12243
+      },
+      {
+        "id": "mHNtf3LpNps",
+        "title": "Fighting Alone vs. Fighting With Jesus 🛡️🔥 #shorts #faith #animated",
+        "channel": "Stillwoven Films",
+        "channelId": "UCK8-n5Jtt2KbzXbe7GAZ4BA",
+        "views": 618250,
+        "published": "2026-12-28T22:47:16Z",
+        "length": 29,
+        "perHour": 10471
+      },
+      {
+        "id": "73yRn9RRKRU",
+        "title": "I’m working on it 💪. #jesus #christian #shorts #funny  #comedy",
+        "channel": "816 Customs",
+        "channelId": "UCvDKcNurruc1VqocOS5YZWw",
+        "views": 449473,
+        "published": "2026-12-29T13:26:14Z",
+        "length": 6,
+        "perHour": 10125
+      }
+    ],
+    "outliers": [
+      {
+        "id": "1jbs3gvXFvg",
+        "title": "When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel",
+        "channel": "KallVive",
+        "channelId": "UC2sksbD65CW5SRYqch0Sjtw",
+        "views": 1327984,
+        "published": "2026-12-30T00:30:28Z",
+        "length": 10,
+        "ratio": 1061.5
+      },
+      {
+        "id": "Ow-320WAdgY",
+        "title": "☁️ 🕊️ holy holy lord ❤️❤️🎄| #angelic #christmas #christian #blessings #shorts",
+        "channel": "Kingscryptonite Labs",
+        "channelId": "UC7-Kv3FP2dwSr9WdQ75YaXQ",
+        "views": 1218217,
+        "published": "2026-12-28T18:51:34Z",
+        "length": 10,
+        "ratio": 421.2
+      },
+      {
+        "id": "mY-nJQzkt6k",
+        "title": "What if you met Jesus on the street today? 🧣",
+        "channel": "Be Blessed Daily",
+        "channelId": "UCY0u4ELR_0wo1jqIJybl7Ag",
+        "views": 968643,
+        "published": "2026-12-28T12:20:38Z",
+        "length": 45,
+        "ratio": 400.4
+      },
+      {
+        "id": "nSs8-gYDwX4",
+        "title": "She Ran Into the Arms of Jesus ❤️ Imagine That Moment… #shorts",
+        "channel": "My Portuguese Culture",
+        "channelId": "UCmfcg12oVCA1C3r3f4SvX7A",
+        "views": 912099,
+        "published": "2026-12-29T03:02:35Z",
+        "length": 11,
+        "ratio": 154.9
+      },
+      {
+        "id": "YD188kimpxY",
+        "title": "She Ran Into the Arms of Jesus ❤️Imagine That Moment… #shorts",
+        "channel": "My Portuguese Culture",
+        "channelId": "UCmfcg12oVCA1C3r3f4SvX7A",
+        "views": 726391,
+        "published": "2026-12-26T02:52:38Z",
+        "length": 12,
+        "ratio": 123.4
+      },
+      {
+        "id": "NOIBSwTY3aM",
+        "title": "☁️🕊️ The Messiah is born 👑❤️❤️🌲 #angelic #celestial",
+        "channel": "Kingscryptonite Labs",
+        "channelId": "UC7-Kv3FP2dwSr9WdQ75YaXQ",
+        "views": 113225,
+        "published": "2026-12-25T19:43:59Z",
+        "length": 10,
+        "ratio": 39.2
+      },
+      {
+        "id": "eclQimhXo2s",
+        "title": "Glory glory to God 🙏💜 #angelic #jesuschrist #christianfaith #christmas🎄❤️",
+        "channel": "Kingscryptonite Labs",
+        "channelId": "UC7-Kv3FP2dwSr9WdQ75YaXQ",
+        "views": 112353,
+        "published": "2026-12-26T22:25:19Z",
+        "length": 10,
+        "ratio": 38.8
+      },
+      {
+        "id": "AfqJurMLaVc",
+        "title": "Nobody eats until every chair is full 🪑",
+        "channel": "Be Blessed Daily",
+        "channelId": "UCY0u4ELR_0wo1jqIJybl7Ag",
+        "views": 91197,
+        "published": "2026-12-23T11:29:16Z",
+        "length": 47,
+        "ratio": 37.7
+      },
+      {
+        "id": "F0X8mSmm2HQ",
+        "title": "He Ran Into the Arms of Jesus ❤️Imagine That Moment… #shorts",
+        "channel": "My Portuguese Culture",
+        "channelId": "UCmfcg12oVCA1C3r3f4SvX7A",
+        "views": 189955,
+        "published": "2026-12-27T00:06:45Z",
+        "length": 12,
+        "ratio": 32.3
+      },
+      {
+        "id": "WwpJIiEqGCY",
+        "title": "\"For unto us a child is born, unto us a son is given.\" #angelic #christianity #christmas 🕊️",
+        "channel": "Kingscryptonite Labs",
+        "channelId": "UC7-Kv3FP2dwSr9WdQ75YaXQ",
+        "views": 64408,
+        "published": "2026-12-28T10:19:08Z",
+        "length": 11,
+        "ratio": 22.3
+      }
+    ],
+    "comments": [
+      {
+        "text": "I love you, Jesus my grandma just passed away. Please protect her.",
+        "likes": 2,
+        "video": "She Ran Into the Arms of Jesus ❤️ Imagine That Moment… #shorts",
+        "channel": "My Portuguese Culture"
+      },
+      {
+        "text": "Lord please 🙏 protect me and my family 🙏🙌 like you're been doing 😢❤",
+        "likes": 1,
+        "video": "She Ran Into the Arms of Jesus ❤️ Imagine That Moment… #shorts",
+        "channel": "My Portuguese Culture"
+      },
+      {
+        "text": "I love u god please keep me safe from mean people AMEN",
+        "likes": 0,
+        "video": "What if you met Jesus on the street today? 🧣",
+        "channel": "Be Blessed Daily"
+      }
+    ]
+  },
+  "errors": []
+}
