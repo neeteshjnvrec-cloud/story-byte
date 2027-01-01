@@ -1,0 +1,373 @@
+{
+  "date": "2027-01-02",
+  "deity": "shiva",
+  "deityName": "महादेव",
+  "katha": "Why no one has ever climbed Mount Kailash, Shiva's abode (living belief / folk tradition)",
+  "lesserKnown": true,
+  "calendar": null,
+  "source": "living belief / folk tradition",
+  "folk": true,
+  "angle": "कैलास पर्वत को चढ़ना क्यों असंभव है?",
+  "titleWords": [],
+  "score": 3,
+  "why": [
+    "score 3: V4 \"Akhri chattan tak?🤔🥀💔\" (a viewer's comment on Secret Side Facts's \"पार्वती ने पूछा, ये दुल्हन किसका इंतज़ार कर रही है\", 0 likes) + seldom-told bonus 1.5",
+    "bonus 1.5"
+  ],
+  "trendingDeities": [
+    "devi 33.5",
+    "shiva 32.5",
+    "krishna 17",
+    "hanuman 9"
+  ],
+  "calendarDefault": "hanuman: Hanuman carries the whole Sanjeevani mountain to save Lakshmana",
+  "genericSignals": [
+    "Y6",
+    "G1",
+    "G2",
+    "G5",
+    "G6",
+    "S3"
+  ],
+  "candidates": [
+    {
+      "katha": "Why no one has ever climbed Mount Kailash, Shiva's abode (living belief / folk tradition)",
+      "score": 3,
+      "lesser": true,
+      "signals": [
+        "V4"
+      ]
+    },
+    {
+      "katha": "Hanuman passes the serpent-mother Surasa by growing huge and then becoming tiny (Valmiki Ramayana, Sundara Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Kalanemi disguises himself as a sage to stop Hanuman on the way to the Sanjeevani (Adhyatma Ramayana / Ramcharitmanas)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman breaks Sita's pearl necklace looking for Ram inside each pearl (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Hanuman writes his own Ramayana on rocks and throws it into the sea so Valmiki's stays first (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Sampati, Jatayu's elder brother, burned his wings shielding Jatayu from the sun and later finds Sita for the vanaras (Valmiki Ramayana, Kishkindha Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Why Urmila slept through Lakshmana's fourteen years of exile (folk tradition)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    },
+    {
+      "katha": "Shanta, Ram's elder sister, and the sage Rishyashringa whose yagna brought the four princes (Valmiki Ramayana, Bala Kanda)",
+      "score": 2.5,
+      "lesser": true,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "Li-OTx7syF8",
+        "title": "#jay Shri Radhe Krishna #🙏🥰jayShriRadheKrishna#aniruddh Aacharya #Katha",
+        "channel": "Jiya Singh",
+        "channelId": "UCfetvDVvYGNq-sEZW2GA5sw",
+        "views": 4155697,
+        "published": "2026-12-31T08:30:23Z",
+        "length": 10,
+        "perHour": 118308
+      },
+      {
+        "id": "zDsVQ9GJrMQ",
+        "title": "Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #shivparvati",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 2963867,
+        "published": "2026-12-31T09:30:38Z",
+        "length": 26,
+        "perHour": 86861
+      },
+      {
+        "id": "z_tMlAqJCEA",
+        "title": "पार्वती ने पूछा, त्रिशूल पर ये कौन है? महादेव बोले, हमारा बेटा... जो तुम्हें छीनने आया था 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 414379,
+        "published": "2027-01-01T11:00:06Z",
+        "length": 145,
+        "perHour": 48011
+      },
+      {
+        "id": "r4v-XmFxB4I",
+        "title": "पार्वती ने पूछा, ये दुल्हन किसका इंतज़ार कर रही है? महादेव बोले, मेरा 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 1421346,
+        "published": "2026-12-31T10:00:34Z",
+        "length": 134,
+        "perHour": 42273
+      },
+      {
+        "id": "1iMUVXcq8VU",
+        "title": "🔥पापियों के पाप धोने से गंगा माता पापी क्यों नहीं होतीं? #shorts",
+        "channel": "Unic rahul sir",
+        "channelId": "UCJk7lBmt6fbt8GUSnT4h-TA",
+        "views": 1538674,
+        "published": "2026-12-30T14:35:29Z",
+        "length": 170,
+        "perHour": 29009
+      },
+      {
+        "id": "axZZLiAinR0",
+        "title": "ज्ञान घटे नर मुड़ की संगत #shorts #ramkatha #rambhakt #rambhajan #shrihari #krishnabhajan #bhakti",
+        "channel": "Techno Bhajan 108 ",
+        "channelId": "UCtUdgERvMXClwsxrH_orPOQ",
+        "views": 1290553,
+        "published": "2026-12-30T11:37:44Z",
+        "length": 52,
+        "perHour": 23044
+      },
+      {
+        "id": "IkoaTrEOtcg",
+        "title": "जब कृष्णा जी से गन्ना नही टुटा तो हनुमान जी 😱#shorts",
+        "channel": "PR1ME Alfaaz",
+        "channelId": "UCSatxgW7WgC9hHadyg9R3fw",
+        "views": 1481672,
+        "published": "2026-12-30T00:04:48Z",
+        "length": 10,
+        "perHour": 21934
+      },
+      {
+        "id": "aF0ZAmlSRXA",
+        "title": "बाल कृष्ण का नववर्ष संदेश | 1 जनवरी 2027 की शाम से पहले घर में ये 3 काम जरूर करें 🙏",
+        "channel": "Divya Bhakti Saar",
+        "channelId": "UCsN9vSKSpAVjQmYf0kvBonw",
+        "views": 776181,
+        "published": "2026-12-31T06:39:12Z",
+        "length": 130,
+        "perHour": 20990
+      },
+      {
+        "id": "aWh61T3yOVA",
+        "title": "जब कानू और भोलू मिल जाएँ, तो शरारत भी दिव्य हो जाती है😊#Krishna#Mahadev#MakhanChor#BalKrishna#shorts",
+        "channel": "ai_series",
+        "channelId": "UC1MNShmJoIqvF3M2PkBOkzA",
+        "views": 743799,
+        "published": "2026-12-31T07:15:57Z",
+        "length": 61,
+        "perHour": 20453
+      },
+      {
+        "id": "T4FAO6rBvrY",
+        "title": "Zindagi Badalne Wali 7 Baatein: 3ri Mat Bhulna #shorts \\#neemkarolibaba",
+        "channel": "नीम करोली बाबा वाणी",
+        "channelId": "UCgo5BCAH4S-_DDcMGygkl8A",
+        "views": 764223,
+        "published": "2026-12-31T00:30:05Z",
+        "length": 93,
+        "perHour": 17719
+      },
+      {
+        "id": "_Uujb69lu6A",
+        "title": "पार्वती जी ने महादेव के गले की एक खोपड़ी छूकर पूछा,ये किसकी है? #devotional #trending #youtube",
+        "channel": "Sarita Singh",
+        "channelId": "UCBlzReHThfahrx1KSOwtNiw",
+        "views": 832208,
+        "published": "2026-12-30T19:38:47Z",
+        "length": 148,
+        "perHour": 17343
+      },
+      {
+        "id": "JK5SBzKxTs4",
+        "title": "जिस कान्हा से घूँघट किया, उसी के लिए जन्मभर रोईं मीरा 😢| मीरा बाई की कथा 🙏माधवी से मीरा 😢",
+        "channel": "Sanskari Vibes",
+        "channelId": "UCiGDyGX9yCU73py5RCRgawg",
+        "views": 1120728,
+        "published": "2026-12-30T00:16:19Z",
+        "length": 159,
+        "perHour": 16638
+      }
+    ],
+    "outliers": [
+      {
+        "id": "zw92HoMAhiM",
+        "title": "पार्वती ने पूछा, ये खोपड़ियाँ किसकी हैं? महादेव बोले, तुम्हारी 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 5843098,
+        "published": "2026-12-28T07:30:28Z",
+        "length": 148,
+        "ratio": 1012.3
+      },
+      {
+        "id": "IkoaTrEOtcg",
+        "title": "जब कृष्णा जी से गन्ना नही टुटा तो हनुमान जी 😱#shorts",
+        "channel": "PR1ME Alfaaz",
+        "channelId": "UCSatxgW7WgC9hHadyg9R3fw",
+        "views": 1481672,
+        "published": "2026-12-30T00:04:48Z",
+        "length": 10,
+        "ratio": 748.7
+      },
+      {
+        "id": "zDsVQ9GJrMQ",
+        "title": "Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #shivparvati",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 2963867,
+        "published": "2026-12-31T09:30:38Z",
+        "length": 26,
+        "ratio": 736.9
+      },
+      {
+        "id": "1iMUVXcq8VU",
+        "title": "🔥पापियों के पाप धोने से गंगा माता पापी क्यों नहीं होतीं? #shorts",
+        "channel": "Unic rahul sir",
+        "channelId": "UCJk7lBmt6fbt8GUSnT4h-TA",
+        "views": 1538674,
+        "published": "2026-12-30T14:35:29Z",
+        "length": 170,
+        "ratio": 586.2
+      },
+      {
+        "id": "GZzxsspN9go",
+        "title": "Mahadev Ke Chand Mein Parvati Maa Ka Shringar 🌙 #ShivParvati #mahadev",
+        "channel": "Katha Rasa Studios",
+        "channelId": "UCrMSMn_X-iUSr7C8WbQRuxw",
+        "views": 1358786,
+        "published": "2026-12-26T11:30:02Z",
+        "length": 26,
+        "ratio": 337.8
+      },
+      {
+        "id": "r4v-XmFxB4I",
+        "title": "पार्वती ने पूछा, ये दुल्हन किसका इंतज़ार कर रही है? महादेव बोले, मेरा 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 1421346,
+        "published": "2026-12-31T10:00:34Z",
+        "length": 134,
+        "ratio": 246.2
+      },
+      {
+        "id": "FuMckDoFIcg",
+        "title": "पार्वती जी ने ऋषि से कहा, अपना ख़ून और मांस मुझे लौटा दो 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 466058,
+        "published": "2026-12-29T12:30:06Z",
+        "length": 130,
+        "ratio": 80.7
+      },
+      {
+        "id": "z_tMlAqJCEA",
+        "title": "पार्वती ने पूछा, त्रिशूल पर ये कौन है? महादेव बोले, हमारा बेटा... जो तुम्हें छीनने आया था 😳",
+        "channel": "Secret Side Facts",
+        "channelId": "UCLD1MyXCKgHZ75FBTpzqecA",
+        "views": 414379,
+        "published": "2027-01-01T11:00:06Z",
+        "length": 145,
+        "ratio": 71.8
+      },
+      {
+        "id": "Li-OTx7syF8",
+        "title": "#jay Shri Radhe Krishna #🙏🥰jayShriRadheKrishna#aniruddh Aacharya #Katha",
+        "channel": "Jiya Singh",
+        "channelId": "UCfetvDVvYGNq-sEZW2GA5sw",
+        "views": 4155697,
+        "published": "2026-12-31T08:30:23Z",
+        "length": 10,
+        "ratio": 41.6
+      },
+      {
+        "id": "WYN3faQaRXE",
+        "title": "🐄 A Divine Sunset Procession in a Peaceful Village #shorts",
+        "channel": "PR1ME Alfaaz",
+        "channelId": "UCSatxgW7WgC9hHadyg9R3fw",
+        "views": 71934,
+        "published": "2026-12-25T02:18:46Z",
+        "length": 11,
+        "ratio": 36.3
+      }
+    ],
+    "comments": [
+      {
+        "text": "ये अमरनाथ की प्रचलित अमर कथा है (लोक मान्यता)। आप में से किसने गुफा में कबूतर का जोड़ा देखा है?",
+        "likes": 156,
+        "video": "पार्वती ने पूछा, ये खोपड़ियाँ किसकी हैं? महादेव बोले, तुम्हारी 😳",
+        "channel": "Secret Side Facts"
+      },
+      {
+        "text": "Hamare lord Karthikeya kahain hain....???",
+        "likes": 4,
+        "video": "Mahadev Sharma Gaye 🙏 Shiv Parvati Ka Pyar #shorts #mahadev #bhakti #shivparvati",
+        "channel": "Katha Rasa Studios"
+      },
+      {
+        "text": "Ky ap mujhe bata skte h ki koi koi ye bol te h ki mahakali maa Mahadev ki beti h or mine ye bhi suna h ki vo un ki patni h please batai na 😢❤",
+        "likes": 3,
+        "video": "Mahadev Ke Chand Mein Parvati Maa Ka Shringar 🌙 #ShivParvati #mahadev",
+        "channel": "Katha Rasa Studios"
+      },
+      {
+        "text": "Akhri chattan tak?🤔🥀💔",
+        "likes": 0,
+        "video": "पार्वती ने पूछा, ये दुल्हन किसका इंतज़ार कर रही है? महादेव बोले, मेरा 😳",
+        "channel": "Secret Side Facts"
+      }
+    ],
+    "instagram": [],
+    "searches": [
+      "हनुमान जी की कथा",
+      "हनुमान जी की कथा सुनाइए",
+      "हनुमान जी की कथाएं",
+      "हनुमान जी की कथा सुनाते हैं",
+      "हनुमान जी",
+      "हनुमान जी की कथा बताइए",
+      "हनुमान जी की कथा दीजिए",
+      "हनुमान जी की कथा बागेश्वर धाम",
+      "हनुमान जी की कथा वीडियो",
+      "हनुमान जी की कथा रामायण",
+      "हनुमान जी की कथा भाग 1",
+      "हनुमान जी वाला"
+    ],
+    "ours": [
+      {
+        "term": "hari om har har mahadev shambhu tripurari",
+        "views": 4
+      },
+      {
+        "term": "hariom har har mahadev shambhu",
+        "views": 4
+      },
+      {
+        "term": "hanuman ji ki katha",
+        "views": 3
+      },
+      {
+        "term": "hari om har har har mahadev",
+        "views": 2
+      }
+    ]
+  },
+  "errors": [
+    "Instagram #sanatandharma: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session ",
+    "Instagram #bhakti: Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session "
+  ]
+}
