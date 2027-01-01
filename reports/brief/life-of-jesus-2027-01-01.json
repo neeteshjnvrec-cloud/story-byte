@@ -1,0 +1,301 @@
+{
+  "date": "2027-01-01",
+  "series": "life-of-jesus",
+  "episode": 6,
+  "katha": "Episode 6: Jesus Tempted in the Wilderness — Jesus fasts forty days and nights in the desert. Satan tempts him three times: to turn stones into bread, to throw himself from the top of the temple, and to bow down in exchange for all the kingdoms of the world; each time Jesus answers wi",
+  "question": "How did Jesus raise Lazarus after four days?",
+  "score": 6.5,
+  "why": [
+    "score 6.5: Y2 \"When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel\" (33149/hour, 1911344 views, KallVive); O1 \"When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel\" (935.6x KallVive's usual)"
+  ],
+  "genericSignals": [
+    "Y1"
+  ],
+  "candidates": [
+    {
+      "katha": "Episode 6: Jesus Tempted in the Wilderness — Jesus fasts forty days and nights in the desert. Satan tempts him three times: to turn stones into bread, to throw himself from the top of the temple, and to bow down in exchange for all the kingdoms of the world; each time Jesus answers wi",
+      "score": 6.5,
+      "signals": [
+        "Y2",
+        "O1"
+      ]
+    },
+    {
+      "katha": "Episode 16: The Woman Who Anointed His Feet — A sinful woman weeps at Jesus's feet, wipes them with her hair and anoints them with perfume; Simon the Pharisee judges her, and Jesus tells the parable of the two debtors: \"Her many sins are forgiven, for she loved much\". Women follow and ",
+      "score": 6,
+      "signals": [
+        "Y3",
+        "O3"
+      ]
+    },
+    {
+      "katha": "Episode 30: Questions in the Temple — In the temple the leaders try to trap Jesus: asked about paying taxes, he says \"Give back to Caesar what is Caesar's, and to God what is God's\"; asked for the greatest commandment, he answers to love God with all your heart and your neighbo",
+      "score": 1.5,
+      "signals": []
+    },
+    {
+      "katha": "Episode 17: Jesus Calms the Storm — A furious storm sweeps the lake while Jesus sleeps in the boat; the terrified disciples wake him, and he rebukes the wind: \"Peace, be still\", and there is a great calm. \"Who is this? Even the wind and the waves obey him.\" On the other shore",
+      "score": 1,
+      "signals": [
+        "Y10"
+      ]
+    },
+    {
+      "katha": "Episode 1: The Angel's Message to Mary — In the temple the angel Gabriel tells the old priest Zechariah that his wife Elizabeth will have a son, John; Zechariah doubts and is struck mute. Six months later Gabriel comes to Mother Mary, a young woman of Nazareth engaged to Joseph, a",
+      "score": 0.5,
+      "signals": []
+    },
+    {
+      "katha": "Episode 11: The Leper and the Man Through the Roof — The leper says \"If you are willing, you can make me clean\"; Jesus touches him: \"I am willing. Be clean\", and he is healed. In a packed house in Capernaum, four friends lower a paralysed man through the roof; Jesus says \"Your sins are forgiv",
+      "score": 0.5,
+      "signals": []
+    }
+  ],
+  "signals": {
+    "youtube": [
+      {
+        "id": "Gi2nBeeTFlg",
+        "title": "2027 ✝️ #jesus #2027 #shorts",
+        "channel": "Faith Animations",
+        "channelId": "UCPWof6l1EZXiztG0W3QDIzg",
+        "views": 651902,
+        "published": "2026-12-31T21:01:40Z",
+        "length": 31,
+        "perHour": 49613
+      },
+      {
+        "id": "1jbs3gvXFvg",
+        "title": "When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel",
+        "channel": "KallVive",
+        "channelId": "UC2sksbD65CW5SRYqch0Sjtw",
+        "views": 1911344,
+        "published": "2026-12-30T00:30:28Z",
+        "length": 10,
+        "perHour": 33149
+      },
+      {
+        "id": "ukWhbusno_w",
+        "title": "UNICA EXPLICACAO PRA ISSO E DEUS!! #dona40k #fyp #jesus #milagres #milagre #deus",
+        "channel": "Dio Dona",
+        "channelId": "UCJ8h12HV1J3h1Z0XLuPYcfw",
+        "views": 1320915,
+        "published": "2026-12-30T17:05:27Z",
+        "length": 99,
+        "perHour": 32157
+      },
+      {
+        "id": "MXrkKEAHvpU",
+        "title": "RedSea #BibleStory #HindiBibleStory #Jesus #ChristianStory #moses and Rad Sea.🤔💥❤️‍🔥",
+        "channel": "👑 Chosen By Christ Ashu ",
+        "channelId": "UCW2-4mYw1dVsYcG7Jj5c11A",
+        "views": 780029,
+        "published": "2026-12-31T02:48:36Z",
+        "length": 11,
+        "perHour": 24875
+      },
+      {
+        "id": "ibq4zoiMKk8",
+        "title": "Hove you Jesus#shorts#jesuschrist#faith#fyp#holyspirit #christian#God#love #gospel",
+        "channel": "Tianatouch",
+        "channelId": "UCfldRDGsqpUOZsXHaNyy-FQ",
+        "views": 206602,
+        "published": "2027-01-01T00:53:02Z",
+        "length": 17,
+        "perHour": 22255
+      },
+      {
+        "id": "XQeLRY_5tpI",
+        "title": "My Faith Is in Jesus 🙏❤️ His Light Shines Forever ✨ #Jesus #Christian #Faith #art #shorts",
+        "channel": "FaithGlow Art",
+        "channelId": "UCUf5DjpC5uNsJe8tW281dvg",
+        "views": 529621,
+        "published": "2026-12-31T00:35:13Z",
+        "length": 14,
+        "perHour": 15772
+      },
+      {
+        "id": "vif7F7S4ALs",
+        "title": "You Will Never Be Good Enough for Heaven #faith #grace",
+        "channel": "Christ First Way",
+        "channelId": "UC817pm9omR8qeGPw6Z63SaQ",
+        "views": 865415,
+        "published": "2026-12-30T00:00:00Z",
+        "length": 69,
+        "perHour": 14878
+      },
+      {
+        "id": "unws6mGSEaY",
+        "title": "What God REALLY Looks Like 😳",
+        "channel": "Thelordslore",
+        "channelId": "UCUbzdnnWdxlGwEOTHI6Ul5w",
+        "views": 809803,
+        "published": "2026-12-29T19:33:13Z",
+        "length": 71,
+        "perHour": 12933
+      },
+      {
+        "id": "m6KIVRnPlCI",
+        "title": "GOD IS GREAT 👑 #God #christian #jesus #faith #gift #shorts#holyspirit #fyp",
+        "channel": "PrayWithMrZee ",
+        "channelId": "UCP9XnW21UQjiq2bGsneiK_Q",
+        "views": 604636,
+        "published": "2026-12-30T10:46:40Z",
+        "length": 15,
+        "perHour": 12759
+      },
+      {
+        "id": "7j8OuTOAFjU",
+        "title": "💧 The Miracle At The Dry Well",
+        "channel": " मोनिका जी Ai",
+        "channelId": "UCqc_nSjBaIqTOTHwX4ZbAgg",
+        "views": 547291,
+        "published": "2026-12-30T04:58:51Z",
+        "length": 11,
+        "perHour": 10290
+      },
+      {
+        "id": "YgGCeXp4j3M",
+        "title": "The Miracle of Jesus’ Holy Cross #jesus #kindness #shorts",
+        "channel": "Jesus Miracle GOD",
+        "channelId": "UCZykvyqdJqyapq6O3x89MTg",
+        "views": 651570,
+        "published": "2026-12-29T13:39:28Z",
+        "length": 60,
+        "perHour": 9511
+      },
+      {
+        "id": "3SNjZrVXIjI",
+        "title": "POWER OF JESUS #jesus #powerofjesus #jesuschrist #christian #christianquotes #godsplan #faith #grace",
+        "channel": "Monir Fusion",
+        "channelId": "UCK4leh51Eg2RfGjKEzm_9Og",
+        "views": 249917,
+        "published": "2026-12-31T07:27:03Z",
+        "length": 28,
+        "perHour": 9354
+      }
+    ],
+    "outliers": [
+      {
+        "id": "1jbs3gvXFvg",
+        "title": "When Jesus Turned Clay Into Life! 🤯✨ #jesus #shorts #timetravel",
+        "channel": "KallVive",
+        "channelId": "UC2sksbD65CW5SRYqch0Sjtw",
+        "views": 1911344,
+        "published": "2026-12-30T00:30:28Z",
+        "length": 10,
+        "ratio": 935.6
+      },
+      {
+        "id": "MXrkKEAHvpU",
+        "title": "RedSea #BibleStory #HindiBibleStory #Jesus #ChristianStory #moses and Rad Sea.🤔💥❤️‍🔥",
+        "channel": "👑 Chosen By Christ Ashu ",
+        "channelId": "UCW2-4mYw1dVsYcG7Jj5c11A",
+        "views": 780029,
+        "published": "2026-12-31T02:48:36Z",
+        "length": 11,
+        "ratio": 221.2
+      },
+      {
+        "id": "ukWhbusno_w",
+        "title": "UNICA EXPLICACAO PRA ISSO E DEUS!! #dona40k #fyp #jesus #milagres #milagre #deus",
+        "channel": "Dio Dona",
+        "channelId": "UCJ8h12HV1J3h1Z0XLuPYcfw",
+        "views": 1320915,
+        "published": "2026-12-30T17:05:27Z",
+        "length": 99,
+        "ratio": 86.3
+      },
+      {
+        "id": "i8SVKCG7iPA",
+        "title": "1% Battery. One Step From Hell. ✝️#shorts #animatedstory #christmas #jesus #devil",
+        "channel": "Faith Animations",
+        "channelId": "UCPWof6l1EZXiztG0W3QDIzg",
+        "views": 2992717,
+        "published": "2026-12-28T20:00:19Z",
+        "length": 49,
+        "ratio": 68.7
+      },
+      {
+        "id": "0913B_mrUfM",
+        "title": "ELE FICOU SEM ACREDITAR NESSA ESCALA!! #dona40k #fyp #escala6x1",
+        "channel": "Dio Dona",
+        "channelId": "UCJ8h12HV1J3h1Z0XLuPYcfw",
+        "views": 864143,
+        "published": "2026-12-22T15:55:55Z",
+        "length": 21,
+        "ratio": 56.5
+      },
+      {
+        "id": "-SkhQeHEKc0",
+        "title": "With God vs Without God… The Ending 😭✝️ #shorts #faith #jesus #animatedstory",
+        "channel": "Faith Animations",
+        "channelId": "UCPWof6l1EZXiztG0W3QDIzg",
+        "views": 1120429,
+        "published": "2026-12-27T23:00:18Z",
+        "length": 45,
+        "ratio": 25.7
+      },
+      {
+        "id": "oUf7BRUQBSo",
+        "title": "OH MY GOD#God #christian #jesus#friendship #holyspirit #faith #gift",
+        "channel": "Tianatouch",
+        "channelId": "UCfldRDGsqpUOZsXHaNyy-FQ",
+        "views": 2085698,
+        "published": "2026-12-31T06:56:03Z",
+        "length": 15,
+        "ratio": 22.7
+      },
+      {
+        "id": "Ds4-bl9pbTg",
+        "title": "31 December 2026",
+        "channel": "Tianatouch",
+        "channelId": "UCfldRDGsqpUOZsXHaNyy-FQ",
+        "views": 1664524,
+        "published": "2026-12-31T06:50:17Z",
+        "length": 15,
+        "ratio": 18.1
+      },
+      {
+        "id": "jAun2-yPQXg",
+        "title": "He paid the price for us all#jesusthesavior #faith #worship #shorts",
+        "channel": "Tianatouch",
+        "channelId": "UCfldRDGsqpUOZsXHaNyy-FQ",
+        "views": 1480139,
+        "published": "2026-12-31T07:00:21Z",
+        "length": 18,
+        "ratio": 16.1
+      },
+      {
+        "id": "YGMqpZYp4Bw",
+        "title": "yeshu ne pani ko shant kiya 😳🫵🏻❤️‍🩹",
+        "channel": "👑 Chosen By Christ Ashu ",
+        "channelId": "UCW2-4mYw1dVsYcG7Jj5c11A",
+        "views": 54632,
+        "published": "2026-12-30T02:13:45Z",
+        "length": 11,
+        "ratio": 15.5
+      }
+    ],
+    "comments": [
+      {
+        "text": "O coringa:como é?",
+        "likes": 159,
+        "video": "ELE FICOU SEM ACREDITAR NESSA ESCALA!! #dona40k #fyp #escala6x1",
+        "channel": "Dio Dona"
+      },
+      {
+        "text": "Como é amigo?",
+        "likes": 10,
+        "video": "ELE FICOU SEM ACREDITAR NESSA ESCALA!! #dona40k #fyp #escala6x1",
+        "channel": "Dio Dona"
+      },
+      {
+        "text": "Oh GOD PLS FORGIVE ME ALL MY SINS HELP ME TO BE BORN AGAIN IN JESUS CHRIST NAME AMEN",
+        "likes": 1,
+        "video": "With God vs Without God… The Ending 😭✝️ #shorts #faith #jesus #animatedstory",
+        "channel": "Faith Animations"
+      }
+    ]
+  },
+  "errors": []
+}
