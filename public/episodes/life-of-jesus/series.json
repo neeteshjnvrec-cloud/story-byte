@@ -212,6 +212,13 @@
       "title": "Questions in the Temple",
       "description": "Jesus faces cunning traps in the temple, reveals the true heart of the law, honors a humble widow’s gift, and foretells the temple’s ruin, while Judas seals his betrayal.",
       "summary": "In the temple courts the chief priests and elders confront Jesus, asking whether it is lawful to pay tribute to Caesar. Jesus replies, “Render to Caesar the things that are Caesar's, and to God the things that are God’s.” The crowd murmurs, realizing He has answered without falling into their snare. Next they press Him for the greatest commandment. He answers, “‘You shall love the Lord your God with all your heart, with all your soul, and with all your mind.’ This is the first and great commandment. And the second is like it: ‘You shall love your neighbor as yourself.’” As He teaches, a poor widow drops two small coins, “all she had,” and Jesus declares, “Truly I say to you, this poor widow has put in more than all the others.” Leaving the temple, Jesus ascends the Mount of Olives and looks toward Jerusalem, saying, “Truly I say to you, there will not be left here one stone upon another that will not be thrown down.” Meanwhile, Judas slips away, meets the chief priests, and agrees to betray the Messiah for thirty pieces of silver, sealing his treachery."
+    },
+    {
+      "season": "1",
+      "episode": "31",
+      "title": "The Last Supper",
+      "description": "In the Upper Room, Jesus models true servanthood, reveals the looming betrayal, and gives his disciples a new command that will shape the world.",
+      "summary": "Jesus rises, takes a basin of water, and gently washes each disciple’s feet, saying, “If I then, your Lord and Teacher, have washed your feet, you also ought to wash one another’s feet.” Peter protests, “Lord, you shall never wash my feet,” but Jesus insists, and Peter replies, “Lord, not only my feet but my hands and my head as well.” During the Passover meal, Jesus looks up and declares, “One of you will betray me.” He hands the bread to Judas, who slips away into the night. Then Jesus breaks the bread, saying, “This is my body which is given for you,” and shares the cup, saying, “This is my blood of the covenant, which is poured out for many for the forgiveness of sins.” Jesus gives a new command, “A new command I give you: love one another as I have loved you.” He turns to Peter, warning, “Before the rooster crows you will deny me three times.” The disciples rise, sing a hymn together, and go out toward the Mount of Olives."
     }
   ],
   "characters": [
@@ -219,6 +226,11 @@
       "name": "Jesus",
       "role": "the Son of God, the Messiah",
       "look": "Jesus: a man of about thirty with a gentle, compassionate face, warm olive skin, shoulder-length dark brown hair and a short beard, kind dark eyes, a simple off-white linen robe with a deep red mantle over one shoulder, sandals"
+    },
+    {
+      "name": "Peter",
+      "role": "Simon Peter, a fisherman, the leading disciple",
+      "look": "Peter: a sturdy fisherman in his thirties with curly greying dark hair, a thick beard and a brown tunic"
     },
     {
       "name": "Judas",
