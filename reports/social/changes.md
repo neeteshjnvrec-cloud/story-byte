@@ -1,5 +1,8 @@
 # What the self-improving loop changed
 
+## 2027-01-02
+- No change: the data still points the same way (or there isn't enough yet).
+
 ## 2026-12-31
 - No change: the data still points the same way (or there isn't enough yet).
 
